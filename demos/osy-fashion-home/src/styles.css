@@ -6,15 +6,17 @@
 @import '@fontsource-variable/manrope';
 
 @theme {
-  --color-ink: #0d0c0a;
-  --color-coal: #17150f;
-  --color-ash: #24211a;
-  --color-gold: #c9a24a;
-  --color-gold-soft: #e6cb86;
-  --color-gold-deep: #8e6b24;
+  /* names kept from the first draft; values are the mature palette */
+  --color-ink: #f7f1e8; /* page: warm cream */
+  --color-coal: #efe5d7; /* cards and bands: linen */
+  --color-ash: #e4d7c4;
+  --color-gold: #6e2635; /* main accent: wine */
+  --color-gold-soft: #8c3b4a; /* lighter wine */
+  --color-gold-deep: #6e2635;
+  --color-antique: #a8843a; /* antique gold, small touches */
   --color-tape: #e3be5c;
-  --color-ivory: #f7f2e8;
-  --color-stone: #a89f8f;
+  --color-ivory: #2b1f18; /* text: espresso */
+  --color-stone: #7a6a5e;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Great Vibes', cursive;
@@ -34,13 +36,13 @@ body {
 }
 
 .gold-text {
-  background: linear-gradient(180deg, #f3dc97 0%, #c9a24a 55%, #9c7a2e 100%);
+  background: linear-gradient(180deg, #c9a24a 0%, #a8843a 55%, #7d5f22 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .gold-rule {
-  background: linear-gradient(90deg, transparent, #c9a24a, transparent);
+  background: linear-gradient(90deg, transparent, #a8843a, transparent);
   height: 1px;
 }
 .eyebrow {
@@ -49,10 +51,10 @@ body {
 
 /* Inputs on dark */
 .field {
-  @apply w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-[15px] text-ivory placeholder:text-stone/70 outline-none transition focus:border-gold focus:bg-white/[0.07];
+  @apply w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-[15px] text-ivory placeholder:text-stone/70 outline-none transition focus:border-gold focus:bg-white;
 }
 .chip {
-  @apply cursor-pointer rounded-full border border-white/15 px-4 py-2 text-sm text-ivory/85 transition hover:border-gold/70;
+  @apply cursor-pointer rounded-full border border-black/15 bg-white/60 px-4 py-2 text-sm text-ivory/85 transition hover:border-gold/70;
 }
 .chip[data-on='true'] {
   @apply border-gold bg-gold text-ink;

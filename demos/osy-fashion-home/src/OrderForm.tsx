@@ -129,12 +129,12 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
 
         <Step n={4} title="When do you need it?">
           <div className="grid gap-3 sm:grid-cols-2">
-            <input type="date" className="field [color-scheme:dark]" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Event date" />
+            <input type="date" className="field [color-scheme:light]" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Event date" />
             <input className="field" placeholder="Occasion (wedding, birthday…)" value={occasion} onChange={(e) => setOccasion(e.target.value)} aria-label="Occasion" />
           </div>
           {daysLeft !== null && daysLeft < 0 && <Err>That date has passed. Please check it.</Err>}
           {daysLeft !== null && daysLeft >= 0 && daysLeft < 14 && (
-            <p className="mt-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-gold-soft">
+            <p className="mt-3 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-gold">
               Your date is close. Send it anyway and we'll tell you on WhatsApp if we can make it in time.
             </p>
           )}
@@ -156,7 +156,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
             <>
               <div className="mt-4 flex items-center justify-between">
                 <p className="text-sm text-stone">Tap a box to see where to measure.</p>
-                <div className="flex rounded-full border border-white/15 p-0.5 text-xs">
+                <div className="flex rounded-full border border-black/15 p-0.5 text-xs">
                   {(['in', 'cm'] as const).map((u) => (
                     <button type="button" key={u} onClick={() => setUnit(u)} className={`rounded-full px-3 py-1 ${unit === u ? 'bg-gold text-ink' : 'text-ivory/70'}`}>
                       {u === 'in' ? 'inches' : 'cm'}
@@ -169,11 +169,11 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {MEASURES.map((x) => (
-                  <label key={x.key} className={`rounded-xl border px-3 py-2 transition ${active === x.key ? 'border-gold bg-gold/10' : 'border-white/15'}`}>
+                  <label key={x.key} className={`rounded-xl border px-3 py-2 transition ${active === x.key ? 'border-gold bg-white' : 'border-black/15 bg-white/60'}`}>
                     <span className="block text-[11px] font-semibold uppercase tracking-wider text-gold">{x.label}</span>
                     <input
                       inputMode="decimal"
-                      className="w-full bg-transparent text-lg text-ivory outline-none placeholder:text-stone/50"
+                      className="w-full bg-transparent text-lg text-ivory outline-none placeholder:text-stone/40"
                       placeholder={unit === 'in' ? '00' : '000'}
                       value={m[x.key]}
                       onFocus={() => setActive(x.key)}
@@ -206,21 +206,21 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
 
 function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; compact?: boolean}) {
   const item = MEASURES.find((x) => x.key === active)!
-  const on = (k: Key) => (mode === 'type' && active === k ? 'var(--color-tape)' : 'rgba(201,162,74,.35)')
+  const on = (k: Key) => (mode === 'type' && active === k ? 'var(--color-tape)' : 'rgba(110,38,53,.25)')
   const w = (k: Key) => (mode === 'type' && active === k ? 5 : 2)
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className={`rounded-[28px] border border-gold/25 bg-coal ${compact ? 'flex items-center gap-4 p-4' : 'p-6'}`}>
+      <div className={`rounded-[28px] border border-black/10 bg-white/80 ${compact ? 'flex items-center gap-4 p-4' : 'p-6'}`}>
         {!compact && <p className="eyebrow">Measuring guide</p>}
         <svg viewBox="0 0 260 420" className={compact ? 'h-40 w-auto shrink-0' : 'mx-auto mt-4 h-72 w-auto sm:h-80'} aria-hidden="true">
           <path
             d="M108 26h44v22c4 10 36 14 48 22 6 26 4 44 0 58-5 24-20 36-22 54 0 22 26 40 30 62 6 44 6 86 6 116H44c0-30 0-72 6-116 4-22 30-40 30-62-2-18-17-30-22-54-4-14-6-32 0-58 12-8 44-12 48-22Z"
-            fill="#2b2720"
-            stroke="rgba(201,162,74,.45)"
+            fill="#e6dac8"
+            stroke="rgba(110,38,53,.35)"
             strokeWidth="1.5"
           />
-          <rect x="124" y="366" width="12" height="34" fill="#2b2720" />
-          <rect x="94" y="400" width="72" height="8" rx="4" fill="#2b2720" />
+          <rect x="124" y="366" width="12" height="34" fill="#e6dac8" />
+          <rect x="94" y="400" width="72" height="8" rx="4" fill="#e6dac8" />
           <line x1="58" y1="70" x2="202" y2="70" stroke={on('shoulder')} strokeWidth={w('shoulder')} strokeDasharray="6 5" />
           <ellipse cx="130" cy="122" rx="76" ry="10" stroke={on('bust')} strokeWidth={w('bust')} fill="none" />
           <ellipse cx="130" cy="182" rx="50" ry="8" stroke={on('waist')} strokeWidth={w('waist')} fill="none" />
@@ -231,12 +231,12 @@ function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; 
         </svg>
         {compact ? (
           <div>
-            <p className="font-display text-2xl text-gold-soft">{item.label}</p>
+            <p className="font-display text-2xl text-gold">{item.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-ivory/80">{item.tip}</p>
           </div>
         ) : mode === 'type' ? (
           <div className="mt-4">
-            <p className="font-display text-2xl text-gold-soft">{item.label}</p>
+            <p className="font-display text-2xl text-gold">{item.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-ivory/80">{item.tip}</p>
           </div>
         ) : (
@@ -244,7 +244,7 @@ function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; 
             {mode === 'shop' ? 'No tape at home? No problem. Come to the shop and we will measure you.' : 'We will show you exactly where to place the tape, one measurement at a time.'}
           </p>
         )}
-        {!compact && <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-stone">
+        {!compact && <p className="mt-5 border-t border-black/10 pt-4 text-xs leading-relaxed text-stone">
           Tips: use a soft tape, measure over light clothing, keep the tape snug but not tight, and ask someone to help you.
         </p>}
       </div>
@@ -265,5 +265,5 @@ function Step({n, title, children}: {n: number; title: string; children: React.R
 }
 
 function Err({children}: {children: React.ReactNode}) {
-  return <p className="mt-2 text-sm text-[#f0a3a3]">{children}</p>
+  return <p className="mt-2 text-sm text-[#9b2c2c]">{children}</p>
 }

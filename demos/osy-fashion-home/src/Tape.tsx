@@ -26,7 +26,7 @@ export function Tape({d, viewBox, width = 40, start = 1, step = 46, className}: 
 
   return (
     <svg viewBox={viewBox} className={className} aria-hidden="true" fill="none" preserveAspectRatio="xMidYMid meet">
-      <path d={d} stroke="rgba(0,0,0,.45)" strokeWidth={width + 6} strokeLinecap="butt" transform="translate(0 6)" />
+      <path d={d} stroke="rgba(60,30,20,.18)" strokeWidth={width + 6} strokeLinecap="butt" transform="translate(0 6)" />
       <path ref={ref} d={d} stroke="var(--color-tape)" strokeWidth={width} />
       {/* short ticks on both edges: draw dashes full width, then cover the middle with tape */}
       <path d={d} stroke="#1a1408" strokeWidth={width} strokeDasharray={`1.2 ${minor - 1.2}`} />
