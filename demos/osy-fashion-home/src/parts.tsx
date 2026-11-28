@@ -16,9 +16,10 @@ export function Logo({size = 'md'}: {size?: 'md' | 'lg'}) {
   const lg = size === 'lg'
   return (
     <span className="inline-flex flex-col items-center leading-none">
-      <img src={`${base}brand/crown.svg`} alt="" className={lg ? 'mb-1 h-7' : 'mb-0.5 h-4'} />
-      <span className={`font-display font-semibold tracking-[0.14em] text-espresso ${lg ? 'text-5xl' : 'text-2xl'}`}>OSY</span>
-      <span className={`font-script text-antique ${lg ? '-mt-1 text-3xl' : '-mt-0.5 text-base'}`}>Fashion Home</span>
+      <img src={`${base}brand/crown.svg`} alt="" className={lg ? 'mb-1 h-7' : 'mb-1 h-5'} />
+      <span className={`font-display font-bold tracking-[0.16em] text-gold ${lg ? 'text-5xl' : 'text-3xl'}`}>OSY</span>
+      <span className={`font-script text-gold ${lg ? '-mt-1 text-3xl' : '-mt-1 text-xl'}`}>Fashion Home</span>
+      {lg && <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.35em] text-gold/80">Elegance Redefined</span>}
     </span>
   )
 }
@@ -26,7 +27,7 @@ export function Logo({size = 'md'}: {size?: 'md' | 'lg'}) {
 /* Demo watermark: tiled "FERA'S STUDIO · DEMO". Off with VITE_NO_WATERMARK=1. */
 export const SHOW_WATERMARK = import.meta.env.VITE_NO_WATERMARK !== '1'
 const wm = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(110,38,53)">FERA'S STUDIO · DEMO</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(31,74,68)">FERA'S STUDIO · DEMO</text></svg>`,
 )
 export function Watermark() {
   if (!SHOW_WATERMARK) return null
@@ -41,7 +42,7 @@ export function Watermark() {
 export function DemoBanner() {
   if (!SHOW_WATERMARK) return null
   return (
-    <p className="bg-espresso px-4 py-2 text-center text-xs font-semibold text-cream sm:text-sm">
+    <p className="bg-ink px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
       Demo website by{' '}
       <a href="https://ferasportfolio.vercel.app" className="underline underline-offset-2">
         Fera's Studio
