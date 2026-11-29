@@ -22,7 +22,7 @@ function Shell() {
 
 export default function App() {
   return (
-    <BrowserRouter basename="/concepts/brightdoor">
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <Routes>
         <Route element={<Shell />}>
           <Route path="/" element={<Home />} />

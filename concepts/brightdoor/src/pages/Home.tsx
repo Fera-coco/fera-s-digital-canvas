@@ -1,21 +1,22 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { img, listings, movingIn, naira, short } from "../data/listings";
-import { AREAS } from "../data/listings";
+import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
 import { Check, FeeBar, LagosMap, ListingCard, cx } from "../components/ui";
+import { THEME } from "../theme";
 
 const RENT_BUDGETS = [1_000_000, 2_000_000, 3_000_000, 6_000_000, 12_000_000, 35_000_000];
 const SALE_BUDGETS = [50_000_000, 150_000_000, 300_000_000, 500_000_000];
+const signs = THEME === "signs";
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-export default function Home() {
+/* ---------------- shared pieces ---------------- */
+
+function SearchBox() {
   const nav = useNavigate();
   const [deal, setDeal] = useState<"rent" | "sale">("rent");
   const [area, setArea] = useState("");
   const [max, setMax] = useState("");
   const [beds, setBeds] = useState("");
-  const example = listings[0];
-  const m = movingIn(example)!;
-
   const go = (e: React.FormEvent) => {
     e.preventDefault();
     const q = new URLSearchParams({ deal });
@@ -24,162 +25,278 @@ export default function Home() {
     if (beds) q.set("beds", beds);
     nav(`/homes?${q}`);
   };
+  const sel = cx("w-full bg-paper px-3.5 py-3 text-[14px] outline-none", signs ? "font-bold uppercase" : "font-mono");
+  return (
+    <form onSubmit={go} aria-label="Search homes" className={cx("max-w-2xl bg-paper", signs ? "border-4 border-ink" : "border-[1.5px] border-ink")}>
+      <div className={cx("flex", signs ? "border-b-4 border-ink" : "border-b-[1.5px] border-dashed border-ink")} role="tablist">
+        {(["rent", "sale"] as const).map((x) => (
+          <button key={x} type="button" role="tab" aria-selected={deal === x} onClick={() => { setDeal(x); setMax(""); }}
+            className={cx("flex-1 py-2.5 text-sm font-bold uppercase tracking-wide transition sm:flex-none sm:px-8", deal === x ? (signs ? "bg-gold text-ink" : "bg-ink text-paper") : "text-ink/60 hover:text-ink", signs ? "font-extrabold" : "font-mono")}>
+            {x === "rent" ? "Rent" : "Buy"}
+          </button>
+        ))}
+      </div>
+      <div className="grid sm:grid-cols-[1.3fr_1fr_0.8fr_auto]">
+        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-dashed border-ink/50 sm:border-b-0 sm:border-r")}>
+          <span className="sr-only">Area</span>
+          <select className={sel} value={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="">All of Lagos</option>
+            {AREAS.map((a) => <option key={a}>{a}</option>)}
+          </select>
+        </label>
+        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-dashed border-ink/50 sm:border-b-0 sm:border-r")}>
+          <span className="sr-only">Budget</span>
+          <select className={sel} value={max} onChange={(e) => setMax(e.target.value)}>
+            <option value="">Any budget</option>
+            {(deal === "rent" ? RENT_BUDGETS : SALE_BUDGETS).map((b) => <option key={b} value={b}>Up to {short(b)}{deal === "rent" ? " / yr" : ""}</option>)}
+          </select>
+        </label>
+        <label className="block">
+          <span className="sr-only">Bedrooms</span>
+          <select className={sel} value={beds} onChange={(e) => setBeds(e.target.value)}>
+            <option value="">Any beds</option>
+            {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+ beds</option>)}
+          </select>
+        </label>
+        <button className={cx("px-6 py-3.5 text-[14px] font-bold uppercase tracking-wide transition", signs ? "bg-ink text-gold hover:bg-clay hover:text-paper" : "bg-clay font-mono text-paper hover:bg-clay-ink")}>Search →</button>
+      </div>
+    </form>
+  );
+}
+
+/** A paper receipt of the move-in cost. */
+function Receipt({ l, title = "MOVE-IN RECEIPT", className, style }: { l: Listing; title?: string; className?: string; style?: React.CSSProperties }) {
+  const m = movingIn(l)!;
+  return (
+    <div style={style} className={cx("receipt-edge bg-paper px-6 pb-9 pt-6 font-mono text-[14px] text-ink", className)}>
+      <p className="text-center text-[15px] font-bold tracking-[0.1em]">{title}</p>
+      <p className="mt-1 text-center text-[12px] text-stone">{l.title} · {l.area}</p>
+      <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
+      {m.lines.map((x) => (
+        <p key={x.key} className="flex justify-between py-[3px]"><span>{x.label}{x.refundable && "*"}</span><span>{x.amount.toLocaleString("en-NG")}</span></p>
+      ))}
+      <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
+      <p className="flex justify-between text-[19px] font-bold"><span>TOTAL</span><span>{naira(m.total)}</span></p>
+      <p className="mt-2 text-center text-[11px] text-stone">*refundable · no inspection fee</p>
+    </div>
+  );
+}
+
+/* ---------------- heroes ---------------- */
+
+function HeroReceipt({ example }: { example: Listing }) {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-6 md:pt-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
+          <h1 style={d(100)} className="rise mt-5 font-display text-[50px] leading-[0.95] md:text-[88px]">
+            The <mark className="bg-[linear-gradient(transparent_55%,rgb(var(--gold))_55%)] px-1 text-ink">whole bill,</mark> before you inspect.
+          </h1>
+          <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
+            Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
+          </p>
+          <div style={d(340)} className="rise mt-8"><SearchBox /></div>
+          <div style={d(460)} className="rise mt-5 flex flex-wrap gap-2 font-mono text-[12px]" aria-label="Quick searches">
+            {[["UNDER ₦1M / YR", "/homes?deal=rent&max=1000000"], ["UNDER ₦2M", "/homes?deal=rent&max=2000000"], ["3+ BEDS", "/homes?beds=3"], ["VERIFIED ONLY", "/homes?verified=1"]].map(([t, to]) => (
+              <Link key={t} to={to} className="border border-ink px-3 py-1.5 hover:bg-gold">{t}</Link>
+            ))}
+          </div>
+        </div>
+        <div className="relative mx-auto h-[540px] w-full max-w-[520px]">
+          <div style={{ ...d(150), "--r": "3deg" } as React.CSSProperties} className="pop absolute right-0 top-0 w-[68%] border-[10px] border-paper bg-sand shadow-card">
+            <img src={img("lagosAerial", 900)} alt="Aerial view of Lagos rooftops" className="aspect-[4/5] w-full object-cover" />
+          </div>
+          <Receipt l={example} style={{ ...d(450), "--r": "-3deg" } as React.CSSProperties} className="pop absolute left-1 top-24 w-[300px] sm:w-[340px] shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]" />
+          <span style={{ ...d(950), "--r": "-12deg" } as React.CSSProperties} className="pop stamp absolute bottom-4 right-6 bg-paper/70 !text-xl">Papers verified</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HeroSigns({ example }: { example: Listing }) {
+  return (
+    <section className="relative overflow-hidden bg-gold">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-10 md:px-6 md:pt-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p className="rise inline-block -rotate-2 bg-ink px-3.5 py-2 text-[14px] font-extrabold uppercase tracking-[0.06em] text-gold">Lagos homes · Rent and buy</p>
+          <h1 style={d(100)} className="rise mt-6 font-display text-[64px] md:text-[124px]">
+            No hidden <span className="inline-block -rotate-[1.5deg] bg-clay px-3 text-paper">wahala.</span> See the full price.
+          </h1>
+          <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] font-medium leading-relaxed text-ink">
+            Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
+          </p>
+          <div style={d(340)} className="rise mt-8"><SearchBox /></div>
+          <div style={d(460)} className="rise mt-5 flex flex-wrap gap-2" aria-label="Quick searches">
+            {[["Under ₦1m / yr", "/homes?deal=rent&max=1000000", "bg-paper"], ["Under ₦2m", "/homes?deal=rent&max=2000000", "bg-paper"], ["3+ beds", "/homes?beds=3", "bg-[rgb(30_91_216)] text-paper"], ["Verified only", "/homes?verified=1", "bg-clay text-paper"]].map(([t, to, bg]) => (
+              <Link key={t} to={to} className={cx("border-[3px] border-ink px-3 py-1.5 text-[13px] font-extrabold uppercase transition hover:-translate-y-0.5", bg)}>{t}</Link>
+            ))}
+          </div>
+        </div>
+        <div className="relative mx-auto h-[560px] w-full max-w-[500px]">
+          <div style={{ ...d(150), "--r": "3deg" } as React.CSSProperties} className="pop absolute right-0 top-0 w-[86%] border-8 border-ink bg-sand">
+            <img src={img("lagosAerial", 900)} alt="Aerial view of Lagos rooftops" className="aspect-[4/5] w-full object-cover" />
+          </div>
+          {[
+            ["Yaba ₦2.5m", "left-0 top-16 bg-paper", 500],
+            ["No inspection fee", "left-6 top-44 -rotate-3 bg-[rgb(30_91_216)] text-paper", 700],
+            ["Papers verified ✓", "left-0 top-72 rotate-2 bg-clay text-paper", 900],
+          ].map(([t, c, ms]) => (
+            <span key={t as string} style={d(ms as number)} className={cx("drop arrow-sign absolute border-[3px] border-ink py-2.5 pl-4 pr-10 font-display text-[22px] font-extrabold uppercase [font-stretch:78%]", c as string)}>{t}</span>
+          ))}
+          <div style={{ ...d(1100), "--r": "4deg" } as React.CSSProperties} className="pop absolute -right-2 bottom-0 bg-ink px-5 py-4 text-gold">
+            <p className="text-[13px] font-extrabold uppercase tracking-wide">Move-in total</p>
+            <p className="font-display text-[44px] font-extrabold leading-none [font-stretch:78%]">{short(movingIn(example)!.total).toUpperCase()}</p>
+            <p className="text-[13px] font-extrabold uppercase tracking-wide">not just {short(example.price)} rent</p>
+          </div>
+        </div>
+      </div>
+      <div className="checker h-4" aria-hidden />
+    </section>
+  );
+}
+
+/* ---------------- move-in calculator ---------------- */
+
+function Calculator() {
+  const [rent, setRent] = useState(3_000_000);
+  const [service, setService] = useState(500_000);
+  const [agency, setAgency] = useState(10);
+  const [legal, setLegal] = useState(10);
+  const [caution, setCaution] = useState(300_000);
+  const l = useMemo<Listing>(() => ({ ...listings.find((x) => x.deal === "rent")!, title: "Your home", area: "Lagos" as Listing["area"], price: rent, serviceCharge: service, agencyPct: agency, legalPct: legal, caution }), [rent, service, agency, legal, caution]);
+  const m = movingIn(l)!;
+  const extra = m.total - rent;
+  const num = (v: number, set: (n: number) => void, label: string, suffix = "") => (
+    <label className="block">
+      <span className={cx("text-[12px] font-bold uppercase tracking-[0.1em]", signs ? "" : "font-mono font-normal")}>{label}</span>
+      <div className={cx("mt-1 flex items-center bg-paper", signs ? "border-[3px] border-ink" : "border-[1.5px] border-ink")}>
+        {!suffix && <span className="pl-3 font-mono text-stone">₦</span>}
+        <input inputMode="numeric" className="w-full bg-transparent px-3 py-2.5 font-mono text-[16px] outline-none" value={v.toLocaleString("en-NG")}
+          onChange={(e) => set(Number(e.target.value.replace(/\D/g, "")) || 0)} />
+        {suffix && <span className="pr-3 font-mono text-stone">{suffix}</span>}
+      </div>
+    </label>
+  );
+  return (
+    <section className={cx("py-20 md:py-28", signs ? "bg-ink text-paper" : "")}>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-2">
+        <div data-reveal>
+          <p className={cx("label", signs && "!bg-gold !text-ink")}>Move-in calculator</p>
+          <h2 className="mt-4 font-display text-[42px] leading-[0.95] md:text-[64px]">{signs ? "₦3m rent is never ₦3m." : "Rent is never just the rent."}</h2>
+          <p className={cx("mt-4 max-w-md text-[17px]", signs ? "text-paper/75" : "text-stone")}>Type in what you've been quoted. We'll add up what you'll really pay to move in, before you go and inspect.</p>
+          <div className={cx("mt-8 grid max-w-lg grid-cols-2 gap-4", signs && "[&_input]:text-ink [&_span]:text-inherit")}>
+            <div className="col-span-2">{num(rent, setRent, "Rent per year")}</div>
+            {num(service, setService, "Service charge")}
+            {num(caution, setCaution, "Caution deposit")}
+            {num(agency, setAgency, "Agency fee", "%")}
+            {num(legal, setLegal, "Legal fee", "%")}
+          </div>
+        </div>
+        <div data-reveal style={d(150)} className="mx-auto w-full max-w-md">
+          <Receipt l={l} title="YOUR MOVE-IN RECEIPT" className={signs ? "shadow-[10px_10px_0_rgb(var(--gold))]" : "shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]"} />
+          <p className={cx("mt-6 text-center text-[17px] font-bold", signs ? "text-gold" : "")}>
+            That's <span className={cx("px-1", signs ? "bg-clay text-paper" : "bg-gold")}>{naira(extra)}</span> on top of the rent.
+          </p>
+          <div className={cx("mt-3", signs && "bg-paper p-1")}><FeeBar l={l} /></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- page ---------------- */
+
+export default function Home() {
+  const example = listings[0];
+
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <main>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <img src={img("lagosVI", 2000)} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-forest-deep/55 to-forest-deep/90" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 md:px-6 md:pb-20 md:pt-24">
-          <p className="label !text-gold">Lagos homes · Rent and buy</p>
-          <h1 className="mt-3 max-w-3xl font-display text-[44px] font-semibold leading-[1.02] tracking-tight text-cream md:text-7xl">
-            See the full price <em className="font-normal text-gold">before</em> you inspect.
-          </h1>
-          <p className="mt-5 max-w-xl text-[17px] text-cream/85">
-            Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
-          </p>
+      {signs ? <HeroSigns example={example} /> : <HeroReceipt example={example} />}
 
-          <form onSubmit={go} className="mt-8 max-w-4xl rounded-3xl bg-paper p-3 shadow-card md:p-4" aria-label="Search homes">
-            <div className="flex gap-1 rounded-full bg-cream p-1 sm:w-fit" role="tablist">
-              {(["rent", "sale"] as const).map((d) => (
-                <button key={d} type="button" role="tab" aria-selected={deal === d} onClick={() => { setDeal(d); setMax(""); }}
-                  className={cx("flex-1 rounded-full px-6 py-2 text-sm font-bold transition sm:flex-none", deal === d ? "bg-forest text-cream" : "text-ink/70")}>
-                  {d === "rent" ? "Rent" : "Buy"}
-                </button>
-              ))}
-            </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-[1.4fr_1fr_0.8fr_auto]">
-              <label className="block">
-                <span className="sr-only">Area</span>
-                <select className="field" value={area} onChange={(e) => setArea(e.target.value)}>
-                  <option value="">All of Lagos</option>
-                  {AREAS.map((a) => <option key={a}>{a}</option>)}
-                </select>
-              </label>
-              <label className="block">
-                <span className="sr-only">Budget</span>
-                <select className="field" value={max} onChange={(e) => setMax(e.target.value)}>
-                  <option value="">Any budget</option>
-                  {(deal === "rent" ? RENT_BUDGETS : SALE_BUDGETS).map((b) => <option key={b} value={b}>Up to {short(b)}{deal === "rent" ? " / yr" : ""}</option>)}
-                </select>
-              </label>
-              <label className="block">
-                <span className="sr-only">Bedrooms</span>
-                <select className="field" value={beds} onChange={(e) => setBeds(e.target.value)}>
-                  <option value="">Any beds</option>
-                  {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+ beds</option>)}
-                </select>
-              </label>
-              <button className="btn-primary !rounded-xl !bg-clay hover:!bg-clay-ink">Search homes</button>
-            </div>
-          </form>
-
-          <div className="mt-5 flex flex-wrap gap-2" aria-label="Quick searches">
-            {[["Under ₦1m a year", "/homes?deal=rent&max=1000000"], ["Under ₦2m", "/homes?deal=rent&max=2000000"], ["Family homes, 3+ beds", "/homes?beds=3"], ["Verified only", "/homes?verified=1"]].map(([t, to]) => (
-              <Link key={t} to={to} className="rounded-full border border-cream/30 bg-cream/10 px-3.5 py-1.5 text-[13px] font-semibold text-cream backdrop-blur hover:bg-cream hover:text-forest">{t}</Link>
-            ))}
-          </div>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-cream/90">
-            {["No inspection fees", "Fees shown upfront", "Title documents checked"].map((t) => (
-              <li key={t} className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-gold text-ink"><Check /></span>{t}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Total package explainer */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="label">The total package, explained</p>
-            <h2 className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">₦10m rent is never ₦10m.</h2>
-            <p className="mt-4 max-w-md text-[17px] text-stone">
-              In Lagos, the first year costs rent plus service charge, agency, legal and a caution deposit. Most listings bury that in the description. We put it on every card.
-            </p>
-            <Link to="/homes?deal=rent" className="btn-primary mt-7">See homes to rent</Link>
-          </div>
-          <div className="rounded-3xl bg-paper p-6 shadow-card md:p-8">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="font-semibold">{example.title}, {example.area}</p>
-              <p className="text-sm text-stone">Example</p>
-            </div>
-            <p className="mt-4 font-display text-5xl font-semibold">{naira(m.total)}</p>
-            <p className="text-sm text-stone">to move in, for a home advertised at {naira(example.price)} a year</p>
-            <div className="mt-5"><FeeBar l={example} /></div>
-            <ul className="mt-5 divide-y divide-ink/10 text-[15px]">
-              {m.lines.map((x) => (
-                <li key={x.key} className="flex items-center justify-between py-2.5">
-                  <span className="flex items-center gap-2.5"><i className={cx("h-3 w-3 rounded-full", x.color)} />{x.label}{x.refundable && <span className="rounded-full bg-lagoon px-2 py-0.5 text-[11px] font-bold">Refundable</span>}</span>
-                  <span className="font-semibold tabular-nums">{naira(x.amount)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Calculator />
 
       {/* Featured */}
-      <section className="mx-auto max-w-7xl px-4 md:px-6">
-        <div className="flex items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 pt-20 md:px-6">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="label">New this week</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold md:text-4xl">Fresh listings</h2>
+            <h2 className="mt-3 font-display text-[40px] leading-none md:text-[56px]">Fresh listings</h2>
           </div>
-          <Link to="/homes" className="text-sm font-bold text-forest hover:underline">See all {listings.length} homes →</Link>
+          <Link to="/homes" className={cx("text-sm font-bold uppercase tracking-wide underline decoration-2 underline-offset-4", signs ? "decoration-clay" : "font-mono decoration-gold")}>See all {listings.length} homes →</Link>
         </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[...listings].sort((a, b) => a.listedDaysAgo - b.listedDaysAgo).slice(0, 3).map((l) => <ListingCard key={l.slug} l={l} />)}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[...listings].sort((a, b) => a.listedDaysAgo - b.listedDaysAgo).slice(0, 3).map((l, i) => (
+            <div key={l.slug} data-reveal style={d(i * 120)}><ListingCard l={l} /></div>
+          ))}
         </div>
       </section>
 
       {/* Map */}
-      <section className="mx-auto mt-20 max-w-7xl px-4 md:px-6">
-        <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
+      <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div data-reveal>
             <p className="label">Where's your budget?</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold md:text-4xl">Prices on the map, from Ikeja to Ajah.</h2>
-            <p className="mt-3 text-stone">Every pin is a real price, so you can see what each part of Lagos costs before you scroll through a single listing.</p>
-            <Link to="/homes" className="btn-ghost mt-6">Open the map</Link>
+            <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">Prices on the map, from Ikeja to Ajah.</h2>
+            <p className="mt-4 text-stone">Every pin is a real price, so you can see what each part of Lagos costs before you scroll through a single listing.</p>
+            <Link to="/homes" className="btn-primary mt-7">Open the map</Link>
           </div>
-          <LagosMap items={listings} compact />
+          <div data-reveal style={d(150)}><LagosMap items={listings} compact /></div>
         </div>
       </section>
 
       {/* Buying */}
-      <section className="mx-auto mt-20 max-w-7xl px-4 md:px-6">
-        <div className="grid gap-8 overflow-hidden rounded-[2rem] bg-forest text-cream lg:grid-cols-2">
+      <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
+        <div data-reveal className={cx("grid gap-0 overflow-hidden lg:grid-cols-2", signs ? "border-4 border-ink bg-ink text-paper" : "border-[1.5px] border-ink bg-paper")}>
           <div className="p-8 md:p-12">
-            <p className="label !text-gold">Buying in Lagos?</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight md:text-4xl">We show you the papers, not just the pictures.</h2>
-            <p className="mt-4 text-cream/80">
+            <p className={cx("label", signs && "!bg-gold !text-ink")}>Buying in Lagos?</p>
+            <h2 className="mt-4 font-display text-[36px] leading-[0.95] md:text-[50px]">We show you the papers, not just the pictures.</h2>
+            <p className={cx("mt-4", signs ? "text-paper/75" : "text-stone")}>
               Every home for sale lists its title documents and their status: seen and searched, in progress, or not provided. So you know what your lawyer needs to check before you pay a kobo.
             </p>
-            <ul className="mt-6 space-y-2 text-sm font-semibold">
-              {["Certificate of Occupancy", "Survey plan", "Governor's Consent", "Building approval"].map((d) => (
-                <li key={d} className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-gold text-ink"><Check /></span>{d}</li>
+            <ul className="mt-7 space-y-3">
+              {["Certificate of Occupancy", "Survey plan", "Governor's Consent", "Building approval"].map((doc, i) => (
+                <li key={doc} className={cx("flex items-center justify-between gap-4 pb-3", signs ? "border-b-2 border-paper/20" : "border-b border-dashed border-ink/40 font-mono text-[14px]")}>
+                  <span className="font-semibold">{doc}</span>
+                  <span style={{ "--r": `${i % 2 ? 3 : -4}deg` } as React.CSSProperties} className={cx("stamp rotate-[var(--r)] !px-2 !py-0.5 !text-[11px]", signs && "!border-gold !text-gold")}>Checked</span>
+                </li>
               ))}
             </ul>
-            <Link to="/homes?deal=sale" className="btn mt-8 bg-cream text-forest hover:bg-gold">See homes for sale</Link>
+            <Link to="/homes?deal=sale" className={cx("btn mt-9", signs ? "bg-gold text-ink hover:bg-paper" : "bg-ink text-paper hover:bg-clay")}>See homes for sale</Link>
           </div>
           <img src={img("whiteHouse", 1200)} alt="A white two-storey house with a black roof and a green lawn" className="h-72 w-full object-cover lg:h-full" />
         </div>
       </section>
 
-      {/* How inspection works */}
-      <section className="mx-auto mt-20 max-w-7xl px-4 md:px-6">
-        <p className="label">How it works</p>
-        <h2 className="mt-2 font-display text-3xl font-semibold md:text-4xl">From scrolling to keys, without the runaround.</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+      {/* How it works */}
+      <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
+        <div data-reveal>
+          <p className="label">How it works</p>
+          <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">From scrolling to keys, without the runaround.</h2>
+        </div>
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             ["Pick a slot", "Choose a day and time for an inspection straight from the listing. Inspections are free."],
             ["Meet the agent", "You get a WhatsApp confirmation with the agent's name and the exact address the day before."],
             ["Pay the right people", "We share the landlord's account details in writing and never ask for cash on site."],
-          ].map(([t, d], i) => (
-            <li key={t} className="rounded-3xl bg-paper p-6 shadow-card">
-              <span className="font-display text-4xl font-semibold text-clay">0{i + 1}</span>
-              <h3 className="mt-3 text-lg font-bold">{t}</h3>
-              <p className="mt-1 text-stone">{d}</p>
+          ].map(([t, desc], i) => (
+            <li key={t} data-reveal style={d(i * 130)} className={cx("relative p-7", signs ? "border-4 border-ink bg-paper shadow-pop" : "receipt-edge bg-paper pb-10")}>
+              {signs ? (
+                <span className="arrow-sign inline-block bg-gold py-1 pl-3 pr-8 font-display text-2xl font-extrabold uppercase [font-stretch:78%]">Step {i + 1}</span>
+              ) : (
+                <span className="font-mono text-[13px] tracking-[0.12em] text-stone">NO. 00{i + 1}</span>
+              )}
+              <h3 className={cx("mt-4 font-display text-2xl font-extrabold tracking-tight", signs && "uppercase [font-stretch:80%]")}>{t}</h3>
+              <p className="mt-2 text-stone">{desc}</p>
+              {!signs && <span className="mt-4 flex items-center gap-1.5 font-mono text-[12px] text-mint"><Check /> FREE</span>}
             </li>
           ))}
         </ol>

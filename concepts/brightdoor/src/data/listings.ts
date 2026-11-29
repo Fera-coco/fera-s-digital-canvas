@@ -482,7 +482,7 @@ export function movingIn(l: Listing) {
     { key: "rent", label: "Rent (1 year)", amount: l.price, color: "bg-forest", refundable: false },
     { key: "service", label: "Service charge", amount: l.serviceCharge ?? 0, color: "bg-gold", refundable: false },
     { key: "agency", label: `Agency fee (${l.agencyPct}%)`, amount: agency, color: "bg-clay", refundable: false },
-    { key: "legal", label: `Legal fee (${l.legalPct}%)`, amount: legal, color: "bg-clay-ink", refundable: false },
+    { key: "legal", label: `Legal fee (${l.legalPct}%)`, amount: legal, color: "bg-mint", refundable: false },
     { key: "caution", label: "Caution deposit", amount: l.caution ?? 0, color: "bg-lagoon", refundable: true },
   ].filter((x) => x.amount > 0);
   const total = lines.reduce((s, x) => s + x.amount, 0);

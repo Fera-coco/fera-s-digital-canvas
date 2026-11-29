@@ -1,19 +1,74 @@
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 @import "@fontsource-variable/manrope";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* THEME 1: the honest receipt */
+  :root, [data-theme="receipt"] {
+    --cream: 237 235 230; --paper: 255 255 255; --sand: 222 218 209; --ink: 20 20 20; --stone: 88 88 88;
+    --forest: 20 20 20; --forest-deep: 0 0 0; --forest-soft: 255 227 77;
+    --clay: 215 38 46; --clay-soft: 250 221 222; --clay-ink: 176 24 32;
+    --gold: 255 227 77; --gold-soft: 255 244 186; --mint: 46 139 87; --mint-soft: 220 240 228; --lagoon: 190 216 236;
+    --land: #DEDAD1; --sea: #BED8EC;
+  }
+  /* THEME 2: Lagos street signs */
+  [data-theme="signs"] {
+    --cream: 255 248 225; --paper: 255 255 255; --sand: 245 230 182; --ink: 17 17 17; --stone: 84 78 68;
+    --forest: 17 17 17; --forest-deep: 0 0 0; --forest-soft: 255 210 31;
+    --clay: 232 48 42; --clay-soft: 253 220 218; --clay-ink: 190 30 25;
+    --gold: 255 210 31; --gold-soft: 255 239 160; --mint: 31 163 91; --mint-soft: 214 243 226; --lagoon: 140 182 246;
+    --land: #F5E6B6; --sea: #8CB6F6;
+  }
+  [data-theme="signs"] h1, [data-theme="signs"] h2 { text-transform: uppercase; font-stretch: 75%; font-weight: 800; letter-spacing: 0; line-height: .9; }
+  [data-theme="receipt"] h1, [data-theme="receipt"] h2 { font-weight: 800; letter-spacing: -0.03em; }
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-cream text-ink font-sans antialiased; }
-  :focus-visible { outline: 2px solid #D2603A; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid rgb(var(--clay)); outline-offset: 2px; }
 }
 @layer components {
   .label { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-stone; }
+  [data-theme="receipt"] .label { @apply font-mono text-[12px] font-normal tracking-[0.08em] text-ink; }
+  [data-theme="signs"] .label { @apply inline-block -rotate-2 bg-ink px-2.5 py-1 text-[12px] font-extrabold tracking-[0.08em] text-gold; }
+  .receipt-edge { -webkit-mask: radial-gradient(9px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat; mask: radial-gradient(9px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat; }
+  .checker { background: repeating-linear-gradient(90deg, rgb(var(--ink)) 0 18px, rgb(var(--gold)) 18px 36px); }
+  .stamp { @apply inline-block rounded-md border-[3px] border-clay px-3 py-1 font-mono text-sm font-bold uppercase tracking-[0.08em] text-clay; }
+  .arrow-sign { clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition; }
-  .btn-primary { @apply btn bg-forest text-cream hover:bg-forest-deep; }
+  .btn-primary { @apply btn bg-forest text-paper hover:bg-forest-deep; }
+  [data-theme="signs"] .btn-primary { @apply text-gold; }
+  [data-theme="signs"] .btn { @apply rounded-none border-[3px] border-ink; }
   .btn-ghost { @apply btn border border-ink/15 bg-paper hover:border-ink/40; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-ink/[.12] bg-paper px-3 py-1.5 text-[13px] font-medium; }
   .field { @apply w-full rounded-xl border border-ink/15 bg-paper px-3.5 py-2.5 text-[15px] outline-none focus:border-forest; }
 }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) rotate(var(--r, 0deg)); } 70% { transform: scale(1.06) rotate(var(--r, 0deg)); } 100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-9px) rotate(var(--r, 0deg)); } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-26px); } 60% { opacity: 1; transform: translateY(4px); } 100% { transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.pop { animation: pop .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.bob { animation: bob 5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.drop { animation: drop .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.grow > * { transform-origin: left; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+.spin-slow { animation: spin 16s linear infinite; }
+[data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .pop, .bob, .drop, .grow > *, .spin-slow { animation: none !important; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Street signs: square corners and hard edges on panels and cards */
+[data-theme="signs"] .rounded-xl,
+[data-theme="signs"] .rounded-2xl,
+[data-theme="signs"] .rounded-3xl { border-radius: 0; }
+[data-theme="signs"] main .bg-paper.rounded-2xl,
+[data-theme="signs"] main .bg-paper.rounded-3xl { border: 3px solid rgb(var(--ink)); }
