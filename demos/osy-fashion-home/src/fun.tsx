@@ -1,17 +1,30 @@
-import {useId} from 'react'
+import {useId, useLayoutEffect, useRef, useState} from 'react'
 
 /** A thick ribbon carrying a repeated phrase along a curve. */
 export function TextRibbon({d, viewBox, phrase, color = '#ffd25c', text = '#2a1f2d', width = 46, className}: {d: string; viewBox: string; phrase: string; color?: string; text?: string; width?: number; className?: string}) {
   const id = useId().replace(/:/g, '')
+  const unit = `${phrase}   ✦   `
+  const probe = useRef<SVGTextElement>(null)
+  const [step, setStep] = useState(0)
+  useLayoutEffect(() => {
+    if (probe.current) setStep(probe.current.getComputedTextLength())
+  }, [unit])
+  const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   return (
     <svg viewBox={viewBox} className={className} aria-hidden="true" fill="none" preserveAspectRatio="xMidYMid meet">
       <defs>
         <path id={`rb-${id}`} d={d} />
       </defs>
+      <text ref={probe} x="-9999" y="-9999" fontFamily="var(--font-chunky)" fontWeight={700} fontSize={width * 0.46} letterSpacing="1" xmlSpace="preserve">
+        {unit}
+      </text>
       <path d={d} stroke="rgba(42,31,45,.15)" strokeWidth={width + 4} transform="translate(0 6)" />
       <path d={d} stroke={color} strokeWidth={width} />
       <text fontFamily="var(--font-chunky)" fontWeight={700} fontSize={width * 0.46} fill={text} dominantBaseline="central" letterSpacing="1">
-        <textPath href={`#rb-${id}`}>{Array(14).fill(phrase).join('   ✦   ')}</textPath>
+        <textPath href={`#rb-${id}`} xmlSpace="preserve">
+          {Array(16).fill(unit).join('')}
+          {step > 0 && !still && <animate attributeName="startOffset" from="0" to={-step} dur="9s" repeatCount="indefinite" />}
+        </textPath>
       </text>
     </svg>
   )

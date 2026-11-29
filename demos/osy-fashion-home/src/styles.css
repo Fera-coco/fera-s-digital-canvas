@@ -87,12 +87,98 @@ body {
 .sticker {
   @apply rounded-[22px] border-[6px] border-white shadow-[0_18px_30px_-14px_rgba(42,31,45,.45)];
 }
+/* scroll reveal: elements slide up and fade in when they come into view */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    rotate 0.4s ease;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* hero entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  70% {
+    scale: 1.06;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.pop {
+  animation: pop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -3deg;
+  }
+  75% {
+    rotate: 3deg;
+  }
+}
+.wiggle:hover {
+  animation: wiggle 0.4s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .spin,
-  .bob {
+  .bob,
+  .rise,
+  .pop,
+  .twinkle,
+  .wiggle:hover {
     animation: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }

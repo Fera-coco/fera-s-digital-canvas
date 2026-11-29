@@ -69,7 +69,7 @@ export function VideoMeasure() {
     <div className="flex h-full flex-col rounded-[30px] bg-sky p-7 text-white shadow-[0_24px_40px_-28px_rgba(42,31,45,.5)]">
       <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em]">From home</span>
       <h3 className="mt-4 font-chunky text-3xl font-extrabold tracking-tight">Measure on a video call</h3>
-      <p className="mt-2 text-white/85">Can't come to the shop? Grab a soft tape measure and a friend. We'll guide you, one measurement at a time.</p>
+      <p className="mt-2 text-white/85">Can't come to the shop? Get a soft tape measure and a friend, and we'll guide you through each measurement.</p>
       <ul className="mt-5 space-y-2 text-sm">
         {['A soft tape measure', 'Light, fitted clothing', 'About 10 minutes', 'Someone to hold the tape'].map((t) => (
           <li key={t} className="flex items-center gap-2">
