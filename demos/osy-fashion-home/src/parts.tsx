@@ -27,7 +27,7 @@ export function Logo({size = 'md'}: {size?: 'md' | 'lg'}) {
 /* Demo watermark: tiled "FERA'S STUDIO · DEMO". Off with VITE_NO_WATERMARK=1. */
 export const SHOW_WATERMARK = import.meta.env.VITE_NO_WATERMARK !== '1'
 const wm = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(31,74,68)">FERA'S STUDIO · DEMO</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(194,24,91)">FERA'S STUDIO · DEMO</text></svg>`,
 )
 export function Watermark() {
   if (!SHOW_WATERMARK) return null

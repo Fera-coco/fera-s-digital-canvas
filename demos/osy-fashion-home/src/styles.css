@@ -6,15 +6,21 @@
 @import '@fontsource-variable/manrope';
 
 @theme {
-  --color-pine: #1f4a44; /* deep green */
-  --color-pine-deep: #163632;
-  --color-gold: #b08a3e; /* from her logo */
-  --color-gold-soft: #d8bd7e;
-  --color-blush: #f3e9e2;
-  --color-linen: #faf7f2;
-  --color-ink: #27302e;
-  --color-muted: #6b7471;
-  --color-line: #e3ddd4;
+  /* colours taken from her clients' fabrics; names kept from the first draft */
+  --color-pine: #c2185b; /* berry: buttons, headings */
+  --color-pine-deep: #8e0f43;
+  --color-gold: #b8862b; /* her logo gold */
+  --color-gold-soft: #ffd25c; /* sunflower */
+  --color-blush: #ffe3ec; /* soft pink */
+  --color-linen: #fff6d9; /* soft butter */
+  --color-sky: #2f6fe0; /* lace blue */
+  --color-sky-soft: #e2ecff;
+  --color-leaf: #1f9e6e; /* gele green */
+  --color-leaf-soft: #ddf5ea;
+  --color-orange: #f26b1d; /* ankara orange */
+  --color-ink: #2a1f2d;
+  --color-muted: #6e6272;
+  --color-line: #eedfe6;
   --color-tape: #e3be5c;
 
   --font-display: 'Playfair Display', Georgia, serif;
@@ -41,16 +47,16 @@ body {
   @apply text-[11px] font-bold uppercase tracking-[0.22em] text-pine;
 }
 .btn {
-  @apply inline-flex items-center justify-center gap-2 bg-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-pine-deep;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-pine-deep;
 }
 .btn-line {
-  @apply inline-flex items-center justify-center gap-2 border border-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-pine transition hover:bg-pine hover:text-white;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-pine transition hover:bg-pine hover:text-white;
 }
 .field {
-  @apply w-full border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-pine;
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-pine;
 }
 .option {
-  @apply cursor-pointer border border-line bg-white px-4 py-2 text-sm text-ink transition hover:border-pine;
+  @apply cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm text-ink transition hover:border-pine;
 }
 .option[data-on='true'] {
   @apply border-pine bg-pine text-white;

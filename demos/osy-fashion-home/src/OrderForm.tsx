@@ -81,7 +81,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
 
   return (
     <form onSubmit={send} className="grid items-start gap-10 lg:grid-cols-[1.35fr_1fr]" noValidate>
-      <div className="space-y-9 border border-line bg-white p-6 sm:p-10">
+      <div className="space-y-9 rounded-[28px] border border-line bg-white p-6 shadow-[0_20px_50px_-30px_rgba(194,24,91,.35)] sm:p-10">
         <Row n={1} title="Your name">
           <input className="field" placeholder="e.g. Adaeze" value={name} onChange={(e) => setName(e.target.value)} aria-label="Your name" />
           {tried && !name.trim() && <Err>Please add your name.</Err>}
@@ -134,7 +134,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
           </div>
           {daysLeft !== null && daysLeft < 0 && <Err>That date has passed. Please check it.</Err>}
           {daysLeft !== null && daysLeft >= 0 && daysLeft < 14 && (
-            <p className="mt-3 border-l-2 border-gold bg-blush px-4 py-3 text-sm text-ink">Your date is close. Send it anyway and we'll tell you on WhatsApp if we can make it in time.</p>
+            <p className="mt-3 rounded-xl border-l-4 border-orange bg-linen px-4 py-3 text-sm text-ink">Your date is close. Send it anyway and we'll tell you on WhatsApp if we can make it in time.</p>
           )}
         </Row>
 
@@ -154,7 +154,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
             <>
               <div className="mt-4 flex items-center justify-between">
                 <p className="text-sm text-muted">Tap a box to see where to measure.</p>
-                <div className="flex border border-line text-xs">
+                <div className="flex overflow-hidden rounded-full border border-line text-xs">
                   {(['in', 'cm'] as const).map((u) => (
                     <button type="button" key={u} onClick={() => setUnit(u)} className={`px-3 py-1.5 font-semibold ${unit === u ? 'bg-pine text-white' : 'text-muted'}`}>
                       {u === 'in' ? 'inches' : 'cm'}
@@ -167,7 +167,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {MEASURES.map((x) => (
-                  <label key={x.key} className={`border px-3 py-2 transition ${active === x.key ? 'border-pine' : 'border-line'}`}>
+                  <label key={x.key} className={`rounded-xl border px-3 py-2 transition ${active === x.key ? 'border-pine bg-blush/40' : 'border-line'}`}>
                     <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-pine">{x.label}</span>
                     <input
                       inputMode="decimal"
@@ -208,17 +208,17 @@ function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; 
   const w = (k: Key) => (mode === 'type' && active === k ? 5 : 2)
   return (
     <aside className="lg:sticky lg:top-24">
-      <div className={`bg-blush ${compact ? 'flex items-center gap-4 p-4' : 'p-8'}`}>
+      <div className={`rounded-[28px] bg-blush ${compact ? 'flex items-center gap-4 p-4' : 'p-8'}`}>
         {!compact && <p className="kicker">Measuring guide</p>}
         <svg viewBox="0 0 260 420" className={compact ? 'h-36 w-auto shrink-0' : 'mx-auto mt-5 h-80 w-auto'} aria-hidden="true">
           <path
             d="M108 26h44v22c4 10 36 14 48 22 6 26 4 44 0 58-5 24-20 36-22 54 0 22 26 40 30 62 6 44 6 86 6 116H44c0-30 0-72 6-116 4-22 30-40 30-62-2-18-17-30-22-54-4-14-6-32 0-58 12-8 44-12 48-22Z"
             fill="#fff"
-            stroke="#1f4a44"
+            stroke="#c2185b"
             strokeWidth="1.5"
           />
-          <rect x="124" y="366" width="12" height="34" fill="#1f4a44" />
-          <rect x="94" y="400" width="72" height="6" fill="#1f4a44" />
+          <rect x="124" y="366" width="12" height="34" fill="#c2185b" />
+          <rect x="94" y="400" width="72" height="6" fill="#c2185b" />
           <line x1="58" y1="70" x2="202" y2="70" stroke={on('shoulder')} strokeWidth={w('shoulder')} strokeDasharray="6 5" />
           <ellipse cx="130" cy="122" rx="76" ry="10" stroke={on('bust')} strokeWidth={w('bust')} fill="none" />
           <ellipse cx="130" cy="182" rx="50" ry="8" stroke={on('waist')} strokeWidth={w('waist')} fill="none" />

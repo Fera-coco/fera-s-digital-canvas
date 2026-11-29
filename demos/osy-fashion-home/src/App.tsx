@@ -6,9 +6,9 @@ import {DemoBanner, Logo, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './
 const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.')
 
 const WAYS = [
-  {k: 'Send a style', d: 'Seen a style you love online or at a party? Send us the picture and we sew it in your fabric.', image: 'lace-sunglasses', alt: 'A client in a colourful lace outfit'},
-  {k: 'Bring your fabric', d: 'Already bought your fabric? Bring it in or send it over, and tell us how you want it made.', image: 'adire-shop', alt: 'An adire two-piece in the shop'},
-  {k: 'Come for a fitting', d: 'Not sure of your measurements? Visit the shop, or let us guide you on a quick video call.', image: 'ankara-fringe', alt: 'A client in an ankara dress with fringe'},
+  {c: 'bg-blush text-pine', k: 'Send a style', d: 'Seen a style you love online or at a party? Send us the picture and we sew it in your fabric.', image: 'lace-sunglasses', alt: 'A client in a colourful lace outfit'},
+  {c: 'bg-sky-soft text-sky', k: 'Bring your fabric', d: 'Already bought your fabric? Bring it in or send it over, and tell us how you want it made.', image: 'adire-shop', alt: 'An adire two-piece in the shop'},
+  {c: 'bg-leaf-soft text-leaf', k: 'Come for a fitting', d: 'Not sure of your measurements? Visit the shop, or let us guide you on a quick video call.', image: 'ankara-fringe', alt: 'A client in an ankara dress with fringe'},
 ]
 
 const WORK = [
@@ -77,10 +77,10 @@ export default function App() {
       <main id="top">
         {/* HERO */}
         <section className="mx-auto max-w-6xl px-5 pt-8">
-          <div className="grid items-center gap-8 bg-linen md:grid-cols-[1fr_1.1fr]">
+          <div className="grid items-center gap-8 overflow-hidden rounded-[32px] bg-linen md:grid-cols-[1fr_1.1fr]">
             <img {...img('gele')} sizes="(min-width:768px) 540px, 100vw" alt="A client in a white lace blouse with a green gele and wrapper" className="aspect-[4/5] w-full object-cover object-top md:aspect-auto md:h-[560px]" />
             <div className="px-6 pb-12 md:py-12 md:pl-4 md:pr-14">
-              <p className="kicker">Elegance Redefined</p>
+              <p className="kicker inline-block rounded-full bg-white px-3 py-1">Elegance Redefined</p>
               <h1 className="mt-4 font-display text-[2.7rem] font-bold leading-[1.08] text-pine sm:text-6xl">Your style, made to your measure.</h1>
               <p className="mt-6 max-w-sm text-[11px] font-bold uppercase leading-relaxed tracking-[0.18em] text-ink">
                 Custom outfits for weddings, parties and every day. Sewn just for you.
@@ -99,15 +99,15 @@ export default function App() {
             {WAYS.map((w, i) =>
               i === 1 ? (
                 <div key={w.k}>
-                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="aspect-square w-full object-cover" />
-                  <p className="kicker mt-5">{w.k}</p>
+                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="aspect-square w-full rounded-[28px] object-cover" />
+                  <p className={`kicker mt-5 inline-block rounded-full px-3 py-1 ${w.c}`}>{w.k}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{w.d}</p>
                 </div>
               ) : (
                 <div key={w.k}>
-                  <p className="kicker">{w.k}</p>
+                  <p className={`kicker inline-block rounded-full px-3 py-1 ${w.c}`}>{w.k}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{w.d}</p>
-                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="mt-5 aspect-square w-full object-cover" />
+                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="mt-5 aspect-square w-full rounded-[28px] object-cover" />
                 </div>
               ),
             )}
@@ -115,8 +115,8 @@ export default function App() {
         </section>
 
         {/* QUOTE BAND */}
-        <section className="bg-pine text-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.5fr_1fr]">
+        <section className="relative overflow-hidden bg-pine text-white"><div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-soft/25" /><div aria-hidden="true" className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-orange/30" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.5fr_1fr]">
             <div>
               <span className="font-display text-6xl leading-none text-gold-soft">“</span>
               <p className="-mt-4 font-display text-3xl leading-snug sm:text-4xl">Thank you for always coming back, ma'am.</p>
@@ -126,7 +126,7 @@ export default function App() {
               <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-soft">O.S.Y Fashion Home</p>
             </div>
             <div className="mx-auto w-56 sm:w-64">
-              <img {...img('lace-mirror')} sizes="260px" alt="A returning client in colourful lace" loading="lazy" className="aspect-square w-full rounded-full border-4 border-white/15 object-cover object-top" />
+              <img {...img('lace-mirror')} sizes="260px" alt="A returning client in colourful lace" loading="lazy" className="aspect-square w-full rounded-full border-[6px] border-gold-soft object-cover object-top" />
             </div>
           </div>
         </section>
@@ -142,7 +142,7 @@ export default function App() {
             <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
               {WORK.map((w) => (
                 <figure key={w.name} className="group">
-                  <div className="overflow-hidden">
+                  <div className="overflow-hidden rounded-[24px]">
                     <img {...img(w.name)} sizes="(min-width:768px) 360px, 50vw" alt={w.note} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                   </div>
                   <figcaption className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -158,13 +158,13 @@ export default function App() {
         </section>
 
         {/* HOW TO ORDER */}
-        <section id="how" className="scroll-mt-32 bg-linen py-20">
+        <section id="how" className="scroll-mt-32 bg-sky-soft py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
             <div className="relative">
-              <img {...img('bodycon')} sizes="(min-width:768px) 540px, 100vw" alt="The sweetheart bodycon on a mannequin" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-              <div className="absolute -bottom-6 left-6 right-16 bg-blush px-7 py-6 shadow-sm sm:right-auto sm:w-72">
+              <img {...img('bodycon')} sizes="(min-width:768px) 540px, 100vw" alt="The sweetheart bodycon on a mannequin" loading="lazy" className="aspect-[4/5] w-full rounded-[28px] object-cover" />
+              <div className="absolute -bottom-6 left-6 right-16 rounded-2xl bg-gold-soft px-7 py-6 shadow-lg sm:right-auto sm:w-72">
                 <p className="font-display text-2xl text-pine">Made to measure</p>
-                <p className="mt-1 text-sm text-muted">Every outfit is cut to your body, not a size chart.</p>
+                <p className="mt-1 text-sm text-ink/80">Every outfit is cut to your body, not a size chart.</p>
               </div>
             </div>
             <div className="pt-6 md:pt-0">
@@ -172,9 +172,9 @@ export default function App() {
               <h2 className="mt-3 font-display text-4xl text-pine sm:text-5xl">Four simple steps</h2>
               <Tape d="M0 22 H600" viewBox="0 0 600 44" width={26} step={30} className="mt-6 w-full max-w-md" />
               <ul className="mt-6 space-y-5">
-                {STEPS.map((s) => (
+                {STEPS.map((s, i) => (
                   <li key={s.t} className="flex gap-4">
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pine text-white">
+                    <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-white ${['bg-pine', 'bg-sky', 'bg-leaf', 'bg-orange'][i]}`}>
                       <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
                         <path d="M5 12.5 10 17 19 7" />
                       </svg>
