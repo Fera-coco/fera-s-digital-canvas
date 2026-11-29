@@ -2,7 +2,24 @@ import {useState} from 'react'
 import {Tape} from './Tape'
 import {OrderForm} from './OrderForm'
 import {Badge, Sparkle, TextRibbon} from './fun'
+import {BookFitting, Faq, VideoMeasure} from './extras'
 import {DemoBanner, Logo, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
+
+const NAV = [
+  ['#top', 'Home'],
+  ['#work', 'Our work'],
+  ['#how', 'How it works'],
+  ['#order', 'Order'],
+  ['#faq', 'FAQ'],
+  ['#visit', 'Visit'],
+] as const
+
+const STEPS = [
+  {t: 'Send your style', d: 'A picture you love, or one of our looks.', c: 'bg-pine'},
+  {t: 'Get measured', d: 'Add your measurements, book a fitting, or measure with us on video.', c: 'bg-sky'},
+  {t: 'We confirm and sew', d: 'We agree your price and date on WhatsApp, then get to work.', c: 'bg-leaf'},
+  {t: 'Pick it up and slay', d: 'Collect it from the shop, or ask us about delivery.', c: 'bg-orange'},
+]
 
 const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.')
 
@@ -53,19 +70,27 @@ export default function App() {
 
             {/* floating nav */}
             <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
-              <a href="#top" className="rounded-full bg-white px-5 py-2 shadow-sm" aria-label="O.S.Y Fashion Home">
-                <Logo />
+              <a href="#top" className="px-1" aria-label="O.S.Y Fashion Home, home">
+                <Logo tone="light" />
               </a>
               <nav className="hidden items-center gap-1 rounded-full bg-white/95 p-1.5 text-sm font-semibold text-ink shadow-sm md:flex">
-                <a href="#work" className="rounded-full px-4 py-2 hover:bg-blush">Our work</a>
-                <a href="#why" className="rounded-full px-4 py-2 hover:bg-blush">Why us</a>
-                <a href="#order" className="rounded-full px-4 py-2 hover:bg-blush">Order</a>
-                <a href="#visit" className="rounded-full px-4 py-2 hover:bg-blush">Visit</a>
+                {NAV.map(([href, label]) => (
+                  <a key={href} href={href} className={`rounded-full px-4 py-2 ${href === '#top' ? 'bg-pine text-white' : 'hover:bg-blush'}`}>
+                    {label}
+                  </a>
+                ))}
               </nav>
               <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2.5 text-sm font-bold text-ink shadow-sm hover:bg-white">
                 <WhatsAppIcon className="h-4 w-4" /> <span className="hidden sm:inline">Chat with us</span>
               </a>
             </header>
+            <nav className="relative z-30 mt-4 flex gap-2 overflow-x-auto px-4 text-sm font-semibold [scrollbar-width:none] md:hidden" aria-label="Sections">
+              {NAV.map(([href, label]) => (
+                <a key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 ${href === '#top' ? 'bg-white text-pine' : 'bg-white/15 text-white'}`}>
+                  {label}
+                </a>
+              ))}
+            </nav>
 
             <div className="relative mx-auto max-w-6xl px-5 pt-14 text-center sm:pt-20">
               {/* stickers around the headline (desktop) */}
@@ -147,6 +172,30 @@ export default function App() {
           </div>
         </section>
 
+        {/* HOW IT WORKS */}
+        <section id="how" className="scroll-mt-6 pb-24">
+          <div className="mx-auto max-w-6xl px-5">
+            <p className="mx-auto w-fit rounded-full bg-sky-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-sky">How it works</p>
+            <h2 className="mx-auto mt-5 max-w-2xl text-center font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+              From your picture to your <span className="text-pine">wardrobe</span>
+            </h2>
+            <div className="relative mt-16">
+              <Tape d="M0 30 H1200" viewBox="0 0 1200 60" width={40} step={40} className="absolute left-0 right-0 top-6 hidden w-full md:block" />
+              <ol className="relative grid gap-8 md:grid-cols-4">
+                {STEPS.map((st, i) => (
+                  <li key={st.t} className="flex gap-4 md:block md:text-center">
+                    <span className={`grid h-16 w-16 shrink-0 place-items-center rounded-full border-[5px] border-white font-chunky text-2xl font-extrabold text-white shadow-lg md:mx-auto ${st.c}`}>{i + 1}</span>
+                    <span>
+                      <span className="block font-chunky text-2xl font-extrabold tracking-tight md:mt-5">{st.t}</span>
+                      <span className="mt-2 block text-muted md:mx-auto md:max-w-[15rem]">{st.d}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
         {/* OUR WORK */}
         <section id="work" className="relative scroll-mt-6 overflow-hidden bg-linen py-24">
           <TextRibbon d="M-40 60 C 300 120 700 0 1260 70" viewBox="0 0 1200 130" phrase="PIECES WE'VE SEWN ✦ REAL CLIENTS ✦ REAL FITS" color="#c2185b" text="#ffffff" width={38} className="pointer-events-none absolute -top-6 left-0 w-[180%] max-w-none sm:w-full" />
@@ -200,6 +249,37 @@ export default function App() {
           </div>
         </section>
 
+        {/* MEASUREMENT HELP */}
+        <section className="px-3 pb-24">
+          <div className="mx-auto max-w-6xl rounded-[40px] bg-leaf-soft px-5 py-16 sm:px-10">
+            <div className="text-center">
+              <p className="mx-auto w-fit rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-leaf">Need help measuring?</p>
+              <h2 className="mx-auto mt-5 max-w-2xl font-chunky text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-5xl">We'll measure you, your way</h2>
+            </div>
+            <div className="mt-12 grid gap-6 md:grid-cols-[1.3fr_1fr]">
+              <BookFitting />
+              <VideoMeasure />
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="scroll-mt-6 pb-24">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.5fr]">
+            <div>
+              <p className="w-fit rounded-full bg-blush px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-pine">FAQ</p>
+              <h2 className="mt-5 font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em]">
+                Questions? <span className="text-pine">Answered.</span>
+              </h2>
+              <p className="mt-4 max-w-xs text-muted">Still unsure? Ask us anything on WhatsApp.</p>
+              <a href={hello} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full bg-pine px-6 py-3 font-bold text-white hover:bg-pine-deep">
+                <WhatsAppIcon className="h-4 w-4" /> Ask a question
+              </a>
+            </div>
+            <Faq />
+          </div>
+        </section>
+
         {/* VISIT */}
         <section id="visit" className="scroll-mt-6 px-3 pb-3">
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[40px] bg-gold-soft px-6 py-14 sm:px-12 md:grid-cols-[1fr_1.2fr]">
@@ -224,10 +304,7 @@ export default function App() {
 
       <footer className="px-3 pb-3">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 rounded-[40px] bg-pine px-6 py-14 text-center text-white">
-          <div className="rounded-[28px] bg-white px-8 py-5">
-            <Logo size="lg" />
-          </div>
-          <p className="font-chunky text-2xl font-extrabold">Elegance Redefined ✦</p>
+          <Logo size="lg" tone="light" />
           <p className="text-sm text-white/70">
             © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
             <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">

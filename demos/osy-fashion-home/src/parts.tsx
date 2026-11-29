@@ -12,14 +12,15 @@ export function waLink(text: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 }
 
-export function Logo({size = 'md'}: {size?: 'md' | 'lg'}) {
+export function Logo({size = 'md', tone = 'gold'}: {size?: 'md' | 'lg'; tone?: 'gold' | 'light'}) {
   const lg = size === 'lg'
+  const light = tone === 'light'
   return (
     <span className="inline-flex flex-col items-center leading-none">
       <img src={`${base}brand/crown.svg`} alt="" className={lg ? 'mb-1 h-7' : 'mb-1 h-5'} />
-      <span className={`font-display font-bold tracking-[0.16em] text-gold ${lg ? 'text-5xl' : 'text-3xl'}`}>OSY</span>
-      <span className={`font-script text-gold ${lg ? '-mt-1 text-3xl' : '-mt-1 text-xl'}`}>Fashion Home</span>
-      {lg && <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.35em] text-gold/80">Elegance Redefined</span>}
+      <span className={`font-display font-bold tracking-[0.16em] ${light ? 'text-white' : 'text-gold'} ${lg ? 'text-5xl' : 'text-3xl'}`}>OSY</span>
+      <span className={`font-script ${light ? 'text-gold-soft' : 'text-gold'} ${lg ? '-mt-1 text-3xl' : '-mt-1 text-xl'}`}>Fashion Home</span>
+      {lg && <span className={`mt-2 text-[10px] font-bold uppercase tracking-[0.35em] ${light ? 'text-white/75' : 'text-gold/80'}`}>Elegance Redefined</span>}
     </span>
   )
 }
