@@ -1,30 +1,33 @@
 import {useState} from 'react'
 import {Tape} from './Tape'
 import {OrderForm} from './OrderForm'
+import {Badge, Sparkle, TextRibbon} from './fun'
 import {DemoBanner, Logo, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
 
 const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.')
 
-const WAYS = [
-  {c: 'bg-blush text-pine', k: 'Send a style', d: 'Seen a style you love online or at a party? Send us the picture and we sew it in your fabric.', image: 'lace-sunglasses', alt: 'A client in a colourful lace outfit'},
-  {c: 'bg-sky-soft text-sky', k: 'Bring your fabric', d: 'Already bought your fabric? Bring it in or send it over, and tell us how you want it made.', image: 'adire-shop', alt: 'An adire two-piece in the shop'},
-  {c: 'bg-leaf-soft text-leaf', k: 'Come for a fitting', d: 'Not sure of your measurements? Visit the shop, or let us guide you on a quick video call.', image: 'ankara-fringe', alt: 'A client in an ankara dress with fringe'},
+const OCCASIONS = [
+  {t: 'Weddings & owambe', d: 'Lace, gele and all the drama.', image: 'gele', bg: 'bg-blush'},
+  {t: 'Birthdays', d: 'Your day, your outfit.', image: 'lace-mirror', bg: 'bg-linen'},
+  {t: 'Church & Sunday best', d: 'Clean, elegant, comfortable.', image: 'kaftan', bg: 'bg-sky-soft'},
+  {t: 'Work & everyday', d: 'Sharp pieces you will wear often.', image: 'bodycon', bg: 'bg-leaf-soft'},
+  {t: 'Parties & hangouts', d: 'Bold prints that get noticed.', image: 'ankara-fringe', bg: 'bg-blush'},
+]
+
+const WHY = [
+  {n: '01', t: 'Sewn to your measurements', d: 'No guessing sizes. Every piece is cut for your body.', c: 'bg-pine text-white', r: '-rotate-3'},
+  {n: '02', t: 'Your fabric or ours', d: 'Bring your fabric, or let us help you choose.', c: 'bg-orange text-white', r: 'rotate-2', photo: 'adire-shop'},
+  {n: '03', t: 'Any style you love', d: 'Send us a picture from anywhere and we bring it to life.', c: 'bg-sky text-white', r: '-rotate-1'},
+  {n: '04', t: 'Order on WhatsApp', d: 'Send your style, we confirm price and date. Easy.', c: 'bg-gold-soft text-ink', r: 'rotate-3'},
 ]
 
 const WORK = [
-  {name: 'gele', look: 'Lace and gele', note: 'Lace blouse and gele'},
-  {name: 'kaftan', look: 'The white kaftan', note: 'The white kaftan'},
-  {name: 'lace-mirror', look: 'Colour-pop lace', note: 'Colour-pop lace'},
-  {name: 'bodycon', look: 'The sweetheart bodycon', note: 'The sweetheart bodycon'},
-  {name: 'ankara-fringe', look: 'Ankara with fringe', note: 'Ankara with fringe'},
-  {name: 'adire-shop', look: 'Adire two-piece', note: 'Adire two-piece'},
-]
-
-const STEPS = [
-  {t: 'Send your style', d: 'A picture you love, or one of our looks.'},
-  {t: 'Share your measurements', d: 'Add them here, visit the shop, or measure with us on a video call.'},
-  {t: 'We confirm and sew', d: 'We agree your price and date on WhatsApp, then get to work.'},
-  {t: 'Pick it up', d: 'Collect it from the shop, or ask us about delivery.'},
+  {name: 'gele', look: 'Lace and gele', note: 'Lace & gele', r: '-rotate-2'},
+  {name: 'kaftan', look: 'The white kaftan', note: 'The white kaftan', r: 'rotate-2'},
+  {name: 'lace-mirror', look: 'Colour-pop lace', note: 'Colour-pop lace', r: '-rotate-1'},
+  {name: 'bodycon', look: 'The sweetheart bodycon', note: 'The sweetheart', r: 'rotate-1'},
+  {name: 'ankara-fringe', look: 'Ankara with fringe', note: 'Ankara & fringe', r: '-rotate-2'},
+  {name: 'adire-shop', look: 'Adire two-piece', note: 'Adire two-piece', r: 'rotate-2'},
 ]
 
 export default function App() {
@@ -39,115 +42,128 @@ export default function App() {
       <Watermark />
       <DemoBanner />
 
-      {/* top strip */}
-      <div className="bg-pine text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em]">
-          <span>Custom tailoring · Made to measure</span>
-          <div className="flex items-center gap-4">
-            <a href={hello} target="_blank" rel="noopener" aria-label="WhatsApp" className="hover:text-gold-soft">
-              <WhatsAppIcon className="h-4 w-4" />
-            </a>
-            <a href={TIKTOK} target="_blank" rel="noopener" aria-label="TikTok" className="hover:text-gold-soft">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-                <path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* logo and nav */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex justify-center pb-3 pt-6">
-            <a href="#top" aria-label="O.S.Y Fashion Home, back to top">
-              <Logo />
-            </a>
-          </div>
-          <nav className="flex justify-start gap-6 overflow-x-auto whitespace-nowrap border-b border-line pb-3 text-[11px] sm:justify-center font-bold uppercase tracking-[0.2em] text-ink/70 sm:gap-10">
-            <a href="#top" className="border-b-2 border-pine pb-1 text-pine">Home</a>
-            <a href="#work" className="pb-1 hover:text-pine">Our work</a>
-            <a href="#how" className="pb-1 hover:text-pine">How to order</a>
-            <a href="#order" className="pb-1 hover:text-pine">Order</a>
-            <a href="#visit" className="pb-1 hover:text-pine">Visit</a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="top">
+      <main id="top" className="font-sans">
         {/* HERO */}
-        <section className="mx-auto max-w-6xl px-5 pt-8">
-          <div className="grid items-center gap-8 overflow-hidden rounded-[32px] bg-linen md:grid-cols-[1fr_1.1fr]">
-            <img {...img('gele')} sizes="(min-width:768px) 540px, 100vw" alt="A client in a white lace blouse with a green gele and wrapper" className="aspect-[4/5] w-full object-cover object-top md:aspect-auto md:h-[560px]" />
-            <div className="px-6 pb-12 md:py-12 md:pl-4 md:pr-14">
-              <p className="kicker inline-block rounded-full bg-white px-3 py-1">Elegance Redefined</p>
-              <h1 className="mt-4 font-display text-[2.7rem] font-bold leading-[1.08] text-pine sm:text-6xl">Your style, made to your measure.</h1>
-              <p className="mt-6 max-w-sm text-[11px] font-bold uppercase leading-relaxed tracking-[0.18em] text-ink">
-                Custom outfits for weddings, parties and every day. Sewn just for you.
+        <section className="relative px-3 pt-3">
+          <div className="relative overflow-hidden rounded-[40px] bg-pine pb-36 sm:pb-44">
+            <Sparkle className="absolute left-[8%] top-[42%] h-8 w-8 opacity-90" />
+            <Sparkle className="absolute right-[30%] top-[18%] h-5 w-5" color="#fff" />
+            <Sparkle className="absolute bottom-[30%] right-[8%] h-10 w-10" />
+            <Badge className="absolute bottom-40 right-[9%] z-10 hidden h-32 w-32 lg:block xl:right-[13%]" />
+
+            {/* floating nav */}
+            <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+              <a href="#top" className="rounded-full bg-white px-5 py-2 shadow-sm" aria-label="O.S.Y Fashion Home">
+                <Logo />
+              </a>
+              <nav className="hidden items-center gap-1 rounded-full bg-white/95 p-1.5 text-sm font-semibold text-ink shadow-sm md:flex">
+                <a href="#work" className="rounded-full px-4 py-2 hover:bg-blush">Our work</a>
+                <a href="#why" className="rounded-full px-4 py-2 hover:bg-blush">Why us</a>
+                <a href="#order" className="rounded-full px-4 py-2 hover:bg-blush">Order</a>
+                <a href="#visit" className="rounded-full px-4 py-2 hover:bg-blush">Visit</a>
+              </nav>
+              <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2.5 text-sm font-bold text-ink shadow-sm hover:bg-white">
+                <WhatsAppIcon className="h-4 w-4" /> <span className="hidden sm:inline">Chat with us</span>
+              </a>
+            </header>
+
+            <div className="relative mx-auto max-w-6xl px-5 pt-14 text-center sm:pt-20">
+              {/* stickers around the headline (desktop) */}
+              <img {...img('gele')} sizes="220px" alt="" className="sticker bob absolute left-0 top-10 hidden w-44 [--r:-8deg] lg:block xl:-left-6 xl:w-52" />
+              <img {...img('bodycon')} sizes="220px" alt="" className="sticker bob absolute right-0 top-4 hidden w-44 [--r:7deg] [animation-delay:-2s] lg:block xl:-right-4 xl:w-52" />
+              <img {...img('lace-sunglasses')} sizes="180px" alt="" className="sticker bob absolute bottom-[-110px] left-[12%] hidden w-36 [--r:6deg] [animation-delay:-1s] lg:block" />
+
+              <p className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-white">Custom tailoring · Elegance Redefined</p>
+              <h1 className="mx-auto mt-6 max-w-3xl font-chunky text-[3.3rem] font-extrabold leading-[0.92] tracking-[-0.03em] text-white sm:text-[5.5rem]">
+                Outfits sewn to <span className="text-gold-soft">your measure</span>
+              </h1>
+              <p className="mx-auto mt-6 max-w-lg text-lg text-white/85">
+                Send us the style you love, add your measurements, and we sew it just for you. For weddings, birthdays, Sundays and every day.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#order" className="btn">Send your style</a>
-                <a href="#work" className="btn-line">See our work</a>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <a href="#order" className="rounded-full bg-gold-soft px-8 py-4 font-bold text-ink shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white">
+                  Send your style
+                </a>
+                <a href="#work" className="rounded-full border-2 border-white/70 px-8 py-4 font-bold text-white transition hover:bg-white hover:text-pine">
+                  See our work
+                </a>
+              </div>
+
+              {/* stickers row (mobile) */}
+              <div className="mt-12 flex justify-center gap-3 lg:hidden">
+                <img {...img('gele')} sizes="120px" alt="" className="sticker w-24 -rotate-6" />
+                <img {...img('lace-sunglasses')} sizes="120px" alt="" className="sticker mt-6 w-24 rotate-3" />
+                <img {...img('bodycon')} sizes="120px" alt="" className="sticker w-24 rotate-6" />
               </div>
             </div>
           </div>
-        </section>
 
-        {/* THREE WAYS */}
-        <section className="mx-auto max-w-6xl px-5 py-20">
-          <div className="grid gap-12 md:grid-cols-3 md:gap-8">
-            {WAYS.map((w, i) =>
-              i === 1 ? (
-                <div key={w.k}>
-                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="aspect-square w-full rounded-[28px] object-cover" />
-                  <p className={`kicker mt-5 inline-block rounded-full px-3 py-1 ${w.c}`}>{w.k}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{w.d}</p>
-                </div>
-              ) : (
-                <div key={w.k}>
-                  <p className={`kicker inline-block rounded-full px-3 py-1 ${w.c}`}>{w.k}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{w.d}</p>
-                  <img {...img(w.image)} sizes="(min-width:768px) 360px, 100vw" alt={w.alt} loading="lazy" className="mt-5 aspect-square w-full rounded-[28px] object-cover" />
-                </div>
-              ),
-            )}
+          {/* crossing ribbons */}
+          <div className="pointer-events-none relative z-20 -mb-10 -mt-28 sm:-mb-24 sm:-mt-36">
+            <TextRibbon
+              d="M-40 120 C 200 20 420 220 700 120 S 1100 20 1260 110"
+              viewBox="0 0 1200 220"
+              phrase="SEND YOUR STYLE ✦ WE SEW IT ✦ YOU SLAY"
+              className="w-[180%] max-w-none -translate-x-[20%] sm:w-full sm:translate-x-0"
+            />
+            <Tape d="M-40 40 C 300 200 600 0 900 150 S 1150 90 1260 60" viewBox="0 0 1200 220" width={36} className="absolute inset-0 w-[180%] max-w-none -translate-x-[20%] opacity-95 sm:w-full sm:translate-x-0" />
           </div>
         </section>
 
-        {/* QUOTE BAND */}
-        <section className="relative overflow-hidden bg-pine text-white"><div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-soft/25" /><div aria-hidden="true" className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-orange/30" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.5fr_1fr]">
-            <div>
-              <span className="font-display text-6xl leading-none text-gold-soft">“</span>
-              <p className="-mt-4 font-display text-3xl leading-snug sm:text-4xl">Thank you for always coming back, ma'am.</p>
-              <p className="mt-5 max-w-lg text-white/75">
-                We sew every piece to your measurements, so it fits the way it should. That's why so many of our clients come back for the next one.
-              </p>
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-soft">O.S.Y Fashion Home</p>
-            </div>
-            <div className="mx-auto w-56 sm:w-64">
-              <img {...img('lace-mirror')} sizes="260px" alt="A returning client in colourful lace" loading="lazy" className="aspect-square w-full rounded-full border-[6px] border-gold-soft object-cover object-top" />
+        {/* OCCASIONS */}
+        <section className="relative z-30 mx-auto max-w-6xl px-5 pt-6">
+          <div className="flex snap-x gap-4 overflow-x-auto pb-4 [scrollbar-width:none]">
+            {OCCASIONS.map((o) => (
+              <a key={o.t} href="#order" className={`flex min-w-[260px] snap-start items-center gap-4 rounded-[26px] ${o.bg} p-3 pr-5 transition hover:-translate-y-1`}>
+                <img {...img(o.image)} sizes="90px" alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
+                <span>
+                  <span className="block font-chunky text-lg font-extrabold leading-tight text-ink">{o.t}</span>
+                  <span className="mt-1 block text-sm text-muted">{o.d}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* WHY */}
+        <section id="why" className="relative scroll-mt-6 overflow-hidden py-24">
+          <Sparkle className="absolute left-[10%] top-16 h-10 w-10" color="#f26b1d" />
+          <Sparkle className="absolute right-[12%] top-28 h-7 w-7" color="#2f6fe0" />
+          <div className="mx-auto max-w-6xl px-5">
+            <p className="mx-auto w-fit rounded-full bg-blush px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-pine">Why O.S.Y</p>
+            <h2 className="mx-auto mt-5 max-w-2xl text-center font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl">
+              Made for you, down to the last <span className="text-pine">stitch</span>
+            </h2>
+            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY.map((w) => (
+                <div key={w.n} className={`relative flex min-h-[300px] flex-col rounded-[30px] p-7 ${w.c} ${w.r} shadow-[0_24px_40px_-24px_rgba(42,31,45,.55)] transition hover:rotate-0`}>
+                  <span className="w-fit rounded-full border-2 border-current px-3 py-0.5 text-sm font-bold opacity-80">{w.n}</span>
+                  <h3 className="mt-6 font-chunky text-3xl font-extrabold leading-[1] tracking-tight">{w.t}</h3>
+                  {w.photo && <img {...img(w.photo)} sizes="160px" alt="" loading="lazy" className="sticker my-4 h-32 w-28 rotate-6 self-end object-cover" />}
+                  <p className="mt-auto pt-6 text-[15px] leading-relaxed opacity-90">{w.d}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* OUR WORK */}
-        <section id="work" className="scroll-mt-32 py-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <div className="text-center">
-              <p className="kicker">Our work</p>
-              <h2 className="mt-3 font-display text-4xl text-pine sm:text-5xl">Pieces we've sewn</h2>
-              <p className="mx-auto mt-4 max-w-md text-muted">See something you love? Choose “I want this” and we'll start your order from that look.</p>
+        <section id="work" className="relative scroll-mt-6 overflow-hidden bg-linen py-24">
+          <TextRibbon d="M-40 60 C 300 120 700 0 1260 70" viewBox="0 0 1200 130" phrase="PIECES WE'VE SEWN ✦ REAL CLIENTS ✦ REAL FITS" color="#c2185b" text="#ffffff" width={38} className="pointer-events-none absolute -top-6 left-0 w-[180%] max-w-none sm:w-full" />
+          <div className="mx-auto max-w-6xl px-5 pt-12">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 className="max-w-xl font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+                Fresh from our <span className="text-pine">tables</span>
+              </h2>
+              <p className="max-w-xs text-muted">See something you love? Tap “I want this” and we start your order from that look.</p>
             </div>
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+            <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-8">
               {WORK.map((w) => (
-                <figure key={w.name} className="group">
-                  <div className="overflow-hidden rounded-[24px]">
-                    <img {...img(w.name)} sizes="(min-width:768px) 360px, 50vw" alt={w.note} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-                  </div>
-                  <figcaption className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <span className="font-display text-lg text-ink">{w.note}</span>
-                    <button type="button" onClick={() => want(w.look)} className="self-start text-[11px] font-bold uppercase tracking-[0.18em] text-pine underline decoration-gold decoration-2 underline-offset-4 hover:text-gold sm:self-auto">
+                <figure key={w.name} className={`${w.r} transition hover:rotate-0`}>
+                  <img {...img(w.name)} sizes="(min-width:768px) 360px, 50vw" alt={w.note} loading="lazy" className="sticker aspect-[4/5] w-full object-cover" />
+                  <figcaption className="mt-4 flex flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="font-chunky text-xl font-extrabold tracking-tight">{w.note}</span>
+                    <button type="button" onClick={() => want(w.look)} className="self-start rounded-full bg-gold-soft px-4 py-1.5 text-sm font-bold text-ink transition hover:bg-pine hover:text-white sm:self-auto">
                       I want this
                     </button>
                   </figcaption>
@@ -157,92 +173,71 @@ export default function App() {
           </div>
         </section>
 
-        {/* HOW TO ORDER */}
-        <section id="how" className="scroll-mt-32 bg-sky-soft py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-            <div className="relative">
-              <img {...img('bodycon')} sizes="(min-width:768px) 540px, 100vw" alt="The sweetheart bodycon on a mannequin" loading="lazy" className="aspect-[4/5] w-full rounded-[28px] object-cover" />
-              <div className="absolute -bottom-6 left-6 right-16 rounded-2xl bg-gold-soft px-7 py-6 shadow-lg sm:right-auto sm:w-72">
-                <p className="font-display text-2xl text-pine">Made to measure</p>
-                <p className="mt-1 text-sm text-ink/80">Every outfit is cut to your body, not a size chart.</p>
-              </div>
-            </div>
-            <div className="pt-6 md:pt-0">
-              <p className="kicker">How to order</p>
-              <h2 className="mt-3 font-display text-4xl text-pine sm:text-5xl">Four simple steps</h2>
-              <Tape d="M0 22 H600" viewBox="0 0 600 44" width={26} step={30} className="mt-6 w-full max-w-md" />
-              <ul className="mt-6 space-y-5">
-                {STEPS.map((s, i) => (
-                  <li key={s.t} className="flex gap-4">
-                    <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-white ${['bg-pine', 'bg-sky', 'bg-leaf', 'bg-orange'][i]}`}>
-                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-                        <path d="M5 12.5 10 17 19 7" />
-                      </svg>
-                    </span>
-                    <p className="text-ink">
-                      <span className="font-semibold">{s.t}.</span> <span className="text-muted">{s.d}</span>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <a href="#order" className="btn mt-9">Start my order</a>
-            </div>
+        {/* QUOTE */}
+        <section className="px-3 py-3">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[40px] bg-sky px-6 py-16 text-center text-white sm:px-12">
+            <Sparkle className="absolute left-8 top-8 h-8 w-8" />
+            <Sparkle className="absolute bottom-10 right-10 h-10 w-10" color="#fff" />
+            <img {...img('lace-mirror')} sizes="120px" alt="A returning client" loading="lazy" className="mx-auto h-24 w-24 rounded-full border-4 border-gold-soft object-cover object-top" />
+            <p className="mx-auto mt-6 max-w-2xl font-chunky text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">“Thank you for always coming back, ma'am.”</p>
+            <p className="mt-4 text-white/80">From our page, to one of our regulars ♡</p>
           </div>
         </section>
 
         {/* ORDER */}
-        <section id="order" className="scroll-mt-32 py-20">
+        <section id="order" className="scroll-mt-6 py-24">
           <div className="mx-auto max-w-6xl px-5">
             <div className="text-center">
-              <p className="kicker">Send your style</p>
-              <h2 className="mt-3 font-display text-4xl text-pine sm:text-5xl">Tell us what you'd like</h2>
+              <p className="mx-auto w-fit rounded-full bg-gold-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-ink">Start your order</p>
+              <h2 className="mx-auto mt-5 max-w-2xl font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+                Tell us what you'd <span className="text-pine">like</span>
+              </h2>
               <p className="mx-auto mt-4 max-w-md text-muted">It takes about a minute. Your order goes straight to our WhatsApp, and we reply with your price and date.</p>
             </div>
-            <div className="mt-12">
+            <div className="mt-14">
               <OrderForm look={look} setLook={setLook} />
             </div>
           </div>
         </section>
 
         {/* VISIT */}
-        <section id="visit" className="scroll-mt-32 bg-blush py-20">
-          <div className="mx-auto max-w-2xl px-5 text-center">
-            <p className="kicker">Visit the shop</p>
-            <h2 className="mt-3 font-display text-4xl text-pine sm:text-5xl">Come and see us</h2>
-            <p className="mt-5 text-muted">
-              Bring your fabric, get measured and talk through your style in person. Our full address and opening hours are coming soon. Until then, message us for directions.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={waLink('Hello O.S.Y Fashion Home! Please send me directions to the shop.')} target="_blank" rel="noopener" className="btn">
-                <WhatsAppIcon className="h-4 w-4" /> Get directions
-              </a>
-              <a href={TIKTOK} target="_blank" rel="noopener" className="btn-line">
-                @osyfashionhome
-              </a>
+        <section id="visit" className="scroll-mt-6 px-3 pb-3">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[40px] bg-gold-soft px-6 py-14 sm:px-12 md:grid-cols-[1fr_1.2fr]">
+            <img {...img('adire-shop')} sizes="(min-width:768px) 420px, 90vw" alt="Inside the O.S.Y Fashion Home shop" loading="lazy" className="sticker mx-auto aspect-[4/5] w-full max-w-sm -rotate-3 object-cover" />
+            <div>
+              <h2 className="font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl">Come and see us</h2>
+              <p className="mt-5 max-w-md text-ink/80">
+                Bring your fabric, get measured and talk through your style in person. Our full address and opening hours are coming soon. Until then, message us for directions.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={waLink('Hello O.S.Y Fashion Home! Please send me directions to the shop.')} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-pine px-7 py-4 font-bold text-white hover:bg-pine-deep">
+                  <WhatsAppIcon className="h-4 w-4" /> Get directions
+                </a>
+                <a href={TIKTOK} target="_blank" rel="noopener" className="rounded-full border-2 border-ink px-7 py-4 font-bold text-ink hover:bg-ink hover:text-white">
+                  TikTok @osyfashionhome
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-pine-deep text-white/70">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-14 text-center">
-          <Logo size="lg" />
-          <nav className="flex flex-wrap justify-center gap-6 text-[11px] font-bold uppercase tracking-[0.2em]">
-            <a href="#work" className="hover:text-white">Our work</a>
-            <a href="#how" className="hover:text-white">How to order</a>
-            <a href="#order" className="hover:text-white">Order</a>
-            <a href="#visit" className="hover:text-white">Visit</a>
-          </nav>
-          <p className="text-xs">
+      <footer className="px-3 pb-3">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 rounded-[40px] bg-pine px-6 py-14 text-center text-white">
+          <div className="rounded-[28px] bg-white px-8 py-5">
+            <Logo size="lg" />
+          </div>
+          <p className="font-chunky text-2xl font-extrabold">Elegance Redefined ✦</p>
+          <p className="text-sm text-white/70">
             © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
-            <a href="https://ferasportfolio.vercel.app" className="text-gold-soft hover:underline">
+            <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">
               Fera's Studio
             </a>
           </p>
         </div>
       </footer>
 
-      <a href={hello} target="_blank" rel="noopener" aria-label="Chat with O.S.Y Fashion Home on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-pine text-white shadow-xl shadow-black/20 md:hidden">
+      <a href={hello} target="_blank" rel="noopener" aria-label="Chat with O.S.Y Fashion Home on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-pine text-white shadow-xl shadow-black/25 md:hidden">
         <WhatsAppIcon className="h-7 w-7" />
       </a>
     </>

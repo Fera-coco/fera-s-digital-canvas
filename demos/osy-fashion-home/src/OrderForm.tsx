@@ -229,7 +229,7 @@ function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; 
         </svg>
         {mode === 'type' || compact ? (
           <div className={compact ? '' : 'mt-5'}>
-            <p className="font-display text-2xl text-pine">{item.label}</p>
+            <p className="font-chunky text-2xl font-extrabold text-pine">{item.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-ink/80">{item.tip}</p>
           </div>
         ) : (
@@ -254,8 +254,8 @@ function Row({n, title, children}: {n: number; title: string; children: React.Re
   return (
     <fieldset>
       <legend className="mb-3 flex items-baseline gap-3">
-        <span className="font-display text-lg italic text-gold">0{n}</span>
-        <span className="font-display text-2xl text-pine">{title}</span>
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-gold-soft font-chunky text-sm font-extrabold text-ink">{n}</span>
+        <span className="font-chunky text-2xl font-extrabold tracking-tight text-pine">{title}</span>
       </legend>
       {children}
     </fieldset>
