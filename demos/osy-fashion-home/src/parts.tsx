@@ -12,15 +12,25 @@ export function waLink(text: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 }
 
-export function Logo({size = 'md', tone = 'gold'}: {size?: 'md' | 'lg'; tone?: 'gold' | 'light'}) {
+export const ADDRESS = 'Olowolayemo, Awoyaya, behind the primary school, Lagos, Nigeria'
+export const AREA = 'Awoyaya, Lagos, Nigeria'
+export const HOURS = '9:00am – 6:00pm'
+export const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Olowolayemo, Awoyaya, Lagos, Nigeria')
+
+/* Monogram with her crown, the name and the slogan. */
+export function Logo({size = 'md', tone = 'dark'}: {size?: 'md' | 'lg'; tone?: 'dark' | 'light'}) {
   const lg = size === 'lg'
   const light = tone === 'light'
   return (
-    <span className="inline-flex flex-col items-center leading-none">
-      <img src={`${base}brand/crown.svg`} alt="" className={lg ? 'mb-1 h-7' : 'mb-1 h-5'} />
-      <span className={`font-display font-bold tracking-[0.16em] ${light ? 'text-white' : 'text-gold'} ${lg ? 'text-5xl' : 'text-3xl'}`}>OSY</span>
-      <span className={`font-script ${light ? 'text-gold-soft' : 'text-gold'} ${lg ? '-mt-1 text-3xl' : '-mt-1 text-xl'}`}>Fashion Home</span>
-      {lg && <span className={`mt-2 text-[10px] font-bold uppercase tracking-[0.35em] ${light ? 'text-white/75' : 'text-gold/80'}`}>Elegance Redefined</span>}
+    <span className={`inline-flex items-center ${lg ? 'flex-col gap-3 text-center' : 'gap-3'}`}>
+      <span className={`relative grid shrink-0 place-items-center rounded-full font-chunky font-bold tracking-[0.04em] ${light ? 'bg-gold text-ink' : 'bg-ink text-gold-soft'} ${lg ? 'h-20 w-20 text-2xl' : 'h-12 w-12 text-[15px]'}`}>
+        <img src={`${base}brand/crown.svg`} alt="" className={`absolute left-1/2 -translate-x-1/2 ${lg ? '-top-4 h-6' : '-top-2.5 h-4'}`} />
+        OSY
+      </span>
+      <span className="leading-none">
+        <span className={`block font-chunky font-bold tracking-[-0.01em] ${light ? 'text-cream' : 'text-ink'} ${lg ? 'text-4xl' : 'text-[19px]'}`}>O.S.Y Fashion Home</span>
+        <span className={`mt-1 block font-serif font-semibold italic text-gold ${lg ? 'text-2xl' : 'text-[17px]'}`}>Elegance Redefined</span>
+      </span>
     </span>
   )
 }
@@ -28,7 +38,7 @@ export function Logo({size = 'md', tone = 'gold'}: {size?: 'md' | 'lg'; tone?: '
 /* Demo watermark: tiled "FERA'S STUDIO · DEMO". Off with VITE_NO_WATERMARK=1. */
 export const SHOW_WATERMARK = import.meta.env.VITE_NO_WATERMARK !== '1'
 const wm = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(194,24,91)">FERA'S STUDIO · DEMO</text></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="110" text-anchor="middle" dominant-baseline="middle" transform="rotate(-28 170 110)" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="rgb(26,21,18)">FERA'S STUDIO · DEMO</text></svg>`,
 )
 export function Watermark() {
   if (!SHOW_WATERMARK) return null

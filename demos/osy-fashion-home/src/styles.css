@@ -1,32 +1,27 @@
 @import 'tailwindcss';
-@import '@fontsource/playfair-display/500.css';
-@import '@fontsource/playfair-display/700.css';
-@import '@fontsource/playfair-display/500-italic.css';
-@import '@fontsource/great-vibes/400.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import '@fontsource-variable/manrope';
 @import '@fontsource-variable/bricolage-grotesque';
 
 @theme {
-  /* colours taken from her clients' fabrics; names kept from the first draft */
-  --color-pine: #c2185b; /* berry: buttons, headings */
-  --color-pine-deep: #8e0f43;
-  --color-gold: #b8862b; /* her logo gold */
-  --color-gold-soft: #ffd25c; /* sunflower */
-  --color-blush: #ffe3ec; /* soft pink */
-  --color-linen: #fff6d9; /* soft butter */
-  --color-sky: #2f6fe0; /* lace blue */
-  --color-sky-soft: #e2ecff;
-  --color-leaf: #1f9e6e; /* gele green */
-  --color-leaf-soft: #ddf5ea;
-  --color-orange: #f26b1d; /* ankara orange */
-  --color-ink: #2a1f2d;
-  --color-muted: #6e6272;
-  --color-line: #eedfe6;
-  --color-tape: #e3be5c;
+  /* O.S.Y brand: cream, black and gold */
+  --color-cream: #f6efe3;
+  --color-card: #ede2d0;
+  --color-ink: #1a1512;
+  --color-ink-2: #26201b;
+  --color-gold: #c8962e;
+  --color-gold-deep: #a87a1c;
+  --color-gold-soft: #f1d58e;
+  --color-muted: #6e6259;
+  --color-line: #e2d6c3;
+  /* old names, mapped to the new palette */
+  --color-pine: #1a1512;
+  --color-pine-deep: #000000;
+  --color-blush: #ede2d0;
+  --color-linen: #f6efe3;
 
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
   --font-chunky: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-script: 'Great Vibes', cursive;
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
 }
 
@@ -38,30 +33,39 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-cream font-sans text-ink antialiased;
 }
 ::selection {
-  background: var(--color-pine);
-  color: #fff;
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
 }
 
+/* serif accent word */
+.accent {
+  @apply font-serif font-semibold italic tracking-[-0.01em] text-gold;
+  font-size: 1.08em;
+}
 .kicker {
-  @apply text-[11px] font-bold uppercase tracking-[0.22em] text-pine;
+  @apply inline-flex w-fit items-center gap-2 rounded-full bg-card px-3.5 py-1.5 text-sm font-semibold text-ink;
+}
+.kicker::before {
+  content: '';
+  @apply h-2 w-2 rounded-full bg-gold;
 }
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-pine-deep;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[15px] font-bold text-cream transition hover:-translate-y-0.5 hover:bg-black;
 }
 .btn-line {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pine px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-pine transition hover:bg-pine hover:text-white;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-7 py-4 text-[15px] font-bold text-ink transition hover:bg-ink hover:text-cream;
 }
 .field {
-  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-pine;
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-gold;
 }
 .option {
-  @apply cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm text-ink transition hover:border-pine;
+  @apply cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink;
 }
 .option[data-on='true'] {
-  @apply border-pine bg-pine text-white;
+  @apply border-ink bg-ink text-cream;
 }
 
 @keyframes spin {
@@ -86,6 +90,31 @@ body {
 }
 .sticker {
   @apply rounded-[22px] border-[6px] border-white shadow-[0_18px_30px_-14px_rgba(42,31,45,.45)];
+}
+/* gold scalloped edge, like a lace hem */
+.scallop {
+  height: 22px;
+  background: radial-gradient(circle at 11px 0, var(--color-gold) 10px, transparent 11px) 0 0 / 22px 22px repeat-x;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+@keyframes measure {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-4deg);
+  }
+}
+.measure {
+  animation: measure 3.2s ease-in-out infinite;
 }
 /* scroll reveal: elements slide up and fade in when they come into view */
 [data-reveal] {
@@ -173,7 +202,9 @@ body {
   .rise,
   .pop,
   .twinkle,
-  .wiggle:hover {
+  .wiggle:hover,
+  .marquee,
+  .measure {
     animation: none;
   }
   [data-reveal] {

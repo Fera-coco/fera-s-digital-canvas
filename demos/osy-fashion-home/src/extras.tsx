@@ -1,5 +1,5 @@
 import {useMemo, useState} from 'react'
-import {waLink, WhatsAppIcon} from './parts'
+import {HOURS, waLink, WhatsAppIcon} from './parts'
 
 /* Book a fitting at the shop: pick a day and a time, sent to WhatsApp. */
 export function BookFitting() {
@@ -17,7 +17,7 @@ export function BookFitting() {
     return out
   }, [])
   const [day, setDay] = useState(days[0].key)
-  const [time, setTime] = useState('Morning')
+  const [time, setTime] = useState('9am – 12pm')
   const [name, setName] = useState('')
   const picked = days.find((x) => x.key === day)!
 
@@ -31,9 +31,9 @@ export function BookFitting() {
     )
 
   return (
-    <div className="flex h-full flex-col rounded-[30px] bg-white p-7 shadow-[0_24px_40px_-28px_rgba(42,31,45,.5)]">
-      <span className="w-fit rounded-full bg-blush px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-pine">At the shop</span>
-      <h3 className="mt-4 font-chunky text-3xl font-extrabold tracking-tight">Book a fitting</h3>
+    <div id="fitting" className="flex h-full scroll-mt-24 flex-col rounded-[28px] bg-white p-7">
+      <span className="kicker">At the shop · Open {HOURS}</span>
+      <h3 className="mt-4 font-chunky text-3xl font-bold tracking-tight">Book a fitting</h3>
       <p className="mt-2 text-sm text-muted">Pick a day and time. We'll confirm on WhatsApp.</p>
       <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
         {days.map((x) => (
@@ -41,7 +41,7 @@ export function BookFitting() {
             type="button"
             key={x.key}
             onClick={() => setDay(x.key)}
-            className={`rounded-2xl border-2 px-1 py-2 text-center transition ${day === x.key ? 'border-pine bg-pine text-white' : 'border-line hover:border-pine'}`}
+            className={`rounded-2xl border-2 px-1 py-2 text-center transition ${day === x.key ? 'border-ink bg-ink text-cream' : 'border-line hover:border-ink'}`}
           >
             <span className="block text-xs font-bold uppercase">{x.label}</span>
             <span className="block text-sm">{x.sub}</span>
@@ -49,14 +49,14 @@ export function BookFitting() {
         ))}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {['Morning', 'Afternoon', 'Evening'].map((t) => (
+        {['9am – 12pm', '12pm – 3pm', '3pm – 6pm'].map((t) => (
           <button type="button" key={t} className="option" data-on={time === t} onClick={() => setTime(t)}>
             {t}
           </button>
         ))}
       </div>
       <input className="field mt-4" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} aria-label="Your name for the fitting" />
-      <button type="button" onClick={book} className="mt-5 flex items-center justify-center gap-2 rounded-full bg-pine px-6 py-3.5 font-bold text-white transition hover:bg-pine-deep">
+      <button type="button" onClick={book} className="btn mt-5">
         <WhatsAppIcon className="h-4 w-4" /> Book my fitting
       </button>
     </div>
@@ -64,16 +64,30 @@ export function BookFitting() {
 }
 
 /* Measure on a WhatsApp video call. */
-export function VideoMeasure() {
+export function VideoMeasure({photo}: {photo: {src: string; srcSet: string}}) {
   return (
-    <div className="flex h-full flex-col rounded-[30px] bg-sky p-7 text-white shadow-[0_24px_40px_-28px_rgba(42,31,45,.5)]">
-      <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em]">From home</span>
-      <h3 className="mt-4 font-chunky text-3xl font-extrabold tracking-tight">Measure on a video call</h3>
-      <p className="mt-2 text-white/85">Can't come to the shop? Get a soft tape measure and a friend, and we'll guide you through each measurement.</p>
-      <ul className="mt-5 space-y-2 text-sm">
-        {['A soft tape measure', 'Light, fitted clothing', 'About 10 minutes', 'Someone to hold the tape'].map((t) => (
+    <div id="video" className="flex h-full scroll-mt-24 flex-col rounded-[28px] bg-gold p-7 text-ink">
+      <div className="flex items-center gap-3 rounded-[20px] bg-ink p-2.5">
+        <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-[14px]">
+          <img {...photo} sizes="80px" alt="" className="h-full w-full object-cover object-[50%_20%]" />
+          <span className="absolute left-1.5 top-1.5 h-2 w-2 animate-pulse rounded-full bg-[#e0453a]" />
+          <span className="measure absolute inset-x-2 top-[56%] h-2 rounded-sm bg-gold-soft [background-image:repeating-linear-gradient(90deg,#1a1512_0_1px,transparent_1px_6px)]" />
+        </div>
+        <div className="text-[13px] text-cream">
+          <b className="block font-chunky text-base text-gold-soft">Video fitting</b>Live with O.S.Y
+          <div className="mt-2 flex flex-wrap gap-1">
+            {['Bust', 'Waist', 'Hips', 'Length'].map((t, i) => (
+              <span key={t} className={`rounded-full px-2 py-0.5 text-[11px] ${i === 1 ? 'bg-gold font-bold text-ink' : 'bg-ink-2'}`}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <h3 className="mt-6 font-chunky text-3xl font-bold leading-[1.05] tracking-tight">Can't come in? We'll measure you on video.</h3>
+      <p className="mt-2 text-ink/80">Get a soft tape measure and someone to help, and we'll guide you through each measurement on WhatsApp.</p>
+      <ul className="mb-6 mt-5 space-y-2 text-sm font-semibold">
+        {['A soft tape measure', 'Light, fitted clothing', 'Someone to hold the tape'].map((t) => (
           <li key={t} className="flex items-center gap-2">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-gold-soft text-[11px] font-bold text-ink">✓</span>
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-[11px] font-bold text-gold-soft">✓</span>
             {t}
           </li>
         ))}
@@ -82,32 +96,32 @@ export function VideoMeasure() {
         href={waLink("Hello O.S.Y Fashion Home! I'd like to do my measurements on a video call. When are you free?")}
         target="_blank"
         rel="noopener"
-        className="mt-auto flex items-center justify-center gap-2 rounded-full bg-gold-soft px-6 py-3.5 font-bold text-ink transition hover:bg-white"
+        className="btn mt-6 w-full md:mt-auto"
       >
-        <WhatsAppIcon className="h-4 w-4" /> Set up a call
+        <WhatsAppIcon className="h-4 w-4" /> Set up a video call
       </a>
     </div>
   )
 }
 
 const FAQ = [
-  {q: 'Do I need to bring my own fabric?', a: 'No. You can bring yours, or tell us what you have in mind and we will help you choose.'},
-  {q: 'Can you sew a style from a picture?', a: 'Yes. Send us any picture you love and we will tell you how we will make it in your fabric and to your measurements.'},
-  {q: 'How long does an outfit take?', a: 'It depends on the style and how busy we are. We confirm your date on WhatsApp before we start, so you always know when it will be ready.'},
-  {q: "I don't know my measurements. What do I do?", a: 'Book a fitting at the shop, or measure with us on a WhatsApp video call. Both take a few minutes.'},
-  {q: 'Do you deliver?', a: 'Ask us on WhatsApp and we will tell you the options for your area.'},
+  {q: 'What fabrics do you work with?', a: 'Bring your own fabric, or tell us the look you want and we will help you choose. Ask us on WhatsApp about the fabrics we have at the shop.'},
+  {q: 'How long does sewing take?', a: 'It depends on the style and how busy we are. We agree your date on WhatsApp before we start, so you always know when your outfit will be ready.'},
   {q: 'How do I pay?', a: 'Once we agree your price and date on WhatsApp, we share how to pay.'},
+  {q: 'Do you deliver?', a: 'You can pick up your outfit from the shop in Awoyaya, Lagos. For delivery, message us on WhatsApp and we will tell you the options for your area.'},
+  {q: 'Can you sew a style from a picture?', a: 'Yes. Send us any picture you love and we will make it in your fabric, to your measurements.'},
+  {q: "I don't know my measurements. What do I do?", a: 'Use our measuring guide, book a fitting at the shop, or let us measure you on a WhatsApp video call.'},
 ]
 
 export function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <div className="divide-y-2 divide-line overflow-hidden rounded-[30px] border-2 border-line bg-white">
+    <div className="divide-y divide-line overflow-hidden rounded-[28px] bg-white">
       {FAQ.map((f, i) => (
         <div key={f.q}>
           <button type="button" onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded={open === i}>
-            <span className="font-chunky text-lg font-extrabold tracking-tight">{f.q}</span>
-            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-lg font-bold transition ${open === i ? 'rotate-45 bg-pine text-white' : 'bg-blush text-pine'}`}>+</span>
+            <span className="font-chunky text-lg font-bold tracking-tight">{f.q}</span>
+            <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-lg font-bold transition ${open === i ? 'rotate-45 bg-ink text-gold-soft' : 'bg-card text-ink'}`}>+</span>
           </button>
           {open === i && <p className="-mt-1 px-6 pb-6 leading-relaxed text-muted">{f.a}</p>}
         </div>

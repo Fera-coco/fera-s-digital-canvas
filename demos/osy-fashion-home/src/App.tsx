@@ -1,334 +1,308 @@
 import {useEffect, useState} from 'react'
-import {Tape} from './Tape'
 import {OrderForm} from './OrderForm'
-import {Badge, Sparkle, TextRibbon} from './fun'
 import {BookFitting, Faq, VideoMeasure} from './extras'
-import {DemoBanner, Logo, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
+import {ADDRESS, AREA, DemoBanner, HOURS, Logo, MAP, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
 
 const NAV = [
   ['#top', 'Home'],
-  ['#work', 'Our work'],
-  ['#how', 'How it works'],
+  ['#gallery', 'Gallery'],
   ['#order', 'Order'],
+  ['#measure', 'Measurements'],
+  ['#fitting', 'Fitting'],
   ['#faq', 'FAQ'],
   ['#visit', 'Visit'],
 ] as const
 
-const STEPS = [
-  {t: 'Send your style', d: 'A picture you love, or one of our looks.', c: 'bg-pine'},
-  {t: 'Get measured', d: 'Add your measurements, book a fitting, or measure with us on video.', c: 'bg-sky'},
-  {t: 'We confirm and sew', d: 'We agree your price and date on WhatsApp, then get to work.', c: 'bg-leaf'},
-  {t: 'Pick up your outfit', d: 'Collect it from the shop, or ask us about delivery.', c: 'bg-orange'},
-]
-
 const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.')
+const d = (ms: number) => ({'--d': `${ms}ms`}) as React.CSSProperties
 
-const OCCASIONS = [
-  {t: 'Weddings & owambe', d: 'Lace sets and outfits for the big day.', image: 'gele', bg: 'bg-blush'},
-  {t: 'Birthdays', d: 'Stand out on your special day.', image: 'lace-mirror', bg: 'bg-linen'},
-  {t: 'Church & Sunday best', d: 'Elegant outfits for Sunday service.', image: 'kaftan', bg: 'bg-sky-soft'},
-  {t: 'Work & everyday', d: 'Smart outfits for work and every day.', image: 'bodycon', bg: 'bg-leaf-soft'},
-  {t: 'Parties & hangouts', d: 'Bold, colourful styles for going out.', image: 'ankara-fringe', bg: 'bg-blush'},
+const OCCASIONS = ['Owambe & asoebi', 'Wedding guest', 'Church & Sunday best', 'Office wear', 'Birthdays', 'Bespoke for you']
+
+type Kind = 'Gowns & dresses' | 'Kaftans' | 'Lace sets'
+const WORK: {name: string; title: string; kind: Kind; ratio: string}[] = [
+  {name: 'ankara-fringe', title: 'Ankara fringe gown', kind: 'Gowns & dresses', ratio: 'aspect-[3/4]'},
+  {name: 'lace-mirror', title: 'Lace shift dress', kind: 'Gowns & dresses', ratio: 'aspect-[4/5]'},
+  {name: 'kaftan', title: 'Stoned kaftan', kind: 'Kaftans', ratio: 'aspect-[1/1]'},
+  {name: 'gele', title: 'Lace blouse & wrapper', kind: 'Lace sets', ratio: 'aspect-[4/5]'},
+  {name: 'bodycon', title: 'White bodycon', kind: 'Gowns & dresses', ratio: 'aspect-[3/4]'},
+  {name: 'lace-sunglasses', title: 'Lace shirt dress', kind: 'Gowns & dresses', ratio: 'aspect-[1/1]'},
+]
+const KINDS = ['All', 'Gowns & dresses', 'Kaftans', 'Lace sets'] as const
+
+const STEPS = [
+  {t: 'Send your style', d: 'Pick a look from our gallery or send a picture you love, with your event date.'},
+  {t: 'Get measured', d: 'Add your measurements, come to the shop, or let us measure you on a video call.'},
+  {t: 'We confirm and sew', d: 'We agree your price and date on WhatsApp, then cut it to fit you.'},
+  {t: 'Fitting & pickup', d: 'Try it on at the shop, then take it home or ask us about delivery.'},
 ]
 
-const WHY = [
-  {n: '01', t: 'Sewn to your measurements', d: 'Every outfit is cut to your exact measurements, so it fits properly.', c: 'bg-pine text-white', r: '-rotate-3'},
-  {n: '02', t: 'Bring your own fabric', d: 'Already have your fabric? Bring it in, or ask us to help you choose one.', c: 'bg-orange text-white', r: 'rotate-2', photo: 'adire-shop'},
-  {n: '03', t: 'Sew any style you love', d: "Send us a picture of a style you like, and we'll sew it for you.", c: 'bg-sky text-white', r: '-rotate-1'},
-  {n: '04', t: 'Order on WhatsApp', d: "Send us your style on WhatsApp. We'll confirm the price and date with you.", c: 'bg-gold-soft text-ink', r: 'rotate-3'},
-]
-
-const WORK = [
-  {name: 'gele', look: 'Lace and gele', note: 'Lace & gele', r: '-rotate-2'},
-  {name: 'kaftan', look: 'The white kaftan', note: 'The white kaftan', r: 'rotate-2'},
-  {name: 'lace-mirror', look: 'Colour-pop lace', note: 'Colour-pop lace', r: '-rotate-1'},
-  {name: 'bodycon', look: 'The sweetheart bodycon', note: 'The sweetheart', r: 'rotate-1'},
-  {name: 'ankara-fringe', look: 'Ankara with fringe', note: 'Ankara & fringe', r: '-rotate-2'},
-  {name: 'adire-shop', look: 'Adire two-piece', note: 'Adire two-piece', r: 'rotate-2'},
-]
+function WaIcon({className = 'h-4 w-4'}: {className?: string}) {
+  return <WhatsAppIcon className={className} />
+}
 
 export default function App() {
   const [look, setLook] = useState('')
+  const [kind, setKind] = useState<(typeof KINDS)[number]>('All')
 
   // reveal sections as they scroll into view
   useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]')
+    const els = document.querySelectorAll('[data-reveal]:not(.is-in)')
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
-      {threshold: 0.15, rootMargin: '0px 0px -40px 0px'},
+      {threshold: 0.12, rootMargin: '0px 0px -40px 0px'},
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [kind])
+
   const want = (l: string) => {
     setLook(l)
     document.getElementById('order')?.scrollIntoView({behavior: 'smooth'})
   }
+  const shown = WORK.filter((w) => kind === 'All' || w.kind === kind)
 
   return (
     <>
       <Watermark />
       <DemoBanner />
 
+      {/* NAV */}
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+          <a href="#top" aria-label="O.S.Y Fashion Home, home">
+            <Logo />
+          </a>
+          <nav className="hidden items-center gap-1 rounded-full bg-white p-1.5 text-sm font-semibold lg:flex" aria-label="Main">
+            {NAV.map(([href, label]) => (
+              <a key={href} href={href} className={`rounded-full px-4 py-2 transition ${href === '#top' ? 'bg-ink text-cream' : 'hover:bg-card'}`}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold px-3.5 py-3 text-sm font-bold text-ink transition hover:bg-gold-soft sm:px-5">
+            <WaIcon /> <span className="hidden sm:inline">Chat on WhatsApp</span>
+          </a>
+        </div>
+        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm font-semibold [scrollbar-width:none] lg:hidden" aria-label="Sections">
+          {NAV.map(([href, label]) => (
+            <a key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 ${href === '#top' ? 'bg-ink text-cream' : 'bg-white'}`}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
       <main id="top" className="font-sans">
         {/* HERO */}
-        <section className="relative px-3 pt-3">
-          <div className="relative overflow-hidden rounded-[40px] bg-pine pb-36 sm:pb-44">
-            <Sparkle className="twinkle absolute left-[8%] top-[42%] h-8 w-8 opacity-90" />
-            <Sparkle className="twinkle absolute right-[30%] top-[18%] h-5 w-5 [--d:800ms]" color="#fff" />
-            <Sparkle className="twinkle absolute bottom-[30%] right-[8%] h-10 w-10 [--d:1500ms]" />
-            <Badge className="pop absolute bottom-40 right-[9%] z-10 hidden h-32 w-32 lg:block xl:right-[13%]" />
-
-            {/* floating nav */}
-            <header className="relative z-30 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
-              <a href="#top" className="px-1" aria-label="O.S.Y Fashion Home, home">
-                <Logo tone="light" />
-              </a>
-              <nav className="hidden items-center gap-1 rounded-full bg-white/95 p-1.5 text-sm font-semibold text-ink shadow-sm md:flex">
-                {NAV.map(([href, label]) => (
-                  <a key={href} href={href} className={`rounded-full px-4 py-2 ${href === '#top' ? 'bg-pine text-white' : 'hover:bg-blush'}`}>
-                    {label}
-                  </a>
-                ))}
-              </nav>
-              <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold-soft px-4 py-2.5 text-sm font-bold text-ink shadow-sm hover:bg-white">
-                <WhatsAppIcon className="h-4 w-4" /> <span className="hidden sm:inline">Chat with us</span>
-              </a>
-            </header>
-            <nav className="relative z-30 mt-4 flex gap-2 overflow-x-auto px-4 text-sm font-semibold [scrollbar-width:none] md:hidden" aria-label="Sections">
-              {NAV.map(([href, label]) => (
-                <a key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 ${href === '#top' ? 'bg-white text-pine' : 'bg-white/15 text-white'}`}>
-                  {label}
-                </a>
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
+          <div>
+            <p className="kicker rise">Made-to-measure womenswear · {AREA}</p>
+            <h1 style={d(120)} className="rise mt-6 font-chunky text-[3.2rem] font-bold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[5.4rem]">
+              Outfits sewn to fit you, <span className="accent">beautifully.</span>
+            </h1>
+            <p style={d(240)} className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted">
+              Show us the style you love, tell us your event date, and send your measurements. We'll make it fit you and have it ready in time.
+            </p>
+            <div style={d(360)} className="rise mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#order" className="btn">Start your order</a>
+              <a href="#fitting" className="btn-line">Book a fitting</a>
+            </div>
+            <div style={d(480)} className="rise mt-8 flex flex-wrap gap-2 text-[13px] font-semibold">
+              {[`Open ${HOURS}`, 'Olowolayemo, Awoyaya, Lagos', 'Measured on video call'].map((t) => (
+                <span key={t} className="rounded-full border-[1.5px] border-ink/15 px-3.5 py-2">{t}</span>
               ))}
-            </nav>
-
-            <div className="relative mx-auto max-w-6xl px-5 pt-14 text-center sm:pt-20">
-              {/* stickers around the headline (desktop) */}
-              <img {...img('gele')} sizes="220px" alt="" className="sticker bob absolute left-0 top-10 hidden w-44 [--r:-8deg] lg:block xl:-left-6 xl:w-52" />
-              <img {...img('bodycon')} sizes="220px" alt="" className="sticker bob absolute right-0 top-4 hidden w-44 [--r:7deg] [animation-delay:-2s] lg:block xl:-right-4 xl:w-52" />
-              <img {...img('lace-sunglasses')} sizes="180px" alt="" className="sticker bob absolute bottom-[-110px] left-[12%] hidden w-36 [--r:6deg] [animation-delay:-1s] lg:block" />
-
-              <p className="rise inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-white">Custom tailoring · Elegance Redefined</p>
-              <h1 style={{'--d': '120ms'} as React.CSSProperties} className="rise mx-auto mt-6 max-w-3xl font-chunky text-[3.3rem] font-extrabold leading-[0.92] tracking-[-0.03em] text-white sm:text-[5.5rem]">
-                Outfits sewn to <span className="text-gold-soft">your measure</span>
-              </h1>
-              <p style={{'--d': '260ms'} as React.CSSProperties} className="rise mx-auto mt-6 max-w-lg text-lg text-white/85">
-                Send us the style you love, add your measurements, and we'll sew it just for you. For weddings, birthdays, Sundays and every day.
-              </p>
-              <div style={{'--d': '380ms'} as React.CSSProperties} className="rise mt-9 flex flex-wrap justify-center gap-3">
-                <a href="#order" className="wiggle rounded-full bg-gold-soft px-8 py-4 font-bold text-ink shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white">
-                  Send your style
-                </a>
-                <a href="#work" className="rounded-full border-2 border-white/70 px-8 py-4 font-bold text-white transition hover:bg-white hover:text-pine">
-                  See our work
-                </a>
-              </div>
-
-              {/* stickers row (mobile) */}
-              <div className="mt-12 flex justify-center gap-3 lg:hidden">
-                <img {...img('gele')} sizes="120px" alt="" className="sticker w-24 -rotate-6" />
-                <img {...img('lace-sunglasses')} sizes="120px" alt="" className="sticker mt-6 w-24 rotate-3" />
-                <img {...img('bodycon')} sizes="120px" alt="" className="sticker w-24 rotate-6" />
-              </div>
             </div>
           </div>
 
-          {/* crossing ribbons */}
-          <div className="pointer-events-none relative z-20 -mb-10 -mt-28 sm:-mb-24 sm:-mt-36">
-            <TextRibbon
-              d="M-40 120 C 200 20 420 220 700 120 S 1100 20 1260 110"
-              viewBox="0 0 1200 220"
-              phrase="SEND YOUR STYLE ✦ WE SEW IT ✦ YOU SLAY"
-              className="w-[180%] max-w-none -translate-x-[20%] sm:w-full sm:translate-x-0"
-            />
-            <Tape d="M-40 40 C 300 200 600 0 900 150 S 1150 90 1260 60" viewBox="0 0 1200 220" width={36} className="absolute inset-0 w-[180%] max-w-none -translate-x-[20%] opacity-95 sm:w-full sm:translate-x-0" />
+          <div className="grid h-[520px] grid-cols-2 grid-rows-2 gap-3 sm:h-[640px] sm:grid-cols-[1.15fr_0.85fr] sm:gap-3.5">
+            <figure style={d(150)} className="pop relative row-span-2 overflow-hidden rounded-[28px]">
+              <img {...img('ankara-fringe')} sizes="(min-width:1024px) 380px, 50vw" alt="Ankara fringe gown made by O.S.Y Fashion Home" className="h-full w-full object-cover object-[50%_15%]" />
+              <figcaption className="absolute bottom-3 left-3 rounded-[18px] bg-cream/90 px-4 py-3 backdrop-blur">
+                <small className="block text-xs font-semibold text-muted">Made by O.S.Y</small>
+                <b className="font-chunky text-[15px] sm:text-base">Ankara fringe gown</b>
+              </figcaption>
+            </figure>
+            <figure style={d(300)} className="pop overflow-hidden rounded-[28px]">
+              <img {...img('bodycon')} sizes="280px" alt="White bodycon dress on a mannequin in the O.S.Y shop" className="h-full w-full object-cover object-top" />
+            </figure>
+            <a href="#video" style={d(450)} className="pop flex flex-col justify-between rounded-[28px] bg-gold p-3.5 text-ink transition hover:-translate-y-1 sm:p-5">
+              <div className="flex items-center justify-center gap-3 rounded-[18px] bg-ink p-2 sm:justify-start">
+                <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[12px] sm:h-28 sm:w-20">
+                  <img {...img('lace-sunglasses')} sizes="80px" alt="" className="h-full w-full object-cover object-[50%_20%]" />
+                  <span className="absolute left-1.5 top-1.5 h-2 w-2 animate-pulse rounded-full bg-[#e0453a]" />
+                  <span className="measure absolute inset-x-1.5 top-[56%] h-1.5 rounded-sm bg-gold-soft [background-image:repeating-linear-gradient(90deg,#1a1512_0_1px,transparent_1px_5px)]" />
+                </div>
+                <div className="hidden text-xs text-cream sm:block">
+                  <b className="block font-chunky text-[15px] text-gold-soft">Video fitting</b>Live with O.S.Y
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {['Bust', 'Waist', 'Hips', 'Length'].map((t, i) => (
+                      <span key={t} className={`rounded-full px-2 py-0.5 text-[11px] ${i === 1 ? 'bg-gold font-bold text-ink' : 'bg-ink-2'}`}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <p className="font-chunky text-base font-bold leading-[1.08] tracking-tight sm:text-[26px]">Can't come in? We'll measure you on video.</p>
+            </a>
           </div>
         </section>
 
-        {/* OCCASIONS */}
-        <section className="relative z-30 mx-auto max-w-6xl px-5 pt-6">
-          <div data-reveal className="flex snap-x gap-4 overflow-x-auto pb-4 [scrollbar-width:none]">
-            {OCCASIONS.map((o, i) => (
-              <a key={o.t} href="#order" style={{'--d': `${i * 80}ms`} as React.CSSProperties} className={`rise flex min-w-[260px] snap-start items-center gap-4 rounded-[26px] ${o.bg} p-3 pr-5 transition hover:-translate-y-1`}>
-                <img {...img(o.image)} sizes="90px" alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
-                <span>
-                  <span className="block font-chunky text-lg font-extrabold leading-tight text-ink">{o.t}</span>
-                  <span className="mt-1 block text-sm text-muted">{o.d}</span>
-                </span>
-              </a>
+        {/* OCCASIONS BAND */}
+        <div className="scallop" aria-hidden="true" />
+        <div className="overflow-hidden bg-ink py-4 text-cream" aria-label="What we sew for">
+          <div className="marquee flex w-max gap-10 font-chunky text-lg font-semibold">
+            {[...OCCASIONS, ...OCCASIONS].map((o, i) => (
+              <span key={i} className="flex items-center gap-3 whitespace-nowrap">
+                <span className="h-2.5 w-2.5 rotate-45 bg-gold" /> {o}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* GALLERY */}
+        <section id="gallery" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-8 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="kicker">The gallery</p>
+              <h2 data-reveal className="mt-4 font-chunky text-5xl font-bold tracking-[-0.03em] sm:text-6xl">
+                Pieces we've <span className="accent">made</span>
+              </h2>
+            </div>
+            <p className="max-w-xs text-muted">See something you love? Tap “Order this” and we'll start your order with that look.</p>
+          </div>
+          <div className="mt-7 flex gap-2 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Filter the gallery">
+            {KINDS.map((k) => (
+              <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${kind === k ? 'bg-ink text-cream' : 'bg-white hover:bg-card'}`}>
+                {k}
+              </button>
+            ))}
+          </div>
+          <div className="mt-8 columns-2 gap-3 sm:gap-5 md:columns-3">
+            {shown.map((w, i) => (
+              <figure key={w.name} data-reveal style={d((i % 3) * 100)} className="mb-3 break-inside-avoid rounded-[24px] bg-white p-2 sm:mb-5">
+                <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full rounded-[18px] object-cover object-top ${w.ratio}`} />
+                <figcaption className="flex flex-col gap-2 px-2 pb-1.5 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                  <b className="font-chunky text-[15px] sm:text-base">{w.title}</b>
+                  <button type="button" onClick={() => want(w.title)} className="self-start rounded-full bg-gold-soft px-3.5 py-1.5 text-[13px] font-bold transition hover:bg-gold sm:self-auto">
+                    Order this
+                  </button>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </section>
 
-        {/* WHY */}
-        <section id="why" className="relative scroll-mt-6 overflow-hidden py-24">
-          <Sparkle className="absolute left-[10%] top-16 h-10 w-10" color="#f26b1d" />
-          <Sparkle className="absolute right-[12%] top-28 h-7 w-7" color="#2f6fe0" />
-          <div className="mx-auto max-w-6xl px-5">
-            <p className="mx-auto w-fit rounded-full bg-blush px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-pine">Why O.S.Y</p>
-            <h2 data-reveal className="mx-auto mt-5 max-w-2xl text-center font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl">
-              Made for you, down to the last <span className="text-pine">stitch</span>
-            </h2>
-            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {WHY.map((w, i) => (
-                <div key={w.n} data-reveal style={{'--d': `${i * 110}ms`} as React.CSSProperties} className={`relative flex min-h-[300px] flex-col rounded-[30px] p-7 ${w.c} ${w.r} shadow-[0_24px_40px_-24px_rgba(42,31,45,.55)] transition hover:rotate-0`}>
-                  <span className="w-fit rounded-full border-2 border-current px-3 py-0.5 text-sm font-bold opacity-80">{w.n}</span>
-                  <h3 className="mt-6 font-chunky text-3xl font-extrabold leading-[1] tracking-tight">{w.t}</h3>
-                  {w.photo && <img {...img(w.photo)} sizes="160px" alt="" loading="lazy" className="sticker my-4 h-32 w-28 rotate-6 self-end object-cover" />}
-                  <p className="mt-auto pt-6 text-[15px] leading-relaxed opacity-90">{w.d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* HOW IT WORKS */}
-        <section id="how" className="scroll-mt-6 pb-24">
-          <div className="mx-auto max-w-6xl px-5">
-            <p className="mx-auto w-fit rounded-full bg-sky-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-sky">How it works</p>
-            <h2 data-reveal className="mx-auto mt-5 max-w-2xl text-center font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
-              From your picture to your <span className="text-pine">wardrobe</span>
+        <section className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="rounded-[36px] bg-ink p-7 text-cream sm:p-12 lg:p-14">
+            <h2 data-reveal className="font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
+              How ordering <span className="accent">works</span>
             </h2>
-            <div className="relative mt-16">
-              <Tape d="M0 30 H1200" viewBox="0 0 1200 60" width={40} step={40} className="absolute left-0 right-0 top-6 hidden w-full md:block" />
-              <ol className="relative grid gap-8 md:grid-cols-4">
-                {STEPS.map((st, i) => (
-                  <li key={st.t} data-reveal style={{'--d': `${i * 150}ms`} as React.CSSProperties} className="flex gap-4 md:block md:text-center">
-                    <span className={`wiggle grid h-16 w-16 shrink-0 place-items-center rounded-full border-[5px] border-white font-chunky text-2xl font-extrabold text-white shadow-lg md:mx-auto ${st.c}`}>{i + 1}</span>
-                    <span>
-                      <span className="block font-chunky text-2xl font-extrabold tracking-tight md:mt-5">{st.t}</span>
-                      <span className="mt-2 block text-muted md:mx-auto md:max-w-[15rem]">{st.d}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        {/* OUR WORK */}
-        <section id="work" className="relative scroll-mt-6 overflow-hidden bg-linen py-24">
-          <TextRibbon d="M-40 60 C 300 120 700 0 1260 70" viewBox="0 0 1200 130" phrase="PIECES WE'VE SEWN ✦ REAL CLIENTS ✦ REAL FITS" color="#c2185b" text="#ffffff" width={38} className="pointer-events-none absolute -top-6 left-0 w-[180%] max-w-none sm:w-full" />
-          <div className="mx-auto max-w-6xl px-5 pt-12">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 data-reveal className="max-w-xl font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
-                Outfits we've <span className="text-pine">made</span>
-              </h2>
-              <p className="max-w-xs text-muted">See something you love? Tap “I want this” and we'll use it to start your order.</p>
-            </div>
-            <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-8">
-              {WORK.map((w, i) => (
-                <figure key={w.name} data-reveal style={{'--d': `${(i % 3) * 100}ms`} as React.CSSProperties} className={`${w.r} transition hover:rotate-0`}>
-                  <img {...img(w.name)} sizes="(min-width:768px) 360px, 50vw" alt={w.note} loading="lazy" className="sticker aspect-[4/5] w-full object-cover" />
-                  <figcaption className="mt-4 flex flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="font-chunky text-xl font-extrabold tracking-tight">{w.note}</span>
-                    <button type="button" onClick={() => want(w.look)} className="wiggle self-start rounded-full bg-gold-soft px-4 py-1.5 text-sm font-bold text-ink transition hover:bg-pine hover:text-white sm:self-auto">
-                      I want this
-                    </button>
-                  </figcaption>
-                </figure>
+            <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((s, i) => (
+                <li key={s.t} data-reveal style={d(i * 120)} className="rounded-[24px] bg-ink-2 p-6">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gold font-bold text-ink">{i + 1}</span>
+                  <h3 className="mt-6 font-chunky text-[22px] font-bold">{s.t}</h3>
+                  <p className="mt-2 leading-relaxed text-[#bfb3a5]">{s.d}</p>
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* QUOTE */}
-        <section className="px-3 py-3">
-          <div data-reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[40px] bg-sky px-6 py-16 text-center text-white sm:px-12">
-            <Sparkle className="absolute left-8 top-8 h-8 w-8" />
-            <Sparkle className="absolute bottom-10 right-10 h-10 w-10" color="#fff" />
-            <img {...img('lace-mirror')} sizes="120px" alt="A returning client" loading="lazy" className="mx-auto h-24 w-24 rounded-full border-4 border-gold-soft object-cover object-top" />
-            <p className="mx-auto mt-6 max-w-2xl font-chunky text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">“Thank you for always coming back, ma'am.”</p>
-            <p className="mt-4 text-white/80">Our message to a client who keeps coming back ♡</p>
+            </ol>
           </div>
         </section>
 
         {/* ORDER */}
-        <section id="order" className="scroll-mt-6 py-24">
-          <div className="mx-auto max-w-6xl px-5">
-            <div className="text-center">
-              <p className="mx-auto w-fit rounded-full bg-gold-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-ink">Start your order</p>
-              <h2 data-reveal className="mx-auto mt-5 max-w-2xl font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-6xl">
-                Tell us what you'd <span className="text-pine">like</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-md text-muted">It takes about a minute. Your order goes straight to our WhatsApp, and we reply with your price and date.</p>
-            </div>
-            <div data-reveal className="mt-14">
-              <OrderForm look={look} setLook={setLook} />
-            </div>
+        <section id="order" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-8 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="kicker">Start your order</p>
+            <h2 data-reveal className="mt-4 font-chunky text-5xl font-bold tracking-[-0.03em] sm:text-6xl">
+              Tell us what you'd <span className="accent">love</span>
+            </h2>
+            <p className="mt-4 text-muted">It takes about a minute. Your order goes straight to our WhatsApp, and we reply with your price and date.</p>
+          </div>
+          <div data-reveal className="mt-10">
+            <OrderForm look={look} setLook={setLook} />
           </div>
         </section>
 
-        {/* MEASUREMENT HELP */}
-        <section className="px-3 pb-24">
-          <div className="mx-auto max-w-6xl rounded-[40px] bg-leaf-soft px-5 py-16 sm:px-10">
-            <div className="text-center">
-              <p className="mx-auto w-fit rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-leaf">Need help measuring?</p>
-              <h2 data-reveal className="mx-auto mt-5 max-w-2xl font-chunky text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-5xl">Let us take your measurements</h2>
+        {/* MEASUREMENTS & FITTING */}
+        <section id="measure" className="mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-8">
+          <div className="rounded-[36px] bg-card p-5 sm:p-10">
+            <div className="max-w-2xl px-2 pt-2">
+              <p className="kicker !bg-cream">Measurements</p>
+              <h2 data-reveal className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+                Let us take your <span className="accent">measurements</span>
+              </h2>
+              <p className="mt-3 text-muted">Come to the shop for a fitting, or measure from home with us on a WhatsApp video call.</p>
             </div>
-            <div data-reveal className="mt-12 grid gap-6 md:grid-cols-[1.3fr_1fr]">
+            <div data-reveal className="mt-8 grid gap-4 md:grid-cols-[1.25fr_1fr]">
               <BookFitting />
-              <VideoMeasure />
+              <VideoMeasure photo={img('lace-sunglasses')} />
             </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-6 pb-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_1.5fr]">
-            <div>
-              <p className="w-fit rounded-full bg-blush px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-pine">FAQ</p>
-              <h2 data-reveal className="mt-5 font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em]">
-                Questions? <span className="text-pine">Answered.</span>
-              </h2>
-              <p className="mt-4 max-w-xs text-muted">Still unsure? Ask us anything on WhatsApp.</p>
-              <a href={hello} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full bg-pine px-6 py-3 font-bold text-white hover:bg-pine-deep">
-                <WhatsAppIcon className="h-4 w-4" /> Ask a question
-              </a>
-            </div>
-            <div data-reveal>
-              <Faq />
-            </div>
+        <section id="faq" className="mx-auto grid max-w-7xl scroll-mt-28 gap-10 px-4 py-20 sm:px-8 md:grid-cols-[1fr_1.5fr] lg:py-24">
+          <div>
+            <p className="kicker">FAQ</p>
+            <h2 data-reveal className="mt-4 font-chunky text-5xl font-bold tracking-[-0.03em]">
+              Questions before you <span className="accent">order?</span>
+            </h2>
+            <p className="mt-4 max-w-xs text-muted">Fabrics, payment, delivery and how long sewing takes. Still unsure? Ask us anything on WhatsApp.</p>
+            <a href={hello} target="_blank" rel="noopener" className="btn mt-6">
+              <WaIcon /> Ask a question
+            </a>
+          </div>
+          <div data-reveal>
+            <Faq />
           </div>
         </section>
 
         {/* VISIT */}
-        <section id="visit" className="scroll-mt-6 px-3 pb-3">
-          <div data-reveal className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[40px] bg-gold-soft px-6 py-14 sm:px-12 md:grid-cols-[1fr_1.2fr]">
-            <img {...img('adire-shop')} sizes="(min-width:768px) 420px, 90vw" alt="Inside the O.S.Y Fashion Home shop" loading="lazy" className="sticker mx-auto aspect-[4/5] w-full max-w-sm -rotate-3 object-cover" />
-            <div>
-              <h2 data-reveal className="font-chunky text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl">Come and see us</h2>
-              <p className="mt-5 max-w-md text-ink/80">
-                Bring your fabric, get measured and talk through your style in person. Our full address and opening hours are coming soon. Until then, message us for directions.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href={waLink('Hello O.S.Y Fashion Home! Please send me directions to the shop.')} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-pine px-7 py-4 font-bold text-white hover:bg-pine-deep">
-                  <WhatsAppIcon className="h-4 w-4" /> Get directions
+        <section id="visit" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 sm:px-8">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div data-reveal className="rounded-[28px] bg-gold-soft p-7 sm:p-10">
+              <p className="kicker !bg-cream">Visit the shop</p>
+              <h2 className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Come in for your fitting</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink/80">{ADDRESS}.</p>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-dashed border-ink/25 pt-5">
+                <span className="font-bold">Open {HOURS}</span>
+                <a href={MAP} target="_blank" rel="noopener" className="btn">Get directions</a>
+              </div>
+            </div>
+            <div data-reveal style={d(120)} className="flex flex-col rounded-[28px] bg-white p-7 sm:p-10">
+              <p className="kicker">Talk to us</p>
+              <h2 className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Chat with us on WhatsApp</h2>
+              <p className="mt-4 text-muted">Send your style, ask about fabrics or check on your order. We reply on WhatsApp.</p>
+              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold px-6 py-4 font-bold text-ink transition hover:bg-gold-soft">
+                  <WaIcon /> Chat on WhatsApp
                 </a>
-                <a href={TIKTOK} target="_blank" rel="noopener" className="rounded-full border-2 border-ink px-7 py-4 font-bold text-ink hover:bg-ink hover:text-white">
-                  TikTok @osyfashionhome
-                </a>
+                <a href={TIKTOK} target="_blank" rel="noopener" className="btn-line">TikTok @osyfashionhome</a>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="px-3 pb-3">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 rounded-[40px] bg-pine px-6 py-14 text-center text-white">
+      <footer className="bg-ink text-cream">
+        <div className="scallop rotate-180" aria-hidden="true" />
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-16 text-center">
           <Logo size="lg" tone="light" />
-          <p className="text-sm text-white/70">
+          <p className="max-w-md text-sm text-cream/70">{ADDRESS} · Open {HOURS}</p>
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer">
+            {NAV.map(([href, label]) => (
+              <a key={href} href={href} className="hover:text-gold-soft">{label}</a>
+            ))}
+          </nav>
+          <p className="text-xs text-cream/50">
             © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
-            <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">
-              Fera's Studio
-            </a>
+            <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
           </p>
         </div>
       </footer>
 
-      <a href={hello} target="_blank" rel="noopener" aria-label="Chat with O.S.Y Fashion Home on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-pine text-white shadow-xl shadow-black/25 md:hidden">
-        <WhatsAppIcon className="h-7 w-7" />
+      <a href={hello} target="_blank" rel="noopener" aria-label="Chat with O.S.Y Fashion Home on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-gold text-ink shadow-xl shadow-black/25">
+        <WaIcon className="h-7 w-7" />
       </a>
     </>
   )
