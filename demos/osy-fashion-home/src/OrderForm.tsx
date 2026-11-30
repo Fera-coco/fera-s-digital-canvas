@@ -1,37 +1,19 @@
 import {useMemo, useState} from 'react'
 import {waLink, WhatsAppIcon} from './parts'
 
-export const LOOKS = ['Ankara fringe gown', 'Lace shift dress', 'Stoned kaftan', 'Lace blouse & wrapper', 'Lace shirt dress', 'White bodycon']
-
 const OUTFITS = ['Dress', 'Gown', 'Skirt and blouse', 'Two-piece set', 'Kaftan', 'Something else']
 
-type Key = 'bust' | 'waist' | 'hips' | 'shoulder' | 'length' | 'sleeve'
-const MEASURES: {key: Key; label: string; tip: string}[] = [
-  {key: 'bust', label: 'Bust', tip: 'Around the fullest part of your chest. Keep the tape level.'},
-  {key: 'waist', label: 'Waist', tip: 'Around your natural waist, the narrowest part.'},
-  {key: 'hips', label: 'Hips', tip: 'Around the fullest part of your hips.'},
-  {key: 'shoulder', label: 'Shoulder', tip: 'Across your back, from one shoulder tip to the other.'},
-  {key: 'length', label: 'Full length', tip: 'From your shoulder down to where you want the outfit to end.'},
-  {key: 'sleeve', label: 'Sleeve', tip: 'From your shoulder tip down to where you want the sleeve to end.'},
-]
+type MeasureMode = 'self' | 'shop' | 'video'
 
-type MeasureMode = 'type' | 'shop' | 'video'
-
-export function OrderForm({look, setLook}: {look: string; setLook: (l: string) => void}) {
+export function OrderForm() {
   const [name, setName] = useState('')
   const [outfit, setOutfit] = useState('')
-  const [styleFrom, setStyleFrom] = useState<'picture' | 'look'>(look ? 'look' : 'picture')
   const [fabric, setFabric] = useState<'have' | 'help'>('have')
   const [date, setDate] = useState('')
   const [occasion, setOccasion] = useState('')
-  const [mode, setMode] = useState<MeasureMode>('type')
-  const [unit, setUnit] = useState<'in' | 'cm'>('in')
-  const [m, setM] = useState<Record<Key, string>>({bust: '', waist: '', hips: '', shoulder: '', length: '', sleeve: ''})
-  const [active, setActive] = useState<Key>('bust')
+  const [mode, setMode] = useState<MeasureMode>('self')
   const [notes, setNotes] = useState('')
   const [tried, setTried] = useState(false)
-
-  const effectiveFrom = look ? 'look' : styleFrom
 
   const daysLeft = useMemo(() => {
     if (!date) return null
@@ -47,23 +29,17 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
       '',
       `Name: ${name.trim()}`,
       `Outfit: ${outfit}`,
-      effectiveFrom === 'look' && look ? `Style: like your "${look}"` : 'Style: I will send my style picture here',
+      'Style: I will send my style picture here',
       `Fabric: ${fabric === 'have' ? 'I have my fabric' : 'Please help me choose fabric'}`,
     ]
     if (date) lines.push(`Event date: ${new Date(date + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}${occasion ? ` (${occasion})` : ''}`)
     else if (occasion) lines.push(`Occasion: ${occasion}`)
-    if (mode === 'type') {
-      const filled = MEASURES.filter((x) => m[x.key].trim())
-      if (filled.length) {
-        lines.push('', `Measurements (${unit === 'in' ? 'inches' : 'cm'}):`)
-        filled.forEach((x) => lines.push(`- ${x.label}: ${m[x.key].trim()}`))
-      } else lines.push('Measurements: I will send them here')
-    }
+    if (mode === 'self') lines.push('Measurements: please tell me which ones you need and I will send them')
     if (mode === 'shop') lines.push('Measurements: I will come to the shop')
     if (mode === 'video') lines.push('Measurements: please measure me on a WhatsApp video call')
     if (notes.trim()) lines.push('', `Notes: ${notes.trim()}`)
     return lines.join('\n')
-  }, [name, outfit, effectiveFrom, look, fabric, date, occasion, mode, unit, m, notes])
+  }, [name, outfit, fabric, date, occasion, mode, notes])
 
   const send = (e: React.FormEvent) => {
     e.preventDefault()
@@ -73,7 +49,7 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
   }
 
   return (
-    <form onSubmit={send} className="grid items-start gap-10 lg:grid-cols-[1.35fr_1fr]" noValidate>
+    <form onSubmit={send} className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]" noValidate>
       <div className="space-y-9 rounded-[28px] bg-white p-6 sm:p-10">
         <Row n={1} title="Your name">
           <input className="field" placeholder="e.g. Adaeze" value={name} onChange={(e) => setName(e.target.value)} aria-label="Your name" />
@@ -89,27 +65,6 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
             ))}
           </div>
           {tried && !outfit && <Err>Pick the closest one. You can explain more in the notes.</Err>}
-        </Row>
-
-        <Row n={3} title="Your style">
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="option" data-on={effectiveFrom === 'picture'} onClick={() => { setStyleFrom('picture'); setLook('') }}>
-              I have a picture
-            </button>
-            <button type="button" className="option" data-on={effectiveFrom === 'look'} onClick={() => setStyleFrom('look')}>
-              One of your looks
-            </button>
-          </div>
-          {effectiveFrom === 'look' ? (
-            <select className="field mt-3" value={look} onChange={(e) => setLook(e.target.value)} aria-label="Choose a look">
-              <option value="">Choose a look</option>
-              {LOOKS.map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </select>
-          ) : (
-            <p className="mt-3 text-sm text-muted">You'll attach your picture in the WhatsApp chat that opens.</p>
-          )}
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className="option" data-on={fabric === 'have'} onClick={() => setFabric('have')}>
               I have my fabric
@@ -118,9 +73,10 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
               Help me choose fabric
             </button>
           </div>
+          <p className="mt-3 text-sm text-muted">You'll send a picture of your style in the WhatsApp chat that opens.</p>
         </Row>
 
-        <Row n={4} title="When do you need it?">
+        <Row n={3} title="When do you need it?">
           <div className="grid gap-3 sm:grid-cols-2">
             <input type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Event date" />
             <input className="field" placeholder="Occasion (wedding, birthday…)" value={occasion} onChange={(e) => setOccasion(e.target.value)} aria-label="Occasion" />
@@ -131,10 +87,10 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
           )}
         </Row>
 
-        <Row n={5} title="Your measurements">
+        <Row n={4} title="Your measurements">
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="option" data-on={mode === 'type'} onClick={() => setMode('type')}>
-              I'll add them
+            <button type="button" className="option" data-on={mode === 'self'} onClick={() => setMode('self')}>
+              I'll measure myself
             </button>
             <button type="button" className="option" data-on={mode === 'shop'} onClick={() => setMode('shop')}>
               I'll come to the shop
@@ -143,43 +99,18 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
               Measure me on video call
             </button>
           </div>
-          {mode === 'type' && (
-            <>
-              <div className="mt-4 flex items-center justify-between">
-                <p className="text-sm text-muted">Tap a box to see where to measure.</p>
-                <div className="flex overflow-hidden rounded-full border border-line text-xs">
-                  {(['in', 'cm'] as const).map((u) => (
-                    <button type="button" key={u} onClick={() => setUnit(u)} className={`px-3 py-1.5 font-semibold ${unit === u ? 'bg-ink text-cream' : 'text-muted'}`}>
-                      {u === 'in' ? 'inches' : 'cm'}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="mt-4 lg:hidden">
-                <MeasureGuide active={active} mode={mode} compact />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {MEASURES.map((x) => (
-                  <label key={x.key} className={`rounded-xl border px-3 py-2 transition ${active === x.key ? 'border-gold bg-gold-soft/30' : 'border-line'}`}>
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold-deep">{x.label}</span>
-                    <input
-                      inputMode="decimal"
-                      className="w-full bg-transparent text-lg text-ink outline-none placeholder:text-muted/40"
-                      placeholder="0"
-                      value={m[x.key]}
-                      onFocus={() => setActive(x.key)}
-                      onChange={(e) => setM({...m, [x.key]: e.target.value.replace(/[^\d.]/g, '')})}
-                    />
-                  </label>
-                ))}
-              </div>
-            </>
-          )}
-          {mode === 'video' && <p className="mt-3 text-sm text-muted">Keep a soft tape measure close. We'll guide you through each one on a quick video call.</p>}
-          {mode === 'shop' && <p className="mt-3 text-sm text-muted">We'll take your measurements properly when you come in.</p>}
+          <p className="mt-3 text-sm text-muted">
+            {mode === 'self' && (
+              <>
+                We'll tell you which measurements we need for your style. Our <a href="#measure" className="font-semibold text-ink underline underline-offset-2">measuring guide</a> shows you how to take each one.
+              </>
+            )}
+            {mode === 'shop' && "We'll take your measurements properly when you come in."}
+            {mode === 'video' && "Keep a measuring tape close. We'll guide you through each one on a WhatsApp video call."}
+          </p>
         </Row>
 
-        <Row n={6} title="Anything else?">
+        <Row n={5} title="Anything else?">
           <textarea className="field min-h-24" placeholder="Colour, length, how you like it to fit…" value={notes} onChange={(e) => setNotes(e.target.value)} aria-label="Notes" />
         </Row>
 
@@ -188,58 +119,25 @@ export function OrderForm({look, setLook}: {look: string; setLook: (l: string) =
         </button>
       </div>
 
-      <div className="hidden lg:block">
-        <MeasureGuide active={active} mode={mode} />
-      </div>
+      <aside className="rounded-[28px] bg-ink p-7 text-cream lg:sticky lg:top-28">
+        <p className="font-chunky text-2xl font-bold">What happens next</p>
+        <ol className="mt-5 space-y-5">
+          {[
+            ['Send your style', 'Your order opens in WhatsApp. Add a picture of the style you want.'],
+            ['We reply', "We confirm your price and date, and tell you exactly which measurements we need."],
+            ['Send your measurements', 'Use our measuring guide, come to the shop, or measure with us on a video call.'],
+          ].map(([t, d], i) => (
+            <li key={t} className="flex gap-3">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold font-bold text-ink">{i + 1}</span>
+              <span>
+                <b className="block">{t}</b>
+                <span className="text-sm text-[#bfb3a5]">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </aside>
     </form>
-  )
-}
-
-function MeasureGuide({active, mode, compact}: {active: Key; mode: MeasureMode; compact?: boolean}) {
-  const item = MEASURES.find((x) => x.key === active)!
-  const on = (k: Key) => (mode === 'type' && active === k ? 'var(--color-gold)' : '#d8ccb8')
-  const w = (k: Key) => (mode === 'type' && active === k ? 5 : 2)
-  return (
-    <aside className="lg:sticky lg:top-24">
-      <div className={`rounded-[28px] bg-card ${compact ? 'flex items-center gap-4 p-4' : 'p-8'}`}>
-        {!compact && <p className="kicker !bg-cream">Measuring guide</p>}
-        <svg viewBox="0 0 260 420" className={compact ? 'h-36 w-auto shrink-0' : 'mx-auto mt-5 h-80 w-auto'} aria-hidden="true">
-          <path
-            d="M108 26h44v22c4 10 36 14 48 22 6 26 4 44 0 58-5 24-20 36-22 54 0 22 26 40 30 62 6 44 6 86 6 116H44c0-30 0-72 6-116 4-22 30-40 30-62-2-18-17-30-22-54-4-14-6-32 0-58 12-8 44-12 48-22Z"
-            fill="#fff"
-            stroke="#1a1512"
-            strokeWidth="1.5"
-          />
-          <rect x="124" y="366" width="12" height="34" fill="#1a1512" />
-          <rect x="94" y="400" width="72" height="6" fill="#1a1512" />
-          <line x1="58" y1="70" x2="202" y2="70" stroke={on('shoulder')} strokeWidth={w('shoulder')} strokeDasharray="6 5" />
-          <ellipse cx="130" cy="122" rx="76" ry="10" stroke={on('bust')} strokeWidth={w('bust')} fill="none" />
-          <ellipse cx="130" cy="182" rx="50" ry="8" stroke={on('waist')} strokeWidth={w('waist')} fill="none" />
-          <ellipse cx="130" cy="248" rx="82" ry="11" stroke={on('hips')} strokeWidth={w('hips')} fill="none" />
-          <line x1="232" y1="70" x2="232" y2="364" stroke={on('length')} strokeWidth={w('length')} />
-          <path d="M232 70h-8M232 364h-8" stroke={on('length')} strokeWidth={w('length')} />
-          <path d="M202 72 L246 176" stroke={on('sleeve')} strokeWidth={w('sleeve')} strokeDasharray="6 5" />
-        </svg>
-        {mode === 'type' || compact ? (
-          <div className={compact ? '' : 'mt-5'}>
-            <p className="font-chunky text-2xl font-bold text-ink">{item.label}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink/80">{item.tip}</p>
-          </div>
-        ) : (
-          <p className="mt-5 text-sm leading-relaxed text-ink/80">
-            {mode === 'shop' ? 'No tape at home? No problem. Come to the shop and we will measure you.' : 'We will show you exactly where to place the tape, one measurement at a time.'}
-          </p>
-        )}
-        {!compact && (
-          <ul className="mt-6 space-y-1.5 border-t border-line pt-5 text-sm text-muted">
-            <li>· Use a soft tape measure</li>
-            <li>· Measure over light clothing</li>
-            <li>· Snug, not tight</li>
-            <li>· Ask someone to help you</li>
-          </ul>
-        )}
-      </div>
-    </aside>
   )
 }
 

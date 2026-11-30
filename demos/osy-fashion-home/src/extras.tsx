@@ -1,5 +1,5 @@
 import {useMemo, useState} from 'react'
-import {HOURS, waLink, WhatsAppIcon} from './parts'
+import {ADDRESS, HOURS, waLink, WhatsAppIcon} from './parts'
 
 /* Book a fitting at the shop: pick a day and a time, sent to WhatsApp. */
 export function BookFitting() {
@@ -31,7 +31,7 @@ export function BookFitting() {
     )
 
   return (
-    <div id="fitting" className="flex h-full scroll-mt-24 flex-col rounded-[28px] bg-white p-7">
+    <div className="flex h-full flex-col rounded-[28px] bg-white p-7">
       <span className="kicker">At the shop · Open {HOURS}</span>
       <h3 className="mt-4 font-chunky text-3xl font-bold tracking-tight">Book a fitting</h3>
       <p className="mt-2 text-sm text-muted">Pick a day and time. We'll confirm on WhatsApp.</p>
@@ -66,7 +66,7 @@ export function BookFitting() {
 /* Measure on a WhatsApp video call. */
 export function VideoMeasure({photo}: {photo: {src: string; srcSet: string}}) {
   return (
-    <div id="video" className="flex h-full scroll-mt-24 flex-col rounded-[28px] bg-gold p-7 text-ink">
+    <div id="video" className="flex h-full scroll-mt-32 flex-col rounded-[28px] bg-gold p-7 text-ink">
       <div className="flex items-center gap-3 rounded-[20px] bg-ink p-2.5">
         <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-[14px]">
           <img {...photo} sizes="80px" alt="" className="h-full w-full object-cover object-[50%_20%]" />
@@ -83,9 +83,9 @@ export function VideoMeasure({photo}: {photo: {src: string; srcSet: string}}) {
         </div>
       </div>
       <h3 className="mt-6 font-chunky text-3xl font-bold leading-[1.05] tracking-tight">Can't come in? We'll measure you on video.</h3>
-      <p className="mt-2 text-ink/80">Get a soft tape measure and someone to help, and we'll guide you through each measurement on WhatsApp.</p>
+      <p className="mt-2 text-ink/80">Get a measuring tape and someone to help, and we'll guide you through each measurement on WhatsApp.</p>
       <ul className="mb-6 mt-5 space-y-2 text-sm font-semibold">
-        {['A soft tape measure', 'Light, fitted clothing', 'Someone to hold the tape'].map((t) => (
+        {['A measuring tape', 'Light, fitted clothing', 'Someone to hold the tape'].map((t) => (
           <li key={t} className="flex items-center gap-2">
             <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-[11px] font-bold text-gold-soft">✓</span>
             {t}
@@ -108,9 +108,10 @@ const FAQ = [
   {q: 'What fabrics do you work with?', a: 'Bring your own fabric, or tell us the look you want and we will help you choose. Ask us on WhatsApp about the fabrics we have at the shop.'},
   {q: 'How long does sewing take?', a: 'It depends on the style and how busy we are. We agree your date on WhatsApp before we start, so you always know when your outfit will be ready.'},
   {q: 'How do I pay?', a: 'Once we agree your price and date on WhatsApp, we share how to pay.'},
-  {q: 'Do you deliver?', a: 'You can pick up your outfit from the shop in Awoyaya, Lagos. For delivery, message us on WhatsApp and we will tell you the options for your area.'},
+  {q: 'Do you deliver?', a: 'You can pick up your outfit from the shop. For delivery, message us on WhatsApp and we will tell you the options for your area.'},
   {q: 'Can you sew a style from a picture?', a: 'Yes. Send us any picture you love and we will make it in your fabric, to your measurements.'},
-  {q: "I don't know my measurements. What do I do?", a: 'Use our measuring guide, book a fitting at the shop, or let us measure you on a WhatsApp video call.'},
+  {q: 'Which measurements do you need?', a: 'It depends on your style. Once you send it, we tell you exactly which measurements we need. Our measuring guide shows how to take each one, or we can measure you at the shop or on a WhatsApp video call.'},
+  {q: 'Where is your shop?', a: `We are at ${ADDRESS}. We are open ${HOURS}.`},
 ]
 
 export function Faq() {

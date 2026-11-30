@@ -1,7 +1,8 @@
 import {useEffect, useState} from 'react'
 import {OrderForm} from './OrderForm'
+import {MeasureGuide} from './guide'
 import {BookFitting, Faq, VideoMeasure} from './extras'
-import {ADDRESS, AREA, DemoBanner, HOURS, Logo, MAP, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
+import {ADDRESS, DemoBanner, HOURS, Logo, MAP, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
 
 const NAV = [
   ['#top', 'Home'],
@@ -30,10 +31,10 @@ const WORK: {name: string; title: string; kind: Kind; ratio: string}[] = [
 const KINDS = ['All', 'Gowns & dresses', 'Kaftans', 'Lace sets'] as const
 
 const STEPS = [
-  {t: 'Send your style', d: 'Pick a look from our gallery or send a picture you love, with your event date.'},
-  {t: 'Get measured', d: 'Add your measurements, come to the shop, or let us measure you on a video call.'},
-  {t: 'We confirm and sew', d: 'We agree your price and date on WhatsApp, then cut it to fit you.'},
-  {t: 'Fitting & pickup', d: 'Try it on at the shop, then take it home or ask us about delivery.'},
+  {t: 'Send your style', d: 'Send a picture of the style you want and your event date on WhatsApp.'},
+  {t: 'We tell you what we need', d: 'We confirm your price and date, and tell you which measurements to send.'},
+  {t: 'Send your measurements', d: 'Follow our measuring guide, come to the shop, or measure with us on a video call.'},
+  {t: 'We sew, you try it on', d: 'Come in for your fitting, then take your outfit home or ask us about delivery.'},
 ]
 
 function WaIcon({className = 'h-4 w-4'}: {className?: string}) {
@@ -41,7 +42,6 @@ function WaIcon({className = 'h-4 w-4'}: {className?: string}) {
 }
 
 export default function App() {
-  const [look, setLook] = useState('')
   const [kind, setKind] = useState<(typeof KINDS)[number]>('All')
 
   // reveal sections as they scroll into view
@@ -55,10 +55,30 @@ export default function App() {
     return () => io.disconnect()
   }, [kind])
 
-  const want = (l: string) => {
-    setLook(l)
-    document.getElementById('order')?.scrollIntoView({behavior: 'smooth'})
-  }
+  // highlight the nav tab for the section on screen
+  const [active, setActive] = useState('#top')
+  useEffect(() => {
+    const ids = NAV.map(([h]) => h.slice(1))
+    const onScroll = () => {
+      const line = window.innerHeight * 0.35
+      let cur = 'top'
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) cur = id
+      }
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = ids[ids.length - 1]
+      setActive('#' + cur)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, {passive: true})
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  // keep the active tab in view on the phone nav
+  useEffect(() => {
+    const chip = document.querySelector<HTMLElement>(`[data-chip="${active}"]`)
+    const row = chip?.parentElement
+    if (chip && row) row.scrollTo({left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth'})
+  }, [active])
   const shown = WORK.filter((w) => kind === 'All' || w.kind === kind)
 
   return (
@@ -74,7 +94,7 @@ export default function App() {
           </a>
           <nav className="hidden items-center gap-1 rounded-full bg-white p-1.5 text-sm font-semibold lg:flex" aria-label="Main">
             {NAV.map(([href, label]) => (
-              <a key={href} href={href} className={`rounded-full px-4 py-2 transition ${href === '#top' ? 'bg-ink text-cream' : 'hover:bg-card'}`}>
+              <a key={href} href={href} aria-current={active === href ? 'location' : undefined} className={`rounded-full px-4 py-2 transition ${active === href ? 'bg-ink text-cream' : 'hover:bg-card'}`}>
                 {label}
               </a>
             ))}
@@ -83,9 +103,9 @@ export default function App() {
             <WaIcon /> <span className="hidden sm:inline">Chat on WhatsApp</span>
           </a>
         </div>
-        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm font-semibold [scrollbar-width:none] lg:hidden" aria-label="Sections">
+        <nav className="relative flex gap-2 overflow-x-auto px-4 pb-3 text-sm font-semibold [scrollbar-width:none] lg:hidden" aria-label="Sections">
           {NAV.map(([href, label]) => (
-            <a key={href} href={href} className={`shrink-0 rounded-full px-4 py-2 ${href === '#top' ? 'bg-ink text-cream' : 'bg-white'}`}>
+            <a key={href} href={href} data-chip={href} aria-current={active === href ? 'location' : undefined} className={`shrink-0 rounded-full px-4 py-2 transition ${active === href ? 'bg-ink text-cream' : 'bg-white'}`}>
               {label}
             </a>
           ))}
@@ -96,19 +116,19 @@ export default function App() {
         {/* HERO */}
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
           <div>
-            <p className="kicker rise">Made-to-measure womenswear · {AREA}</p>
+            <p className="kicker rise">Made-to-measure womenswear</p>
             <h1 style={d(120)} className="rise mt-6 font-chunky text-[3.2rem] font-bold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[5.4rem]">
               Outfits sewn to fit you, <span className="accent">beautifully.</span>
             </h1>
             <p style={d(240)} className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              Show us the style you love, tell us your event date, and send your measurements. We'll make it fit you and have it ready in time.
+              Show us the style you love and tell us your event date. We'll take your measurements, sew it to fit you, and have it ready in time.
             </p>
             <div style={d(360)} className="rise mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#order" className="btn">Start your order</a>
               <a href="#fitting" className="btn-line">Book a fitting</a>
             </div>
             <div style={d(480)} className="rise mt-8 flex flex-wrap gap-2 text-[13px] font-semibold">
-              {[`Open ${HOURS}`, 'Olowolayemo, Awoyaya, Lagos', 'Measured on video call'].map((t) => (
+              {[`Open ${HOURS}`, 'Fittings at the shop', 'Measured on video call'].map((t) => (
                 <span key={t} className="rounded-full border-[1.5px] border-ink/15 px-3.5 py-2">{t}</span>
               ))}
             </div>
@@ -125,7 +145,7 @@ export default function App() {
             <figure style={d(300)} className="pop overflow-hidden rounded-[28px]">
               <img {...img('bodycon')} sizes="280px" alt="White bodycon dress on a mannequin in the O.S.Y shop" className="h-full w-full object-cover object-top" />
             </figure>
-            <a href="#video" style={d(450)} className="pop flex flex-col justify-between rounded-[28px] bg-gold p-3.5 text-ink transition hover:-translate-y-1 sm:p-5">
+            <a href="#fitting" style={d(450)} className="pop flex flex-col justify-between rounded-[28px] bg-gold p-3.5 text-ink transition hover:-translate-y-1 sm:p-5">
               <div className="flex items-center justify-center gap-3 rounded-[18px] bg-ink p-2 sm:justify-start">
                 <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[12px] sm:h-28 sm:w-20">
                   <img {...img('lace-sunglasses')} sizes="80px" alt="" className="h-full w-full object-cover object-[50%_20%]" />
@@ -167,7 +187,7 @@ export default function App() {
                 Pieces we've <span className="accent">made</span>
               </h2>
             </div>
-            <p className="max-w-xs text-muted">See something you love? Tap “Order this” and we'll start your order with that look.</p>
+            <p className="max-w-xs text-muted">Outfits we've sewn for our customers. Have a style in mind? Send us a picture and we'll make it for you.</p>
           </div>
           <div className="mt-7 flex gap-2 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Filter the gallery">
             {KINDS.map((k) => (
@@ -180,11 +200,8 @@ export default function App() {
             {shown.map((w, i) => (
               <figure key={w.name} data-reveal style={d((i % 3) * 100)} className="mb-3 break-inside-avoid rounded-[24px] bg-white p-2 sm:mb-5">
                 <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full rounded-[18px] object-cover object-top ${w.ratio}`} />
-                <figcaption className="flex flex-col gap-2 px-2 pb-1.5 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <figcaption className="px-2 pb-1.5 pt-3">
                   <b className="font-chunky text-[15px] sm:text-base">{w.title}</b>
-                  <button type="button" onClick={() => want(w.title)} className="self-start rounded-full bg-gold-soft px-3.5 py-1.5 text-[13px] font-bold transition hover:bg-gold sm:self-auto">
-                    Order this
-                  </button>
                 </figcaption>
               </figure>
             ))}
@@ -219,24 +236,48 @@ export default function App() {
             <p className="mt-4 text-muted">It takes about a minute. Your order goes straight to our WhatsApp, and we reply with your price and date.</p>
           </div>
           <div data-reveal className="mt-10">
-            <OrderForm look={look} setLook={setLook} />
+            <OrderForm />
           </div>
         </section>
 
-        {/* MEASUREMENTS & FITTING */}
+        {/* MEASURING GUIDE */}
         <section id="measure" className="mx-auto max-w-7xl scroll-mt-28 px-4 sm:px-8">
           <div className="rounded-[36px] bg-card p-5 sm:p-10">
-            <div className="max-w-2xl px-2 pt-2">
-              <p className="kicker !bg-cream">Measurements</p>
-              <h2 data-reveal className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
-                Let us take your <span className="accent">measurements</span>
-              </h2>
-              <p className="mt-3 text-muted">Come to the shop for a fitting, or measure from home with us on a WhatsApp video call.</p>
+            <div className="flex flex-wrap items-end justify-between gap-6 px-2 pt-2">
+              <div className="max-w-2xl">
+                <p className="kicker !bg-cream">Measuring guide</p>
+                <h2 data-reveal className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+                  How to take your <span className="accent">measurements</span>
+                </h2>
+                <p className="mt-3 text-muted">We'll tell you on WhatsApp which measurements we need for your style. Find each one below and follow the steps.</p>
+              </div>
+              <ul className="grid gap-1.5 text-sm font-semibold">
+                {['Use a measuring tape', 'Wear light, fitted clothing', 'Snug, not tight', 'Ask someone to help you'].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <span className="grid h-5 w-5 place-items-center rounded-full bg-ink text-[11px] text-gold-soft">✓</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div data-reveal className="mt-8 grid gap-4 md:grid-cols-[1.25fr_1fr]">
-              <BookFitting />
-              <VideoMeasure photo={img('lace-sunglasses')} />
+            <div data-reveal className="mt-8">
+              <MeasureGuide />
             </div>
+          </div>
+        </section>
+
+        {/* FITTING */}
+        <section id="fitting" className="mx-auto max-w-7xl scroll-mt-28 px-4 pt-20 sm:px-8 lg:pt-24">
+          <div className="max-w-2xl">
+            <p className="kicker">Fitting</p>
+            <h2 data-reveal className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              Get measured or <span className="accent">fitted</span>
+            </h2>
+            <p className="mt-3 text-muted">Book a time at the shop, or measure from home with us on a WhatsApp video call.</p>
+          </div>
+          <div data-reveal className="mt-8 grid gap-4 md:grid-cols-[1.25fr_1fr]">
+            <BookFitting />
+            <VideoMeasure photo={img('lace-sunglasses')} />
           </div>
         </section>
 
@@ -288,7 +329,7 @@ export default function App() {
         <div className="scallop rotate-180" aria-hidden="true" />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-16 text-center">
           <Logo size="lg" tone="light" />
-          <p className="max-w-md text-sm text-cream/70">{ADDRESS} · Open {HOURS}</p>
+          <p className="max-w-md text-sm text-cream/70">Made-to-measure womenswear · Open {HOURS}</p>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer">
             {NAV.map(([href, label]) => (
               <a key={href} href={href} className="hover:text-gold-soft">{label}</a>
