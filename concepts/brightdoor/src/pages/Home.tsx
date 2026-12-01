@@ -213,7 +213,82 @@ function Calculator() {
           )}
         </div>
       </div>
+      <FeeGuide />
     </section>
+  );
+}
+
+
+/* ---------------- how the calculator works + Lagos fee rules ---------------- */
+
+const SOURCES = {
+  nairametrics: { label: "Nairametrics, May 2025", url: "https://nairametrics.com/2025/05/15/lagos-govt-warns-against-rent-exploitation-reaffirms-10-limit-in-tenancy-fees/" },
+  legit: { label: "Legit.ng, on LASRERA's position", url: "https://www.legit.ng/business-economy/economy/1655139-lagos-state-urges-tenants-report-agents-landlords-exploitation" },
+  npcInspection: { label: "Nigeria Property Centre, Oct 2026", url: "https://nigeriapropertycentre.com/glossary/inspection-fee" },
+  npcAgency: { label: "Nigeria Property Centre, Oct 2026", url: "https://nigeriapropertycentre.com/glossary/agency-fee" },
+  cautionIllegal: { label: "Legit.ng, Lagos State statement", url: "https://www.legit.ng/business-economy/industry/1651202-lagos-state-declares-caution-fee-inspection-cost-illegal-advocate-rent-reduction" },
+};
+type Src = keyof typeof SOURCES;
+
+const STEPS: [string, string][] = [
+  ["Rent (1 year)", "The yearly rent the landlord is asking for. Most Lagos landlords want at least one year paid upfront."],
+  ["Service charge", "A yearly amount for shared things like estate security, cleaning, power and water. Not every building has one."],
+  ["Agency fee", "A percentage of one year's rent, paid once to the agent who found you the home."],
+  ["Legal fee", "A percentage of one year's rent, paid once for drawing up the tenancy agreement."],
+  ["Caution deposit", "Money held against damage. You should get it back when you move out if the home is in good condition."],
+  ["Inspection fee", "Only if an agent charged you to view the home. Leave it at ₦0 if you didn't pay one."],
+];
+
+const RULES: { fee: string; rule: string; src: Src[] }[] = [
+  { fee: "Agency fee", rule: "Lagos State and LASRERA (the Lagos real estate regulator) say agents can charge at most 10% of one year's rent.", src: ["legit"] },
+  { fee: "Legal / agreement fee", rule: "The state says asking for more than 10% of the yearly rent for the tenancy agreement breaks its rules.", src: ["nairametrics"] },
+  { fee: "Inspection fee", rule: "Many agents still charge one, but Lagos State officials have called it an illegal charge.", src: ["npcInspection", "cautionIllegal"] },
+  { fee: "Caution fee", rule: "Lagos State has also listed caution fees among charges it calls unlawful. Where a landlord still asks for a deposit, get in writing that it is refundable.", src: ["cautionIllegal"] },
+  { fee: "Coming soon?", rule: "A new Lagos tenancy bill would cut the agent's cap to 5%. It is still before the House of Assembly, so it is not law yet.", src: ["npcAgency"] },
+];
+
+function FeeGuide() {
+  return (
+    <div className="mx-auto mt-16 grid max-w-7xl items-start gap-6 px-4 md:px-6 lg:grid-cols-2">
+      <div data-reveal className="border-[1.5px] border-ink bg-paper p-6 md:p-8">
+        <p className="label">How the calculator works</p>
+        <p className="mt-4 text-[16px] leading-relaxed text-stone">
+          It adds up everything you pay before you get the keys. Fees shown as % are worked out from one year's rent, so a 10% agency fee on ₦3,000,000 rent is ₦300,000.
+        </p>
+        <dl className="mt-6 divide-y divide-dashed divide-ink/40 border-y-[1.5px] border-dashed border-ink font-mono text-[14px]">
+          {STEPS.map(([t, d]) => (
+            <div key={t} className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4">
+              <dt className="font-bold">{t}</dt>
+              <dd className="font-sans text-[15px] leading-relaxed text-stone">{d}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-5 text-[15px] leading-relaxed">
+          <b>Total</b> is all of these added together. <b>“On top of the rent”</b> is the total minus the rent, so you can see what the extras cost you. The coloured bar shows each fee's share, with the refundable deposit striped.
+        </p>
+      </div>
+
+      <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="bg-ink p-6 text-paper md:p-8">
+        <p className="font-mono text-[13px] tracking-[0.1em] text-gold">WHAT LAGOS RULES SAY</p>
+        <ul className="mt-5 space-y-5">
+          {RULES.map((r) => (
+            <li key={r.fee} className="border-b border-dashed border-paper/25 pb-5 last:border-0 last:pb-0">
+              <p className="font-display text-[20px] font-extrabold">{r.fee}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-paper/80">{r.rule}</p>
+              <p className="mt-2 font-mono text-[12px] text-paper/55">
+                Source:{" "}
+                {r.src.map((s, i) => (
+                  <span key={s}>{i > 0 && " · "}<a href={SOURCES[s].url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-gold">{SOURCES[s].label}</a></span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 border-t-[1.5px] border-paper/30 pt-4 text-[13px] text-paper/60">
+          Last checked December 2026. This is a summary, not legal advice. To report an agent or landlord, contact LASRERA, the Lagos State Real Estate Regulatory Authority.
+        </p>
+      </div>
+    </div>
   );
 }
 
