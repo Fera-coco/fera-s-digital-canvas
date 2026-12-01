@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
-import { FeeBar, ListingCard, cx } from "../components/ui";
+import { ListingCard, cx } from "../components/ui";
 import { THEME } from "../theme";
 import { AreaCheck, CountUp, Estimator, Pill, Ticker } from "../components/tools";
 
@@ -66,7 +66,7 @@ function SearchBox() {
 }
 
 /** A paper receipt of the move-in cost. */
-function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: { l: Listing; title?: string; className?: string; style?: React.CSSProperties; print?: number }) {
+function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0, hi = null }: { l: Listing; title?: string; className?: string; style?: React.CSSProperties; print?: number; hi?: string | null }) {
   const m = movingIn(l)!;
   const p = (i: number) => (print ? ({ "--d": `${print + i * 160}ms` } as React.CSSProperties) : undefined);
   return (
@@ -75,7 +75,7 @@ function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: 
       <p className="mt-1 text-center text-[12px] text-stone">{l.title} · {l.area}</p>
       <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
       {m.lines.map((x) => (
-        <p key={x.key} style={p(m.lines.indexOf(x))} className={cx("flex justify-between py-[3px]", !!print && "print-line")}><span>{x.label}{x.refundable && "*"}</span><span><CountUp value={x.amount} /></span></p>
+        <p key={x.key} style={p(m.lines.indexOf(x))} className={cx("-mx-2 flex justify-between px-2 py-[3px] transition-all duration-300", !!print && "print-line", hi === x.key && "translate-x-1 bg-gold font-bold")}><span>{x.label}{x.refundable && "*"}</span><span><CountUp value={x.amount} /></span></p>
       ))}
       <div style={p(m.lines.length)} className={cx("my-3 border-t-[1.5px] border-dashed border-ink", !!print && "print-line")} />
       <p style={p(m.lines.length + 1)} className={cx("flex justify-between text-[19px] font-bold", !!print && "print-line")}><span>TOTAL</span><span><CountUp value={m.total} format={naira} from={print ? 0 : undefined} ms={print ? 1400 : 700} /></span></p>
@@ -91,11 +91,10 @@ function HeroReceipt({ example }: { example: Listing }) {
     <section className="relative overflow-hidden">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-6 md:pt-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
-          <h1 style={d(100)} className="rise mt-5 font-display text-[clamp(2.6rem,12.8vw,3.125rem)] leading-[0.98] md:text-[88px]">
+          <h1 style={d(100)} className="rise font-display text-[clamp(2.6rem,12.8vw,3.125rem)] leading-[0.98] md:text-[88px]">
             The <mark className="hl-sweep px-1 text-ink">whole bill,</mark>
             <span className="whitespace-nowrap"> before you</span>{" "}
-            <span className="whitespace-nowrap">inspect.<Pill src={img("palmHouse", 400)} alt="" d={950} /><Pill src={img("lagosKitchen", 400)} alt="" d={1150} className="hidden sm:inline-block" /></span>
+            <span className="whitespace-nowrap">inspect.<Pill src={img("palmHouse", 400)} alt="5-bed detached house in Ikeja GRA" to="/homes/5-bed-detached-ikeja-gra-sale" d={950} /><Pill src={img("lagosKitchen", 400)} alt="Kitchen in a serviced 3-bed flat in Lekki Phase 1" to="/homes/3-bed-flat-lekki-phase-1" d={1150} className="hidden sm:inline-block" /></span>
           </h1>
           <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
             Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
@@ -173,6 +172,7 @@ function Calculator() {
   const l = useMemo<Listing>(() => ({ ...listings.find((x) => x.deal === "rent")!, title: "Your home", area: "Lagos" as Listing["area"], price: rent, serviceCharge: service, agencyPct: agency, legalPct: legal, caution, inspectionFee: inspection }), [rent, service, agency, legal, caution, inspection]);
   const m = movingIn(l)!;
   const extra = m.total - rent;
+  const [hi, setHi] = useState<string | null>(null);
   const num = (v: number, set: (n: number) => void, label: string, suffix = "") => (
     <label className="block">
       <span className={cx("text-[12px] font-bold uppercase tracking-[0.1em]", signs ? "" : "font-mono font-normal")}>{label}</span>
@@ -201,11 +201,29 @@ function Calculator() {
           </div>
         </div>
         <div data-reveal style={d(150)} className="mx-auto w-full max-w-md">
-          <Receipt l={l} title="YOUR MOVE-IN RECEIPT" className={signs ? "shadow-[10px_10px_0_rgb(var(--gold))]" : "shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]"} />
+          <Receipt l={l} hi={hi} title="YOUR MOVE-IN RECEIPT" className={cx("transition duration-500 hover:-translate-y-1.5 hover:-rotate-1", signs ? "shadow-[10px_10px_0_rgb(var(--gold))]" : "shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)] hover:shadow-[0_40px_60px_-25px_rgba(0,0,0,.5)]")} />
           <p className={cx("mt-6 text-center text-[17px] font-bold", signs ? "text-gold" : "")}>
             That's <span className={cx("px-1", signs ? "bg-clay text-paper" : "bg-gold")}><CountUp value={extra} format={naira} /></span> on top of the rent.
           </p>
-          <div className={cx("mt-3", signs && "bg-paper p-1")}><FeeBar l={l} /></div>
+          <div className="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-sand" onMouseLeave={() => setHi(null)}>
+            {m.lines.map((x) => (
+              <span key={x.key} onMouseEnter={() => setHi(x.key)}
+                className={cx("h-full transition-[opacity,width] duration-300", x.color, x.refundable && "bg-[repeating-linear-gradient(135deg,rgb(var(--lagoon))_0_4px,rgb(var(--paper))_4px_8px)]", hi && hi !== x.key && "opacity-30")}
+                style={{ width: `${(x.amount / m.total) * 100}%` }} />
+            ))}
+          </div>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5" aria-label="What the colours mean">
+            {m.lines.map((x) => (
+              <li key={x.key}>
+                <button type="button" onMouseEnter={() => setHi(x.key)} onMouseLeave={() => setHi(null)} onFocus={() => setHi(x.key)} onBlur={() => setHi(null)}
+                  className={cx("flex w-full items-center gap-2 rounded px-1 py-0.5 text-left font-mono text-[12px] transition", hi === x.key && "bg-paper")}>
+                  <span className={cx("h-3 w-3 shrink-0 rounded-full border border-ink/30", x.color, x.refundable && "bg-[repeating-linear-gradient(135deg,rgb(var(--lagoon))_0_2px,rgb(var(--paper))_2px_4px)]")} />
+                  <span className="truncate">{x.label.replace(/ \(.*\)/, "")}</span>
+                  <span className="ml-auto text-stone">{Math.round((x.amount / m.total) * 100)}%</span>
+                </button>
+              </li>
+            ))}
+          </ul>
           {(agency > 10 || legal > 10) && (
             <p className="mt-4 border-l-4 border-clay bg-paper px-4 py-3 text-[14px] text-ink">
               {agency > 10 && legal > 10 ? "Agency and legal fees are" : agency > 10 ? "The agency fee is" : "The legal fee is"} above 10% of the rent. Lagos State says agents and landlords shouldn't charge more than 10% for each, and you can report it to LASRERA.
