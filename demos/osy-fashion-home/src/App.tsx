@@ -87,12 +87,14 @@ export default function App() {
     window.addEventListener('scroll', onScroll, {passive: true})
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-  // keep the active tab in view on the phone nav
+  // phone menu
+  const [menu, setMenu] = useState(false)
   useEffect(() => {
-    const chip = document.querySelector<HTMLElement>(`[data-chip="${active}"]`)
-    const row = chip?.parentElement
-    if (chip && row) row.scrollTo({left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth'})
-  }, [active])
+    document.documentElement.style.overflow = menu ? 'hidden' : ''
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menu])
   const shown = WORK.filter((w) => kind === 'All' || w.kind === kind)
   // re-sort the gallery smoothly where the browser supports it
   const pickKind = (k: (typeof KINDS)[number]) => {
@@ -138,16 +140,34 @@ export default function App() {
               </a>
             ))}
           </nav>
-<Socials className="hidden text-ink md:flex" size="h-4 w-4" />
+          <Socials className="hidden text-ink lg:flex" size="h-4 w-4" />
+          <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} aria-controls="phone-menu" className="grid h-11 w-11 place-items-center rounded-full bg-ink text-cream lg:hidden">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          </button>
         </div>
-        <nav className="relative flex gap-2 overflow-x-auto px-4 pb-3 text-sm font-semibold [scrollbar-width:none] lg:hidden" aria-label="Sections">
-          {NAV.map(([href, label]) => (
-            <a key={href} href={href} data-chip={href} aria-current={active === href ? 'location' : undefined} className={`shrink-0 rounded-full px-4 py-2 transition ${active === href ? 'bg-ink text-cream' : 'bg-white'}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
+
       </header>
+
+      {menu && (
+        <div id="phone-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[70] flex flex-col bg-ink text-cream lg:hidden">
+          <div className="flex items-center justify-between px-4 py-3.5">
+            <Logo tone="light" />
+            <button type="button" onClick={() => setMenu(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 text-2xl">×</button>
+          </div>
+          <nav className="flex flex-1 flex-col justify-center gap-1 px-6" aria-label="Main">
+            {NAV.map(([href, label], i) => (
+              <a key={href} href={href} onClick={() => setMenu(false)} style={d(i * 50)} aria-current={active === href ? 'location' : undefined} className={`rise flex items-baseline justify-between border-b border-cream/10 py-3 font-chunky text-3xl font-semibold ${active === href ? 'text-gold' : ''}`}>
+                {label}
+                <span className="text-sm font-normal text-cream/40">0{i + 1}</span>
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center justify-between px-6 pb-8 pt-4">
+            <span className="font-serif text-xl italic text-gold">Elegance Redefined</span>
+            <Socials className="text-cream" size="h-4 w-4" />
+          </div>
+        </div>
+      )}
 
       <main id="top" className="font-sans">
         {/* HERO: one clean sheet, photos that open into pills inside the headline */}
@@ -157,8 +177,7 @@ export default function App() {
             Made to measure, sewn to be{' '}
             <span className="whitespace-nowrap">
               <span className="accent">seen.</span>
-              <Pill name="lace-mirror" d={700} />
-              <Pill name="ankara-fringe" d={950} className="hidden sm:inline-block" />
+              <Pill name="lace-mirror" d={700} className="hidden sm:inline-block" />
             </span>
           </h1>
           <div className="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">

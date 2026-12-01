@@ -8,7 +8,7 @@ type MeasureMode = 'self' | 'shop' | 'video'
 export function OrderForm() {
   const [name, setName] = useState('')
   const [outfit, setOutfit] = useState('')
-  const [fabric, setFabric] = useState<'have' | 'help'>('have')
+  const [fabric, setFabric] = useState<'own' | 'buy'>('own')
   const [date, setDate] = useState('')
   const [occasion, setOccasion] = useState('')
   const [mode, setMode] = useState<MeasureMode>('self')
@@ -30,7 +30,7 @@ export function OrderForm() {
       `Name: ${name.trim()}`,
       `Outfit: ${outfit}`,
       'Style: I will send my style picture here',
-      `Fabric: ${fabric === 'have' ? 'I have my fabric' : 'Please help me choose fabric'}`,
+      `Fabric: ${fabric === 'own' ? 'I will send my own fabric' : 'Please get the fabric for me'}`,
     ]
     if (date) lines.push(`Event date: ${new Date(date + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}${occasion ? ` (${occasion})` : ''}`)
     else if (occasion) lines.push(`Occasion: ${occasion}`)
@@ -65,18 +65,24 @@ export function OrderForm() {
             ))}
           </div>
           {tried && !outfit && <Err>Pick the closest one. You can explain more in the notes.</Err>}
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" className="option" data-on={fabric === 'have'} onClick={() => setFabric('have')}>
-              I have my fabric
-            </button>
-            <button type="button" className="option" data-on={fabric === 'help'} onClick={() => setFabric('help')}>
-              Help me choose fabric
-            </button>
-          </div>
+
           <p className="mt-3 text-sm text-muted">You'll send a picture of your style in the WhatsApp chat that opens.</p>
         </Row>
 
-        <Row n={3} title="When do you need it?">
+        <Row n={3} title="Your fabric">
+          <p className="mb-3 text-sm text-muted">Will you send us your own fabric, or should we get it for you?</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="option" data-on={fabric === 'own'} onClick={() => setFabric('own')}>
+              I'll send my own fabric
+            </button>
+            <button type="button" className="option" data-on={fabric === 'buy'} onClick={() => setFabric('buy')}>
+              Please get the fabric for me
+            </button>
+          </div>
+          {fabric === 'buy' && <p className="mt-3 text-sm text-muted">We'll tell you the fabric options and price on WhatsApp.</p>}
+        </Row>
+
+        <Row n={4} title="When do you need it?">
           <div className="grid gap-3 sm:grid-cols-2">
             <input type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Event date" />
             <input className="field" placeholder="Occasion (wedding, birthday…)" value={occasion} onChange={(e) => setOccasion(e.target.value)} aria-label="Occasion" />
@@ -87,7 +93,7 @@ export function OrderForm() {
           )}
         </Row>
 
-        <Row n={4} title="Your measurements">
+        <Row n={5} title="Your measurements">
           <div className="flex flex-wrap gap-2">
             <button type="button" className="option" data-on={mode === 'self'} onClick={() => setMode('self')}>
               I'll measure myself
@@ -110,7 +116,7 @@ export function OrderForm() {
           </p>
         </Row>
 
-        <Row n={5} title="Anything else?">
+        <Row n={6} title="Anything else?">
           <textarea className="field min-h-24" placeholder="Colour, length, how you like it to fit…" value={notes} onChange={(e) => setNotes(e.target.value)} aria-label="Notes" />
         </Row>
 
