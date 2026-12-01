@@ -17,20 +17,17 @@ export const AREA = 'Awoyaya, Lagos, Nigeria'
 export const HOURS = '9:00am – 6:00pm'
 export const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Olowolayemo, Awoyaya, Lagos, Nigeria')
 
-/* Monogram with her crown, the name and the slogan. */
+/* Logo: a sewn-in garment label with gold stitching and her crown. */
 export function Logo({size = 'md', tone = 'dark'}: {size?: 'md' | 'lg'; tone?: 'dark' | 'light'}) {
   const lg = size === 'lg'
   const light = tone === 'light'
   return (
-    <span className={`inline-flex items-center ${lg ? 'flex-col gap-3 text-center' : 'gap-3'}`}>
-      <span className={`relative grid shrink-0 place-items-center rounded-full font-chunky font-bold tracking-[0.04em] ${light ? 'bg-gold text-ink' : 'bg-ink text-gold-soft'} ${lg ? 'h-20 w-20 text-2xl' : 'h-12 w-12 text-[15px]'}`}>
-        <img src={`${base}brand/crown.svg`} alt="" className={`absolute left-1/2 -translate-x-1/2 ${lg ? '-top-4 h-6' : '-top-2.5 h-4'}`} />
-        OSY
-      </span>
-      <span className="leading-none">
-        <span className={`block font-chunky font-bold tracking-[-0.01em] ${light ? 'text-cream' : 'text-ink'} ${lg ? 'text-4xl' : 'text-[19px]'}`}>O.S.Y Fashion Home</span>
-        <span className={`mt-1 block font-serif font-semibold italic text-gold ${lg ? 'text-2xl' : 'text-[17px]'}`}>Elegance Redefined</span>
-      </span>
+    <span className={`label-logo ${lg ? 'label-lg' : ''} ${light ? 'label-gold' : ''}`}>
+      <svg viewBox="0 0 40 22" className="label-crown" aria-hidden="true">
+        <path d="M3 19 1.5 6.5l8 6L20 2l10.5 10.5 8-6L37 19z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+      <span className="label-name">O.S.Y</span>
+      <span className="label-sub">Fashion Home</span>
     </span>
   )
 }

@@ -385,6 +385,7 @@ export default function App() {
         <div className="scallop rotate-180" aria-hidden="true" />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-16 text-center">
           <Logo size="lg" tone="light" />
+          <p className="-mt-1 font-serif text-2xl font-semibold italic text-gold">Elegance Redefined</p>
           <p className="max-w-md text-sm text-cream/70">Made-to-measure womenswear · Open {HOURS}</p>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer">
             {NAV.map(([href, label]) => (

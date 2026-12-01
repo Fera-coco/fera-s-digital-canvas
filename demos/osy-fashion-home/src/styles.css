@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
 @import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import '@fontsource-variable/manrope';
 @import '@fontsource-variable/bricolage-grotesque';
@@ -91,6 +92,78 @@ body {
 .sticker {
   @apply rounded-[22px] border-[6px] border-white shadow-[0_18px_30px_-14px_rgba(42,31,45,.45)];
 }
+/* logo: a sewn-in garment label */
+.label-logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 7px 24px 7px;
+  clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%);
+}
+.label-logo::before {
+  content: '';
+  position: absolute;
+  inset: 3.5px 14px;
+  border-top: 1.2px dashed var(--color-gold);
+  border-bottom: 1.2px dashed var(--color-gold);
+}
+.label-crown {
+  width: 13px;
+  color: var(--color-gold);
+  margin-bottom: 2px;
+}
+.label-name {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;
+}
+.label-sub {
+  margin-top: 3px;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  margin-right: -0.45em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+}
+.label-lg {
+  padding: 18px 54px 16px;
+}
+.label-lg::before {
+  inset: 8px 30px;
+  border-top-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+.label-lg .label-crown {
+  width: 26px;
+  margin-bottom: 5px;
+}
+.label-lg .label-name {
+  font-size: 56px;
+}
+.label-lg .label-sub {
+  font-size: 11px;
+  margin-top: 7px;
+}
+.label-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.label-gold::before {
+  border-color: var(--color-ink);
+}
+.label-gold .label-crown,
+.label-gold .label-sub {
+  color: var(--color-ink);
+}
+
 /* gold scalloped edge, like a lace hem */
 .scallop {
   height: 22px;
