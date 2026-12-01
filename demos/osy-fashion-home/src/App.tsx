@@ -81,6 +81,25 @@ export default function App() {
   }, [active])
   const shown = WORK.filter((w) => kind === 'All' || w.kind === kind)
 
+  // full-screen photo viewer for the gallery
+  const [open, setOpen] = useState<number | null>(null)
+  const go = (step: number) => setOpen((i) => (i === null ? i : (i + step + shown.length) % shown.length))
+  useEffect(() => {
+    if (open === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft') go(-1)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const [touchX, setTouchX] = useState<number | null>(null)
+
   return (
     <>
       <Watermark />
@@ -199,7 +218,12 @@ export default function App() {
           <div className="mt-8 columns-2 gap-3 sm:gap-5 md:columns-3">
             {shown.map((w, i) => (
               <figure key={w.name} data-reveal style={d((i % 3) * 100)} className="mb-3 break-inside-avoid rounded-[24px] bg-white p-2 sm:mb-5">
-                <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full rounded-[18px] object-cover object-top ${w.ratio}`} />
+                <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-[18px]" aria-label={`View ${w.title} in full`}>
+                  <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full object-cover object-top transition duration-500 group-hover:scale-[1.03] ${w.ratio}`} />
+                  <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-cream/90 text-ink shadow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+                  </span>
+                </button>
                 <figcaption className="px-2 pb-1.5 pt-3">
                   <b className="font-chunky text-[15px] sm:text-base">{w.title}</b>
                 </figcaption>
@@ -207,6 +231,38 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        {open !== null && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={shown[open].title}
+            className="fixed inset-0 z-[60] flex flex-col bg-[#0d0a08] text-cream"
+            onClick={() => setOpen(null)}
+            onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchX === null) return
+              const dx = e.changedTouches[0].clientX - touchX
+              if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+              setTouchX(null)
+            }}
+          >
+            <div className="flex items-center justify-between px-4 py-4 sm:px-8">
+              <span className="text-sm text-cream/70">{open + 1} / {shown.length}</span>
+              <button type="button" onClick={() => setOpen(null)} className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 text-2xl hover:bg-cream/20" aria-label="Close">×</button>
+            </div>
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
+              <img key={shown[open].name} {...img(shown[open].name)} sizes="100vw" alt={shown[open].title} onClick={(e) => e.stopPropagation()} className="pop h-full w-full object-contain" />
+              {shown.length > 1 && (
+                <>
+                  <button type="button" onClick={(e) => { e.stopPropagation(); go(-1) }} className="absolute left-2 grid h-12 w-12 place-items-center rounded-full bg-black/60 text-2xl backdrop-blur hover:bg-black/80 sm:left-6" aria-label="Previous photo">‹</button>
+                  <button type="button" onClick={(e) => { e.stopPropagation(); go(1) }} className="absolute right-2 grid h-12 w-12 place-items-center rounded-full bg-black/60 text-2xl backdrop-blur hover:bg-black/80 sm:right-6" aria-label="Next photo">›</button>
+                </>
+              )}
+            </div>
+            <p className="px-4 py-5 text-center font-chunky text-lg font-bold">{shown[open].title}</p>
+          </div>
+        )}
 
         {/* HOW IT WORKS */}
         <section className="mx-auto max-w-7xl px-4 sm:px-8">
