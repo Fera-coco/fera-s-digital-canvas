@@ -14,6 +14,9 @@ function ScrollManager() {
   return null
 }
 
+const pill = ({isActive}: {isActive: boolean}) =>
+  `shrink-0 rounded-full px-4 py-2 text-sm font-semibold ${isActive ? 'bg-cobalt text-white' : 'hover:text-cobalt'}`
+
 export function BlueLayout() {
   const chat = wa(`Hi ${shop.shopName}, I have a question.`)
   const {items} = useBag()
@@ -21,29 +24,34 @@ export function BlueLayout() {
     <>
       <ScrollManager />
       <DemoBanner />
-      <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <header className="sticky top-0 z-30 bg-haze/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6 lg:py-4">
           <Link to="/" aria-label={`${shop.shopName} home`}>
-            <img src={`${BASE}brand-blue/logo.svg`} alt={shop.shopName} width={190} height={50} className="h-10 w-auto sm:h-11" />
+            <img src={`${BASE}brand-blue/logo.svg`} alt={shop.shopName} width={190} height={50} className="h-9 w-auto sm:h-10" />
           </Link>
-          <nav aria-label="Main" className="flex items-center gap-1">
-            <NavLink to="/" end className={({isActive}) => `px-2.5 py-2 text-sm font-bold underline-offset-[6px] decoration-2 hover:text-cobalt sm:px-3 ${isActive ? 'text-cobalt underline decoration-sun' : ''}`}>
+          <nav aria-label="Main" className="order-3 flex w-full gap-1 sm:w-auto overflow-x-auto rounded-full bg-white p-1 no-scrollbar lg:order-none lg:w-auto">
+            <NavLink to="/" end className={pill}>
               Home
             </NavLink>
-            <Link to="/#rail" className="hidden px-3 py-2 text-sm font-semibold hover:text-cobalt sm:inline">
+            <Link to="/#rail" className={pill({isActive: false})}>
               The rail
             </Link>
-            <Link to="/#worn" className="hidden px-3 py-2 text-sm font-semibold hover:text-cobalt sm:inline">
+            <Link to="/#worn" className={pill({isActive: false})}>
               Worn by you
             </Link>
-            <a href={chat} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp" className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1.5 text-sm font-bold hover:bg-mist">
-              <ChatIcon className="size-4" /> <span className="hidden sm:inline">Message us</span>
-            </a>
-            <Link to="/checkout" aria-label={`Bag, ${items.length} ${items.length === 1 ? 'shirt' : 'shirts'}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-sm font-bold shadow-[2px_2px_0_var(--color-ink)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--color-ink)]">
-              <BagIcon className="size-4" /> Bag
-              {items.length ? <span className="grid min-w-5 place-items-center rounded-full bg-ink px-1 text-xs text-white">{items.length}</span> : null}
+            <Link to="/#how" className={`${pill({isActive: false})} hidden sm:block`}>
+              How to order
             </Link>
           </nav>
+          <div className="flex items-center gap-2">
+            <a href={chat} target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp" className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-3 py-2 text-sm font-bold text-white hover:bg-cobalt-deep sm:px-4">
+              <ChatIcon className="size-4" /> <span className="hidden sm:inline">Chat on WhatsApp</span>
+            </a>
+            <Link to="/checkout" aria-label={`Bag, ${items.length} ${items.length === 1 ? 'shirt' : 'shirts'}`} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold hover:text-cobalt">
+              <BagIcon className="size-4" /> Bag
+              <span className="grid size-5 place-items-center rounded-full bg-sun text-xs text-ink">{items.length}</span>
+            </Link>
+          </div>
         </div>
       </header>
       <main>

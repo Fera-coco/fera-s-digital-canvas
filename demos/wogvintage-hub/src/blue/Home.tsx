@@ -1,9 +1,11 @@
 import {useMemo, useRef, useState} from 'react'
+import {useBag} from '../lib/bag'
 import {Link, useSearchParams} from 'react-router-dom'
-import {allCategories, allPieces, allSizes, media, photo, photoSet, priceLabel, shop, wa} from '../lib/shop'
+import {allCategories, allPieces, allSizes, BASE, media, photo, photoSet, priceLabel, shop, wa} from '../lib/shop'
+import type {Piece} from '../lib/shop'
 import {ChatIcon} from '../components/Icons'
 import {Seo} from '../components/Seo'
-import {GridPiece, HangingPiece, HeroPhotos, Mount, RailTile, RailTV} from './parts'
+import {GridPiece, HangingPiece, Mount, RailTV} from './parts'
 
 export function BlueHome() {
   const [params, setParams] = useSearchParams()
@@ -33,35 +35,67 @@ export function BlueHome() {
         path="/"
       />
 
-      {/* Hero: his sharpest images up front. Phones: full-bleed photo, text over it.
-          Wide screens: cobalt panel with the headline beside the photos. */}
-      <section className="relative isolate flex min-h-[calc(100svh-6.5rem)] items-end overflow-hidden bg-cobalt text-white md:min-h-[86vh] md:items-center">
-        <div className="absolute inset-0 md:left-[46%]">
-          <HeroPhotos photos={media.heroPhotos} />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent md:bg-gradient-to-r md:from-cobalt/35 md:via-transparent" />
-        </div>
-        <RailTile clip={media.heroBg[0]} className="absolute right-4 top-5 md:bottom-10 md:right-8 md:top-auto" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pb-12 pt-40 sm:px-6 md:py-20">
-          <div className="max-w-[34rem] md:max-w-[44%]">
-            <p className="inline-flex items-center rounded-full border-2 border-white/80 px-4 py-1 text-sm font-bold">Unisex vintage shirts</p>
-            <h1 className="mt-5 font-wide text-[clamp(2.7rem,12.5vw,5.6rem)] leading-[0.9] [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] md:text-[clamp(3.2rem,5.6vw,5.6rem)]">
-              Loud prints for <span className="text-sun">everyone.</span>
+      {/* Hero: a cut-out figure on a calm haze, the headline beside him, and the newest shirts right under it */}
+      <section className="overflow-x-clip bg-haze">
+        <div className="relative mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:pt-2">
+          <div className="grid lg:block">
+            <h1 className="relative z-10 font-wide text-[clamp(2.6rem,12vw,3.4rem)] uppercase leading-[0.9] text-cobalt lg:absolute lg:right-6 lg:top-24 lg:text-right lg:text-[clamp(3rem,4.6vw,4.3rem)]">
+              Loud
+              <br />
+              prints for
+              <br />
+              everyone.
             </h1>
-            <p className="mt-5 max-w-[36ch] text-lg text-white/90">
-              {onePrice ? `Every shirt ${priceLabel(onePrice)}. ` : ''}Most are one of a kind. When one sells, it is gone.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#rail" className="rounded-full border-2 border-ink bg-sun px-7 py-3.5 font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] hover:bg-white">
-                Shop the rail
-              </a>
-              <a href={wa(`Hi ${shop.shopName}, what's new on the rail?`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-white px-6 py-3.5 font-bold hover:bg-white hover:text-ink">
-                <ChatIcon /> Ask what's new
-              </a>
+            <a href="#rail" className="relative z-10 mt-6 inline-flex items-center gap-3 justify-self-start rounded-full bg-ink py-2 pl-6 pr-2 font-bold text-white hover:bg-cobalt lg:absolute lg:right-6 lg:top-[25rem] lg:mt-0">
+              Shop the rail
+              <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-sun text-lg text-ink">↗</span>
+            </a>
+            <div className="relative mx-auto mt-2 h-[26rem] w-full lg:mt-0 lg:h-[40rem]">
+              <img
+                src={`${BASE}img/hero-man.webp`}
+                alt="Model wearing a teal and brown print shirt"
+                width={420}
+                height={731}
+                fetchPriority="high"
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(#000_80%,transparent)] lg:-translate-x-[72%]"
+              />
             </div>
+            <div className="relative z-10 -mt-4 lg:absolute lg:left-6 lg:top-72 lg:mt-0 lg:w-72">
+              {onePrice ? (
+                <div className="flex rounded-2xl bg-sun px-2 py-4 text-ink">
+                  <div className="flex-1 text-center">
+                    <strong className="block font-wide text-2xl">{priceLabel(onePrice).replace(',000', 'k')}</strong>
+                    <span className="text-xs font-semibold">Every shirt</span>
+                  </div>
+                  <div className="flex-1 border-l-2 border-ink/25 text-center">
+                    <strong className="block font-wide text-2xl">Unisex</strong>
+                    <span className="text-xs font-semibold">Fits everyone</span>
+                  </div>
+                </div>
+              ) : null}
+              <p className="mt-5 font-wide text-base">One price. One of a kind.</p>
+              <p className="mt-2 max-w-[34ch] text-[0.95rem] leading-relaxed text-muted">Vintage print shirts, picked one at a time. Order and pay in minutes, delivery arranged on WhatsApp.</p>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-12 pb-14 lg:-mt-10">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <h2 className="font-wide text-2xl sm:text-[1.75rem]">Fresh on the rail</h2>
+                <p className="mt-1 text-[0.95rem] text-muted">Most are one of a kind. When it's gone, it's gone.</p>
+              </div>
+              <a href="#rail" className="shrink-0 text-sm font-bold text-cobalt underline underline-offset-4">See all shirts</a>
+            </div>
+            <ul className="no-scrollbar -mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible">
+              {available.slice(0, 5).map((p) => (
+                <li key={p.id} className="w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto">
+                  <FreshCard p={p} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
-
 
       {/* One price: his strongest selling point, said big */}
       {onePrice && pick ? (
@@ -93,7 +127,7 @@ export function BlueHome() {
       ) : null}
 
       {/* The rail, drawn as a real clothes rail */}
-      <section id="rail" aria-labelledby="rail-h" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-6">
+      <section id="rail" aria-labelledby="rail-h" className="mx-auto max-w-6xl scroll-mt-28 px-4 pt-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="rail-h" className="font-wide text-4xl text-cobalt sm:text-5xl">
@@ -147,7 +181,7 @@ export function BlueHome() {
       )}
 
       {/* Worn by you: his best photos, given room */}
-      <section id="worn" aria-labelledby="worn-h" className="mt-20 scroll-mt-20 bg-cream py-16">
+      <section id="worn" aria-labelledby="worn-h" className="mt-20 scroll-mt-28 bg-cream py-16">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           {media.photos[0] ? (
             <figure className="relative">
@@ -185,7 +219,7 @@ export function BlueHome() {
       </section>
 
       {/* How to order, as a receipt */}
-      <section aria-labelledby="how-h" className="bg-cobalt px-4 py-16 sm:px-6">
+      <section id="how" aria-labelledby="how-h" className="scroll-mt-28 bg-cobalt px-4 py-16 sm:px-6">
         <div className="receipt mx-auto max-w-md rotate-[-1.5deg] bg-white px-6 pt-8 text-ink shadow-[0_20px_40px_rgba(18,21,42,0.35)] sm:px-9">
           <img src={`${import.meta.env.BASE_URL}brand-blue/mark.svg`} alt="" className="mx-auto h-10 w-auto" />
           <h2 id="how-h" className="mt-4 text-center font-wide text-2xl">
@@ -243,5 +277,31 @@ function Chip({label, active, onClick}: {label: string; active: boolean; onClick
     <button type="button" aria-pressed={active} onClick={onClick} className={`shrink-0 rounded-full border-2 border-ink px-4 py-1.5 text-sm font-bold ${active ? 'bg-cobalt text-white' : 'bg-white hover:bg-sun'}`}>
       {label}
     </button>
+  )
+}
+
+function FreshCard({p}: {p: Piece}) {
+  const bag = useBag()
+  const inBag = bag.has(p.id)
+  const label = p.name.replace(/ shirt$/i, '').replace(/ print$/i, '')
+  return (
+    <div className="relative h-full rounded-2xl bg-white p-3.5">
+      <Link to={`/piece/${p.slug}`} className="block">
+        <span className="inline-block max-w-[calc(100%-2.5rem)] truncate rounded-md bg-cobalt px-2.5 py-1 align-top text-xs font-bold text-white">{label}</span>
+        <span className="my-2 grid h-44 place-items-center">
+          <img src={photo(p.photos[0], 480)} alt={p.name} loading="lazy" className="max-h-40 max-w-full object-contain drop-shadow-[0_10px_12px_rgba(18,21,42,0.2)]" />
+        </span>
+        <span className="block text-center font-wide text-base">{priceLabel(p.price)}</span>
+      </Link>
+      <button
+        type="button"
+        onClick={() => bag.add({id: p.id, slug: p.slug})}
+        aria-label={inBag ? `${p.name} is in your bag` : `Add ${p.name} to bag`}
+        aria-pressed={inBag}
+        className={`absolute right-3 top-3 grid size-8 place-items-center rounded-full font-black ${inBag ? 'bg-cobalt text-white' : 'bg-mist text-cobalt hover:bg-sun hover:text-ink'}`}
+      >
+        {inBag ? '✓' : '+'}
+      </button>
+    </div>
   )
 }
