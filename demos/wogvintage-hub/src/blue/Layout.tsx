@@ -25,7 +25,7 @@ export function BlueLayout() {
       <ScrollManager />
       <DemoBanner />
       <header className="sticky top-0 z-30 bg-haze/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6 lg:py-4">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6 lg:py-4 xl:px-12">
           <Link to="/" aria-label={`${shop.shopName} home`}>
             <img src={`${BASE}brand-blue/logo.svg`} alt={shop.shopName} width={190} height={50} className="h-9 w-auto sm:h-10" />
           </Link>

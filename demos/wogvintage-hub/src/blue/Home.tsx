@@ -37,30 +37,31 @@ export function BlueHome() {
 
       {/* Hero: a cut-out figure on a calm haze, the headline beside him, and the newest shirts right under it */}
       <section className="overflow-x-clip bg-haze">
-        <div className="relative mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:pt-2">
-          <div className="grid lg:block">
-            <h1 className="relative z-10 font-wide text-[clamp(2.6rem,12vw,3.4rem)] uppercase leading-[0.9] text-cobalt lg:absolute lg:right-6 lg:top-24 lg:text-right lg:text-[clamp(2.6rem,3.2vw,3.5rem)]">
+        <div className="relative mx-auto max-w-[1440px] px-5 pt-6 sm:px-6 xl:px-12 xl:pt-0">
+          {/* From xl up this is a fixed-proportion stage, so it matches the design at every wide screen */}
+          <div className="@container grid xl:relative xl:block xl:aspect-[1344/640]">
+            <h1 className="relative z-10 font-wide text-[clamp(2.6rem,12vw,3.4rem)] uppercase leading-[0.9] text-cobalt xl:absolute xl:right-0 xl:top-[14%] xl:text-right xl:text-[6.25cqw] xl:[font-stretch:115%] xl:[font-variation-settings:'wdth'_115]">
               Loud
               <br />
               prints for
               <br />
               everyone.
             </h1>
-            <a href="#rail" className="relative z-10 mt-6 inline-flex items-center gap-3 justify-self-start rounded-full bg-ink py-2 pl-6 pr-2 font-bold text-white hover:bg-cobalt lg:absolute lg:right-6 lg:top-[25rem] lg:mt-0">
+            <a href="#rail" className="relative z-10 mt-6 inline-flex items-center gap-3 justify-self-start rounded-full bg-ink py-2 pl-6 pr-2 font-bold text-white hover:bg-cobalt xl:absolute xl:right-0 xl:top-[62.5%] xl:mt-0">
               Shop the rail
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-sun text-lg text-ink">↗</span>
             </a>
-            <div className="relative mx-auto mt-2 h-[26rem] w-full lg:mt-0 lg:h-[34rem]">
+            <div className="relative mx-auto mt-2 h-[26rem] w-full xl:absolute xl:inset-0 xl:mt-0 xl:h-full">
               <img
                 src={`${BASE}img/hero-man.webp`}
                 alt="Model wearing a teal and brown print shirt"
                 width={420}
                 height={731}
                 fetchPriority="high"
-                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(#000_80%,transparent)] lg:left-[18.5rem] lg:translate-x-0"
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(#000_80%,transparent)] xl:-translate-x-[78%]"
               />
             </div>
-            <div className="relative z-10 -mt-4 lg:absolute lg:left-6 lg:top-72 lg:mt-0 lg:w-72">
+            <div className="relative z-10 -mt-4 xl:absolute xl:left-0 xl:top-[47%] xl:mt-0 xl:w-[18.75rem]">
               {onePrice ? (
                 <div className="flex rounded-2xl bg-sun px-2 py-4 text-ink">
                   <div className="flex-1 text-center">
@@ -78,7 +79,7 @@ export function BlueHome() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-12 pb-14 lg:mt-8">
+          <div className="relative z-10 mt-12 pb-14 xl:-mt-10">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <h2 className="font-wide text-2xl sm:text-[1.75rem]">Fresh on the rail</h2>
