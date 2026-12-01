@@ -97,11 +97,8 @@ const Header = () => {
                     : "border-ink/70 text-ink",
               )}
             >
-              <span aria-hidden className="oc-nav-dot relative flex h-2 w-2 max-[359px]:hidden">
-                <span className="absolute inset-0 rounded-full bg-coral" />
-              </span>
               {t("Open Call")}
-              <span className="sr-only">{t(": five free websites")}</span>
+              <span className="sr-only">{t(": closed, all five spots filled")}</span>
             </Link>
             <Link
               to="/contact"
