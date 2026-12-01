@@ -1,9 +1,47 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AREAS, img, listings, movingIn, short, type Area, type Deal, type Listing } from "../data/listings";
 import { cx } from "./ui";
 
 /* ---------- shared helpers ---------- */
+
+/** A number that counts to its new value instead of jumping. */
+export function CountUp({ value, format = (n: number) => n.toLocaleString("en-NG"), ms = 700, from }: { value: number; format?: (n: number) => string; ms?: number; from?: number }) {
+  const [shown, setShown] = useState(from ?? value);
+  const last = useRef(from ?? value);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = last.current;
+    if (reduce || start === value) { setShown(value); last.current = value; return; }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - p, 3);
+      const v = start + (value - start) * e;
+      setShown(v);
+      last.current = v;
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, ms]);
+  return <>{format(Math.round(shown))}</>;
+}
+
+/** Till-tape strip that scrolls under the hero. */
+export function Ticker() {
+  const items = ["Total shown upfront", "No inspection fee", "Papers checked before you pay", "Caution deposit marked refundable", "Agency and legal fees itemised", "Free inspections, booked on WhatsApp"];
+  return (
+    <div className="overflow-hidden border-y-[1.5px] border-ink bg-gold py-3 font-mono text-[13px] font-bold uppercase tracking-[0.08em]" aria-hidden="true">
+      <div className="ticker flex w-max gap-10">
+        {[...items, ...items].map((x, i) => (
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap">{x}<span>✱</span></span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const rentals = listings.filter((l) => l.deal === "rent");
 const totalOf = (l: Listing) => (l.deal === "rent" ? movingIn(l)!.total : l.price);
@@ -83,7 +121,9 @@ export function Estimator() {
           </p>
           {r ? (
             <>
-              <p key={`${deal}${region}${beds}`} className="pop mt-4 font-display text-[48px] font-extrabold leading-none tracking-tight text-gold md:text-[64px]">{fmtRange(r.lo, r.hi)}</p>
+              <p className="mt-4 font-display text-[48px] font-extrabold leading-none tracking-tight text-gold md:text-[64px]">
+                {r.lo === r.hi ? <CountUp value={r.lo} format={short} /> : <><CountUp value={r.lo} format={short} /> – <CountUp value={r.hi} format={short} /></>}
+              </p>
               <p className="mt-4 text-[13px] leading-relaxed text-paper/75">
                 {res.wide
                   ? `No ${beds === 4 ? "4+" : beds}-bed homes ${deal === "rent" ? "to rent" : "for sale"} here this week. This is every ${deal === "rent" ? "rental" : "sale"} in the ${region} listings instead.`

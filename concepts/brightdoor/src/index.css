@@ -53,6 +53,16 @@
 @keyframes drop { 0% { opacity: 0; transform: translateY(-26px); } 60% { opacity: 1; transform: translateY(4px); } 100% { transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+.hl-sweep { background: linear-gradient(transparent 55%, rgb(var(--gold)) 55%) no-repeat 0 0 / 0% 100%; animation: sweep .8s cubic-bezier(.6,0,.2,1) .6s forwards; }
+@keyframes sweep { to { background-size: 100% 100%; } }
+@keyframes print { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-4px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+.print-line { animation: print .35s steps(4, end) both; animation-delay: var(--d, 0ms); }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.4) rotate(var(--r, 0deg)); } 55% { opacity: 1; transform: scale(.92) rotate(var(--r, 0deg)); } 75% { transform: scale(1.04) rotate(var(--r, 0deg)); } 100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); } }
+.stamp-slam { animation: slam .55s cubic-bezier(.3,.6,.2,1) both; animation-delay: var(--d, 0ms); }
+.stamp-in { opacity: 0; transform: rotate(var(--r, 0deg)); }
+.is-in .stamp-in { animation: slam .5s cubic-bezier(.3,.6,.2,1) both; animation-delay: var(--d, 0ms); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker { animation: ticker 38s linear infinite; }
 @keyframes pill-open { from { width: .78em; } to { width: 1.9em; } }
 .pill-photo { width: .78em; animation: pill-open .9s cubic-bezier(.6,0,.2,1) forwards; animation-delay: var(--d, 0ms); }
 .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
@@ -65,6 +75,9 @@
 [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .pill-photo { width: 1.9em; }
+  .hl-sweep { background-size: 100% 100%; }
+  .print-line, .stamp-slam, .stamp-in, .is-in .stamp-in { animation: none !important; opacity: 1; }
+  .ticker { animation: none; }
   .rise, .pop, .bob, .drop, .grow > *, .spin-slow { animation: none !important; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

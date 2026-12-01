@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
 import { Check, FeeBar, ListingCard, cx } from "../components/ui";
 import { THEME } from "../theme";
-import { AreaCheck, Estimator, Pill } from "../components/tools";
+import { AreaCheck, CountUp, Estimator, Pill, Ticker } from "../components/tools";
 
 const RENT_BUDGETS = [1_000_000, 2_000_000, 3_000_000, 6_000_000, 12_000_000, 35_000_000];
 const SALE_BUDGETS = [50_000_000, 150_000_000, 300_000_000, 500_000_000];
@@ -66,18 +66,19 @@ function SearchBox() {
 }
 
 /** A paper receipt of the move-in cost. */
-function Receipt({ l, title = "MOVE-IN RECEIPT", className, style }: { l: Listing; title?: string; className?: string; style?: React.CSSProperties }) {
+function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: { l: Listing; title?: string; className?: string; style?: React.CSSProperties; print?: number }) {
   const m = movingIn(l)!;
+  const p = (i: number) => (print ? ({ "--d": `${print + i * 160}ms` } as React.CSSProperties) : undefined);
   return (
     <div style={style} className={cx("receipt-edge bg-paper px-6 pb-9 pt-6 font-mono text-[14px] text-ink", className)}>
       <p className="text-center text-[15px] font-bold tracking-[0.1em]">{title}</p>
       <p className="mt-1 text-center text-[12px] text-stone">{l.title} · {l.area}</p>
       <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
       {m.lines.map((x) => (
-        <p key={x.key} className="flex justify-between py-[3px]"><span>{x.label}{x.refundable && "*"}</span><span>{x.amount.toLocaleString("en-NG")}</span></p>
+        <p key={x.key} style={p(m.lines.indexOf(x))} className={cx("flex justify-between py-[3px]", !!print && "print-line")}><span>{x.label}{x.refundable && "*"}</span><span><CountUp value={x.amount} /></span></p>
       ))}
-      <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
-      <p className="flex justify-between text-[19px] font-bold"><span>TOTAL</span><span>{naira(m.total)}</span></p>
+      <div style={p(m.lines.length)} className={cx("my-3 border-t-[1.5px] border-dashed border-ink", !!print && "print-line")} />
+      <p style={p(m.lines.length + 1)} className={cx("flex justify-between text-[19px] font-bold", !!print && "print-line")}><span>TOTAL</span><span><CountUp value={m.total} format={naira} from={print ? 0 : undefined} ms={print ? 1400 : 700} /></span></p>
       <p className="mt-2 text-center text-[11px] text-stone">*refundable · no inspection fee</p>
     </div>
   );
@@ -92,7 +93,7 @@ function HeroReceipt({ example }: { example: Listing }) {
         <div>
           <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
           <h1 style={d(100)} className="rise mt-5 font-display text-[50px] leading-[0.98] md:text-[88px]">
-            The <Pill src={img("lagosKitchen", 400)} alt="" d={700} /> <mark className="bg-[linear-gradient(transparent_55%,rgb(var(--gold))_55%)] px-1 text-ink">whole bill,</mark> before you <Pill src={img("palmHouse", 400)} alt="" d={950} /> inspect.
+            The <Pill src={img("lagosKitchen", 400)} alt="" d={700} /> <mark className="hl-sweep px-1 text-ink">whole bill,</mark> before you <Pill src={img("palmHouse", 400)} alt="" d={950} /> inspect.
           </h1>
           <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
             Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
@@ -108,8 +109,8 @@ function HeroReceipt({ example }: { example: Listing }) {
           <div style={{ ...d(150), "--r": "3deg" } as React.CSSProperties} className="pop absolute right-0 top-0 w-[68%] border-[10px] border-paper bg-sand shadow-card">
             <img src={img("lagosAerial", 900)} alt="Aerial view of Lagos rooftops" className="aspect-[4/5] w-full object-cover" />
           </div>
-          <Receipt l={example} style={{ ...d(450), "--r": "-3deg" } as React.CSSProperties} className="pop absolute left-1 top-24 w-[300px] sm:w-[340px] shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]" />
-          <span style={{ ...d(950), "--r": "-12deg" } as React.CSSProperties} className="pop stamp absolute bottom-4 right-6 bg-paper/70 !text-xl">Papers verified</span>
+          <Receipt l={example} print={900} style={{ ...d(450), "--r": "-3deg" } as React.CSSProperties} className="pop absolute left-1 top-24 w-[300px] sm:w-[340px] shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]" />
+          <span style={{ ...d(2300), "--r": "-12deg" } as React.CSSProperties} className="stamp-slam stamp absolute bottom-4 right-6 bg-paper/70 !text-xl">Papers verified</span>
         </div>
       </div>
     </section>
@@ -198,7 +199,7 @@ function Calculator() {
         <div data-reveal style={d(150)} className="mx-auto w-full max-w-md">
           <Receipt l={l} title="YOUR MOVE-IN RECEIPT" className={signs ? "shadow-[10px_10px_0_rgb(var(--gold))]" : "shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]"} />
           <p className={cx("mt-6 text-center text-[17px] font-bold", signs ? "text-gold" : "")}>
-            That's <span className={cx("px-1", signs ? "bg-clay text-paper" : "bg-gold")}>{naira(extra)}</span> on top of the rent.
+            That's <span className={cx("px-1", signs ? "bg-clay text-paper" : "bg-gold")}><CountUp value={extra} format={naira} /></span> on top of the rent.
           </p>
           <div className={cx("mt-3", signs && "bg-paper p-1")}><FeeBar l={l} /></div>
         </div>
@@ -222,6 +223,8 @@ export default function Home() {
   return (
     <main>
       {signs ? <HeroSigns example={example} /> : <HeroReceipt example={example} />}
+
+      <Ticker />
 
       <Estimator />
 
@@ -258,7 +261,7 @@ export default function Home() {
               {["Certificate of Occupancy", "Survey plan", "Governor's Consent", "Building approval"].map((doc, i) => (
                 <li key={doc} className={cx("flex items-center justify-between gap-4 pb-3", signs ? "border-b-2 border-paper/20" : "border-b border-dashed border-ink/40 font-mono text-[14px]")}>
                   <span className="font-semibold">{doc}</span>
-                  <span style={{ "--r": `${i % 2 ? 3 : -4}deg` } as React.CSSProperties} className={cx("stamp rotate-[var(--r)] !px-2 !py-0.5 !text-[11px]", signs && "!border-gold !text-gold")}>Checked</span>
+                  <span style={{ "--r": `${i % 2 ? 3 : -4}deg`, "--d": `${300 + i * 250}ms` } as React.CSSProperties} className={cx("stamp stamp-in !px-2 !py-0.5 !text-[11px]", signs && "!border-gold !text-gold")}>Checked</span>
                 </li>
               ))}
             </ul>
