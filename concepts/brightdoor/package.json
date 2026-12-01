@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "build:signs": "tsc -b && VITE_THEME=signs VITE_BASE=/concepts/brightdoor-signs/ VITE_OUT=dist-signs vite build"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

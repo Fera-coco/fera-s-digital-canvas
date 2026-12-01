@@ -53,6 +53,8 @@
 @keyframes drop { 0% { opacity: 0; transform: translateY(-26px); } 60% { opacity: 1; transform: translateY(4px); } 100% { transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pill-open { from { width: .78em; } to { width: 1.9em; } }
+.pill-photo { width: .78em; animation: pill-open .9s cubic-bezier(.6,0,.2,1) forwards; animation-delay: var(--d, 0ms); }
 .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
 .pop { animation: pop .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
 .bob { animation: bob 5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
@@ -62,6 +64,7 @@
 [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
 [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  .pill-photo { width: 1.9em; }
   .rise, .pop, .bob, .drop, .grow > *, .spin-slow { animation: none !important; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

@@ -10,14 +10,6 @@
       "destination": "/concepts/brightdoor/"
     },
     {
-      "source": "/concepts/brightdoor-signs",
-      "destination": "/concepts/brightdoor-signs/"
-    },
-    {
-      "source": "/concepts/brightdoor-signs/:path*",
-      "destination": "/concepts/brightdoor-signs/"
-    },
-    {
       "source": "/demos/superb-naturals",
       "destination": "/demos/superb-naturals/"
     },

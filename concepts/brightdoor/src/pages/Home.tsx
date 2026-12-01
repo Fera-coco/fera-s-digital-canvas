@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
-import { Check, FeeBar, LagosMap, ListingCard, cx } from "../components/ui";
+import { Check, FeeBar, ListingCard, cx } from "../components/ui";
 import { THEME } from "../theme";
+import { AreaCheck, Estimator, Pill } from "../components/tools";
 
 const RENT_BUDGETS = [1_000_000, 2_000_000, 3_000_000, 6_000_000, 12_000_000, 35_000_000];
 const SALE_BUDGETS = [50_000_000, 150_000_000, 300_000_000, 500_000_000];
@@ -90,8 +91,8 @@ function HeroReceipt({ example }: { example: Listing }) {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-6 md:pt-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
-          <h1 style={d(100)} className="rise mt-5 font-display text-[50px] leading-[0.95] md:text-[88px]">
-            The <mark className="bg-[linear-gradient(transparent_55%,rgb(var(--gold))_55%)] px-1 text-ink">whole bill,</mark> before you inspect.
+          <h1 style={d(100)} className="rise mt-5 font-display text-[50px] leading-[0.98] md:text-[88px]">
+            The <Pill src={img("lagosKitchen", 400)} alt="" d={700} /> <mark className="bg-[linear-gradient(transparent_55%,rgb(var(--gold))_55%)] px-1 text-ink">whole bill,</mark> before you <Pill src={img("palmHouse", 400)} alt="" d={950} /> inspect.
           </h1>
           <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
             Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
@@ -184,8 +185,8 @@ function Calculator() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-2">
         <div data-reveal>
           <p className={cx("label", signs && "!bg-gold !text-ink")}>Move-in calculator</p>
-          <h2 className="mt-4 font-display text-[42px] leading-[0.95] md:text-[64px]">{signs ? "₦3m rent is never ₦3m." : "Rent is never just the rent."}</h2>
-          <p className={cx("mt-4 max-w-md text-[17px]", signs ? "text-paper/75" : "text-stone")}>Type in what you've been quoted. We'll add up what you'll really pay to move in, before you go and inspect.</p>
+          <h2 className="mt-4 font-display text-[42px] leading-[0.95] md:text-[64px]">{signs ? "₦3m rent is never ₦3m." : "Got a quote already? Check it."}</h2>
+          <p className={cx("mt-4 max-w-md text-[17px]", signs ? "text-paper/75" : "text-stone")}>Rent is never just the rent. Type in what an agent quoted you, and we'll add up what you'll really pay to move in.</p>
           <div className={cx("mt-8 grid max-w-lg grid-cols-2 gap-4", signs && "[&_input]:text-ink [&_span]:text-inherit")}>
             <div className="col-span-2">{num(rent, setRent, "Rent per year")}</div>
             {num(service, setService, "Service charge")}
@@ -222,6 +223,8 @@ export default function Home() {
     <main>
       {signs ? <HeroSigns example={example} /> : <HeroReceipt example={example} />}
 
+      <Estimator />
+
       <Calculator />
 
       {/* Featured */}
@@ -240,18 +243,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Map */}
-      <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div data-reveal>
-            <p className="label">Where's your budget?</p>
-            <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">Prices on the map, from Ikeja to Ajah.</h2>
-            <p className="mt-4 text-stone">Every pin is a real price, so you can see what each part of Lagos costs before you scroll through a single listing.</p>
-            <Link to="/homes" className="btn-primary mt-7">Open the map</Link>
-          </div>
-          <div data-reveal style={d(150)}><LagosMap items={listings} compact /></div>
-        </div>
-      </section>
+      <AreaCheck />
 
       {/* Buying */}
       <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
