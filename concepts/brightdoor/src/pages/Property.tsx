@@ -257,7 +257,7 @@ function Booker({ l }: { l: Listing }) {
         setDone(true);
       }}
     >
-      <p className="font-bold">Book a free inspection</p>
+      <p className="font-bold">Book an inspection</p>
       <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Day">
         {days.map((x) => (
           <button type="button" role="radio" aria-checked={day === x.key} key={x.key} onClick={() => setDay(x.key)}

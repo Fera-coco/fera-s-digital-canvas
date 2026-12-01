@@ -54,6 +54,7 @@ export type Listing = {
   agencyPct?: number;
   legalPct?: number;
   caution?: number;
+  inspectionFee?: number; // only if the agent charges one
   // sales
   titleDocs?: TitleDoc[];
   power: string;
@@ -484,6 +485,7 @@ export function movingIn(l: Listing) {
     { key: "agency", label: `Agency fee (${l.agencyPct}%)`, amount: agency, color: "bg-clay", refundable: false },
     { key: "legal", label: `Legal fee (${l.legalPct}%)`, amount: legal, color: "bg-mint", refundable: false },
     { key: "caution", label: "Caution deposit", amount: l.caution ?? 0, color: "bg-lagoon", refundable: true },
+    { key: "inspection", label: "Inspection fee", amount: l.inspectionFee ?? 0, color: "bg-stone", refundable: false },
   ].filter((x) => x.amount > 0);
   const total = lines.reduce((s, x) => s + x.amount, 0);
   return { lines, total };

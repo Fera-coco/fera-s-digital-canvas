@@ -63,7 +63,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-6">
         <div>
           <Logo light />
-          <p className="mt-3 max-w-xs text-sm">Lagos homes with the full price upfront. No surprise fees, no inspection fees.</p>
+          <p className="mt-3 max-w-xs text-sm">Lagos homes with the full price upfront. Every fee listed before you inspect.</p>
         </div>
         <div className="text-sm">
           <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">Explore</p>

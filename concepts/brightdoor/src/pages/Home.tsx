@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
-import { Check, FeeBar, ListingCard, cx } from "../components/ui";
+import { FeeBar, ListingCard, cx } from "../components/ui";
 import { THEME } from "../theme";
 import { AreaCheck, CountUp, Estimator, Pill, Ticker } from "../components/tools";
 
@@ -79,7 +79,7 @@ function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: 
       ))}
       <div style={p(m.lines.length)} className={cx("my-3 border-t-[1.5px] border-dashed border-ink", !!print && "print-line")} />
       <p style={p(m.lines.length + 1)} className={cx("flex justify-between text-[19px] font-bold", !!print && "print-line")}><span>TOTAL</span><span><CountUp value={m.total} format={naira} from={print ? 0 : undefined} ms={print ? 1400 : 700} /></span></p>
-      <p className="mt-2 text-center text-[11px] text-stone">*refundable · no inspection fee</p>
+      <p className="mt-2 text-center text-[11px] text-stone">*refundable when you move out</p>
     </div>
   );
 }
@@ -144,7 +144,7 @@ function HeroSigns({ example }: { example: Listing }) {
           </div>
           {[
             ["Yaba ₦2.5m", "left-0 top-16 bg-paper", 500],
-            ["No inspection fee", "left-6 top-44 -rotate-3 bg-[rgb(30_91_216)] text-paper", 700],
+            ["Every fee listed", "left-6 top-44 -rotate-3 bg-[rgb(30_91_216)] text-paper", 700],
             ["Papers verified ✓", "left-0 top-72 rotate-2 bg-clay text-paper", 900],
           ].map(([t, c, ms]) => (
             <span key={t as string} style={d(ms as number)} className={cx("drop arrow-sign absolute border-[3px] border-ink py-2.5 pl-4 pr-10 font-display text-[22px] font-extrabold uppercase [font-stretch:78%]", c as string)}>{t}</span>
@@ -169,7 +169,8 @@ function Calculator() {
   const [agency, setAgency] = useState(10);
   const [legal, setLegal] = useState(10);
   const [caution, setCaution] = useState(300_000);
-  const l = useMemo<Listing>(() => ({ ...listings.find((x) => x.deal === "rent")!, title: "Your home", area: "Lagos" as Listing["area"], price: rent, serviceCharge: service, agencyPct: agency, legalPct: legal, caution }), [rent, service, agency, legal, caution]);
+  const [inspection, setInspection] = useState(0);
+  const l = useMemo<Listing>(() => ({ ...listings.find((x) => x.deal === "rent")!, title: "Your home", area: "Lagos" as Listing["area"], price: rent, serviceCharge: service, agencyPct: agency, legalPct: legal, caution, inspectionFee: inspection }), [rent, service, agency, legal, caution, inspection]);
   const m = movingIn(l)!;
   const extra = m.total - rent;
   const num = (v: number, set: (n: number) => void, label: string, suffix = "") => (
@@ -196,6 +197,7 @@ function Calculator() {
             {num(caution, setCaution, "Caution deposit")}
             {num(agency, setAgency, "Agency fee", "%")}
             {num(legal, setLegal, "Legal fee", "%")}
+            <div className="col-span-2">{num(inspection, setInspection, "Inspection fee, if charged")}</div>
           </div>
         </div>
         <div data-reveal style={d(150)} className="mx-auto w-full max-w-md">
@@ -204,6 +206,11 @@ function Calculator() {
             That's <span className={cx("px-1", signs ? "bg-clay text-paper" : "bg-gold")}><CountUp value={extra} format={naira} /></span> on top of the rent.
           </p>
           <div className={cx("mt-3", signs && "bg-paper p-1")}><FeeBar l={l} /></div>
+          {(agency > 10 || legal > 10) && (
+            <p className="mt-4 border-l-4 border-clay bg-paper px-4 py-3 text-[14px] text-ink">
+              {agency > 10 && legal > 10 ? "Agency and legal fees are" : agency > 10 ? "The agency fee is" : "The legal fee is"} above 10% of the rent. Lagos State says agents and landlords shouldn't charge more than 10% for each, and you can report it to LASRERA.
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -281,7 +288,7 @@ export default function Home() {
         </div>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {[
-            ["Pick a slot", "Choose a day and time for an inspection straight from the listing. Inspections are free."],
+            ["Pick a slot", "Choose a day and time for an inspection straight from the listing."],
             ["Meet the agent", "You get a WhatsApp confirmation with the agent's name and the exact address the day before."],
             ["Pay the right people", "We share the landlord's account details in writing and never ask for cash on site."],
           ].map(([t, desc], i) => (
@@ -293,7 +300,6 @@ export default function Home() {
               )}
               <h3 className={cx("mt-4 font-display text-2xl font-extrabold tracking-tight", signs && "uppercase [font-stretch:80%]")}>{t}</h3>
               <p className="mt-2 text-stone">{desc}</p>
-              {!signs && <span className="mt-4 flex items-center gap-1.5 font-mono text-[12px] text-mint"><Check /> FREE</span>}
             </li>
           ))}
         </ol>

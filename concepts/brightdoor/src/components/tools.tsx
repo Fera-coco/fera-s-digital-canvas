@@ -31,7 +31,7 @@ export function CountUp({ value, format = (n: number) => n.toLocaleString("en-NG
 
 /** Till-tape strip that scrolls under the hero. */
 export function Ticker() {
-  const items = ["Total shown upfront", "No inspection fee", "Papers checked before you pay", "Caution deposit marked refundable", "Agency and legal fees itemised", "Free inspections, booked on WhatsApp"];
+  const items = ["Total shown upfront", "Every fee listed before you inspect", "Papers checked before you pay", "Caution deposit marked refundable", "Agency and legal fees itemised", "Inspections booked on WhatsApp"];
   return (
     <div className="overflow-hidden border-y-[1.5px] border-ink bg-gold py-3 font-mono text-[13px] font-bold uppercase tracking-[0.08em]" aria-hidden="true">
       <div className="ticker flex w-max gap-10">
