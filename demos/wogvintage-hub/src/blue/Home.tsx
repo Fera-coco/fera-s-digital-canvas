@@ -39,7 +39,7 @@ export function BlueHome() {
       <section className="overflow-x-clip bg-haze">
         <div className="relative mx-auto max-w-6xl px-5 pt-6 sm:px-6 lg:pt-2">
           <div className="grid lg:block">
-            <h1 className="relative z-10 font-wide text-[clamp(2.6rem,12vw,3.4rem)] uppercase leading-[0.9] text-cobalt lg:absolute lg:right-6 lg:top-24 lg:text-right lg:text-[clamp(3rem,4.6vw,4.3rem)]">
+            <h1 className="relative z-10 font-wide text-[clamp(2.6rem,12vw,3.4rem)] uppercase leading-[0.9] text-cobalt lg:absolute lg:right-6 lg:top-24 lg:text-right lg:text-[clamp(2.6rem,3.2vw,3.5rem)]">
               Loud
               <br />
               prints for
@@ -50,14 +50,14 @@ export function BlueHome() {
               Shop the rail
               <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-sun text-lg text-ink">↗</span>
             </a>
-            <div className="relative mx-auto mt-2 h-[26rem] w-full lg:mt-0 lg:h-[40rem]">
+            <div className="relative mx-auto mt-2 h-[26rem] w-full lg:mt-0 lg:h-[34rem]">
               <img
                 src={`${BASE}img/hero-man.webp`}
                 alt="Model wearing a teal and brown print shirt"
                 width={420}
                 height={731}
                 fetchPriority="high"
-                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(#000_80%,transparent)] lg:-translate-x-[72%]"
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [mask-image:linear-gradient(#000_80%,transparent)] lg:left-[18.5rem] lg:translate-x-0"
               />
             </div>
             <div className="relative z-10 -mt-4 lg:absolute lg:left-6 lg:top-72 lg:mt-0 lg:w-72">
@@ -78,7 +78,7 @@ export function BlueHome() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-12 pb-14 lg:-mt-10">
+          <div className="relative z-10 mt-12 pb-14 lg:mt-8">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <h2 className="font-wide text-2xl sm:text-[1.75rem]">Fresh on the rail</h2>
