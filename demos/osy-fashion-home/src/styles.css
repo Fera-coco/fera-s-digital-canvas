@@ -69,29 +69,6 @@ body {
   @apply border-ink bg-ink text-cream;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.spin {
-  animation: spin 18s linear infinite;
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translateY(-8px) rotate(var(--r, 0deg));
-  }
-}
-.bob {
-  animation: bob 5s ease-in-out infinite;
-}
-.sticker {
-  @apply rounded-[22px] border-[6px] border-white shadow-[0_18px_30px_-14px_rgba(42,31,45,.45)];
-}
 /* logo: a sewn-in garment label */
 .label-logo {
   position: relative;
@@ -164,19 +141,6 @@ body {
   color: var(--color-ink);
 }
 
-/* gold scalloped edge, like a lace hem */
-.scallop {
-  height: 22px;
-  background: radial-gradient(circle at 11px 0, var(--color-gold) 10px, transparent 11px) 0 0 / 22px 22px repeat-x;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 32s linear infinite;
-}
 @keyframes measure {
   0%,
   100% {
@@ -235,36 +199,6 @@ body {
   animation: pop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--d, 0ms);
 }
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-  50% {
-    opacity: 0.4;
-    scale: 0.7;
-  }
-}
-.twinkle {
-  animation: twinkle 2.6s ease-in-out infinite;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes wiggle {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  25% {
-    rotate: -3deg;
-  }
-  75% {
-    rotate: 3deg;
-  }
-}
-.wiggle:hover {
-  animation: wiggle 0.4s ease-in-out;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -274,9 +208,6 @@ body {
   .bob,
   .rise,
   .pop,
-  .twinkle,
-  .wiggle:hover,
-  .marquee,
   .measure {
     animation: none;
   }

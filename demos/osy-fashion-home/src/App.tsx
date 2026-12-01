@@ -19,24 +19,15 @@ const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.'
 const d = (ms: number) => ({'--d': `${ms}ms`}) as React.CSSProperties
 
 type Kind = 'Gowns & dresses' | 'Kaftans' | 'Lace sets'
-const WORK: {name: string; title: string; kind: Kind; ratio: string}[] = [
-  {name: 'ankara-fringe', title: 'Ankara fringe gown', kind: 'Gowns & dresses', ratio: 'aspect-[3/4]'},
-  {name: 'lace-mirror', title: 'Lace shift dress', kind: 'Gowns & dresses', ratio: 'aspect-[4/5]'},
-  {name: 'kaftan', title: 'Stoned kaftan', kind: 'Kaftans', ratio: 'aspect-[1/1]'},
-  {name: 'gele', title: 'Lace blouse & wrapper', kind: 'Lace sets', ratio: 'aspect-[4/5]'},
-  {name: 'bodycon', title: 'White bodycon', kind: 'Gowns & dresses', ratio: 'aspect-[3/4]'},
-  {name: 'lace-sunglasses', title: 'Lace shirt dress', kind: 'Gowns & dresses', ratio: 'aspect-[1/1]'},
+const WORK: {name: string; title: string; kind: Kind; tag: string}[] = [
+  {name: 'ankara-fringe', title: 'Ankara fringe gown', kind: 'Gowns & dresses', tag: 'Owambe'},
+  {name: 'lace-mirror', title: 'Lace shift dress', kind: 'Gowns & dresses', tag: 'Birthday'},
+  {name: 'kaftan', title: 'Stoned kaftan', kind: 'Kaftans', tag: 'Kaftan'},
+  {name: 'gele', title: 'Lace blouse & wrapper', kind: 'Lace sets', tag: 'Owambe'},
+  {name: 'bodycon', title: 'White bodycon', kind: 'Gowns & dresses', tag: 'Office'},
+  {name: 'lace-sunglasses', title: 'Lace shirt dress', kind: 'Gowns & dresses', tag: 'Casual'},
 ]
 const KINDS = ['All', 'Gowns & dresses', 'Kaftans', 'Lace sets'] as const
-
-const STRIP = [
-  {name: 'ankara-fringe', title: 'Ankara fringe gown', tag: 'Owambe'},
-  {name: 'lace-mirror', title: 'Lace shift dress', tag: 'Birthday'},
-  {name: 'kaftan', title: 'Stoned kaftan', tag: 'Kaftan'},
-  {name: 'gele', title: 'Lace blouse & wrapper', tag: 'Owambe'},
-  {name: 'bodycon', title: 'White bodycon', tag: 'Office'},
-  {name: 'lace-sunglasses', title: 'Lace shirt dress', tag: 'Casual'},
-]
 
 const SERVICES = [
   {t: 'Order your style', d: 'Send a picture of the style you love and your event date. We reply with your price and the measurements we need.', cta: 'Start your order', href: '#order'},
@@ -61,7 +52,7 @@ function Pill({name, d: delay = 0, className = 'inline-block'}: {name: string; d
 }
 
 /** A row of photos you can drag sideways (mouse or touch). */
-function DragStrip({items, onOpen}: {items: typeof STRIP; onOpen: (name: string) => void}) {
+function DragStrip({items, onOpen}: {items: typeof WORK; onOpen: (name: string) => void}) {
   const ref = useRef<HTMLDivElement>(null)
   const drag = useRef({down: false, x: 0, left: 0, moved: false})
   const [hint, setHint] = useState(true)
@@ -245,7 +236,7 @@ export default function App() {
         {/* DRAG STRIP: recent pieces */}
         <section className="mt-12 lg:mt-16" aria-label="Recent pieces">
           <DragStrip
-            items={STRIP}
+            items={WORK}
             onOpen={(name) => {
               const i = WORK.findIndex((w) => w.name === name)
               setKind('All')

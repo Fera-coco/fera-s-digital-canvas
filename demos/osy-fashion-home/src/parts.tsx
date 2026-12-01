@@ -13,7 +13,6 @@ export function waLink(text: string) {
 }
 
 export const ADDRESS = 'Olowolayemo, Awoyaya, behind the primary school, Lagos, Nigeria'
-export const AREA = 'Awoyaya, Lagos, Nigeria'
 export const HOURS = '9:00am – 6:00pm'
 export const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Olowolayemo, Awoyaya, Lagos, Nigeria')
 
