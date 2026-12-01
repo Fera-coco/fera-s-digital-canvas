@@ -1,18 +1,21 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { img, movingIn, short, naira, type Listing, type Area } from "../data/listings";
 import { actions, useStore } from "../lib/store";
+import { THEME } from "../theme";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 export function Logo({ light = false }: { light?: boolean }) {
+  const signs = THEME === "signs";
+  const door = light || signs ? "rgb(var(--gold))" : "rgb(var(--ink))";
+  const knob = light || signs ? "rgb(var(--ink))" : "rgb(var(--gold))";
   return (
-    <Link to="/" className={cx("flex items-center gap-2", light ? "text-cream" : "text-ink")} aria-label="Brightdoor Homes, home">
-      <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden>
-        <rect width="64" height="64" rx="16" fill={light ? "#F6F1E7" : "#1F4D3A"} />
-        <path d="M14 34 32 18l18 16v14a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2Z" fill={light ? "#1F4D3A" : "#F6F1E7"} />
-        <circle cx="32" cy="38" r="5" fill="#D2603A" />
+    <Link to="/" className={cx("flex items-center gap-2.5", light || signs ? "text-gold" : "text-ink")} aria-label="Brightdoor Homes, home">
+      <svg viewBox="0 0 24 32" className="h-8 w-6" aria-hidden>
+        <path d="M0 12a12 12 0 0 1 24 0v20H0Z" fill={door} />
+        <circle cx="18" cy="19" r="2" fill={knob} />
       </svg>
-      <span className="font-display text-[22px] font-semibold tracking-tight">Brightdoor</span>
+      <span className={cx("font-display font-extrabold tracking-tight", signs ? "text-[26px] uppercase [font-stretch:75%]" : "text-[22px]")}>Brightdoor</span>
     </Link>
   );
 }
@@ -28,15 +31,19 @@ export function DemoBanner() {
 export function Header() {
   const { saved, compare } = useStore();
   const loc = useLocation();
+  const signs = THEME === "signs";
   const dealNow = loc.pathname === "/homes" ? new URLSearchParams(loc.search).get("deal") : null;
-  const pill = (on: boolean) => cx("rounded-full px-3 py-2 text-sm font-semibold transition", on ? "bg-forest-soft text-forest" : "text-ink/75 hover:text-ink");
-  const link = ({ isActive }: { isActive: boolean }) =>
-    cx("rounded-full px-3 py-2 text-sm font-semibold transition", isActive ? "bg-forest-soft text-forest" : "text-ink/75 hover:text-ink");
+  const base = signs ? "px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-wide transition" : "rounded-full px-2.5 py-2 text-sm font-semibold sm:px-3 transition";
+  const on = signs ? "bg-gold text-ink" : "bg-forest-soft text-ink";
+  const off = signs ? "text-gold/85 hover:text-gold" : "text-ink/75 hover:text-ink";
+  const pill = (active: boolean) => cx(base, active ? on : off);
+  const link = ({ isActive }: { isActive: boolean }) => pill(isActive);
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur">
+    <header className={cx("sticky top-0 z-40", signs ? "bg-ink" : "border-b-[1.5px] border-dashed border-ink/60 bg-cream/95 backdrop-blur")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
         <Logo />
         <nav className="flex items-center gap-1" aria-label="Main">
+          <NavLink to="/" end className={link}>Home</NavLink>
           <Link to="/homes?deal=rent" className={pill(dealNow === "rent")}>Rent</Link>
           <Link to="/homes?deal=sale" className={cx(pill(dealNow === "sale"), "hidden sm:inline-flex")}>Buy</Link>
           <NavLink to="/compare" className={link}>
@@ -45,28 +52,29 @@ export function Header() {
           <NavLink to="/dashboard" className={({ isActive }) => cx(link({ isActive }), "hidden md:inline-flex")}>Owner login</NavLink>
         </nav>
       </div>
+      {signs && <div className="checker h-3" aria-hidden />}
     </header>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-forest-deep text-cream/80">
+    <footer className={cx("mt-20 bg-ink text-paper/80", THEME === "signs" && "border-t-[12px] border-gold")}>
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-6">
         <div>
           <Logo light />
-          <p className="mt-3 max-w-xs text-sm">Lagos homes with the full price upfront. No surprise fees, no inspection fees.</p>
+          <p className="mt-3 max-w-xs text-sm">Lagos homes with the full price upfront. Every fee listed before you inspect.</p>
         </div>
         <div className="text-sm">
-          <p className="label !text-cream/50">Explore</p>
+          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">Explore</p>
           <ul className="mt-3 space-y-2">
-            <li><Link to="/homes?deal=rent" className="hover:text-cream">Homes to rent</Link></li>
-            <li><Link to="/homes?deal=sale" className="hover:text-cream">Homes for sale</Link></li>
-            <li><Link to="/dashboard" className="hover:text-cream">Owner dashboard</Link></li>
+            <li><Link to="/homes?deal=rent" className="hover:text-paper">Homes to rent</Link></li>
+            <li><Link to="/homes?deal=sale" className="hover:text-paper">Homes for sale</Link></li>
+            <li><Link to="/dashboard" className="hover:text-paper">Owner dashboard</Link></li>
           </ul>
         </div>
         <div className="text-sm">
-          <p className="label !text-cream/50">About this site</p>
+          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">About this site</p>
           <p className="mt-3">
             A concept by <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold hover:underline">Fera's Studio</a>, built to show what a Lagos estate agency website can do. Photos from Unsplash.
           </p>
@@ -104,7 +112,7 @@ export function FeeBar({ l, thin = false }: { l: Listing; thin?: boolean }) {
   return (
     <div className={cx("flex w-full overflow-hidden rounded-full bg-sand", thin ? "h-1.5" : "h-3")} aria-hidden>
       {m.lines.map((x) => (
-        <span key={x.key} className={cx(x.color, x.refundable && "bg-[repeating-linear-gradient(135deg,#BFD9DA_0_4px,#9CC3C5_4px_8px)]")} style={{ width: `${(x.amount / m.total) * 100}%` }} />
+        <span key={x.key} className={cx(x.color, x.refundable && "bg-[repeating-linear-gradient(135deg,rgb(var(--lagoon))_0_4px,rgb(var(--paper))_4px_8px)]")} style={{ width: `${(x.amount / m.total) * 100}%` }} />
       ))}
     </div>
   );
@@ -114,13 +122,13 @@ export function PriceLine({ l, big = false }: { l: Listing; big?: boolean }) {
   const m = movingIn(l);
   return (
     <div>
-      <p className={cx("font-display font-semibold", big ? "text-3xl" : "text-xl")}>
+      <p className={cx("font-display font-extrabold tracking-tight", big ? "text-3xl" : "text-xl")}>
         {big ? naira(l.price) : short(l.price)}
         {l.deal === "rent" && <span className="font-sans text-sm font-medium text-stone"> / year</span>}
       </p>
       {m && (
-        <p className="mt-0.5 text-[13px] text-stone">
-          Move-in total <span className="font-semibold text-ink">{big ? naira(m.total) : short(m.total)}</span>
+        <p className="mt-1 inline-flex items-center gap-2 border-y border-dashed border-ink/40 py-0.5 font-mono text-[12px] text-ink">
+          MOVE-IN TOTAL <span className="font-bold">{big ? naira(m.total) : short(m.total)}</span>
         </p>
       )}
     </div>
@@ -134,14 +142,18 @@ export function ListingCard({ l, active, onHover }: { l: Listing; active?: boole
       onMouseEnter={() => onHover?.(l.slug)}
       onMouseLeave={() => onHover?.(null)}
       onFocus={() => onHover?.(l.slug)}
-      className={cx("group block overflow-hidden rounded-3xl bg-paper shadow-card transition", active && "ring-2 ring-clay")}
+      className={cx(
+        "group block overflow-hidden bg-paper transition hover:-translate-y-1",
+        THEME === "signs" ? "border-[3px] border-ink shadow-pop" : "rounded-2xl shadow-card",
+        active && "ring-2 ring-clay",
+      )}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sand">
         <img src={img(l.images[0], 800)} alt={`${l.title} in ${l.area}`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <span className="rounded-full bg-paper/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">{l.deal === "rent" ? "To rent" : "For sale"}</span>
           {l.verified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-forest px-2.5 py-1 text-[11px] font-bold text-cream">
+            <span className="inline-flex -rotate-3 items-center gap-1 rounded border-2 border-clay bg-paper/95 px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-clay">
               <Check /> Verified
             </span>
           )}
@@ -161,7 +173,7 @@ export function ListingCard({ l, active, onHover }: { l: Listing; active?: boole
           <span>{l.beds} bed</span>
           <span>{l.baths} bath</span>
           <span>{l.sqm} m²</span>
-          <span className="text-forest">⚡ {l.power.split(",")[0].split(" plus")[0]}</span>
+          <span className="text-ink">⚡ {l.power.split(",")[0].split(" plus")[0]}</span>
         </div>
       </div>
     </Link>
@@ -195,27 +207,27 @@ export function LagosMap({ items, active, onHover }: { items: Listing[]; active?
   const byArea = new Map<Area, Listing[]>();
   items.forEach((l) => byArea.set(l.area, [...(byArea.get(l.area) ?? []), l]));
   return (
-    <div className="relative aspect-[5/4] w-full overflow-hidden rounded-3xl bg-lagoon">
+    <div className={cx("relative aspect-[5/4] w-full overflow-hidden bg-lagoon", THEME === "signs" ? "border-[3px] border-ink" : "rounded-2xl")}>
       <svg viewBox="0 0 1000 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" stroke="#1B211E" strokeOpacity=".05" />
+            <path d="M40 0H0V40" fill="none" stroke="rgb(var(--ink))" strokeOpacity=".06" />
           </pattern>
         </defs>
         {/* mainland */}
-        <path d="M0 0h1000v300c-90 30-160 40-260 60-90 18-160 70-260 80-90 10-150-20-230 10-90 34-160 30-250 20Z" fill="#EADFCB" />
+        <path d="M0 0h1000v300c-90 30-160 40-260 60-90 18-160 70-260 80-90 10-150-20-230 10-90 34-160 30-250 20Z" fill="var(--land)" />
         <path d="M0 0h1000v300c-90 30-160 40-260 60-90 18-160 70-260 80-90 10-150-20-230 10-90 34-160 30-250 20Z" fill="url(#grid)" />
         {/* island + lekki peninsula */}
-        <path d="M300 520c60-30 130-40 200-30 50 8 90 30 150 30 110 0 220-40 350-30v170H260c-10-50 0-100 40-140Z" fill="#EADFCB" />
+        <path d="M300 520c60-30 130-40 200-30 50 8 90 30 150 30 110 0 220-40 350-30v170H260c-10-50 0-100 40-140Z" fill="var(--land)" />
         <path d="M300 520c60-30 130-40 200-30 50 8 90 30 150 30 110 0 220-40 350-30v170H260c-10-50 0-100 40-140Z" fill="url(#grid)" />
         {/* atlantic */}
-        <path d="M0 690c200-20 420 10 640-10 140-12 250-5 360 0v120H0Z" fill="#9CC3C5" />
+        <path d="M0 690c200-20 420 10 640-10 140-12 250-5 360 0v120H0Z" fill="var(--sea)" opacity=".8" />
         {/* roads */}
         <path d="M210 120c40 90 100 160 160 230 50 60 90 110 120 170" stroke="#fff" strokeWidth="7" fill="none" strokeLinecap="round" opacity=".9" />
         <path d="M430 610c120-10 260-20 520-10" stroke="#fff" strokeWidth="7" fill="none" strokeLinecap="round" opacity=".9" />
         <path d="M455 500c-10 40-20 70-30 105" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" opacity=".9" />
-        <text x="560" y="455" fontSize="22" fontStyle="italic" fill="#1F4D3A" opacity=".45" fontFamily="Fraunces Variable, serif">Lagos Lagoon</text>
-        <text x="80" y="760" fontSize="22" fontStyle="italic" fill="#143327" opacity=".45" fontFamily="Fraunces Variable, serif">Atlantic Ocean</text>
+        <text x="560" y="455" fontSize="22" fill="rgb(var(--ink))" opacity=".4" fontFamily="Space Mono, monospace">LAGOS LAGOON</text>
+        <text x="80" y="760" fontSize="22" fill="rgb(var(--ink))" opacity=".4" fontFamily="Space Mono, monospace">ATLANTIC OCEAN</text>
       </svg>
       {(Object.keys(AREA_POS) as Area[]).map((area) => {
         const [x, y] = AREA_POS[area];
@@ -233,7 +245,7 @@ export function LagosMap({ items, active, onHover }: { items: Listing[]; active?
                   aria-label={`${l.title}, ${short(l.price)}`}
                   className={cx(
                     "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-bold shadow-card transition",
-                    active === l.slug ? "z-10 scale-110 bg-clay text-white" : l.deal === "rent" ? "bg-paper text-ink hover:bg-forest hover:text-cream" : "bg-forest text-cream hover:bg-clay",
+                    active === l.slug ? "z-10 scale-110 bg-clay text-white" : l.deal === "rent" ? "bg-paper text-ink hover:bg-ink hover:text-paper" : "bg-ink text-paper hover:bg-clay",
                   )}
                 >
                   {short(l.price)}
@@ -245,7 +257,7 @@ export function LagosMap({ items, active, onHover }: { items: Listing[]; active?
       })}
       <div className="absolute bottom-3 left-3 flex gap-2 rounded-full bg-paper/90 px-3 py-1.5 text-[11px] font-semibold">
         <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full border border-ink/30 bg-paper" /> Rent / year</span>
-        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full bg-forest" /> Sale</span>
+        <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full bg-ink" /> Sale</span>
       </div>
     </div>
   );
