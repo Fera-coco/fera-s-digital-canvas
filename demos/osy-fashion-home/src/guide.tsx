@@ -64,8 +64,9 @@ export function MeasureGuide() {
               </li>
             ))}
           </ol>
-          <button type="button" onClick={() => copy(m.key)} className="mt-auto self-start pt-4 text-sm font-bold text-gold-deep underline underline-offset-4">
-            {copied === m.key ? 'Link copied ✓' : 'Copy link to this measurement'}
+          <button type="button" onClick={() => copy(m.key)} title="Copy a link to this measurement, to send on WhatsApp" className="mt-auto flex items-center gap-1.5 self-start pt-4 text-xs font-semibold text-muted hover:text-ink">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
+            {copied === m.key ? 'Link copied' : 'Copy link'}
           </button>
         </article>
       ))}

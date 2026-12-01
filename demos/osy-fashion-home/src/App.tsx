@@ -1,9 +1,9 @@
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useState} from 'react'
 import {flushSync} from 'react-dom'
 import {OrderForm} from './OrderForm'
 import {MeasureGuide} from './guide'
 import {BookFitting, Faq, VideoMeasure} from './extras'
-import {ADDRESS, DemoBanner, HOURS, Logo, MAP, TIKTOK, Watermark, WhatsAppIcon, img, waLink} from './parts'
+import {ADDRESS, DemoBanner, HANDLE, HOURS, Logo, MAP, Socials, Watermark, WhatsAppIcon, img, waLink} from './parts'
 
 const NAV = [
   ['#top', 'Home'],
@@ -48,65 +48,6 @@ function Pill({name, d: delay = 0, className = 'inline-block'}: {name: string; d
     <span style={{'--d': `${delay}ms`} as React.CSSProperties} className={`pill-photo ml-[0.18em] h-[0.8em] overflow-hidden rounded-full align-[-0.08em] ${className}`}>
       <img {...img(name)} sizes="160px" alt="" className="h-full w-full object-cover object-[50%_25%]" />
     </span>
-  )
-}
-
-/** A row of photos you can drag sideways (mouse or touch). */
-function DragStrip({items, onOpen}: {items: typeof WORK; onOpen: (name: string) => void}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const drag = useRef({down: false, x: 0, left: 0, moved: false})
-  const [hint, setHint] = useState(true)
-  return (
-    <div className="relative">
-      <div
-        ref={ref}
-        className="flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] active:cursor-grabbing sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
-        onPointerDown={(e) => {
-          if (e.pointerType !== 'mouse') return
-          drag.current = {down: true, x: e.clientX, left: ref.current!.scrollLeft, moved: false}
-          ref.current!.style.scrollSnapType = 'none'
-        }}
-        onPointerMove={(e) => {
-          if (!drag.current.down) return
-          const dx = e.clientX - drag.current.x
-          if (Math.abs(dx) > 4) drag.current.moved = true
-          ref.current!.scrollLeft = drag.current.left - dx
-        }}
-        onPointerUp={() => {
-          drag.current.down = false
-          if (ref.current) ref.current.style.scrollSnapType = ''
-        }}
-        onPointerLeave={() => {
-          drag.current.down = false
-          if (ref.current) ref.current.style.scrollSnapType = ''
-        }}
-        onScroll={() => hint && setHint(false)}
-      >
-        {items.map((p, i) => (
-          <button
-            key={p.name}
-            type="button"
-            style={d(150 + i * 90)}
-            onClick={() => !drag.current.moved && onOpen(p.name)}
-            className="rise group w-[72vw] max-w-[340px] shrink-0 snap-start text-left sm:w-[300px]"
-            aria-label={`View ${p.title} in full`}
-          >
-            <span className="block overflow-hidden rounded-[24px]">
-              <img {...img(p.name)} sizes="340px" alt={p.title} draggable={false} className="aspect-[3/4] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
-            </span>
-            <span className="mt-3 flex items-center justify-between px-1 text-sm">
-              <b className="font-chunky text-base font-semibold">{p.title}</b>
-              <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">{p.tag}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-      {hint && (
-        <span className="pointer-events-none absolute right-6 top-1/3 hidden h-20 w-20 place-items-center rounded-full bg-ink text-xs font-bold uppercase tracking-[0.14em] text-gold-soft md:grid">
-          Drag
-        </span>
-      )}
-    </div>
   )
 }
 
@@ -197,9 +138,7 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold px-3.5 py-3 text-sm font-bold text-ink transition hover:bg-gold-soft sm:px-5">
-            <WaIcon /> <span className="hidden sm:inline">Chat on WhatsApp</span>
-          </a>
+<Socials className="hidden text-ink md:flex" size="h-4 w-4" />
         </div>
         <nav className="relative flex gap-2 overflow-x-auto px-4 pb-3 text-sm font-semibold [scrollbar-width:none] lg:hidden" aria-label="Sections">
           {NAV.map(([href, label]) => (
@@ -233,47 +172,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* DRAG STRIP: recent pieces */}
-        <section className="mt-12 lg:mt-16" aria-label="Recent pieces">
-          <DragStrip
-            items={WORK}
-            onOpen={(name) => {
-              const i = WORK.findIndex((w) => w.name === name)
-              setKind('All')
-              if (i >= 0) setOpen(i)
-            }}
-          />
-        </section>
-
-        {/* SERVICES: cards slide out from behind a giant word */}
-        <section className="mx-auto mt-24 max-w-7xl overflow-hidden px-4 sm:px-8 lg:mt-32">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-[18ch] font-chunky text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
-              Three ways we <span className="accent">help</span>
-            </h2>
-            <p className="max-w-xs text-muted">Pick what suits you. Every order is sewn for one person.</p>
-          </div>
-          <div data-reveal-stack className="relative mt-8">
-            <p aria-hidden="true" className="pointer-events-none select-none text-center font-serif text-[24vw] font-semibold italic leading-[0.8] tracking-[-0.03em] text-gold lg:text-[19rem]">
-              Bespoke
-            </p>
-            <div className="relative -mt-[4.5vw] grid gap-4 md:grid-cols-3 lg:-mt-14">
-              {SERVICES.map((s, i) => (
-                <a key={s.t} href={s.href} style={{'--i': i} as React.CSSProperties} className="fly-card group flex flex-col rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-35px_rgba(26,21,18,.45)]">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gold text-sm font-bold text-ink">0{i + 1}</span>
-                  <h3 className="mt-10 font-chunky text-[26px] font-semibold tracking-tight">{s.t}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{s.d}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold">
-                    {s.cta} <span className="transition group-hover:translate-x-1">→</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* GALLERY: re-sorts smoothly with its tags */}
-        <section id="gallery" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-24 sm:px-8 lg:py-32">
+        <section id="gallery" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-8 lg:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
             <h2 data-reveal className="font-chunky text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">
               The <span className="accent">gallery</span>
@@ -334,6 +234,28 @@ export default function App() {
             <p className="px-4 py-5 text-center font-chunky text-lg font-bold">{shown[open].title}</p>
           </div>
         )}
+
+        {/* BESPOKE: three ways we help */}
+        <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-8 lg:pb-32">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+            <h2 data-reveal className="font-serif text-[clamp(4rem,13vw,10rem)] font-semibold italic leading-[0.85] tracking-[-0.03em] text-gold-deep">
+              Bespoke
+            </h2>
+            <p className="max-w-xs text-muted">Three ways we help you. Every order is sewn for one person.</p>
+          </div>
+          <div data-reveal-stack className="mt-8 grid gap-4 md:grid-cols-3">
+            {SERVICES.map((s, i) => (
+              <a key={s.t} href={s.href} style={{'--i': i} as React.CSSProperties} className="fly-card group flex flex-col rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(26,21,18,.4)]">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-gold-soft text-sm font-bold text-ink">0{i + 1}</span>
+                <h3 className="mt-10 font-chunky text-[26px] font-semibold tracking-tight">{s.t}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{s.d}</p>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold">
+                  {s.cta} <span className="transition group-hover:translate-x-1">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* HOW IT WORKS */}
         <section className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -417,10 +339,8 @@ export default function App() {
             <h2 data-reveal className="mt-4 font-chunky text-5xl font-bold tracking-[-0.03em]">
               Questions before you <span className="accent">order?</span>
             </h2>
-            <p className="mt-4 max-w-xs text-muted">Fabrics, payment, delivery and how long sewing takes. Still unsure? Ask us anything on WhatsApp.</p>
-            <a href={hello} target="_blank" rel="noopener" className="btn mt-6">
-              <WaIcon /> Ask a question
-            </a>
+            <p className="mt-4 max-w-xs text-muted">Fabrics, payment, delivery and how long sewing takes. Still unsure? Use the WhatsApp button at the bottom of your screen.</p>
+
           </div>
           <div data-reveal>
             <Faq />
@@ -430,48 +350,53 @@ export default function App() {
         {/* VISIT */}
         <section id="visit" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 sm:px-8">
           <div className="grid gap-4 md:grid-cols-2">
-            <div data-reveal className="rounded-[28px] bg-gold-soft p-7 sm:p-10">
-              <p className="kicker !bg-cream">Visit the shop</p>
-              <h2 className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Come in for your fitting</h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink/80">{ADDRESS}.</p>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-dashed border-ink/25 pt-5">
-                <span className="font-bold">Open {HOURS}</span>
-                <a href={MAP} target="_blank" rel="noopener" className="btn">Get directions</a>
+            {[
+              {
+                kick: 'Visit the shop',
+                title: 'Come in for your fitting',
+                text: `${ADDRESS}. Open ${HOURS}.`,
+                extra: null,
+                cta: 'Get directions',
+                href: MAP,
+              },
+              {
+                kick: 'Follow us',
+                title: 'See new pieces first',
+                text: `We post new outfits on Instagram, TikTok and Facebook. Find us as @${HANDLE} everywhere.`,
+                extra: <Socials className="text-ink" />,
+                cta: 'Message us',
+                href: hello,
+              },
+            ].map((c, i) => (
+              <div key={c.kick} data-reveal style={d(i * 120)} className="flex flex-col rounded-[28px] bg-white p-7 sm:p-10">
+                <p className="kicker">{c.kick}</p>
+                <h2 className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">{c.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted">{c.text}</p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 [&:not(:first-child)]:mt-8">
+                  {c.extra ?? <span />}
+                  <a href={c.href} target="_blank" rel="noopener" className="btn">{c.cta} →</a>
+                </div>
               </div>
-            </div>
-            <div data-reveal style={d(120)} className="flex flex-col rounded-[28px] bg-white p-7 sm:p-10">
-              <p className="kicker">Talk to us</p>
-              <h2 className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Chat with us on WhatsApp</h2>
-              <p className="mt-4 text-muted">Send your style, ask about fabrics or check on your order. We reply on WhatsApp.</p>
-              <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                <a href={hello} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-full bg-gold px-6 py-4 font-bold text-ink transition hover:bg-gold-soft">
-                  <WaIcon /> Chat on WhatsApp
-                </a>
-                <a href={TIKTOK} target="_blank" rel="noopener" className="btn-line">TikTok @osyfashionhome</a>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       </main>
 
       <footer className="overflow-hidden bg-ink text-cream">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-16 sm:px-8 md:grid-cols-[1fr_auto]">
-          <div>
-            <Logo tone="light" />
-            <p className="mt-4 font-serif text-2xl font-semibold italic text-gold">Elegance Redefined</p>
-            <p className="mt-2 max-w-sm text-sm text-cream/70">Made-to-measure womenswear · Open {HOURS}</p>
-          </div>
-          <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm font-semibold sm:grid-cols-3" aria-label="Footer">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 pt-14 sm:px-8">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer">
             {NAV.map(([href, label]) => (
               <a key={href} href={href} className="hover:text-gold-soft">{label}</a>
             ))}
           </nav>
+          <Socials className="text-cream" />
         </div>
         <p aria-hidden="true" className="mt-10 select-none whitespace-nowrap text-center font-serif text-[30vw] font-semibold leading-[0.78] tracking-[0.02em] text-gold">
           O.S.Y
         </p>
-        <p className="border-t border-cream/15 py-5 text-center text-xs text-cream/50">
-          © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
+        <p className="mt-4 text-center font-serif text-[clamp(1.6rem,4vw,3rem)] font-semibold italic text-gold-soft">Elegance Redefined</p>
+        <p className="mt-10 border-t border-cream/15 py-5 text-center text-xs text-cream/50">
+          Made-to-measure womenswear · Open {HOURS} · © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
           <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
         </p>
       </footer>
