@@ -173,7 +173,7 @@ export function ListingCard({ l, active, onHover }: { l: Listing; active?: boole
           <span>{l.beds} bed</span>
           <span>{l.baths} bath</span>
           <span>{l.sqm} m²</span>
-          <span className="text-ink">⚡ {l.power.split(",")[0].split(" plus")[0]}</span>
+          <span className="inline-flex items-center gap-1 text-ink"><BoltIcon className="h-3.5 w-3.5 text-clay" /> {l.power.split(",")[0].split(" plus")[0]}</span>
         </div>
       </div>
     </Link>
@@ -187,6 +187,20 @@ export const Check = () => (
 );
 
 /* A schematic Lagos map: mainland, lagoon, the island and Lekki peninsula. */
+/* Line icons, 24px grid, drawn with currentColor so they take the text colour. */
+const I = ({ children, className = "h-5 w-5" }: { children: React.ReactNode; className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    {children}
+  </svg>
+);
+export const BoltIcon = ({ className }: { className?: string }) => <I className={className}><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12L13 2Z" /></I>;
+export const DropIcon = ({ className }: { className?: string }) => <I className={className}><path d="M12 2.8s6.5 7 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.8 12 2.8Z" /><path d="M9 15a3 3 0 0 0 3 3" /></I>;
+export const ShieldIcon = ({ className }: { className?: string }) => <I className={className}><path d="M12 2.5 4.5 5.5v6c0 4.7 3.2 8.6 7.5 10 4.3-1.4 7.5-5.3 7.5-10v-6L12 2.5Z" /><path d="m8.8 12 2.2 2.2 4.3-4.4" /></I>;
+export const TickIcon = ({ className = "h-4 w-4" }: { className?: string }) => <I className={className}><path d="m5 12.5 4.5 4.5L19 7.5" /></I>;
+export const DotsIcon = ({ className = "h-4 w-4" }: { className?: string }) => <I className={className}><path d="M6 12h.01M12 12h.01M18 12h.01" strokeWidth="3" /></I>;
+export const AlertIcon = ({ className = "h-4 w-4" }: { className?: string }) => <I className={className}><path d="M12 7v6M12 17h.01" strokeWidth="2.4" /></I>;
+export const SparkIcon = ({ className = "h-3.5 w-3.5" }: { className?: string }) => <I className={className}><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></I>;
+
 export const AREA_POS: Record<Area, [number, number]> = {
   Ikorodu: [80, 13],
   Ogba: [14, 9],

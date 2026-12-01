@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AREAS, img, listings, movingIn, short, type Area, type Deal, type Listing } from "../data/listings";
-import { cx } from "./ui";
+import { SparkIcon, cx } from "./ui";
 
 /* ---------- shared helpers ---------- */
 
@@ -36,7 +36,7 @@ export function Ticker() {
     <div className="overflow-hidden border-y-[1.5px] border-ink bg-gold py-3 font-mono text-[13px] font-bold uppercase tracking-[0.08em]" aria-hidden="true">
       <div className="ticker flex w-max gap-10">
         {[...items, ...items].map((x, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap">{x}<span>✱</span></span>
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap">{x}<SparkIcon /></span>
         ))}
       </div>
     </div>
@@ -169,6 +169,7 @@ function areaFacts(a: Area) {
 export function AreaCheck() {
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<Area | null>("Yaba");
+  const input = useRef<HTMLInputElement>(null);
   const match = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return null;
@@ -176,53 +177,64 @@ export function AreaCheck() {
   }, [q]);
   const area = match === null ? picked : match === "none" ? null : match;
   const f = area ? areaFacts(area) : null;
+  const tile = "flex min-h-[78px] flex-col justify-between p-3 text-left transition";
 
   return (
     <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-        <div data-reveal>
-          <p className="label">Area check</p>
-          <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">Type your area. Get the numbers.</h2>
-          <label className="mt-7 flex border-[1.5px] border-ink bg-paper">
+      <div data-reveal>
+        <p className="label">Area check</p>
+        <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">Type your area. Get the numbers.</h2>
+      </div>
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch">
+        <div data-reveal className="flex flex-col">
+          <label className="flex border-[1.5px] border-ink bg-paper">
             <span className="sr-only">Area</span>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Surulere" className="w-full bg-transparent px-4 py-3.5 font-mono text-[15px] outline-none" />
+            <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Surulere" className="w-full bg-transparent px-4 py-3.5 font-mono text-[15px] outline-none" />
             <span className="grid place-items-center bg-ink px-4 font-mono text-[13px] text-paper">CHECK</span>
           </label>
 
-          <div aria-live="polite" className="mt-5 min-h-[190px]">
+          <div aria-live="polite" className="mt-4 flex flex-1 flex-col">
             {match === "none" && (
-              <p className="font-mono text-[14px]">We don't list homes in “{q.trim()}” yet. Try one of the areas on the right.</p>
+              <p className="border-[1.5px] border-dashed border-ink bg-paper p-5 font-mono text-[14px]">We don't list homes in “{q.trim()}” yet. Pick one of the areas, or see everything in Lagos.</p>
             )}
             {area && f && (
-              <div key={area} className="rise border-[1.5px] border-dashed border-ink bg-paper p-5 font-mono text-[14px]">
+              <div key={area} className="rise flex flex-1 flex-col border-[1.5px] border-dashed border-ink bg-paper p-5 font-mono text-[14px]">
                 <p className="text-[12px] tracking-[0.12em] text-stone">{area.toUpperCase()}, LAGOS</p>
-                <p className="mt-1 font-display text-[30px] font-extrabold leading-tight tracking-tight">{f.count} home{f.count === 1 ? "" : "s"} listed</p>
+                <p className="mt-1 font-display text-[30px] font-extrabold leading-tight tracking-tight">{f.count ? `${f.count} home${f.count === 1 ? "" : "s"} listed` : "None listed yet"}</p>
                 <div className="my-3 border-t-[1.5px] border-dashed border-ink" />
                 {f.rentFrom !== null && <p className="flex justify-between py-0.5"><span>Rent from</span><span>{short(f.rentFrom)} / yr</span></p>}
                 {f.moveIn && <p className="flex justify-between py-0.5"><span>Move-in total</span><span className="bg-gold px-1">{fmtRange(f.moveIn.lo, f.moveIn.hi)}</span></p>}
                 {f.saleFrom !== null && <p className="flex justify-between py-0.5"><span>For sale from</span><span>{short(f.saleFrom)}</span></p>}
-                <Link to={`/homes?area=${encodeURIComponent(area)}`} className="mt-4 inline-block bg-clay px-4 py-2 text-[13px] font-bold text-paper hover:bg-clay-ink">SEE HOMES IN {area.toUpperCase()} →</Link>
+                {f.count > 0 && (
+                  <div className="mt-auto pt-4">
+                    <Link to={`/homes?area=${encodeURIComponent(area)}`} className="inline-block bg-clay px-4 py-2 text-[13px] font-bold text-paper hover:bg-clay-ink">SEE HOMES IN {area.toUpperCase()} →</Link>
+                  </div>
+                )}
               </div>
             )}
           </div>
         </div>
 
-        <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="grid grid-cols-2 gap-[1.5px] self-start border-[1.5px] border-ink bg-ink sm:grid-cols-3 lg:grid-cols-4">
+        <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="grid auto-rows-fr grid-cols-2 gap-[1.5px] border-[1.5px] border-ink bg-ink sm:grid-cols-3 lg:grid-cols-5">
           {AREAS.map((a) => {
             const x = areaFacts(a);
             const on = area === a;
             return (
-              <button key={a} type="button" onClick={() => { setQ(""); setPicked(a); }} aria-pressed={on}
-                className={cx("flex min-h-[92px] flex-col justify-between p-3 text-left transition", on ? "bg-gold" : "bg-paper hover:bg-cream")}>
+              <button key={a} type="button" onClick={() => { setQ(""); setPicked(a); }} aria-pressed={on} className={cx(tile, on ? "bg-gold" : "bg-paper hover:bg-cream")}>
                 <span className="text-[14px] font-bold leading-tight">{a}</span>
                 <span className="font-mono text-[12px] text-stone">
-                  {x.count ? <><b className="text-ink">{x.count}</b> home{x.count === 1 ? "" : "s"}</> : "None listed yet"}{x.rentFrom !== null && <><br />from {short(x.rentFrom)}</>}
+                  {x.count ? <><b className="text-ink">{x.count}</b> home{x.count === 1 ? "" : "s"}</> : "None yet"}
+                  {x.rentFrom !== null && <> · {short(x.rentFrom)}</>}
                 </span>
               </button>
             );
           })}
-          <Link to="/homes" className="flex min-h-[92px] flex-col justify-between bg-ink p-3 text-paper hover:bg-clay">
-            <span className="text-[14px] font-bold">All of Lagos</span>
+          <button type="button" onClick={() => { setPicked(null); setQ(""); input.current?.focus(); }} className={cx(tile, "bg-cream hover:bg-paper")}>
+            <span className="text-[14px] font-bold leading-tight">Another area?</span>
+            <span className="font-mono text-[12px] text-stone">Type it in →</span>
+          </button>
+          <Link to="/homes" className={cx(tile, "col-span-2 bg-ink text-paper hover:bg-clay sm:col-span-1")}>
+            <span className="text-[14px] font-bold leading-tight">All of Lagos</span>
             <span className="font-mono text-[12px]">{listings.length} homes →</span>
           </Link>
         </div>
@@ -233,11 +245,12 @@ export function AreaCheck() {
 
 /* ---------- 4. Small photos that open into pills inside the headline ---------- */
 
-export function Pill({ src, alt, d = 0, className = "inline-block" }: { src: string; alt: string; d?: number; className?: string }) {
+export function Pill({ src, alt, to, d = 0, className = "inline-block" }: { src: string; alt: string; to: string; d?: number; className?: string }) {
   return (
-    <span style={{ "--d": `${d}ms` } as React.CSSProperties} className={cx("pill-photo ml-[0.16em]", className, "h-[0.78em] overflow-hidden rounded-full border-[3px] border-ink align-[-0.06em]")}>
-      <img src={src} alt={alt} className="h-full w-full object-cover" />
-    </span>
+    <Link to={to} aria-label={`See ${alt}`} title={alt} style={{ "--d": `${d}ms` } as React.CSSProperties}
+      className={cx("pill-photo group ml-[0.16em] h-[0.78em] overflow-hidden rounded-full border-[3px] border-ink align-[-0.06em] transition hover:-translate-y-1 hover:shadow-[0_6px_0_rgb(var(--ink))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold", className)}>
+      <img src={src} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+    </Link>
   );
 }
 export { img };
