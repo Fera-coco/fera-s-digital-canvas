@@ -1,4 +1,5 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
+import {flushSync} from 'react-dom'
 import {OrderForm} from './OrderForm'
 import {MeasureGuide} from './guide'
 import {BookFitting, Faq, VideoMeasure} from './extras'
@@ -17,8 +18,6 @@ const NAV = [
 const hello = waLink('Hello O.S.Y Fashion Home! I would like to make an outfit.')
 const d = (ms: number) => ({'--d': `${ms}ms`}) as React.CSSProperties
 
-const OCCASIONS = ['Owambe & asoebi', 'Wedding guest', 'Church & Sunday best', 'Office wear', 'Birthdays', 'Bespoke for you']
-
 type Kind = 'Gowns & dresses' | 'Kaftans' | 'Lace sets'
 const WORK: {name: string; title: string; kind: Kind; ratio: string}[] = [
   {name: 'ankara-fringe', title: 'Ankara fringe gown', kind: 'Gowns & dresses', ratio: 'aspect-[3/4]'},
@@ -30,12 +29,95 @@ const WORK: {name: string; title: string; kind: Kind; ratio: string}[] = [
 ]
 const KINDS = ['All', 'Gowns & dresses', 'Kaftans', 'Lace sets'] as const
 
+const STRIP = [
+  {name: 'ankara-fringe', title: 'Ankara fringe gown', tag: 'Owambe'},
+  {name: 'lace-mirror', title: 'Lace shift dress', tag: 'Birthday'},
+  {name: 'kaftan', title: 'Stoned kaftan', tag: 'Kaftan'},
+  {name: 'gele', title: 'Lace blouse & wrapper', tag: 'Owambe'},
+  {name: 'bodycon', title: 'White bodycon', tag: 'Office'},
+  {name: 'lace-sunglasses', title: 'Lace shirt dress', tag: 'Casual'},
+]
+
+const SERVICES = [
+  {t: 'Order your style', d: 'Send a picture of the style you love and your event date. We reply with your price and the measurements we need.', cta: 'Start your order', href: '#order'},
+  {t: 'Measure from home', d: 'Follow our measuring guide, or let us guide you on a WhatsApp video call with a measuring tape.', cta: 'See the guide', href: '#measure'},
+  {t: 'Fitting at the shop', d: 'Ask for a day and time to come in. We confirm on WhatsApp and have your outfit ready to try on.', cta: 'Ask for a fitting', href: '#fitting'},
+]
+
 const STEPS = [
   {t: 'Send your style', d: 'Send a picture of the style you want and your event date on WhatsApp.'},
   {t: 'We tell you what we need', d: 'We confirm your price and date, and tell you which measurements to send.'},
   {t: 'Send your measurements', d: 'Follow our measuring guide, come to the shop, or measure with us on a video call.'},
   {t: 'We sew, you try it on', d: 'Come in for your fitting, then take your outfit home or ask us about delivery.'},
 ]
+
+/** A small round photo that opens into a pill, inside the headline. */
+function Pill({name, d: delay = 0, className = 'inline-block'}: {name: string; d?: number; className?: string}) {
+  return (
+    <span style={{'--d': `${delay}ms`} as React.CSSProperties} className={`pill-photo ml-[0.18em] h-[0.8em] overflow-hidden rounded-full align-[-0.08em] ${className}`}>
+      <img {...img(name)} sizes="160px" alt="" className="h-full w-full object-cover object-[50%_25%]" />
+    </span>
+  )
+}
+
+/** A row of photos you can drag sideways (mouse or touch). */
+function DragStrip({items, onOpen}: {items: typeof STRIP; onOpen: (name: string) => void}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const drag = useRef({down: false, x: 0, left: 0, moved: false})
+  const [hint, setHint] = useState(true)
+  return (
+    <div className="relative">
+      <div
+        ref={ref}
+        className="flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] active:cursor-grabbing sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+        onPointerDown={(e) => {
+          if (e.pointerType !== 'mouse') return
+          drag.current = {down: true, x: e.clientX, left: ref.current!.scrollLeft, moved: false}
+          ref.current!.style.scrollSnapType = 'none'
+        }}
+        onPointerMove={(e) => {
+          if (!drag.current.down) return
+          const dx = e.clientX - drag.current.x
+          if (Math.abs(dx) > 4) drag.current.moved = true
+          ref.current!.scrollLeft = drag.current.left - dx
+        }}
+        onPointerUp={() => {
+          drag.current.down = false
+          if (ref.current) ref.current.style.scrollSnapType = ''
+        }}
+        onPointerLeave={() => {
+          drag.current.down = false
+          if (ref.current) ref.current.style.scrollSnapType = ''
+        }}
+        onScroll={() => hint && setHint(false)}
+      >
+        {items.map((p, i) => (
+          <button
+            key={p.name}
+            type="button"
+            style={d(150 + i * 90)}
+            onClick={() => !drag.current.moved && onOpen(p.name)}
+            className="rise group w-[72vw] max-w-[340px] shrink-0 snap-start text-left sm:w-[300px]"
+            aria-label={`View ${p.title} in full`}
+          >
+            <span className="block overflow-hidden rounded-[24px]">
+              <img {...img(p.name)} sizes="340px" alt={p.title} draggable={false} className="aspect-[3/4] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+            </span>
+            <span className="mt-3 flex items-center justify-between px-1 text-sm">
+              <b className="font-chunky text-base font-semibold">{p.title}</b>
+              <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-muted">{p.tag}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      {hint && (
+        <span className="pointer-events-none absolute right-6 top-1/3 hidden h-20 w-20 place-items-center rounded-full bg-ink text-xs font-bold uppercase tracking-[0.14em] text-gold-soft md:grid">
+          Drag
+        </span>
+      )}
+    </div>
+  )
+}
 
 function WaIcon({className = 'h-4 w-4'}: {className?: string}) {
   return <WhatsAppIcon className={className} />
@@ -46,7 +128,7 @@ export default function App() {
 
   // reveal sections as they scroll into view
   useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]:not(.is-in)')
+    const els = document.querySelectorAll('[data-reveal]:not(.is-in), [data-reveal-stack]:not(.is-in)')
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
       {threshold: 0.12, rootMargin: '0px 0px -40px 0px'},
@@ -80,6 +162,12 @@ export default function App() {
     if (chip && row) row.scrollTo({left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth'})
   }, [active])
   const shown = WORK.filter((w) => kind === 'All' || w.kind === kind)
+  // re-sort the gallery smoothly where the browser supports it
+  const pickKind = (k: (typeof KINDS)[number]) => {
+    const doc = document as Document & {startViewTransition?: (cb: () => void) => void}
+    if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(() => flushSync(() => setKind(k)))
+    else setKind(k)
+  }
 
   // full-screen photo viewer for the gallery
   const [open, setOpen] = useState<number | null>(null)
@@ -132,100 +220,92 @@ export default function App() {
       </header>
 
       <main id="top" className="font-sans">
-        {/* HERO */}
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-20 lg:pt-12">
-          <div>
-            <p className="kicker rise">Made-to-measure womenswear</p>
-            <h1 style={d(120)} className="rise mt-6 font-chunky text-[3.2rem] font-bold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[5.4rem]">
-              Outfits sewn to fit you, <span className="accent">beautifully.</span>
-            </h1>
-            <p style={d(240)} className="rise mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              Show us the style you love and tell us your event date. We'll take your measurements, sew it to fit you, and have it ready in time.
+        {/* HERO: one clean sheet, photos that open into pills inside the headline */}
+        <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-8 lg:pt-16">
+          <p className="rise text-sm font-semibold text-muted">Made-to-measure womenswear</p>
+          <h1 style={d(100)} className="rise mt-5 max-w-[15ch] font-chunky text-[clamp(2.9rem,8vw,7.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            Made to measure, sewn to be{' '}
+            <span className="whitespace-nowrap">
+              <span className="accent">seen.</span>
+              <Pill name="lace-mirror" d={700} />
+              <Pill name="ankara-fringe" d={950} className="hidden sm:inline-block" />
+            </span>
+          </h1>
+          <div className="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+            <p style={d(250)} className="rise max-w-md text-lg leading-relaxed text-muted">
+              Send the style you love and your event date. We tell you the measurements we need, sew it to fit you, and have it ready in time.
             </p>
-            <div style={d(360)} className="rise mt-8 flex flex-col gap-3 sm:flex-row">
+            <div style={d(350)} className="rise flex flex-col gap-3 sm:flex-row">
               <a href="#order" className="btn">Start your order</a>
               <a href="#fitting" className="btn-line">Come in for a fitting</a>
             </div>
-            <div style={d(480)} className="rise mt-8 flex flex-wrap gap-2 text-[13px] font-semibold">
-              {[`Open ${HOURS}`, 'Fittings at the shop', 'Measured on video call'].map((t) => (
-                <span key={t} className="rounded-full border-[1.5px] border-ink/15 px-3.5 py-2">{t}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid h-[520px] grid-cols-2 grid-rows-2 gap-3 sm:h-[640px] sm:grid-cols-[1.15fr_0.85fr] sm:gap-3.5">
-            <figure style={d(150)} className="pop relative row-span-2 overflow-hidden rounded-[28px]">
-              <img {...img('ankara-fringe')} sizes="(min-width:1024px) 380px, 50vw" alt="Ankara fringe gown made by O.S.Y Fashion Home" className="h-full w-full object-cover object-[50%_15%]" />
-              <figcaption className="absolute bottom-3 left-3 rounded-[18px] bg-cream/90 px-4 py-3 backdrop-blur">
-                <small className="block text-xs font-semibold text-muted">Made by O.S.Y</small>
-                <b className="font-chunky text-[15px] sm:text-base">Ankara fringe gown</b>
-              </figcaption>
-            </figure>
-            <figure style={d(300)} className="pop overflow-hidden rounded-[28px]">
-              <img {...img('bodycon')} sizes="280px" alt="White bodycon dress on a mannequin in the O.S.Y shop" className="h-full w-full object-cover object-top" />
-            </figure>
-            <a href="#fitting" style={d(450)} className="pop flex flex-col justify-between rounded-[28px] bg-gold p-3.5 text-ink transition hover:-translate-y-1 sm:p-5">
-              <div className="flex items-center justify-center gap-3 rounded-[18px] bg-ink p-2 sm:justify-start">
-                <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[12px] sm:h-28 sm:w-20">
-                  <img {...img('lace-sunglasses')} sizes="80px" alt="" className="h-full w-full object-cover object-[50%_20%]" />
-                  <span className="absolute left-1.5 top-1.5 h-2 w-2 animate-pulse rounded-full bg-[#e0453a]" />
-                  <span className="measure absolute inset-x-1.5 top-[56%] h-1.5 rounded-sm bg-gold-soft [background-image:repeating-linear-gradient(90deg,#1a1512_0_1px,transparent_1px_5px)]" />
-                </div>
-                <div className="hidden text-xs text-cream sm:block">
-                  <b className="block font-chunky text-[15px] text-gold-soft">Video fitting</b>Live with O.S.Y
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {['Bust', 'Waist', 'Hips', 'Length'].map((t, i) => (
-                      <span key={t} className={`rounded-full px-2 py-0.5 text-[11px] ${i === 1 ? 'bg-gold font-bold text-ink' : 'bg-ink-2'}`}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <p className="font-chunky text-base font-bold leading-[1.08] tracking-tight sm:text-[26px]">Can't come in? We'll measure you on video.</p>
-            </a>
           </div>
         </section>
 
-        {/* OCCASIONS BAND */}
-        <div className="scallop" aria-hidden="true" />
-        <div className="overflow-hidden bg-ink py-4 text-cream" aria-label="What we sew for">
-          <div className="marquee flex w-max gap-10 font-chunky text-lg font-semibold">
-            {[...OCCASIONS, ...OCCASIONS].map((o, i) => (
-              <span key={i} className="flex items-center gap-3 whitespace-nowrap">
-                <span className="h-2.5 w-2.5 rotate-45 bg-gold" /> {o}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* DRAG STRIP: recent pieces */}
+        <section className="mt-12 lg:mt-16" aria-label="Recent pieces">
+          <DragStrip
+            items={STRIP}
+            onOpen={(name) => {
+              const i = WORK.findIndex((w) => w.name === name)
+              setKind('All')
+              if (i >= 0) setOpen(i)
+            }}
+          />
+        </section>
 
-        {/* GALLERY */}
-        <section id="gallery" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-8 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="kicker">The gallery</p>
-              <h2 data-reveal className="mt-4 font-chunky text-5xl font-bold tracking-[-0.03em] sm:text-6xl">
-                Pieces we've <span className="accent">made</span>
-              </h2>
-            </div>
-            <p className="max-w-xs text-muted">Outfits we've sewn for our customers. Have a style in mind? Send us a picture and we'll make it for you.</p>
+        {/* SERVICES: cards slide out from behind a giant word */}
+        <section className="mx-auto mt-24 max-w-7xl overflow-hidden px-4 sm:px-8 lg:mt-32">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="max-w-[18ch] font-chunky text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+              Three ways we <span className="accent">help</span>
+            </h2>
+            <p className="max-w-xs text-muted">Pick what suits you. Every order is sewn for one person.</p>
           </div>
-          <div className="mt-7 flex gap-2 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Filter the gallery">
-            {KINDS.map((k) => (
-              <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${kind === k ? 'bg-ink text-cream' : 'bg-white hover:bg-card'}`}>
-                {k}
-              </button>
-            ))}
-          </div>
-          <div className="mt-8 columns-2 gap-3 sm:gap-5 md:columns-3">
-            {shown.map((w, i) => (
-              <figure key={w.name} data-reveal style={d((i % 3) * 100)} className="mb-3 break-inside-avoid rounded-[24px] bg-white p-2 sm:mb-5">
-                <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-[18px]" aria-label={`View ${w.title} in full`}>
-                  <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full object-cover object-top transition duration-500 group-hover:scale-[1.03] ${w.ratio}`} />
-                  <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-cream/90 text-ink shadow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          <div data-reveal-stack className="relative mt-8">
+            <p aria-hidden="true" className="pointer-events-none select-none text-center font-serif text-[24vw] font-semibold italic leading-[0.8] tracking-[-0.03em] text-gold lg:text-[19rem]">
+              Bespoke
+            </p>
+            <div className="relative -mt-[4.5vw] grid gap-4 md:grid-cols-3 lg:-mt-14">
+              {SERVICES.map((s, i) => (
+                <a key={s.t} href={s.href} style={{'--i': i} as React.CSSProperties} className="fly-card group flex flex-col rounded-[28px] bg-white p-7 shadow-[0_30px_60px_-35px_rgba(26,21,18,.45)]">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gold text-sm font-bold text-ink">0{i + 1}</span>
+                  <h3 className="mt-10 font-chunky text-[26px] font-semibold tracking-tight">{s.t}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{s.d}</p>
+                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold">
+                    {s.cta} <span className="transition group-hover:translate-x-1">→</span>
                   </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* GALLERY: re-sorts smoothly with its tags */}
+        <section id="gallery" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-24 sm:px-8 lg:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
+            <h2 data-reveal className="font-chunky text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">
+              The <span className="accent">gallery</span>
+            </h2>
+            <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Filter the gallery">
+              {KINDS.map((k) => (
+                <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => pickKind(k)} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${kind === k ? 'border-ink bg-ink text-cream' : 'border-line bg-white hover:border-ink'}`}>
+                  {k}
                 </button>
-                <figcaption className="px-2 pb-1.5 pt-3">
-                  <b className="font-chunky text-[15px] sm:text-base">{w.title}</b>
+              ))}
+            </div>
+          </div>
+          <p className="mt-4 max-w-md text-muted">Outfits we've sewn for our customers. Tap any photo to see it in full.</p>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+            {shown.map((w, i) => (
+              <figure key={w.name} style={{viewTransitionName: `look-${w.name}`} as React.CSSProperties} className={i === 0 ? 'col-span-2 md:row-span-2' : i === shown.length - 1 && shown.length % 2 === 0 ? 'col-span-2 md:col-span-1' : ''}>
+                <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-[22px]" aria-label={`View ${w.title} in full`}>
+                  <img {...img(w.name)} sizes="(min-width:768px) 400px, 50vw" alt={w.title} loading="lazy" className={`w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] ${i === 0 ? 'aspect-[4/5] md:aspect-[4/4.7]' : i === shown.length - 1 && shown.length % 2 === 0 ? 'aspect-[4/5] sm:aspect-[16/10] md:aspect-[4/5]' : 'aspect-[4/5]'}`} />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-bold backdrop-blur">{w.kind}</span>
+                </button>
+                <figcaption className="mt-3 flex items-center justify-between gap-2 px-1">
+                  <b className="font-chunky text-[15px] font-semibold sm:text-base">{w.title}</b>
+                  <span className="text-xs text-muted">No. {String(WORK.indexOf(w) + 1).padStart(2, '0')}</span>
                 </figcaption>
               </figure>
             ))}
@@ -266,16 +346,18 @@ export default function App() {
 
         {/* HOW IT WORKS */}
         <section className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="rounded-[36px] bg-ink p-7 text-cream sm:p-12 lg:p-14">
-            <h2 data-reveal className="font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
+          <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[0.8fr_1.2fr]">
+            <h2 data-reveal className="font-chunky text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
               How ordering <span className="accent">works</span>
             </h2>
-            <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <ol>
               {STEPS.map((s, i) => (
-                <li key={s.t} data-reveal style={d(i * 120)} className="rounded-[24px] bg-ink-2 p-6">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gold font-bold text-ink">{i + 1}</span>
-                  <h3 className="mt-6 font-chunky text-[22px] font-bold">{s.t}</h3>
-                  <p className="mt-2 leading-relaxed text-[#bfb3a5]">{s.d}</p>
+                <li key={s.t} data-reveal style={d(i * 100)} className="grid grid-cols-[64px_1fr] gap-4 border-b border-line py-6 first:pt-0">
+                  <span className="font-chunky text-4xl font-semibold text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <b className="block font-chunky text-xl font-semibold">{s.t}</b>
+                    <span className="mt-1 block leading-relaxed text-muted">{s.d}</span>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -381,22 +463,26 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="bg-ink text-cream">
-        <div className="scallop rotate-180" aria-hidden="true" />
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-16 text-center">
-          <Logo size="lg" tone="light" />
-          <p className="-mt-1 font-serif text-2xl font-semibold italic text-gold">Elegance Redefined</p>
-          <p className="max-w-md text-sm text-cream/70">Made-to-measure womenswear · Open {HOURS}</p>
-          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Footer">
+      <footer className="overflow-hidden bg-ink text-cream">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-16 sm:px-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <Logo tone="light" />
+            <p className="mt-4 font-serif text-2xl font-semibold italic text-gold">Elegance Redefined</p>
+            <p className="mt-2 max-w-sm text-sm text-cream/70">Made-to-measure womenswear · Open {HOURS}</p>
+          </div>
+          <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm font-semibold sm:grid-cols-3" aria-label="Footer">
             {NAV.map(([href, label]) => (
               <a key={href} href={href} className="hover:text-gold-soft">{label}</a>
             ))}
           </nav>
-          <p className="text-xs text-cream/50">
-            © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
-            <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
-          </p>
         </div>
+        <p aria-hidden="true" className="mt-10 select-none whitespace-nowrap text-center font-serif text-[30vw] font-semibold leading-[0.78] tracking-[0.02em] text-gold">
+          O.S.Y
+        </p>
+        <p className="border-t border-cream/15 py-5 text-center text-xs text-cream/50">
+          © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
+          <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
+        </p>
       </footer>
 
       <a href={hello} target="_blank" rel="noopener" aria-label="Chat with O.S.Y Fashion Home on WhatsApp" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-gold text-ink shadow-xl shadow-black/25">
