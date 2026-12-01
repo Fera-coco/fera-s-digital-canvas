@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AREAS, img, listings, movingIn, short, type Area, type Deal, type Listing } from "../data/listings";
-import { cx } from "./ui";
+import { SparkIcon, cx } from "./ui";
 
 /* ---------- shared helpers ---------- */
 
@@ -36,7 +36,7 @@ export function Ticker() {
     <div className="overflow-hidden border-y-[1.5px] border-ink bg-gold py-3 font-mono text-[13px] font-bold uppercase tracking-[0.08em]" aria-hidden="true">
       <div className="ticker flex w-max gap-10">
         {[...items, ...items].map((x, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap">{x}<span>✱</span></span>
+          <span key={i} className="flex items-center gap-10 whitespace-nowrap">{x}<SparkIcon /></span>
         ))}
       </div>
     </div>

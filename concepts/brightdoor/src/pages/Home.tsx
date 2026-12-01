@@ -144,7 +144,7 @@ function HeroSigns({ example }: { example: Listing }) {
           {[
             ["Yaba ₦2.5m", "left-0 top-16 bg-paper", 500],
             ["Every fee listed", "left-6 top-44 -rotate-3 bg-[rgb(30_91_216)] text-paper", 700],
-            ["Papers verified ✓", "left-0 top-72 rotate-2 bg-clay text-paper", 900],
+            ["Papers verified", "left-0 top-72 rotate-2 bg-clay text-paper", 900],
           ].map(([t, c, ms]) => (
             <span key={t as string} style={d(ms as number)} className={cx("drop arrow-sign absolute border-[3px] border-ink py-2.5 pl-4 pr-10 font-display text-[22px] font-extrabold uppercase [font-stretch:78%]", c as string)}>{t}</span>
           ))}

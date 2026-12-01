@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { movingIn, short } from "../data/listings";
 import { AREAS } from "../data/listings";
-import { LagosMap, ListingCard, cx } from "../components/ui";
+import { LagosMap, ListingCard, TickIcon, cx } from "../components/ui";
 import { allListings, useStore } from "../lib/store";
 
 
@@ -76,7 +76,7 @@ export default function Search() {
             <option value="">Any beds</option>
             {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+ beds</option>)}
           </select>
-          <button onClick={() => update("verified", verified ? "" : "1")} aria-pressed={verified} className={cx("chip shrink-0", verified && "!border-forest !bg-forest-soft text-forest")}>✓ Verified only</button>
+          <button onClick={() => update("verified", verified ? "" : "1")} aria-pressed={verified} className={cx("chip shrink-0", verified && "!border-forest !bg-forest-soft text-forest")}><span className="inline-flex items-center gap-1.5"><TickIcon className="h-3.5 w-3.5" /> Verified only</span></button>
           <select aria-label="Sort" className="chip shrink-0 !pr-7" value={sort} onChange={(e) => update("sort", e.target.value)}>
             <option value="new">Newest</option>
             <option value="low">Lowest move-in total</option>
