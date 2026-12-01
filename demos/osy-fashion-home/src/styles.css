@@ -1,0 +1,268 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme {
+  /* O.S.Y brand: cream, black and gold */
+  --color-cream: #fcf8f1;
+  --color-card: #f4ecdf;
+  --color-ink: #1a1512;
+  --color-ink-2: #26201b;
+  --color-gold: #d4a238;
+  --color-gold-deep: #a97c1c;
+  --color-gold-soft: #f4dc98;
+  --color-muted: #6e6259;
+  --color-line: #ebe2d3;
+  /* old names, mapped to the new palette */
+  --color-pine: #1a1512;
+  --color-pine-deep: #000000;
+  --color-blush: #f4ecdf;
+  --color-linen: #fcf8f1;
+
+  --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-chunky: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+/* serif accent word */
+.accent {
+  @apply font-serif font-semibold italic tracking-[-0.01em] text-gold-deep;
+  font-size: 1.08em;
+}
+.kicker {
+  @apply inline-flex w-fit items-center gap-2 rounded-full bg-card px-3.5 py-1.5 text-sm font-semibold text-ink;
+}
+.kicker::before {
+  content: '';
+  @apply h-2 w-2 rounded-full bg-gold;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[15px] font-bold text-cream transition hover:-translate-y-0.5 hover:bg-black;
+}
+.btn-line {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-7 py-4 text-[15px] font-bold text-ink transition hover:bg-ink hover:text-cream;
+}
+.field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/60 focus:border-gold;
+}
+.option {
+  @apply cursor-pointer rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink;
+}
+.option[data-on='true'] {
+  @apply border-ink bg-ink text-cream;
+}
+
+/* logo: a sewn-in garment label */
+.label-logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 5px 18px 5px;
+  clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%);
+}
+.label-logo::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px 10px;
+  border-top: 1.2px dashed var(--color-gold);
+  border-bottom: 1.2px dashed var(--color-gold);
+}
+.label-crown {
+  width: 10px;
+  color: var(--color-gold);
+  margin-bottom: 2px;
+}
+.label-name {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;
+}
+.label-sub {
+  margin-top: 2px;
+  font-size: 5px;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  margin-right: -0.45em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+}
+.label-lg {
+  padding: 18px 54px 16px;
+}
+.label-lg::before {
+  inset: 8px 30px;
+  border-top-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+.label-lg .label-crown {
+  width: 26px;
+  margin-bottom: 5px;
+}
+.label-lg .label-name {
+  font-size: 56px;
+}
+.label-lg .label-sub {
+  font-size: 11px;
+  margin-top: 7px;
+}
+.label-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.label-gold::before {
+  border-color: var(--color-ink);
+}
+.label-gold .label-crown,
+.label-gold .label-sub {
+  color: var(--color-ink);
+}
+
+@keyframes measure {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-4deg);
+  }
+}
+.measure {
+  animation: measure 3.2s ease-in-out infinite;
+}
+/* scroll reveal: elements slide up and fade in when they come into view */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    rotate 0.4s ease;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* hero entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  70% {
+    scale: 1.06;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.pop {
+  animation: pop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spin,
+  .bob,
+  .rise,
+  .pop,
+  .measure {
+    animation: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* headline photos: a circle that opens into a pill */
+@keyframes pill-open {
+  from {
+    width: 0.8em;
+  }
+  to {
+    width: 1.9em;
+  }
+}
+.pill-photo {
+  width: 0.8em;
+  animation: pill-open 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* service cards start stacked behind the giant word, then slide out */
+.fly-card {
+  opacity: 0;
+  transform: translateY(80px) rotate(calc((var(--i) - 1) * 6deg)) scale(0.92);
+  transition:
+    opacity 0.6s ease calc(var(--i) * 140ms),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 140ms);
+}
+.is-in .fly-card {
+  opacity: 1;
+  transform: none;
+}
+.fly-card:hover {
+  transform: translateY(-6px);
+}
+
+/* gallery re-sort */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-photo {
+    animation: none;
+    width: 1.9em;
+  }
+  .fly-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

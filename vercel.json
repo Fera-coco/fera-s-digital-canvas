@@ -42,6 +42,14 @@
       "destination": "/demos/wogvintage-hub-blue/"
     },
     {
+      "source": "/demos/osy-fashion-home",
+      "destination": "/demos/osy-fashion-home/"
+    },
+    {
+      "source": "/demos/osy-fashion-home/:path*",
+      "destination": "/demos/osy-fashion-home/"
+    },
+    {
       "source": "/((?!api/)(?!concepts/)(?!demos/)(?!.*\\.).*)",
       "destination": "/"
     }
