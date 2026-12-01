@@ -1,65 +1,64 @@
 import {useMemo, useState} from 'react'
 import {ADDRESS, HOURS, waLink, WhatsAppIcon} from './parts'
 
-/* Book a fitting at the shop: pick a day and a time, sent to WhatsApp. */
+/* Ask for a fitting at the shop: a simple request sent to WhatsApp. O.S.Y replies if she's available. */
 export function BookFitting() {
-  const days = useMemo(() => {
-    const out: {key: string; label: string; sub: string}[] = []
-    const d = new Date()
-    for (let i = 1; out.length < 6; i++) {
-      const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i)
-      out.push({
-        key: x.toISOString().slice(0, 10),
-        label: x.toLocaleDateString('en-GB', {weekday: 'short'}),
-        sub: x.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}),
-      })
-    }
-    return out
-  }, [])
-  const [day, setDay] = useState(days[0].key)
-  const [time, setTime] = useState('9am – 12pm')
   const [name, setName] = useState('')
-  const picked = days.find((x) => x.key === day)!
+  const [date, setDate] = useState('')
+  const [time, setTime] = useState('Morning (9am – 12pm)')
+  const [reason, setReason] = useState('Measurements')
+  const [tried, setTried] = useState(false)
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), [])
 
-  const book = () =>
+  const send = (e: React.FormEvent) => {
+    e.preventDefault()
+    setTried(true)
+    if (!name.trim() || !date) return
+    const nice = new Date(date + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})
     window.open(
-      waLink(
-        `Hello O.S.Y Fashion Home! I'd like to book a fitting at the shop.\n\nName: ${name.trim() || '(not given)'}\nDay: ${picked.label} ${picked.sub}\nTime: ${time}\n\nPlease confirm if that works.`,
-      ),
+      waLink(`Hello O.S.Y Fashion Home! I'd like to come to the shop.\n\nName: ${name.trim()}\nFor: ${reason}\nDate: ${nice}\nTime: ${time}\n\nAre you available then?`),
       '_blank',
       'noopener',
     )
+  }
 
   return (
-    <div className="flex h-full flex-col rounded-[28px] bg-white p-7">
+    <form onSubmit={send} noValidate className="flex h-full flex-col rounded-[28px] bg-white p-7">
       <span className="kicker">At the shop · Open {HOURS}</span>
-      <h3 className="mt-4 font-chunky text-3xl font-bold tracking-tight">Book a fitting</h3>
-      <p className="mt-2 text-sm text-muted">Pick a day and time. We'll confirm on WhatsApp.</p>
-      <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
-        {days.map((x) => (
-          <button
-            type="button"
-            key={x.key}
-            onClick={() => setDay(x.key)}
-            className={`rounded-2xl border-2 px-1 py-2 text-center transition ${day === x.key ? 'border-ink bg-ink text-cream' : 'border-line hover:border-ink'}`}
-          >
-            <span className="block text-xs font-bold uppercase">{x.label}</span>
-            <span className="block text-sm">{x.sub}</span>
+      <h3 className="mt-4 font-chunky text-3xl font-bold tracking-tight">Come in for a fitting</h3>
+      <p className="mt-2 text-sm text-muted">Tell us when you'd like to come. We'll reply on WhatsApp to let you know if we're available.</p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <label className="block sm:col-span-2">
+          <span className="mb-1 block text-sm font-semibold">Your name</span>
+          <input className="field" placeholder="e.g. Adaeze" value={name} onChange={(e) => setName(e.target.value)} />
+          {tried && !name.trim() && <span className="mt-1 block text-sm text-[#a33a3a]">Please add your name.</span>}
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-semibold">Date you'd like</span>
+          <input type="date" min={today} className="field" value={date} onChange={(e) => setDate(e.target.value)} />
+          {tried && !date && <span className="mt-1 block text-sm text-[#a33a3a]">Please pick a date.</span>}
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-semibold">Time</span>
+          <select className="field" value={time} onChange={(e) => setTime(e.target.value)}>
+            {['Morning (9am – 12pm)', 'Afternoon (12pm – 3pm)', 'Evening (3pm – 6pm)'].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="mb-2 mt-4 text-sm font-semibold">What is it for?</p>
+      <div className="flex flex-wrap gap-2">
+        {['Measurements', 'Try on my outfit', 'Pick up my outfit'].map((r) => (
+          <button type="button" key={r} className="option" data-on={reason === r} onClick={() => setReason(r)}>
+            {r}
           </button>
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {['9am – 12pm', '12pm – 3pm', '3pm – 6pm'].map((t) => (
-          <button type="button" key={t} className="option" data-on={time === t} onClick={() => setTime(t)}>
-            {t}
-          </button>
-        ))}
-      </div>
-      <input className="field mt-4" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} aria-label="Your name for the fitting" />
-      <button type="button" onClick={book} className="btn mt-5">
-        <WhatsAppIcon className="h-4 w-4" /> Book my fitting
+      <button type="submit" className="btn mt-6 md:mt-auto">
+        <WhatsAppIcon className="h-4 w-4" /> Ask if you're available
       </button>
-    </div>
+    </form>
   )
 }
 

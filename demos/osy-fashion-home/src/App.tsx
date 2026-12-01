@@ -125,7 +125,7 @@ export default function App() {
             </p>
             <div style={d(360)} className="rise mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#order" className="btn">Start your order</a>
-              <a href="#fitting" className="btn-line">Book a fitting</a>
+              <a href="#fitting" className="btn-line">Come in for a fitting</a>
             </div>
             <div style={d(480)} className="rise mt-8 flex flex-wrap gap-2 text-[13px] font-semibold">
               {[`Open ${HOURS}`, 'Fittings at the shop', 'Measured on video call'].map((t) => (
@@ -273,7 +273,7 @@ export default function App() {
             <h2 data-reveal className="mt-4 font-chunky text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               Get measured or <span className="accent">fitted</span>
             </h2>
-            <p className="mt-3 text-muted">Book a time at the shop, or measure from home with us on a WhatsApp video call.</p>
+            <p className="mt-3 text-muted">Ask for a time at the shop, or measure from home with us on a WhatsApp video call.</p>
           </div>
           <div data-reveal className="mt-8 grid gap-4 md:grid-cols-[1.25fr_1fr]">
             <BookFitting />
