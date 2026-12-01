@@ -33,7 +33,7 @@ export function Header() {
   const loc = useLocation();
   const signs = THEME === "signs";
   const dealNow = loc.pathname === "/homes" ? new URLSearchParams(loc.search).get("deal") : null;
-  const base = signs ? "px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-wide transition" : "rounded-full px-3 py-2 text-sm font-semibold transition";
+  const base = signs ? "px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-wide transition" : "rounded-full px-2.5 py-2 text-sm font-semibold sm:px-3 transition";
   const on = signs ? "bg-gold text-ink" : "bg-forest-soft text-ink";
   const off = signs ? "text-gold/85 hover:text-gold" : "text-ink/75 hover:text-ink";
   const pill = (active: boolean) => cx(base, active ? on : off);

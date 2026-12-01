@@ -233,9 +233,9 @@ export function AreaCheck() {
 
 /* ---------- 4. Small photos that open into pills inside the headline ---------- */
 
-export function Pill({ src, alt, d = 0 }: { src: string; alt: string; d?: number }) {
+export function Pill({ src, alt, d = 0, className = "inline-block" }: { src: string; alt: string; d?: number; className?: string }) {
   return (
-    <span style={{ "--d": `${d}ms` } as React.CSSProperties} className="pill-photo mx-[0.08em] inline-block h-[0.78em] overflow-hidden rounded-full border-[3px] border-ink align-[-0.06em]">
+    <span style={{ "--d": `${d}ms` } as React.CSSProperties} className={cx("pill-photo ml-[0.16em]", className, "h-[0.78em] overflow-hidden rounded-full border-[3px] border-ink align-[-0.06em]")}>
       <img src={src} alt={alt} className="h-full w-full object-cover" />
     </span>
   );

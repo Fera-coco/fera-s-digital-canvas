@@ -92,8 +92,10 @@ function HeroReceipt({ example }: { example: Listing }) {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-6 md:pt-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
-          <h1 style={d(100)} className="rise mt-5 font-display text-[50px] leading-[0.98] md:text-[88px]">
-            The <Pill src={img("lagosKitchen", 400)} alt="" d={700} /> <mark className="hl-sweep px-1 text-ink">whole bill,</mark> before you <Pill src={img("palmHouse", 400)} alt="" d={950} /> inspect.
+          <h1 style={d(100)} className="rise mt-5 font-display text-[clamp(2.6rem,12.8vw,3.125rem)] leading-[0.98] md:text-[88px]">
+            The <mark className="hl-sweep px-1 text-ink">whole bill,</mark>
+            <span className="whitespace-nowrap"> before you</span>{" "}
+            <span className="whitespace-nowrap">inspect.<Pill src={img("palmHouse", 400)} alt="" d={950} /><Pill src={img("lagosKitchen", 400)} alt="" d={1150} className="hidden sm:inline-block" /></span>
           </h1>
           <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
             Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
