@@ -97,8 +97,8 @@ const TicketDesk = () => {
             className="rise mt-8 inline-flex items-center gap-3 rounded-full border border-ink/20 py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-ink"
             style={{ "--delay": "320ms" } as React.CSSProperties}
           >
-            <span className="whitespace-nowrap rounded-full bg-blush px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest">{t("Now on")}</span>
-            {t("The Open Call: five free websites for businesses →")}
+            <span className="whitespace-nowrap rounded-full bg-blush px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest">{t("Closed")}</span>
+            {t("The Open Call: all 5 spots filled. Follow the builds →")}
           </Link>
         </div>
 

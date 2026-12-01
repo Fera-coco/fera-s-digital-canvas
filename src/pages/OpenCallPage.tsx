@@ -13,6 +13,7 @@ import {
   isTaken,
   STAGES,
   summarise,
+  OPEN_CALL_CLOSED,
   TOTAL_SPOTS,
   useOpenCall,
   WHATSAPP_DISPLAY,
@@ -133,6 +134,7 @@ const OpenCallPage = () => {
   const state = useOpenCall();
   const data = state.status === "ready" ? state.data : null;
   const sum = data ? summarise(data) : null;
+  const closed = OPEN_CALL_CLOSED || (sum !== null && !sum.open);
   // the visitor picked at the ticket desk guides you through the process
   const guide = useMemo(() => getVisitor(loadVisitor() ?? "client"), []);
   const [allPrint, setAllPrint] = useState(false);
@@ -156,7 +158,7 @@ const OpenCallPage = () => {
     io.observe(apply);
     return () => io.disconnect();
   }, []);
-  const applyOpen = !(sum && !sum.open);
+  const applyOpen = !closed;
 
   return (
     <main id="main" className="flex min-h-[100svh] flex-col overflow-x-clip">
@@ -168,12 +170,11 @@ const OpenCallPage = () => {
         <div className="gallery-x grid grid-cols-1 gap-12 pb-20 pt-12 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-12 lg:items-center lg:pb-24 lg:pt-12">
           <div className="lg:col-span-7">
             <p className="label rise flex flex-wrap items-center gap-x-3 gap-y-1 text-stone">
-              <span
-                className="oc-nav-dot relative inline-flex h-2 w-2 rounded-full bg-coral"
-                aria-hidden
-              />
               {t("Fera's Studio presents")} <span aria-hidden>·</span>{" "}
               {t("A special open call")}
+              <span className="whitespace-nowrap rounded-full bg-ink px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-cream">
+                {t("Closed · all 5 spots filled")}
+              </span>
             </p>
             <h1
               id="oc-title"
@@ -196,27 +197,44 @@ const OpenCallPage = () => {
               className="rise mt-8 max-w-2xl text-lg leading-relaxed text-ink/85 md:text-xl"
               style={{ "--delay": "760ms" } as React.CSSProperties}
             >
-              {t(
-                "We're opening five spots for businesses ready to build their online presence. Through this special Fera's Studio initiative, five selected businesses will receive a professionally designed and developed website without paying development fees.",
-              )}
+              {closed
+                ? t(
+                    "All five spots are filled. Five selected businesses are getting a professionally designed and developed website without paying development fees, and you can follow each build below.",
+                  )
+                : t(
+                    "We're opening five spots for businesses ready to build their online presence. Through this special Fera's Studio initiative, five selected businesses will receive a professionally designed and developed website without paying development fees.",
+                  )}
             </p>
             <div
               id="oc-hero-cta"
               className="rise mt-10 flex flex-wrap items-center gap-3"
               style={{ "--delay": "860ms" } as React.CSSProperties}
             >
-              <Link to="/apply" className="btn-ink group">
-                {t("Apply for a spot")}{" "}
-                <span
-                  aria-hidden
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </Link>
-              <a href="#spots" className="btn-line">
-                {t("See available spots")}
-              </a>
+              {closed ? (
+                <>
+                  <a href="#spots" className="btn-ink">
+                    {t("Follow the builds")}
+                  </a>
+                  <Link to="/contact" className="btn-line">
+                    {t("Start a paid project")}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link to="/apply" className="btn-ink group">
+                    {t("Apply for a spot")}{" "}
+                    <span
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </Link>
+                  <a href="#spots" className="btn-line">
+                    {t("See available spots")}
+                  </a>
+                </>
+              )}
             </div>
             <p
               className="rise mt-6 text-stone"
@@ -275,13 +293,15 @@ const OpenCallPage = () => {
                         <div>
                           <dt className="label text-stone">{t("Status")}</dt>
                           <dd className="mt-1 font-serif text-3xl">
-                            {sum ? (sum.open ? t("Open") : t("Closed")) : "…"}
+                            {closed ? t("Closed") : sum ? t("Open") : "…"}
                           </dd>
                         </div>
                       </dl>
                       <div className="mt-6 border-t-2 border-dashed border-ink/20 pt-5">
                         <p className="nums label text-stone">
-                          {sum
+                          {closed
+                            ? t("All 5 spots filled")
+                            : sum
                             ? tf("{n} of {m} spots left", {
                                 n: pad(sum.remaining),
                                 m: pad(TOTAL_SPOTS),
@@ -603,7 +623,7 @@ const OpenCallPage = () => {
       >
         <div className="gallery-x">
           <SectionHead no="07" id="apply-title" title={t("Apply for a spot")} />
-          {sum && !sum.open ? (
+          {closed ? (
             <div className="mt-10 max-w-2xl bg-paper p-8">
               <p className="display text-4xl">
                 {t("Applications are closed.")}

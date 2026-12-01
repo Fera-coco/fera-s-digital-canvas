@@ -8,6 +8,8 @@ import { backendReady, getSupabase } from "@/lib/supabase";
 
 export const OPEN_CALL_PATH = "/open-call";
 export const TOTAL_SPOTS = 5;
+/* The first Open Call is finished: all five spots are filled. */
+export const OPEN_CALL_CLOSED = true;
 
 export const STAGES = [
   "Available",
@@ -172,7 +174,7 @@ export const submitApplication = async (a: Application) => {
 export const summarise = (d: OpenCallData) => {
   const taken = d.spots.filter((s) => isTaken(s.stage)).length;
   const remaining = TOTAL_SPOTS - taken;
-  return { taken, remaining, open: d.applicationsOpen && remaining > 0 };
+  return { taken, remaining, open: !OPEN_CALL_CLOSED && d.applicationsOpen && remaining > 0 };
 };
 
 /* ---------- Applying ---------- */

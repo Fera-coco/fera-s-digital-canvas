@@ -8,6 +8,7 @@ import {
   applyByEmail,
   applyByWhatsApp,
   summarise,
+  OPEN_CALL_CLOSED,
   TOTAL_SPOTS,
   useOpenCall,
   WHATSAPP_DISPLAY,
@@ -64,7 +65,7 @@ const OpenCallApply = () => {
         </header>
 
         <section aria-label={t("Application")} className="mt-12">
-          {sum && !sum.open ? (
+          {OPEN_CALL_CLOSED || (sum && !sum.open) ? (
             <div className="max-w-2xl bg-paper p-8">
               <p className="display text-4xl">{t("Applications are closed.")}</p>
               <p className="mt-3 leading-relaxed text-ink/85">
