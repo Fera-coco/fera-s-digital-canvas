@@ -90,18 +90,21 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="relative overflow-hidden bg-cream">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-16">
-        <div>
+      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-16">
+        <div className="flex flex-col gap-6">
+          <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-royal">
             <span className="h-1 w-8 rounded-full bg-crown" /> Deep &amp; industrial cleaning
           </p>
-          <h1 className="mt-5 font-display text-[3.1rem] leading-[0.98] tracking-[-0.01em] text-ink sm:text-[4.2rem] lg:text-[5.2rem]">
+          <h1 className="mt-5 font-display text-[3.1rem] leading-[0.98] tracking-[-0.01em] text-ink sm:text-[4.2rem] lg:text-[5.6rem]">
             From filthy to <em className="text-royal">spotless.</em>
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+          </div>
+          <div>
+          <p className="max-w-lg text-lg leading-relaxed text-muted lg:text-xl">
             Rusted bathtubs, stained toilets, kitchens buried in dust. BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside Lagos.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center gap-3">
             <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-4 font-bold text-white transition hover:bg-royal-deep">
               Get a free quote <Icon name="arrow" className="h-4 w-4" />
             </a>
@@ -109,14 +112,15 @@ function Hero() {
               See our work
             </a>
           </div>
+          </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] pb-16">
-          <figure className="relative ml-auto w-[84%] overflow-hidden rounded-[26px] shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)]">
-            <img src={IMG('kit-after2')} alt="A clean kitchen with orange cabinets after a BizQueen deep clean" className="aspect-[4/5] w-full object-cover" />
+        <div className="relative mx-auto w-full max-w-[560px] pb-16 lg:h-full lg:pb-0">
+          <figure className="relative ml-auto w-[84%] overflow-hidden rounded-[26px] lg:absolute lg:bottom-16 lg:right-0 lg:top-0 shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)]">
+            <img src={IMG('kit-after2')} alt="A clean kitchen with orange cabinets after a BizQueen deep clean" className="aspect-[4/5] w-full object-cover lg:aspect-auto lg:h-full" />
             <span className="absolute right-4 top-4 rounded-full bg-royal px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white">After</span>
           </figure>
-          <figure className="absolute bottom-4 left-0 w-[42%] -rotate-[5deg] rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
+          <figure className="absolute bottom-4 left-0 w-[40%] -rotate-[4deg] lg:bottom-2 rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
             <img src={IMG('kit-hero-before')} alt="The same kitchen before cleaning: a ladder and dirt across the floor" className="aspect-[4/5] w-full rounded-sm object-cover" />
             <span className="absolute left-5 top-5 rounded-full bg-ink/85 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
           </figure>
@@ -168,7 +172,7 @@ function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
       style={{transitionDelay: `${i * 100}ms`}}
       className={job.wide ? 'sm:col-span-2' : ''}
     >
-      <button type="button" onClick={() => setClean((c) => !c)} className={`relative block w-full overflow-hidden rounded-[22px] bg-ink ${job.wide ? 'aspect-[8/5]' : 'aspect-[4/5]'}`} aria-label={`${job.title}: show ${clean ? 'before' : 'after'}`}>
+      <button type="button" onClick={() => setClean((c) => !c)} className={`relative block w-full overflow-hidden rounded-[22px] bg-ink ${job.wide ? 'aspect-[8/5]' : 'aspect-[4/5]'} lg:aspect-auto lg:h-[28rem]`} aria-label={`${job.title}: show ${clean ? 'before' : 'after'}`}>
         <img src={IMG(job.before)} alt={`${job.title} before cleaning`} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <img src={IMG(job.after)} alt={`${job.title} after cleaning`} className={`wipe absolute inset-0 h-full w-full object-cover ${clean ? 'on' : ''}`} loading="lazy" onTransitionEnd={() => setShown(clean)} />
         <span className={`blade pointer-events-none absolute inset-y-0 w-1.5 -translate-x-1/2 bg-white shadow-[0_0_18px_4px_rgba(255,255,255,.8)] ${clean ? 'on' : ''}`} />
@@ -197,11 +201,11 @@ function Work() {
         </div>
         <p className="max-w-xs text-muted">Each photo starts as we found it. Tap any of them to switch between before and after.</p>
       </div>
-      <div className="mt-12 grid items-start gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid items-stretch gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {JOBS.map((j, i) => (
           <JobCard key={j.title} job={j} i={i} />
         ))}
-        <a href="#quote" data-reveal className="group relative flex aspect-[8/5] flex-col justify-end overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10">
+        <a href="#quote" data-reveal className="group relative flex aspect-[8/5] flex-col justify-end lg:aspect-auto lg:h-full overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10">
           <span className="absolute right-7 top-7 grid h-14 w-14 place-items-center rounded-full bg-crown text-ink transition group-hover:rotate-[-45deg]">
             <Icon name="arrow" className="h-6 w-6" strokeWidth={2.2} />
           </span>
@@ -262,19 +266,21 @@ function Checklist() {
   const room = ROOMS[tab]
   return (
     <section className="bg-cream py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="lg:sticky lg:top-28">
+      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-reveal className="flex flex-col justify-between gap-8">
+          <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">The BizQueen checklist</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">No corner left behind.</h2>
           <p className="mt-4 max-w-md text-lg text-muted">Pick a space and see exactly what a BizQueen deep clean covers. No guessing, no "we forgot that part".</p>
-          <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Spaces">
+          </div>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Spaces">
             {ROOMS.map((r, i) => (
               <button
                 key={r.name}
                 role="tab"
                 aria-selected={tab === i}
                 onClick={() => setTab(i)}
-                className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${tab === i ? 'bg-royal text-white shadow-[0_10px_22px_-10px_var(--color-royal)]' : 'bg-white text-ink hover:bg-sky'}`}
+                className={`rounded-full px-4 py-2.5 text-sm font-bold transition ${tab === i ? 'bg-royal text-white shadow-[0_10px_22px_-10px_var(--color-royal)]' : 'bg-white text-ink hover:bg-sky'}`}
               >
                 {r.name}
               </button>
@@ -481,11 +487,13 @@ function Quote() {
   const steps = ['Tell us about the space', 'We send your quote on WhatsApp', 'We come and clean']
   return (
     <section id="quote" className="relative bg-royal py-20 text-white sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal>
+      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-reveal className="flex flex-col justify-between gap-10">
+          <div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Free quote</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
-          <ol className="mt-10 space-y-5">
+          </div>
+          <ol className="space-y-5">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center gap-5">
                 <span className="font-display text-5xl italic leading-none text-crown">{i + 1}</span>
@@ -510,12 +518,15 @@ function Areas() {
   const shown = LAGOS_AREAS.filter((a) => a !== 'VI').slice(0, 24)
   return (
     <section id="areas" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div data-reveal>
+      <div className="grid items-stretch gap-12 lg:grid-cols-2">
+        <div data-reveal className="flex flex-col justify-between gap-8">
+          <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">Where we work</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">All over Lagos, and beyond it.</h2>
           <p className="mt-4 max-w-md text-lg text-muted">Type your area to check. If you're outside Lagos, we still come to you. Just tell us where.</p>
-          <div className="relative mt-8 max-w-md">
+          </div>
+          <div className="relative max-w-md">
+            <div className="relative">
             <Icon name="search" className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
             <input
               value={q}
@@ -524,8 +535,8 @@ function Areas() {
               className="w-full rounded-full border border-line bg-white py-4 pl-12 pr-5 text-base font-medium outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10"
               aria-label="Check your area"
             />
-          </div>
-          <div className="mt-4 min-h-[64px] max-w-md" aria-live="polite">
+            </div>
+          <div className="absolute left-0 right-0 top-full z-10 mt-3" aria-live="polite">
             {term.length > 1 &&
               (hit ? (
                 <p key="y" className="pop flex items-start gap-3 rounded-2xl bg-ice p-4 font-semibold">
@@ -552,6 +563,7 @@ function Areas() {
                   </span>
                 </p>
               ))}
+          </div>
           </div>
         </div>
         <div data-reveal className="relative overflow-hidden rounded-[32px] bg-royal p-7 text-white sm:p-9">
