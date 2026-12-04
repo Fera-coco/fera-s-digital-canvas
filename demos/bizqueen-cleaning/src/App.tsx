@@ -216,7 +216,7 @@ function Work() {
               ['calendar', 'Get your quote and pick a day'],
               ['sparkle', 'We clean it, top to bottom'],
             ].map(([icon, text]) => (
-              <li key={text} className="flex items-start gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-col">
+              <li key={text} className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-col sm:items-start">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-crown text-ink">
                   <Icon name={icon} className="h-5 w-5" strokeWidth={2} />
                 </span>
