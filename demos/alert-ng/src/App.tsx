@@ -1,8 +1,8 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {Icon, Mark} from './icons'
 import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, COUNTRIES, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
-import {NG_DOTS, NG_H, NG_PATH, NG_PINS, NG_W} from './nigeria'
 import {DemoBanner, Watermark} from './Watermark'
+import {LiveMap} from './LiveMap'
 import {Legal} from './Legal'
 
 const NAV = [
@@ -96,86 +96,75 @@ function Header() {
   )
 }
 
-/* Nigeria drawn as a dot grid, with soft signal pulses on a few cities. Purely illustrative. */
-function MapViz({className = ''}: {className?: string}) {
-  const pulses = ['Lagos', 'Abuja', 'Kano', 'Port Harcourt', 'Enugu']
-  return (
-    <svg viewBox={`0 0 ${NG_W} ${NG_H}`} className={className} aria-hidden="true">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#3b82ff" stopOpacity=".35" />
-          <stop offset="100%" stopColor="#3b82ff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx={NG_W / 2} cy={NG_H / 2} rx={NG_W / 1.8} ry={NG_H / 1.8} fill="url(#glow)" />
-      <path d={NG_PATH} fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="1.5" />
-      {NG_DOTS.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="2.2" fill="rgba(160,190,255,.35)" />
-      ))}
-      {NG_PINS.filter((p) => pulses.includes(p.name)).map((p, i) => (
-        <g key={p.name}>
-          <circle className="ring" style={{animationDelay: `${i * 0.5}s`}} cx={p.x} cy={p.y} r="10" fill="none" stroke={i === 0 ? '#ff3b3b' : '#3b82ff'} strokeWidth="2" />
-          <circle cx={p.x} cy={p.y} r="4.5" fill={i === 0 ? '#ff3b3b' : '#3b82ff'} />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
 /* Concept phone: clearly labelled as an illustration, not a real app screen. */
-function Phone() {
+function Phone({city}: {city: string}) {
   return (
-    <div className="relative mx-auto w-[260px] sm:w-[290px]">
-      <div className="rounded-[44px] border border-white/15 bg-[#0d1530] p-2.5 shadow-[0_50px_100px_-30px_rgba(0,0,0,.8)]">
-        <div className="relative overflow-hidden rounded-[36px] bg-[linear-gradient(180deg,#14234d,#0a1230)] px-4 pb-8 pt-12">
-          <div className="absolute left-1/2 top-2.5 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
-          <p className="text-center font-mono text-[11px] text-white/50">9:41</p>
-          <p className="mt-1 text-center text-4xl font-semibold tracking-tight text-white">Saturday</p>
-          <div className="notif mt-6 rounded-2xl bg-white/95 p-3.5 text-navy shadow-xl" style={{animationDelay: '.6s'}}>
+    <div className="relative mx-auto w-[200px] sm:w-[260px]">
+      <div className="rounded-[42px] border border-white/15 bg-[#0d1530]/90 p-2.5 shadow-[0_50px_100px_-30px_rgba(0,0,0,.9)] backdrop-blur">
+        <div className="relative overflow-hidden rounded-[34px] bg-[linear-gradient(180deg,#14234d,#0a1230)] px-3.5 pb-7 pt-11">
+          <div className="absolute left-1/2 top-2.5 h-6 w-20 -translate-x-1/2 rounded-full bg-black" />
+          <p className="text-center font-mono text-[10px] text-white/50">9:41</p>
+          <p className="mt-0.5 text-center text-[2rem] font-semibold tracking-tight text-white">Saturday</p>
+          <div key={city} className="notif mt-5 rounded-2xl bg-white/95 p-3 text-navy shadow-xl">
             <div className="flex items-center gap-2">
-              <span className="grid h-6 w-6 place-items-center rounded-md bg-night">
-                <Mark className="h-4 w-4 text-white" />
+              <span className="grid h-5 w-5 place-items-center rounded-md bg-night">
+                <Mark className="h-3.5 w-3.5 text-white" />
               </span>
-              <span className="text-[11px] font-semibold tracking-wide">ALERT NG</span>
-              <span className="ml-auto text-[10px] text-slate">now</span>
+              <span className="text-[10.5px] font-semibold tracking-wide">ALERT NG</span>
+              <span className="ml-auto text-[9.5px] text-slate">now</span>
             </div>
-            <p className="mt-2 text-[13px] font-semibold leading-snug">
-              <span className="mr-1 inline-block h-2 w-2 rounded-full bg-siren align-middle" /> Security alert in your area
+            <p className="mt-1.5 text-[12.5px] font-semibold leading-snug">
+              <span className="mr-1 inline-block h-2 w-2 rounded-full bg-siren align-middle" /> Security alert · {city} area
             </p>
-            <p className="mt-0.5 text-[12px] leading-snug text-slate">Avoid the reported location and follow updates from trusted sources.</p>
+            <p className="mt-0.5 text-[11.5px] leading-snug text-slate">Avoid the reported location and follow updates from trusted sources.</p>
           </div>
-          <div className="notif mt-2.5 rounded-2xl bg-white/80 p-3 text-navy" style={{animationDelay: '1.3s'}}>
-            <p className="text-[12px] font-semibold">Update</p>
-            <p className="text-[11.5px] text-slate">Situation being monitored near you.</p>
+          <div className="mt-2 rounded-2xl bg-white/15 p-2.5 text-white/80">
+            <p className="text-[11px] font-semibold">Stay aware</p>
+            <p className="text-[10.5px] text-white/60">Alerts are relevant to where you are.</p>
           </div>
         </div>
       </div>
-      <p className="relative z-10 mx-auto mt-4 w-fit rounded-full bg-night/80 px-3 py-1 text-center font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/50">Concept illustration</p>
+    </div>
+  )
+}
+
+function Ticker() {
+  const items = ['Status: in development', 'Early access open', 'Robbery', 'Kidnapping', 'Violence', 'Terrorism', 'Criminal activities', 'Other emergencies', 'Location-relevant alerts', 'A DAMSTECHNOLOGIES product']
+  return (
+    <div className="relative overflow-hidden border-t border-white/10 bg-black/30 py-3" aria-hidden="true">
+      <div className="ticker flex w-max gap-10 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">
+        {[...items, ...items].map((t, i) => (
+          <span key={i} className="flex items-center gap-10">
+            {t} <span className={`h-1.5 w-1.5 rounded-full ${i % 3 === 0 ? 'bg-siren' : 'bg-volt'}`} />
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
 
 function Hero() {
+  const [city, setCity] = useState('Lagos')
   return (
     <section id="home" className="grid-bg relative overflow-hidden bg-night text-white">
-      <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-volt/20 blur-[120px]" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">
+      <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] rounded-full bg-volt/15 blur-[140px]" />
+      <div className="relative mx-auto grid max-w-7xl lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_1.15fr]">
+        <div className="relative z-10 flex flex-col justify-center px-5 pb-6 pt-14 sm:px-8 lg:pb-20 lg:pt-16">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">
             <span className="blink h-1.5 w-1.5 rounded-full bg-siren" /> Under development · Early access
           </p>
-          <h1 className="mt-6 text-[2.9rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
+          <h1 className="mt-7 text-[3.3rem] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl xl:text-[6.2rem]">
             Stay Aware.
             <br />
             Stay Alert.
             <br />
-            <span className="text-siren">Stay Safe.</span>
+            <span className="bg-[linear-gradient(90deg,#ff3b3b,#ff7a59)] bg-clip-text text-transparent">Stay Safe.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/65">
             Emergencies don’t always come with warnings. ALERT NG is being developed to help communities stay informed about security threats and emergencies around them through timely, location-relevant alerts.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full bg-siren px-7 py-4 font-semibold text-white shadow-[0_14px_30px_-12px_rgba(255,59,59,.8)] transition hover:brightness-110">
+            <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full bg-siren px-7 py-4 font-semibold text-white shadow-[0_14px_40px_-12px_rgba(255,59,59,.9)] transition hover:brightness-110">
               Join the Waitlist <Icon name="arrow" className="h-4 w-4" />
             </a>
             <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 font-semibold text-white transition hover:bg-white/10">
@@ -183,13 +172,17 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative">
-          <MapViz className="absolute inset-0 m-auto h-full w-full opacity-90" />
-          <div className="relative py-6">
-            <Phone />
+        <div className="relative h-[560px] sm:h-[620px] lg:h-auto">
+          <LiveMap className="absolute inset-x-0 top-0 h-[70%] w-full cursor-crosshair sm:h-[75%] lg:inset-0 lg:h-full" onPulse={setCity} />
+          <div className="pointer-events-none absolute bottom-10 right-3 sm:right-10 lg:bottom-14">
+            <Phone city={city} />
           </div>
+          <p className="pointer-events-none absolute bottom-3 left-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35 sm:left-8 lg:bottom-6">
+            Concept illustration · <span className="hidden sm:inline">move or tap on the map</span><span className="sm:hidden">tap the map</span>
+          </p>
         </div>
       </div>
+      <Ticker />
     </section>
   )
 }
@@ -227,22 +220,22 @@ function Problem() {
 
 function Intro() {
   return (
-    <section id="about" className="bg-navy py-20 text-white sm:py-28">
+    <section id="about" className="bg-mist py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div data-reveal className="max-w-3xl">
           <Kicker>Introducing ALERT NG</Kicker>
           <h2 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">A smarter approach to emergency awareness.</h2>
-          <p className="mt-5 text-lg text-white/65">An intelligent emergency alert and public safety platform designed to keep communities informed and connected during critical situations.</p>
+          <p className="mt-5 text-lg text-slate">An intelligent emergency alert and public safety platform designed to keep communities informed and connected during critical situations.</p>
         </div>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-3">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-3">
           {PILLARS.map((p, i) => (
-            <article key={p.title} data-reveal style={{transitionDelay: `${i * 110}ms`}} className="flex flex-col bg-navy p-7 sm:p-9">
-              <span className="font-mono text-xs text-white/40">0{i + 1}</span>
-              <span className="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-volt/15 text-volt ring-1 ring-volt/30">
+            <article key={p.title} data-reveal style={{transitionDelay: `${i * 110}ms`}} className="flex flex-col bg-white p-7 sm:p-9">
+              <span className="font-mono text-xs text-slate/60">0{i + 1}</span>
+              <span className="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-volt/10 text-volt ring-1 ring-volt/20">
                 <Icon name={p.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-6 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 text-white/60">{p.text}</p>
+              <p className="mt-2 text-slate">{p.text}</p>
             </article>
           ))}
         </div>
@@ -252,69 +245,125 @@ function Intro() {
 }
 
 function Coverage() {
-  const [active, setActive] = useState(0)
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
+  }
   return (
-    <section id="coverage" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-      <div data-reveal className="max-w-2xl">
-        <Kicker>What ALERT NG covers</Kicker>
-        <h2 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Awareness across different threats.</h2>
-        <p className="mt-4 text-lg text-slate">Built for preparedness, not fear. Tap a category to learn more.</p>
-      </div>
-      <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((c, i) => {
-          const on = active === i
-          return (
-            <button
-              key={c.title}
-              type="button"
-              data-reveal
-              style={{transitionDelay: `${i * 70}ms`}}
-              onClick={() => setActive(i)}
-              onMouseEnter={() => setActive(i)}
-              aria-pressed={on}
-              className={`group flex flex-col rounded-3xl border p-6 text-left transition-all duration-300 ${on ? 'border-navy bg-navy text-white shadow-[0_24px_50px_-28px_rgba(11,23,54,.8)]' : 'border-line bg-white hover:border-navy/30'}`}
-            >
+    <section id="coverage" className="relative overflow-hidden bg-night py-20 text-white sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div data-reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <Kicker>What ALERT NG covers</Kicker>
+            <h2 className="mt-3 text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl">Awareness across different threats.</h2>
+          </div>
+          <p className="max-w-md text-lg text-white/60 lg:justify-self-end">Built for preparedness, not fear. One calm, consistent way to know what is happening around you.</p>
+        </div>
+        <div onMouseMove={onMove} className="spot mt-12 grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((c, i) => (
+            <article key={c.title} data-reveal style={{transitionDelay: `${i * 70}ms`}} className="group relative bg-night/95 p-7 transition-colors sm:p-9">
               <div className="flex items-center justify-between">
-                <span className={`grid h-12 w-12 place-items-center rounded-2xl transition ${on ? 'bg-siren text-white' : 'bg-mist text-navy'}`}>
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-white ring-1 ring-white/10 transition duration-300 group-hover:bg-siren group-hover:ring-siren">
                   <Icon name={c.icon} className="h-6 w-6" />
                 </span>
-                <span className={`font-mono text-[11px] ${on ? 'text-white/40' : 'text-slate/60'}`}>0{i + 1}</span>
+                <span className="font-mono text-[11px] text-white/30">0{i + 1}</span>
               </div>
-              <h3 className="mt-6 text-xl font-semibold">{c.title}</h3>
-              <p className={`mt-2 text-[0.95rem] transition-colors ${on ? 'text-white/70' : 'text-slate'}`}>{c.text}</p>
-            </button>
-          )
-        })}
+              <h3 className="mt-10 text-2xl font-semibold tracking-tight">{c.title}</h3>
+              <p className="mt-2 text-white/55">{c.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
 }
 
-function How() {
+/* Scroll story: the section pins while one picture builds through the three stages. */
+const COMMUNITY: [number, number][] = [[70, 120], [96, 210], [60, 250], [190, 230], [214, 130], [230, 190], [120, 90], [168, 92], [40, 180], [250, 250], [150, 262], [205, 60]]
+
+function Scene({step}: {step: number}) {
+  const ix = 150, iy = 172, ax = 342, ay = 70
   return (
-    <section id="how" className="bg-mist py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="max-w-2xl">
-          <Kicker>How it works</Kicker>
-          <h2 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Awareness starts with information.</h2>
-        </div>
-        <div data-reveal className="relative mt-14">
-          <div className="track absolute left-14 right-[calc(33%-3.5rem)] top-7 hidden h-px bg-navy/10 md:block" aria-hidden="true">
-            <div className="fill h-px bg-[linear-gradient(90deg,#0b1736,#ff3b3b,#0b1736)]" />
+    <svg viewBox="0 0 400 300" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="sceneGlow"><stop offset="0%" stopColor="#ff3b3b" stopOpacity=".45" /><stop offset="100%" stopColor="#ff3b3b" stopOpacity="0" /></radialGradient>
+      </defs>
+      {Array.from({length: 13}, (_, i) => <line key={'v' + i} x1={i * 32} y1="0" x2={i * 32} y2="300" stroke="rgba(255,255,255,.05)" />)}
+      {Array.from({length: 10}, (_, i) => <line key={'h' + i} x1="0" y1={i * 32} x2="400" y2={i * 32} stroke="rgba(255,255,255,.05)" />)}
+      <circle cx={ix} cy={iy} r="70" fill="url(#sceneGlow)" />
+      {step >= 1 && [0, 1, 2].map((k) => <circle key={k} className="ring" style={{animationDelay: `${k * 0.8}s`}} cx={ix} cy={iy} r="40" fill="none" stroke="#ff3b3b" strokeWidth="1.2" />)}
+      {COMMUNITY.map(([x, y], i) => {
+        const lit = step >= 1 && Math.hypot(x - ix, y - iy) < 125
+        return (
+          <g key={i} style={{transition: `all .6s ease ${lit ? i * 60 : 0}ms`}}>
+            <circle cx={x} cy={y} r={lit ? 6 : 4} fill={lit ? '#3b82ff' : 'rgba(160,185,240,.35)'} style={{transition: 'all .6s ease'}} />
+            {lit && i % 4 === 0 && <rect x={x + 8} y={y - 16} width="34" height="14" rx="4" fill="#fff" className="notif" />}
+          </g>
+        )
+      })}
+      <path d={`M${ix} ${iy} C ${ix + 90} ${iy - 10}, ${ax - 60} ${ay + 60}, ${ax} ${ay}`} fill="none" stroke="#3b82ff" strokeWidth="2" strokeDasharray="5 6" style={{opacity: step >= 2 ? 1 : 0, transition: 'opacity .6s'}} />
+      <g style={{opacity: step >= 2 ? 1 : 0.25, transition: 'opacity .6s'}}>
+        <circle cx={ax} cy={ay} r="24" fill={step >= 2 ? '#0b1736' : 'transparent'} stroke={step >= 2 ? '#3b82ff' : 'rgba(255,255,255,.25)'} strokeWidth="1.5" />
+        <path transform={`translate(${ax - 12} ${ay - 12})`} d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+        <text x={ax} y={ay + 40} textAnchor="middle" fontFamily="Geist Mono Variable, monospace" fontSize="9" fill="rgba(255,255,255,.55)" letterSpacing="1.5">AUTHORITIES</text>
+      </g>
+      <circle cx={ix} cy={iy} r="9" fill="#ff3b3b" />
+      <circle cx={ix} cy={iy} r="9" fill="none" stroke="#ff3b3b" className="ring" />
+      <text x={ix} y={iy + 30} textAnchor="middle" fontFamily="Geist Mono Variable, monospace" fontSize="9" fill="rgba(255,255,255,.55)" letterSpacing="1.5">INCIDENT</text>
+    </svg>
+  )
+}
+
+function How() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [p, setP] = useState(0)
+  useEffect(() => {
+    const on = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const total = r.height - window.innerHeight
+      setP(Math.min(1, Math.max(0, -r.top / Math.max(total, 1))))
+    }
+    on()
+    window.addEventListener('scroll', on, {passive: true})
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
+  }, [])
+  const step = p < 0.34 ? 0 : p < 0.67 ? 1 : 2
+  return (
+    <section id="how" ref={ref} className="relative h-[300vh] bg-navy text-white">
+      <div className="sticky top-[4.3rem] flex h-[calc(100svh-4.3rem)] flex-col overflow-hidden">
+        <div className="mx-auto grid w-full max-w-7xl flex-1 content-center gap-6 px-5 py-10 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+          <div>
+            <Kicker>How it works</Kicker>
+            <h2 className="mt-3 text-3xl font-semibold leading-[1.03] tracking-[-0.035em] sm:text-5xl">Awareness starts with information.</h2>
+            <ol className="mt-6 space-y-2 sm:mt-10 sm:space-y-3">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className={`rounded-2xl border p-4 transition-all duration-500 sm:p-5 ${step === i ? 'border-white/20 bg-white/[0.07]' : 'border-transparent opacity-40'}`}>
+                  <div className="flex items-center gap-4">
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold transition ${step === i ? (i === 0 ? 'bg-siren' : 'bg-volt') : 'bg-white/10'}`}>0{i + 1}</span>
+                    <h3 className="text-lg font-semibold sm:text-xl">{s.title}</h3>
+                  </div>
+                  <div className={`grid transition-all duration-500 ${step === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                    <p className="overflow-hidden pl-[3.25rem] text-white/60">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="relative grid gap-8 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative">
-                <span className={`relative z-10 grid h-14 w-14 place-items-center rounded-2xl font-mono text-sm font-semibold text-white ${i === 1 ? 'bg-siren' : 'bg-navy'}`}>0{i + 1}</span>
-                <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-2 max-w-xs text-slate">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/10 bg-night/60 max-lg:max-h-[38svh]">
+            <Scene step={step} />
+            <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">Conceptual overview of the product vision</span>
+          </div>
         </div>
-        <p data-reveal className="mt-12 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm text-slate">
-          <Icon name="eye" className="h-4 w-4 text-volt" /> A conceptual overview of the product vision.
-        </p>
+        <div className="mx-auto mb-6 h-1 w-40 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full bg-[linear-gradient(90deg,#ff3b3b,#3b82ff)]" style={{width: `${p * 100}%`}} />
+        </div>
       </div>
     </section>
   )
@@ -322,26 +371,28 @@ function How() {
 
 function Why() {
   return (
-    <section className="grid-bg relative overflow-hidden bg-night py-20 text-white sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-        <div data-reveal>
-          <Kicker>Why ALERT NG</Kicker>
-          <h2 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Because being informed matters.</h2>
-          <ul className="mt-10 space-y-3">
-            {WHY.map((w) => (
-              <li key={w} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-volt text-white">
-                  <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.6} />
-                </span>
-                <span className="text-white/85">{w}</span>
-              </li>
-            ))}
-          </ul>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+        <div data-reveal className="flex flex-col justify-between gap-8">
+          <div>
+            <Kicker>Why ALERT NG</Kicker>
+            <h2 className="mt-3 text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl">Because being informed matters.</h2>
+          </div>
+          <a href="#waitlist" className="inline-flex w-fit items-center gap-2 rounded-full bg-navy px-6 py-3.5 font-semibold text-white transition hover:bg-night">
+            Get early access <Icon name="arrow" className="h-4 w-4" />
+          </a>
         </div>
-        <div data-reveal className="relative">
-          <MapViz className="mx-auto w-full max-w-[560px]" />
-          <p className="mt-3 text-center font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/35">Illustration</p>
-        </div>
+        <ul className="divide-y divide-line border-y border-line">
+          {WHY.map((w, i) => (
+            <li key={w} data-reveal style={{transitionDelay: `${i * 80}ms`}} className="group flex items-center gap-6 py-6">
+              <span className="font-mono text-sm text-slate/60">0{i + 1}</span>
+              <span className="flex-1 text-xl font-medium tracking-tight sm:text-2xl">{w}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-navy transition group-hover:border-volt group-hover:bg-volt group-hover:text-white">
+                <Icon name="check" className="h-4 w-4" strokeWidth={2.2} />
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/Legal.tsx","./src/Watermark.tsx","./src/content.ts","./src/icons.tsx","./src/main.tsx","./src/nigeria.ts","./src/vite-env.d.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/Legal.tsx","./src/LiveMap.tsx","./src/Watermark.tsx","./src/content.ts","./src/icons.tsx","./src/main.tsx","./src/nigeria.ts","./src/vite-env.d.ts"],"version":"5.9.3"}
