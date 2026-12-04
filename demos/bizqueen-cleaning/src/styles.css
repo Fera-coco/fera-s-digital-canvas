@@ -6,9 +6,8 @@
   --color-royal-deep: #003680;
   --color-sky: #dce8f8;
   --color-ice: #f2f6fc;
-  --color-aqua: #c8a96a;
-  --color-crown: #c8a96a;
-  --color-gold: #b8914a;
+  --color-aqua: #ffc20e;
+  --color-crown: #ffc20e;
   --color-cream: #fbf8f2;
   --color-muted: #52607a;
   --color-line: #dfe5ef;
@@ -16,7 +15,6 @@
 
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "DM Serif Display", ui-serif, Georgia, serif;
-  --font-hand: "Caveat", cursive;
 }
 
 @layer base {

@@ -25,14 +25,14 @@ function useReveal() {
   }, [])
 }
 
-/* Her logo redrawn as type: white serif BQ with the gold swash, on her brand blue.
+/* Her logo redrawn as type: white serif BQ with the swash, on her brand blue.
    Swap for the original file once she sends it. */
 function Mark({className = 'h-11 w-11'}: {className?: string}) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <rect width="64" height="64" rx="14" fill="#004aad" />
       <text x="31" y="41" textAnchor="middle" fontFamily="DM Serif Display, Georgia, serif" fontSize="30" fill="#fff" letterSpacing="-2">BQ</text>
-      <path d="M12 44c10 2 26 1 36-8 5-4.5 6-10 2-12" stroke="#c8a96a" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <path d="M12 44c10 2 26 1 36-8 5-4.5 6-10 2-12" stroke="#ffc20e" strokeWidth="2.2" fill="none" strokeLinecap="round" />
     </svg>
   )
 }
@@ -43,7 +43,7 @@ function Logo({light = false}: {light?: boolean}) {
       <Mark />
       <span className="leading-none">
         <span className={`block font-display text-[1.45rem] ${light ? 'text-white' : 'text-ink'}`}>BizQueen</span>
-        <span className={`mt-1 block text-[0.58rem] font-bold tracking-[0.3em] ${light ? 'text-crown' : 'text-gold'}`}>CLEANING SERVICES</span>
+        <span className={`mt-1 block text-[0.58rem] font-bold tracking-[0.3em] ${light ? 'text-crown' : 'text-royal'}`}>CLEANING SERVICES</span>
       </span>
     </a>
   )
@@ -87,20 +87,16 @@ function Header() {
   )
 }
 
-function Hand({children, className = ''}: {children: React.ReactNode; className?: string}) {
-  return <span className={`font-hand text-2xl leading-none text-gold ${className}`}>{children}</span>
-}
-
 function Hero() {
   return (
     <section id="home" className="relative overflow-hidden bg-cream">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-16">
         <div>
           <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-royal">
-            <span className="h-px w-8 bg-gold" /> Deep &amp; industrial cleaning
+            <span className="h-1 w-8 rounded-full bg-crown" /> Deep &amp; industrial cleaning
           </p>
           <h1 className="mt-5 font-display text-[3.1rem] leading-[0.98] tracking-[-0.01em] text-ink sm:text-[4.2rem] lg:text-[5.2rem]">
-            From filthy to <em className="text-royal">fit for a queen.</em>
+            From filthy to <em className="text-royal">spotless.</em>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
             Rusted bathtubs, stained toilets, kitchens buried in dust. BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside Lagos.
@@ -120,16 +116,10 @@ function Hero() {
             <img src={IMG('kit-after2')} alt="A clean kitchen with orange cabinets after a BizQueen deep clean" className="aspect-[4/5] w-full object-cover" />
             <span className="absolute right-4 top-4 rounded-full bg-royal px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white">After</span>
           </figure>
-          <figure className="absolute bottom-6 left-0 w-[58%] -rotate-[5deg] rounded-md bg-white p-2.5 pb-9 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
+          <figure className="absolute bottom-6 left-0 w-[58%] -rotate-[5deg] rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
             <img src={IMG('kit-before')} alt="The same kitchen before cleaning: a ladder and dirt across the floor" className="aspect-[4/3] w-full rounded-sm object-cover" />
-            <figcaption className="absolute bottom-2 left-0 right-0 text-center font-hand text-xl text-ink">before</figcaption>
+            <span className="absolute left-5 top-5 rounded-full bg-ink/85 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
           </figure>
-          <div className="absolute -bottom-2 right-2 flex rotate-[-3deg] items-end gap-1">
-            <svg viewBox="0 0 70 50" className="mb-3 h-10 w-14 text-gold" aria-hidden="true">
-              <path d="M66 40C46 44 22 36 8 10M8 10l1 13M8 10l12 5" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-            </svg>
-            <Hand className="text-[1.7rem]">same kitchen!</Hand>
-          </div>
         </div>
       </div>
     </section>
@@ -184,7 +174,7 @@ function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
         <span className={`blade pointer-events-none absolute inset-y-0 w-1.5 -translate-x-1/2 bg-white shadow-[0_0_18px_4px_rgba(255,255,255,.8)] ${clean ? 'on' : ''}`} />
         <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white transition-colors duration-300 ${shown ? 'bg-royal' : 'bg-ink/80'}`}>{shown ? 'After' : 'Before'}</span>
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-ink shadow">
-          <Icon name="sparkle" className="h-3.5 w-3.5 text-gold" /> {clean ? 'See before' : 'Clean it'}
+          <Icon name="sparkle" className="h-3.5 w-3.5 text-royal" /> {clean ? 'See before' : 'Clean it'}
         </span>
       </button>
       <div className="mt-4 flex items-baseline justify-between gap-3">
@@ -200,8 +190,8 @@ function Work() {
     <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <Hand>real jobs, real photos</Hand>
-          <h2 className="mt-2 font-display text-4xl leading-[1.05] sm:text-6xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Our work</p>
+          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">
             Don't take our word for it. <em className="text-royal">Watch it get clean.</em>
           </h2>
         </div>
@@ -239,7 +229,7 @@ function Services() {
                     </li>
                   ))}
                 </ul>
-                <a href={wa(`Hello BizQueen! I'd like a quote for ${s.name.toLowerCase()}.`)} target="_blank" rel="noreferrer" className={`mt-8 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] ${i === 0 ? 'text-royal decoration-gold' : 'text-white decoration-crown'}`}>
+                <a href={wa(`Hello BizQueen! I'd like a quote for ${s.name.toLowerCase()}.`)} target="_blank" rel="noreferrer" className={`mt-8 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] ${i === 0 ? 'text-royal decoration-crown' : 'text-white decoration-crown'}`}>
                   Ask about {s.name.toLowerCase()} <Icon name="arrow" className="h-4 w-4" />
                 </a>
               </div>
@@ -485,8 +475,8 @@ function Quote() {
     <section id="quote" className="relative bg-royal py-20 text-white sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div data-reveal>
-          <Hand className="text-crown">it takes about a minute</Hand>
-          <h2 className="mt-2 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Free quote</p>
+          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
           <ol className="mt-10 space-y-5">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center gap-5">
@@ -584,8 +574,8 @@ function Faq() {
     <section id="faq" className="bg-ice py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div data-reveal className="text-center">
-          <Hand>good to know</Hand>
-          <h2 className="mt-2 font-display text-4xl leading-[1.05] sm:text-6xl">Questions people ask us.</h2>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">FAQ</p>
+          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Questions people ask us.</h2>
         </div>
         <div className="mt-12 space-y-3">
           {FAQ.map((f, i) => (
@@ -616,8 +606,7 @@ function Cta() {
       <div data-reveal className="relative mx-auto grid max-w-6xl overflow-hidden rounded-[32px] bg-ink text-white md:grid-cols-2">
         <img src={IMG('tub-after')} alt="" className="h-64 w-full object-cover md:h-full" loading="lazy" />
         <div className="p-8 sm:p-12">
-          <Hand className="text-crown">your space is next</Hand>
-          <h2 className="mt-2 font-display text-4xl leading-[1.05] sm:text-5xl">Ready for a space that feels brand new?</h2>
+          <h2 className=" font-display text-4xl leading-[1.05] sm:text-5xl">Ready for a space that feels brand new?</h2>
           <p className="mt-4 text-white/70">Send us a message today. Tell us what needs cleaning and we'll take it from there.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#quote" className="rounded-full bg-white px-6 py-3.5 font-bold text-ink transition hover:bg-sky">
