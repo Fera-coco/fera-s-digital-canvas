@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #071a4d;
-  --color-royal: #1446f5;
-  --color-royal-deep: #0c2fb8;
-  --color-sky: #dbe8ff;
-  --color-ice: #f3f7ff;
-  --color-aqua: #3cc8f0;
-  --color-crown: #ffc93c;
-  --color-muted: #4a5b85;
-  --color-line: #d7e2fb;
+  --color-ink: #0b1b3f;
+  --color-royal: #004aad;
+  --color-royal-deep: #003680;
+  --color-sky: #dce8f8;
+  --color-ice: #f2f6fc;
+  --color-aqua: #c8a96a;
+  --color-crown: #c8a96a;
+  --color-gold: #b8914a;
+  --color-cream: #fbf8f2;
+  --color-muted: #52607a;
+  --color-line: #dfe5ef;
   --color-wa: #128c4b;
 
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-hand: "Caveat", cursive;
 }
 
 @layer base {
@@ -44,3 +47,10 @@
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* squeegee wipe: the after photo is revealed left to right */
+.wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1); }
+.wipe.on { clip-path: inset(0 0 0 0); }
+.blade { left: 0; opacity: 0; transition: left .9s cubic-bezier(.7,0,.2,1), opacity .2s; }
+.blade.on { left: 100%; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wipe, .blade { transition: none; } }
