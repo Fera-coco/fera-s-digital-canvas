@@ -33,4 +33,4 @@ Disallow: /demos/
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://ferasportfolio.vercel.app/sitemap.xml
+Sitemap: https://ferasstudio.vercel.app/sitemap.xml

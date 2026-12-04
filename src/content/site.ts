@@ -6,7 +6,7 @@ export const site = {
   person: "Peace Oluwaferanmi Segun-Babs",
   shortName: "Fera",
   role: "UX/UI designer & front-end developer",
-  url: "https://ferasportfolio.vercel.app",
+  url: "https://ferasstudio.vercel.app",
   email: "ferrababs@gmail.com",
   phone: "+2348100350910",
   city: "Cotonou",
