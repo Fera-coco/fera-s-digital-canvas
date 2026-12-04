@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import EnquiryForm from "@/components/exhibition/EnquiryForm";
 import GuestbookWall from "@/components/exhibition/GuestbookWall";
 import LeavingScene from "@/components/exhibition/LeavingScene";
 import { mailto, site } from "@/content/site";
@@ -32,33 +33,29 @@ const Exit = () => {
           <div className="lg:col-span-7">
             <p className="max-w-lg text-lg leading-relaxed text-cream/80">
               {t(
-                "Tell me about your website, product or idea, and where you'd like it to go. Fera's Studio is open for freelance projects and collaborations.",
+                "Tell me about your business and what you need. Fill in the form and Fera will get back to you within a day.",
               )}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={mailto("Project enquiry via Fera's Studio", "Hi Fera,\n\nI'd love to talk about:\n")}
-                className="btn bg-coral text-ink hover:-translate-y-0.5 hover:bg-[#f59d8d]"
-              >
-                {t("Write to the studio")} <span aria-hidden>↗</span>
-              </a>
-              <button type="button" onClick={copy} className="btn border border-cream/40 text-cream hover:bg-cream hover:text-ink">
-                {copied ? t("Email copied") : t("Copy email address")}
-              </button>
-              <span role="status" aria-live="polite" className="sr-only">
-                {copied ? t("Email address copied to clipboard") : ""}
-              </span>
+            <div className="mt-8">
+              <EnquiryForm />
             </div>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-8 inline-block break-all font-serif text-[clamp(1.6rem,3.4vw,2.6rem)] text-cream/90 underline decoration-cream/30 underline-offset-[6px] hover:decoration-cream"
-            >
-              {t(site.email)}
-            </a>
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="label text-cream/60">{t("Elsewhere")}</p>
+            <p className="label text-cream/60">{t("Prefer email?")}</p>
+            <a
+              href={mailto("Project enquiry via Fera's Studio", "Hi Fera,\n\nI'd love to talk about:\n")}
+              className="mt-3 inline-block break-all font-serif text-2xl text-cream/90 underline decoration-cream/30 underline-offset-[6px] hover:decoration-cream"
+            >
+              {site.email}
+            </a>
+            <button type="button" onClick={copy} className="mt-3 block text-sm text-cream/70 underline-offset-4 hover:underline">
+              {copied ? t("Email copied") : t("Copy email address")}
+            </button>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? t("Email address copied to clipboard") : ""}
+            </span>
+            <p className="label mt-10 text-cream/60">{t("Elsewhere")}</p>
             <ul className="mt-4 border-t border-cream/15">
               {site.socials.map((s) => (
                 <li key={s.label} className="border-b border-cream/15">
