@@ -97,7 +97,7 @@ function Hero() {
             <span className="h-1 w-8 rounded-full bg-crown" /> Deep &amp; industrial cleaning
           </p>
           <h1 className="mt-5 font-display text-[3.1rem] leading-[0.98] tracking-[-0.01em] text-ink sm:text-[4.2rem] lg:text-[5.6rem]">
-            From filthy to <em className="text-royal">spotless.</em>
+            We clean what others <em className="text-royal">skip.</em>
           </h1>
           </div>
           <div>
