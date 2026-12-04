@@ -75,7 +75,7 @@ const TicketDesk = () => {
             {t("Welcome in.")} <em className="italic">{t("Who's visiting")}</em> {t("today?")}
           </h1>
           <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-ink/85" style={{ "--delay": "180ms" } as React.CSSProperties}>
-            {t("Websites, online stores and branding for small businesses in Nigeria and Benin, designed and built by Fera.")}{" "}
+            {t("Websites, online stores and branding for small businesses anywhere, designed and built by Fera.")}{" "}
             {t("Pick who you are below and walk the gallery, or jump straight to the work.")}
           </p>
           <div
