@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {Icon, Mark} from './icons'
-import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, COUNTRIES, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
+import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
+import {addDetails, clearError, joinWithEmail, NG_STATES, useWaitlist} from './waitlist'
 import {DemoBanner, Watermark} from './Watermark'
 import {LiveMap} from './LiveMap'
 import {Legal} from './Legal'
@@ -143,6 +144,58 @@ function Ticker() {
   )
 }
 
+/* One-field signup, used in the hero and the waitlist section. */
+function EmailJoin({dark = false, after}: {dark?: boolean; after?: () => void}) {
+  const w = useWaitlist()
+  const [email, setEmail] = useState('')
+  const [trap, setTrap] = useState('')
+  if (w.step !== 'email')
+    return (
+      <a href="#waitlist" className={`inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold ${dark ? 'bg-white/10 text-white' : 'bg-mist text-navy'}`}>
+        <Icon name="check" className="h-4 w-4 text-volt" strokeWidth={2.4} /> {w.step === 'done' ? 'You’re on the list' : 'Email saved. Finish your details'}
+      </a>
+    )
+  return (
+    <form
+      noValidate
+      onSubmit={async (e) => {
+        e.preventDefault()
+        await joinWithEmail(email, trap)
+        after?.()
+      }}
+      className="w-full max-w-md"
+    >
+      <div className={`flex items-center gap-2 rounded-full p-1.5 pl-5 ring-1 transition focus-within:ring-2 ${dark ? 'bg-white/[0.06] ring-white/15 focus-within:ring-volt' : 'bg-white ring-line focus-within:ring-volt'}`}>
+        <Icon name="mail" className={`h-5 w-5 shrink-0 ${dark ? 'text-white/40' : 'text-slate/60'}`} />
+        <input
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value)
+            clearError()
+          }}
+          placeholder="you@example.com"
+          aria-label="Email address"
+          className={`min-w-0 flex-1 bg-transparent py-2.5 text-[0.95rem] outline-none ${dark ? 'text-white placeholder:text-white/35' : 'text-navy placeholder:text-slate/50'}`}
+        />
+        <input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} className="hidden" aria-hidden="true" />
+        <button type="submit" disabled={w.sending} className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-siren px-4 font-semibold text-white transition hover:brightness-110 disabled:opacity-60 sm:px-5" aria-label="Join the waitlist">
+          {w.sending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <><span className="hidden sm:inline">Join the Waitlist</span><Icon name="arrow" className="h-4 w-4" /></>}
+        </button>
+      </div>
+      {w.error ? (
+        <p className="mt-2 pl-5 text-sm text-siren" role="alert">{w.error}</p>
+      ) : (
+        <p className={`mt-2.5 pl-5 text-xs ${dark ? 'text-white/40' : 'text-slate'}`}>
+          By joining, you agree to receive product updates and accept our <a href="#/privacy" className="underline underline-offset-2">Privacy Policy</a>.
+        </p>
+      )}
+    </form>
+  )
+}
+
 function Hero() {
   const [city, setCity] = useState('Lagos')
   return (
@@ -163,14 +216,12 @@ function Hero() {
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/65">
             Emergencies don’t always come with warnings. ALERT NG is being developed to help communities stay informed about security threats and emergencies around them through timely, location-relevant alerts.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full bg-siren px-7 py-4 font-semibold text-white shadow-[0_14px_40px_-12px_rgba(255,59,59,.9)] transition hover:brightness-110">
-              Join the Waitlist <Icon name="arrow" className="h-4 w-4" />
-            </a>
-            <a href="#about" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 font-semibold text-white transition hover:bg-white/10">
-              Discover ALERT NG <Icon name="down" className="h-4 w-4" />
-            </a>
+          <div className="mt-9">
+            <EmailJoin dark after={() => document.getElementById('waitlist')?.scrollIntoView()} />
           </div>
+          <a href="#about" className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white/70 transition hover:text-white">
+            Discover ALERT NG <Icon name="down" className="h-4 w-4" />
+          </a>
         </div>
         <div className="relative h-[560px] sm:h-[620px] lg:h-auto">
           <LiveMap className="absolute inset-x-0 top-0 h-[70%] w-full cursor-crosshair sm:h-[75%] lg:inset-0 lg:h-full" onPulse={setCity} />
@@ -400,33 +451,12 @@ function Why() {
 
 /* ---------- Waitlist ---------- */
 function Waitlist() {
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [form, setForm] = useState({name: '', email: '', country: 'Nigeria', city: '', consent: false, website: ''})
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setForm((f) => ({...f, [k]: e.target.type === 'checkbox' ? (e.target as HTMLInputElement).checked : e.target.value}))
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())
-  const ready = form.name.trim().length > 1 && emailOk && form.country && form.consent
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!ready || state === 'sending') return
-    if (form.website) return setState('done') // bots fill the hidden field
-    setState('sending')
-    try {
-      if (WAITLIST_URL) {
-        const body = new URLSearchParams({name: form.name.trim(), email: form.email.trim().toLowerCase(), country: form.country, city: form.city.trim(), consent: 'yes', source: window.location.href})
-        await fetch(WAITLIST_URL, {method: 'POST', mode: 'no-cors', body})
-      } else {
-        await new Promise((r) => setTimeout(r, 900))
-      }
-      setState('done')
-    } catch {
-      setState('error')
-    }
-  }
-
+  const w = useWaitlist()
+  const [name, setName] = useState('')
+  const [region, setRegion] = useState('')
   const input = 'w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[0.95rem] text-navy outline-none transition placeholder:text-slate/50 focus:border-volt focus:ring-4 focus:ring-volt/15'
   const label = 'mb-1.5 block text-sm font-medium text-navy'
+  const stepNo = w.step === 'email' ? 1 : w.step === 'details' ? 2 : 3
 
   return (
     <section id="waitlist" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
@@ -443,9 +473,53 @@ function Waitlist() {
           </ul>
         </div>
 
-        <div data-reveal className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-40px_rgba(11,23,54,.5)] sm:p-8">
-          {state === 'done' ? (
-            <div className="flex h-full flex-col items-center justify-center py-10 text-center" role="status">
+        <div data-reveal className="flex flex-col rounded-3xl bg-white p-6 shadow-[0_30px_60px_-40px_rgba(11,23,54,.5)] sm:p-8">
+          <div className="mb-7 flex items-center gap-2" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${n <= stepNo ? (n === 3 ? 'bg-volt' : 'bg-siren') : 'bg-line'}`} />
+            ))}
+          </div>
+          {w.step === 'email' && (
+            <div className="notif flex flex-1 flex-col justify-center">
+              <p className="text-2xl font-semibold tracking-tight">Start with your email</p>
+              <p className="mt-1.5 mb-6 text-slate">It takes less than a minute.</p>
+              <EmailJoin />
+            </div>
+          )}
+          {w.step === 'details' && (
+            <form
+              className="notif flex flex-1 flex-col"
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault()
+                addDetails(name, region)
+              }}
+            >
+              <p className="text-2xl font-semibold tracking-tight">Almost there</p>
+              <p className="mt-1.5 text-slate">
+                <span className="font-medium text-navy">{w.email}</span> is saved. Tell us a little more so updates are relevant to you.
+              </p>
+              <div className="mt-6 grid gap-4">
+                <div>
+                  <label className={label} htmlFor="w-name">Full name</label>
+                  <input id="w-name" className={input} value={name} onChange={(e) => (setName(e.target.value), clearError())} autoComplete="name" autoFocus />
+                </div>
+                <div>
+                  <label className={label} htmlFor="w-state">State <span className="text-slate">(optional)</span></label>
+                  <select id="w-state" className={input} value={region} onChange={(e) => setRegion(e.target.value)}>
+                    <option value="">Select your state</option>
+                    {NG_STATES.map((s) => <option key={s}>{s}</option>)}
+                  </select>
+                </div>
+              </div>
+              {w.error && <p className="mt-3 text-sm text-siren" role="alert">{w.error}</p>}
+              <button type="submit" disabled={w.sending} className="mt-6 flex h-14 items-center justify-center gap-2 rounded-full bg-siren font-semibold text-white transition hover:brightness-110 disabled:opacity-60">
+                {w.sending ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Saving…</> : <>Complete my spot <Icon name="arrow" className="h-4 w-4" /></>}
+              </button>
+            </form>
+          )}
+          {w.step === 'done' && (
+            <div className="notif flex flex-1 flex-col items-center justify-center py-6 text-center" role="status">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-volt text-white">
                 <Icon name="check" className="h-8 w-8" strokeWidth={2.4} />
               </span>
@@ -453,52 +527,6 @@ function Waitlist() {
               <p className="mt-2 max-w-sm text-slate">Thank you for your interest in ALERT NG. We’ll keep you updated as we get closer to launch.</p>
               {!WAITLIST_URL && <p className="mt-6 rounded-full bg-mist px-3 py-1.5 font-mono text-[11px] text-slate">Demo mode: sign-ups are saved once the waitlist is connected</p>}
             </div>
-          ) : (
-            <form onSubmit={submit} noValidate className="grid gap-4">
-              <div>
-                <label className={label} htmlFor="w-name">Full name</label>
-                <input id="w-name" className={input} value={form.name} onChange={set('name')} autoComplete="name" required />
-              </div>
-              <div>
-                <label className={label} htmlFor="w-email">Email address</label>
-                <input id="w-email" type="email" inputMode="email" className={input} value={form.email} onChange={set('email')} autoComplete="email" required aria-invalid={form.email !== '' && !emailOk} />
-                {form.email !== '' && !emailOk && <p className="mt-1.5 text-sm text-siren">Please enter a valid email address.</p>}
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className={label} htmlFor="w-country">Country</label>
-                  <select id="w-country" className={input} value={form.country} onChange={set('country')} autoComplete="country-name">
-                    {COUNTRIES.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className={label} htmlFor="w-city">City or state <span className="text-slate">(optional)</span></label>
-                  <input id="w-city" className={input} value={form.city} onChange={set('city')} autoComplete="address-level2" />
-                </div>
-              </div>
-              <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} className="hidden" aria-hidden="true" />
-              <label className="mt-1 flex cursor-pointer items-start gap-3 text-sm text-slate">
-                <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-[#3b82ff]" required />
-                <span>
-                  I agree to receive product updates about ALERT NG and accept the{' '}
-                  <a href="#/privacy" className="font-medium text-navy underline underline-offset-2">Privacy Policy</a>. I can unsubscribe at any time.
-                </span>
-              </label>
-              <button type="submit" disabled={!ready || state === 'sending'} className="mt-2 flex h-14 items-center justify-center gap-2 rounded-full bg-siren font-semibold text-white transition enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
-                {state === 'sending' ? (
-                  <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Joining…
-                  </>
-                ) : (
-                  <>
-                    Join the Waitlist <Icon name="arrow" className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-              {state === 'error' && <p className="text-center text-sm text-siren" role="alert">Something went wrong. Please try again.</p>}
-            </form>
           )}
         </div>
       </div>

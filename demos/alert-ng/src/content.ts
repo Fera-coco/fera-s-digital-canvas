@@ -3,16 +3,16 @@
   no live service, no police or government links, no user numbers, no launch date,
   no technical details.
 
-  Still to confirm with the client: logo, contact details, waitlist destination,
-  countries, DAMSTECHNOLOGIES link, legal copy.
+  Confirmed by the client: Nigeria only, contact email, company link, legal pages as placeholders.
+  Still to come: logo, waitlist Google Sheet, domain.
 */
 
 // Google Apps Script web app URL that saves sign-ups to the client's own Google Sheet.
 // Empty in the demo: the form still runs, but shows that sign-ups are not saved yet.
 export const WAITLIST_URL = import.meta.env.VITE_WAITLIST_URL ?? ''
 
-export const CONTACT_EMAIL = '' // e.g. hello@alertng.com
-export const COMPANY_URL = '' // DAMSTECHNOLOGIES website, if any
+export const CONTACT_EMAIL = 'alertnigeria.ng@gmail.com'
+export const COMPANY_URL = 'https://dams-technologies.vercel.app'
 
 export const PROBLEMS = [
   {icon: 'clock', title: 'Delayed information', text: 'News of an incident often arrives late, through forwarded messages and social media.'},
@@ -60,4 +60,3 @@ export const FAQ = [
   {q: 'Is ALERT NG affiliated with the police or government?', a: 'ALERT NG is being developed by DAMSTECHNOLOGIES. It is not affiliated with the police or any government or security agency.'},
 ]
 
-export const COUNTRIES = ['Nigeria', 'Ghana', 'Benin', 'Cameroon', 'Kenya', 'South Africa', 'United Kingdom', 'United States', 'Canada', 'Other']

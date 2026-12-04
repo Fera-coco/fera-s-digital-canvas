@@ -2,7 +2,7 @@ import {CONTACT_EMAIL} from './content'
 
 /* Placeholder legal pages, as the brief allows, until DAMSTECHNOLOGIES supplies approved copy. */
 const PRIVACY = [
-  ['What we collect', 'When you join the waitlist we collect your full name, email address, country and, if you choose, your city or state.'],
+  ['What we collect', 'When you join the waitlist we collect your email address, your full name and, if you choose, your state.'],
   ['Why we collect it', 'We use this information only to send you updates about ALERT NG and to let you know when the platform becomes available.'],
   ['Who sees it', 'Your details are kept by DAMSTECHNOLOGIES and are not sold or shared with third parties for marketing.'],
   ['Your choices', 'You can unsubscribe from updates at any time, or ask us to delete your details, by contacting us.'],
