@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1b3f;
+  --color-royal: #004aad;
+  --color-royal-deep: #003680;
+  --color-sky: #dce8f8;
+  --color-ice: #f2f6fc;
+  --color-aqua: #ffc20e;
+  --color-crown: #ffc20e;
+  --color-cream: #fbf8f2;
+  --color-muted: #52607a;
+  --color-line: #dfe5ef;
+  --color-wa: #128c4b;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; line-height: 1.6; }
+  :focus-visible { outline: 3px solid var(--color-aqua); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-sky); }
+}
+
+@keyframes rise { from { transform: translateY(0) scale(.9); opacity: 0 } 15% { opacity: .9 } to { transform: translateY(-110vh) scale(1.1); opacity: 0 } }
+.bubble { position: absolute; bottom: -60px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #fff 0 18%, rgba(255,255,255,.35) 32%, rgba(255,255,255,.08) 70%); border: 1px solid rgba(255,255,255,.55); animation: rise linear infinite; }
+
+@keyframes twinkle { 0%,100% { transform: scale(.6) rotate(0); opacity: .3 } 50% { transform: scale(1) rotate(45deg); opacity: 1 } }
+.sparkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%) } }
+.marquee { animation: marquee 32s linear infinite; }
+
+@keyframes pop { from { transform: scale(.4); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.pop { animation: pop .35s cubic-bezier(.3,1.6,.5,1) both; }
+
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+[data-reveal].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .sparkle, .marquee, .pop { animation: none !important; }
+  .bubble { display: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* squeegee wipe: the after photo is revealed left to right */
+.wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1); }
+.wipe.on { clip-path: inset(0 0 0 0); }
+.blade { left: 0; opacity: 0; transition: left .9s cubic-bezier(.7,0,.2,1), opacity .2s; }
+.blade.on { left: 100%; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wipe, .blade { transition: none; } }
