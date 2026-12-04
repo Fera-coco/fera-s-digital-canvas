@@ -116,8 +116,8 @@ function Hero() {
             <img src={IMG('kit-after2')} alt="A clean kitchen with orange cabinets after a BizQueen deep clean" className="aspect-[4/5] w-full object-cover" />
             <span className="absolute right-4 top-4 rounded-full bg-royal px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white">After</span>
           </figure>
-          <figure className="absolute bottom-6 left-0 w-[58%] -rotate-[5deg] rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
-            <img src={IMG('kit-before')} alt="The same kitchen before cleaning: a ladder and dirt across the floor" className="aspect-[4/3] w-full rounded-sm object-cover" />
+          <figure className="absolute bottom-4 left-0 w-[42%] -rotate-[5deg] rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
+            <img src={IMG('kit-hero-before')} alt="The same kitchen before cleaning: a ladder and dirt across the floor" className="aspect-[4/5] w-full rounded-sm object-cover" />
             <span className="absolute left-5 top-5 rounded-full bg-ink/85 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
           </figure>
         </div>
@@ -143,9 +143,9 @@ function Strip() {
 
 /* ---------- Real jobs: each card starts dirty and wipes clean ---------- */
 const JOBS = [
-  {title: 'Bathtub', note: 'Rust, stains and dirt', before: 'tub-before', after: 'tub-after'},
-  {title: 'Toilet', note: 'Bowl, seat and floor', before: 'wc-before', after: 'wc-after'},
-  {title: 'Kitchen', note: 'Floors covered in dirt', before: 'kit-before', after: 'kit-after'},
+  {title: 'Bathtub', note: 'Rust, stains and dirt', before: 'tub-before', after: 'tub-after', wide: true},
+  {title: 'Toilet', note: 'Bowl, seat and floor', before: 'wc-before', after: 'wc-after', wide: false},
+  {title: 'Kitchen', note: 'Floors covered in dirt', before: 'kit-before', after: 'kit-after', wide: false},
 ]
 
 function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
@@ -166,9 +166,9 @@ function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
       }}
       data-reveal
       style={{transitionDelay: `${i * 100}ms`}}
-      className="group"
+      className={job.wide ? 'sm:col-span-2' : ''}
     >
-      <button type="button" onClick={() => setClean((c) => !c)} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-ink" aria-label={`${job.title}: show ${clean ? 'before' : 'after'}`}>
+      <button type="button" onClick={() => setClean((c) => !c)} className={`relative block w-full overflow-hidden rounded-[22px] bg-ink ${job.wide ? 'aspect-[8/5]' : 'aspect-[4/5]'}`} aria-label={`${job.title}: show ${clean ? 'before' : 'after'}`}>
         <img src={IMG(job.before)} alt={`${job.title} before cleaning`} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <img src={IMG(job.after)} alt={`${job.title} after cleaning`} className={`wipe absolute inset-0 h-full w-full object-cover ${clean ? 'on' : ''}`} loading="lazy" onTransitionEnd={() => setShown(clean)} />
         <span className={`blade pointer-events-none absolute inset-y-0 w-1.5 -translate-x-1/2 bg-white shadow-[0_0_18px_4px_rgba(255,255,255,.8)] ${clean ? 'on' : ''}`} />
@@ -197,10 +197,18 @@ function Work() {
         </div>
         <p className="max-w-xs text-muted">Each photo starts as we found it. Tap any of them to switch between before and after.</p>
       </div>
-      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid items-start gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {JOBS.map((j, i) => (
           <JobCard key={j.title} job={j} i={i} />
         ))}
+        <a href="#quote" data-reveal className="group relative flex aspect-[8/5] flex-col justify-end overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10">
+          <span className="absolute right-7 top-7 grid h-14 w-14 place-items-center rounded-full bg-crown text-ink transition group-hover:rotate-[-45deg]">
+            <Icon name="arrow" className="h-6 w-6" strokeWidth={2.2} />
+          </span>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
+          <p className="mt-2 max-w-md font-display text-4xl leading-[1.05] sm:text-5xl">Send us your before. We'll send back the after.</p>
+          <span className="mt-5 font-bold underline decoration-crown decoration-2 underline-offset-[6px]">Get a free quote</span>
+        </a>
       </div>
     </section>
   )
@@ -216,9 +224,9 @@ function Services() {
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {SERVICES.map((s, i) => (
-            <article key={s.id} data-reveal style={{transitionDelay: `${i * 120}ms`}} className={`overflow-hidden rounded-[28px] ${i === 0 ? 'bg-white' : 'bg-ink text-white'}`}>
+            <article key={s.id} data-reveal style={{transitionDelay: `${i * 120}ms`}} className={`flex flex-col overflow-hidden rounded-[28px] ${i === 0 ? 'bg-white' : 'bg-ink text-white'}`}>
               <img src={IMG(i === 0 ? 'wc-room' : 'kit-after')} alt="" className="h-56 w-full object-cover sm:h-64" loading="lazy" />
-              <div className="p-7 sm:p-9">
+              <div className="flex flex-1 flex-col p-7 sm:p-9">
                 <h3 className="font-display text-4xl">{s.name}</h3>
                 <p className={`mt-3 max-w-md ${i === 0 ? 'text-muted' : 'text-white/70'}`}>{s.line}</p>
                 <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
@@ -229,7 +237,7 @@ function Services() {
                     </li>
                   ))}
                 </ul>
-                <a href={wa(`Hello BizQueen! I'd like a quote for ${s.name.toLowerCase()}.`)} target="_blank" rel="noreferrer" className={`mt-8 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] ${i === 0 ? 'text-royal decoration-crown' : 'text-white decoration-crown'}`}>
+                <a href={wa(`Hello BizQueen! I'd like a quote for ${s.name.toLowerCase()}.`)} target="_blank" rel="noreferrer" className={`mt-auto inline-flex items-center gap-2 self-start whitespace-nowrap pt-8 font-bold underline decoration-2 underline-offset-[6px] ${i === 0 ? 'text-royal decoration-crown' : 'text-white decoration-crown'}`}>
                   Ask about {s.name.toLowerCase()} <Icon name="arrow" className="h-4 w-4" />
                 </a>
               </div>
