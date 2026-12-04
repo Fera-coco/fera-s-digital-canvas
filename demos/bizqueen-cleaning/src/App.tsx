@@ -205,13 +205,28 @@ function Work() {
         {JOBS.map((j, i) => (
           <JobCard key={j.title} job={j} i={i} />
         ))}
-        <a href="#quote" data-reveal className="group relative flex aspect-[8/5] flex-col justify-end lg:aspect-auto lg:h-full overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10">
-          <span className="absolute right-7 top-7 grid h-14 w-14 place-items-center rounded-full bg-crown text-ink transition group-hover:rotate-[-45deg]">
-            <Icon name="arrow" className="h-6 w-6" strokeWidth={2.2} />
+        <a href="#quote" data-reveal className="group flex flex-col justify-between gap-8 overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10 lg:h-full">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
+            <p className="mt-3 max-w-xl font-display text-4xl leading-[1.05] sm:text-5xl">Send us your before. We'll send back the after.</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {[
+              ['chat', 'Send photos of the space on WhatsApp'],
+              ['calendar', 'Get your quote and pick a day'],
+              ['sparkle', 'We clean it, top to bottom'],
+            ].map(([icon, text]) => (
+              <li key={text} className="flex items-start gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-col">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-crown text-ink">
+                  <Icon name={icon} className="h-5 w-5" strokeWidth={2} />
+                </span>
+                <span className="text-[0.95rem] font-semibold leading-snug">{text}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 font-bold text-royal transition group-hover:bg-sky">
+            Get a free quote <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" strokeWidth={2.2} />
           </span>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
-          <p className="mt-2 max-w-md font-display text-4xl leading-[1.05] sm:text-5xl">Send us your before. We'll send back the after.</p>
-          <span className="mt-5 font-bold underline decoration-crown decoration-2 underline-offset-[6px]">Get a free quote</span>
         </a>
       </div>
     </section>
@@ -644,7 +659,7 @@ function Cta() {
 
 function Footer() {
   return (
-    <footer className="bg-ink pb-28 pt-16 text-white sm:pb-14">
+    <footer className="bg-ink pb-24 pt-16 text-white sm:pb-14">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Logo light />
@@ -685,22 +700,9 @@ function Footer() {
   )
 }
 
-function MobileBar() {
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-cream/95 p-3 backdrop-blur sm:hidden">
-      <a href="#quote" className="flex flex-1 items-center justify-center rounded-full bg-royal py-3.5 font-bold text-white">
-        Get a free quote
-      </a>
-      <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="grid h-[52px] w-[52px] place-items-center rounded-full bg-wa text-white" aria-label="Chat on WhatsApp">
-        <WhatsAppIcon className="h-6 w-6" />
-      </a>
-    </div>
-  )
-}
-
 function FloatingWa() {
   return (
-    <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="fixed bottom-6 right-6 z-40 hidden h-16 w-16 place-items-center rounded-full bg-wa text-white shadow-[0_16px_30px_-10px_rgba(18,140,75,.7)] transition hover:scale-105 sm:grid" aria-label="Chat on WhatsApp">
+    <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-[0_16px_30px_-10px_rgba(18,140,75,.7)] transition hover:scale-105 sm:bottom-6 sm:right-6 sm:h-16 sm:w-16" aria-label="Chat on WhatsApp">
       <WhatsAppIcon className="h-8 w-8" />
     </a>
   )
@@ -724,7 +726,6 @@ export default function App() {
         <Cta />
       </main>
       <Footer />
-      <MobileBar />
       <FloatingWa />
       <Watermark />
     </>
