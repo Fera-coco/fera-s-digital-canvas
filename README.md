@@ -1,7 +1,7 @@
 # Fera's Studio: The Digital Exhibition
 
 Portfolio of Peace Oluwaferanmi Segun-Babs (Fera), UX/UI designer and front-end developer.
-Live at https://ferasportfolio.vercel.app
+Live at https://ferasstudio.vercel.app
 
 ## Stack
 Vite, React 18, TypeScript, Tailwind CSS, React Router. Fonts are self-hosted via Fontsource

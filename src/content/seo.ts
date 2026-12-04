@@ -42,7 +42,7 @@ const OPEN_CALL_FAQ_EN = [
   },
   {
     q: "How do I apply?",
-    a: "Fill in the short application on https://ferasportfolio.vercel.app/apply. It takes about three minutes, and you can also send it by email or WhatsApp. Each application is reviewed, and a spot is only yours once Fera's Studio confirms it.",
+    a: "Fill in the short application on https://ferasstudio.vercel.app/apply. It takes about three minutes, and you can also send it by email or WhatsApp. Each application is reviewed, and a spot is only yours once Fera's Studio confirms it.",
   },
   {
     q: "What does Fera's Studio get in return?",
@@ -65,7 +65,7 @@ const OPEN_CALL_FAQ_FR = [
   },
   {
     q: "Comment postuler ?",
-    a: "Remplissez le court formulaire sur https://ferasportfolio.vercel.app/apply, en trois minutes environ, ou envoyez votre demande par e-mail ou WhatsApp. Chaque candidature est étudiée, et une place n'est réservée qu'après confirmation de Fera's Studio.",
+    a: "Remplissez le court formulaire sur https://ferasstudio.vercel.app/apply, en trois minutes environ, ou envoyez votre demande par e-mail ou WhatsApp. Chaque candidature est étudiée, et une place n'est réservée qu'après confirmation de Fera's Studio.",
   },
   {
     q: "Que reçoit Fera's Studio en échange ?",
@@ -133,7 +133,7 @@ export const PAGES = {
     body: [
       "The Open Call is a Fera's Studio initiative: five small businesses in Nigeria and Benin Republic get a professionally designed and developed website, free of design and development fees.",
       "Each website is mobile friendly, built around the business, and can include products or services, prices, photos, contact details, a WhatsApp button and a Google-ready setup. The business pays only for its domain name and hosting.",
-      "Apply at https://ferasportfolio.vercel.app/apply or message Fera on WhatsApp.",
+      "Apply at https://ferasstudio.vercel.app/apply or message Fera on WhatsApp.",
     ],
     faq: OPEN_CALL_FAQ_EN,
   },
@@ -149,7 +149,7 @@ export const PAGES = {
     body: [
       "The Open Call est une initiative de Fera's Studio, basé à Cotonou : cinq petites entreprises au Bénin et au Nigeria reçoivent un site web professionnel, sans frais de conception ni de développement.",
       "Chaque site est adapté au téléphone, pensé pour l'entreprise, et peut présenter vos produits ou services, vos prix, vos photos, vos contacts, un bouton WhatsApp et une configuration prête pour Google. L'entreprise paie seulement son nom de domaine et son hébergement.",
-      "Postulez sur https://ferasportfolio.vercel.app/apply ou écrivez à Fera sur WhatsApp.",
+      "Postulez sur https://ferasstudio.vercel.app/apply ou écrivez à Fera sur WhatsApp.",
     ],
     faq: OPEN_CALL_FAQ_FR,
   },

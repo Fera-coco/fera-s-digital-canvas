@@ -186,7 +186,7 @@ const Login = ({ sb }: { sb: SupabaseClient }) => {
 /* ------------------------------------------------------------------ */
 
 const Dashboard = ({ sb, email }: { sb: SupabaseClient; email: string }) => {
-  const [tab, setTab] = useState<"apps" | "spots" | "book" | "visits">("apps");
+  const [tab, setTab] = useState<"enq" | "apps" | "spots" | "book" | "visits">("enq");
   const [apps, setApps] = useState<AppRow[] | null>(null);
   const [spots, setSpots] = useState<SpotRow[] | null>(null);
   const [open, setOpen] = useState(true);
@@ -253,6 +253,7 @@ const Dashboard = ({ sb, email }: { sb: SupabaseClient; email: string }) => {
       <div role="tablist" aria-label="Back office sections" className="mt-6 flex flex-wrap gap-2">
         {(
           [
+            ["enq", "Enquiries"],
             ["apps", "Applications"],
             ["spots", "The five spots"],
             ["book", "Visitors' book"],
@@ -277,7 +278,9 @@ const Dashboard = ({ sb, email }: { sb: SupabaseClient; email: string }) => {
         </p>
       )}
 
-      {tab === "apps" ? (
+      {tab === "enq" ? (
+        <Enquiries sb={sb} flash={flash} />
+      ) : tab === "apps" ? (
         <Applications sb={sb} apps={apps} spots={spots} onChange={load} flash={flash} />
       ) : tab === "spots" ? (
         <Spots sb={sb} spots={spots} onChange={load} flash={flash} />
@@ -292,6 +295,118 @@ const Dashboard = ({ sb, email }: { sb: SupabaseClient; email: string }) => {
           {toast}
         </div>
       )}
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/*  Enquiries from the contact page                                    */
+/* ------------------------------------------------------------------ */
+
+type EnqRow = {
+  id: string; created_at: string; name: string; contact: string; business: string | null;
+  needs: string[]; timeline: string | null; message: string; status: "New" | "Replied" | "Won" | "Closed";
+};
+const ENQ_STATUS = ["New", "Replied", "Won", "Closed"] as const;
+
+const replyLink = (r: EnqRow) => {
+  const digits = r.contact.replace(/[^\d+]/g, "");
+  if (r.contact.includes("@")) return { href: `mailto:${r.contact.trim()}?subject=${encodeURIComponent("Your enquiry with Fera's Studio")}`, label: "Reply by email" };
+  if (digits.replace(/\D/g, "").length >= 7) {
+    let n = digits.replace(/\D/g, "");
+    if (n.startsWith("0")) n = "234" + n.slice(1);
+    return { href: `https://wa.me/${n}?text=${encodeURIComponent(`Hi ${r.name}, this is Fera from Fera's Studio. Thanks for your enquiry!`)}`, label: "Reply on WhatsApp" };
+  }
+  return null;
+};
+
+const Enquiries = ({ sb, flash }: { sb: SupabaseClient; flash: (m: string) => void }) => {
+  const [rows, setRows] = useState<EnqRow[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    const { data, error } = await sb.from("enquiries").select("*").order("created_at", { ascending: false }).limit(300);
+    if (error) return setErr("Couldn't load enquiries. Has the enquiries table been created? (supabase/enquiries.sql)");
+    setErr(null);
+    setRows(data as EnqRow[]);
+  }, [sb]);
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const setStatus = async (r: EnqRow, status: EnqRow["status"]) => {
+    const { error } = await sb.from("enquiries").update({ status }).eq("id", r.id);
+    if (error) return flash("That didn't save. Try again.");
+    flash(`${r.name}: ${status}`);
+    load();
+  };
+  const remove = async (r: EnqRow) => {
+    if (!window.confirm(`Delete ${r.name}'s enquiry for good?`)) return;
+    const { error } = await sb.from("enquiries").delete().eq("id", r.id);
+    if (error) return flash("That didn't delete. Try again.");
+    flash("Enquiry deleted.");
+    load();
+  };
+
+  if (err) return <p role="alert" className="mt-8 text-coral-ink">{err}</p>;
+  if (!rows) return <p className="label mt-8 animate-pulse text-stone">Loading enquiries…</p>;
+  if (rows.length === 0) return <p className="mt-8 text-stone">No enquiries yet. They arrive here from the contact page form.</p>;
+
+  return (
+    <div className="mt-8">
+      <p className="text-sm text-stone">
+        {rows.filter((r) => r.status === "New").length} new · {rows.length} in total
+      </p>
+      <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+        {rows.map((r) => {
+          const reply = replyLink(r);
+          return (
+            <li key={r.id} className="py-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-serif text-2xl italic">
+                    {r.name}
+                    {r.business && <span className="font-sans text-base not-italic text-stone"> · {r.business}</span>}
+                    {r.status === "New" && <span className="ml-2 rounded-full bg-coral px-2 py-0.5 align-middle font-sans text-xs not-italic">New</span>}
+                  </p>
+                  <p className="mt-1 break-all text-sm">{r.contact}</p>
+                  <p className="mt-1 font-mono text-[11px] text-stone">
+                    {new Date(r.created_at).toLocaleString("en-GB")}
+                    {r.timeline && ` · ${r.timeline}`}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label={`Status for ${r.name}`}
+                    value={r.status}
+                    onChange={(e) => setStatus(r, e.target.value as EnqRow["status"])}
+                    className="rounded-full border border-ink/30 bg-transparent px-3 py-1.5 text-sm"
+                  >
+                    {ENQ_STATUS.map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                  {reply && (
+                    <a href={reply.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-ink px-4 py-1.5 text-sm text-cream">
+                      {reply.label}
+                    </a>
+                  )}
+                  <button type="button" onClick={() => remove(r)} className="rounded-full border border-coral-ink/40 px-4 py-1.5 text-sm text-coral-ink">
+                    Delete
+                  </button>
+                </div>
+              </div>
+              {r.needs.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {r.needs.map((n) => (
+                    <span key={n} className="rounded-full bg-ink/5 px-3 py-1 text-xs">{n}</span>
+                  ))}
+                </div>
+              )}
+              <p className="mt-3 whitespace-pre-wrap break-words text-ink/85">{r.message}</p>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };
