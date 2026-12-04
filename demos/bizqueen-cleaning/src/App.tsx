@@ -205,13 +205,28 @@ function Work() {
         {JOBS.map((j, i) => (
           <JobCard key={j.title} job={j} i={i} />
         ))}
-        <a href="#quote" data-reveal className="group relative flex min-h-[20rem] flex-col justify-end gap-0 overflow-hidden lg:h-full rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10">
-          <span className="mb-6 grid h-14 w-14 place-items-center rounded-full bg-crown text-ink transition group-hover:rotate-[-45deg] sm:absolute sm:right-7 sm:top-7 sm:mb-0">
-            <Icon name="arrow" className="h-6 w-6" strokeWidth={2.2} />
+        <a href="#quote" data-reveal className="group flex flex-col justify-between gap-8 overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10 lg:h-full">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
+            <p className="mt-3 max-w-xl font-display text-4xl leading-[1.05] sm:text-5xl">Send us your before. We'll send back the after.</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {[
+              ['chat', 'Send photos of the space on WhatsApp'],
+              ['calendar', 'Get your quote and pick a day'],
+              ['sparkle', 'We clean it, top to bottom'],
+            ].map(([icon, text]) => (
+              <li key={text} className="flex items-start gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-col">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-crown text-ink">
+                  <Icon name={icon} className="h-5 w-5" strokeWidth={2} />
+                </span>
+                <span className="text-[0.95rem] font-semibold leading-snug">{text}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 font-bold text-royal transition group-hover:bg-sky">
+            Get a free quote <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" strokeWidth={2.2} />
           </span>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
-          <p className="mt-2 max-w-md font-display text-4xl leading-[1.05] sm:pr-16 sm:text-5xl">Send us your before. We'll send back the after.</p>
-          <span className="mt-5 font-bold underline decoration-crown decoration-2 underline-offset-[6px]">Get a free quote</span>
         </a>
       </div>
     </section>
