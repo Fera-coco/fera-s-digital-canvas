@@ -411,6 +411,8 @@ const sourceName = (h: string) => {
     [/(^|\.)t\.co$|twitter|x\.com/, "X"],
     [/google/, "Google"],
     [/bing/, "Bing"],
+    [/snapchat/, "Snapchat"],
+    [/qr-code/, "QR code"],
   ];
   return known.find(([r]) => r.test(h))?.[1] ?? h;
 };

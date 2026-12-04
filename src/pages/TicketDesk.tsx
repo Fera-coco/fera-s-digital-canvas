@@ -63,7 +63,7 @@ const TicketDesk = () => {
   }, [slip]);
 
   return (
-    <main id="main" className="relative min-h-[100svh] overflow-hidden pt-[var(--header-h)]">
+    <main id="main" className="relative min-h-[100svh] overflow-hidden pb-20 pt-[var(--header-h)] lg:pb-0">
       <div className="gallery-x grid min-h-[calc(100svh-var(--header-h))] grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         {/* Welcome */}
         <div className="lg:col-span-5">
@@ -75,21 +75,21 @@ const TicketDesk = () => {
             {t("Welcome in.")} <em className="italic">{t("Who's visiting")}</em> {t("today?")}
           </h1>
           <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-ink/85" style={{ "--delay": "180ms" } as React.CSSProperties}>
-            {t(
-              "Fera's Studio is the exhibition of Fera, a UX/UI designer and front-end developer. Tell us who you are and your ticket comes with your own route through the gallery:",
-            )}{" "}
-            {t(exhibits.length)}{" "}
-            {t("exhibits of design and development work, the curator's room, the studio and a visitors' book at the exit.")}
+            {t("Websites, online stores and branding for small businesses in Nigeria and Benin, designed and built by Fera.")}{" "}
+            {t("Pick who you are below and walk the gallery, or jump straight to the work.")}
           </p>
           <div
             className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"
             style={{ "--delay": "260ms" } as React.CSSProperties}
           >
-            <Link to={j.shortcut.to} className="link-underline font-medium">
-              {t(j.shortcut.label)} →
+            <Link to="/collection" className="btn-ink px-6 py-3">
+              {t("See the work")} <span aria-hidden>→</span>
             </Link>
-            <Link to="/contact" className="link-underline text-stone">
+            <Link to="/contact" className="link-underline font-medium">
               {t("Start a project")}
+            </Link>
+            <Link to={j.shortcut.to} className="link-underline text-stone">
+              {t(j.shortcut.label)}
             </Link>
           </div>
           <Link
@@ -177,6 +177,14 @@ const TicketDesk = () => {
           <p className="label mt-4 text-stone">{t("Walk with ← → or A / D, scroll, or the on-screen arrows · press E to look closer")}</p>
         </div>
       </div>
+      {/* Mobile: keep the way in within thumb reach, since the ticket sits far below */}
+      {!slip && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 p-3 backdrop-blur lg:hidden">
+          <button type="button" onClick={enter} className="btn-ink w-full py-3.5 text-base">
+            {tf("Walk in as {who}", { who: t(v.name) })} <span aria-hidden>→</span>
+          </button>
+        </div>
+      )}
       {slip && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/45 p-4 backdrop-blur-sm" onClick={() => setSlip(false)}>
           <div

@@ -1015,6 +1015,10 @@ export const fr: Record<string, string> = {
   "The owner dashboard. Names and numbers are sample data.": "Le tableau de bord. Les noms et numéros sont des exemples.",
   "Honest numbers are a design feature": "Des chiffres honnêtes, c'est aussi du design",
   "The most useful parts of the site aren't visual tricks. They are numbers people usually have to ask for, shown clearly and early. Designing for trust meant deciding what to show before deciding how it looks.": "Les parties les plus utiles du site ne sont pas des effets visuels. Ce sont les chiffres qu'on doit d'habitude demander, affichés clairement et tôt. Concevoir pour la confiance, c'était décider quoi montrer avant de décider à quoi ça ressemble.",
+  "Websites, online stores and branding for small businesses in Nigeria and Benin, designed and built by Fera.": "Sites web, boutiques en ligne et identité visuelle pour les petites entreprises au Nigeria et au Bénin, conçus et développés par Fera.",
+  "Pick who you are below and walk the gallery, or jump straight to the work.": "Choisissez qui vous êtes et visitez la galerie, ou allez directement aux réalisations.",
+  "See the work": "Voir les réalisations",
+  "Walk in as {who}": "Entrer en tant que {who}",
 };
 
 /* Text built from parts (labels with numbers and names). */
