@@ -10,12 +10,12 @@
   --color-siren: #ff3b3b;
   --color-volt: #3b82ff;
 
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.3rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-navy antialiased; line-height: 1.6; }
   :focus-visible { outline: 2px solid var(--color-volt); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: rgba(59,130,255,.25); }
@@ -44,3 +44,9 @@
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+@keyframes ticker { to { transform: translateX(-50%) } }
+.ticker { animation: ticker 40s linear infinite; }
+.spot { position: relative; }
+.spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--x, -999px) var(--y, -999px), rgba(59,130,255,.18), transparent 45%); }
+@media (prefers-reduced-motion: reduce) { .ticker { animation: none; } }
