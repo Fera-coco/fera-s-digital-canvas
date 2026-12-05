@@ -288,12 +288,10 @@ function Tape() {
 
 function Head({kicker, children, light = false, aside}: {kicker: string; children: React.ReactNode; light?: boolean; aside?: string}) {
   return (
-    <div data-reveal className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-      <div>
-        <p className={`label ${light ? 'text-ash' : 'text-mute'}`}>{kicker}</p>
-        <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">{children}</h2>
-      </div>
-      {aside && <p className={`max-w-md text-lg lg:justify-self-end ${light ? 'text-ash' : 'text-bone/65'}`}>{aside}</p>}
+    <div data-reveal className="max-w-5xl">
+      <p className={`label ${light ? 'text-ash' : 'text-mute'}`}>{kicker}</p>
+      <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">{children}</h2>
+      {aside && <p className={`mt-6 max-w-2xl border-l-4 border-hazard pl-5 text-lg ${light ? 'text-ash' : 'text-bone/65'}`}>{aside}</p>}
     </div>
   )
 }
