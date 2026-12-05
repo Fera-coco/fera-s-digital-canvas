@@ -434,10 +434,17 @@ function Why() {
           <div>
             <Kicker>Why ALERT NG</Kicker>
             <h2 className="mt-3 text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl">Because being informed matters.</h2>
+            <p className="mt-5 max-w-md text-lg text-slate">Knowing what is happening around you gives you time to choose a safer route, check on family or stay where you are.</p>
           </div>
-          <a href="#waitlist" className="inline-flex w-fit items-center gap-2 rounded-full bg-navy px-6 py-3.5 font-semibold text-white transition hover:bg-night">
-            Get early access <Icon name="arrow" className="h-4 w-4" />
-          </a>
+          <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-[24px] bg-night">
+            <LiveMap className="absolute inset-0 h-full w-full" interactive={false} />
+            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 ring-1 ring-white/15">
+              <span className="blink h-1.5 w-1.5 rounded-full bg-siren" /> Nigeria · concept illustration
+            </span>
+            <a href="#waitlist" className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:bg-mist">
+              Get early access <Icon name="arrow" className="h-4 w-4" />
+            </a>
+          </div>
         </div>
         <ul className="divide-y divide-line border-y border-line">
           {WHY.map((w, i) => (
