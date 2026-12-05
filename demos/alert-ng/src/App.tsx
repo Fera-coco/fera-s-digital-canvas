@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {Icon, Mark} from './icons'
-import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
+import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, HERO_PHOTO, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
 import {addDetails, clearError, joinWithEmail, NG_STATES, useWaitlist} from './waitlist'
 import {DemoBanner, Watermark} from './Watermark'
 import {LiveMap} from './LiveMap'
@@ -200,6 +200,12 @@ function Hero() {
   const [city, setCity] = useState('Lagos')
   return (
     <section id="home" className="grid-bg relative overflow-hidden bg-night text-white">
+      {HERO_PHOTO && (
+        <>
+          <img src={`${import.meta.env.BASE_URL}img/${HERO_PHOTO}`} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#060b1a_30%,rgba(6,11,26,.6)_70%,rgba(6,11,26,.85))]" />
+        </>
+      )}
       <div className="pointer-events-none absolute -right-40 top-0 h-[640px] w-[640px] rounded-full bg-volt/15 blur-[140px]" />
       <div className="relative mx-auto grid max-w-7xl lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_1.15fr]">
         <div className="relative z-10 flex flex-col justify-center px-5 pb-6 pt-14 sm:px-8 lg:pb-20 lg:pt-16">
@@ -276,7 +282,7 @@ function Intro() {
         <div data-reveal className="max-w-3xl">
           <Kicker>Introducing ALERT NG</Kicker>
           <h2 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">A smarter approach to emergency awareness.</h2>
-          <p className="mt-5 text-lg text-slate">An intelligent emergency alert and public safety platform designed to keep communities informed and connected during critical situations.</p>
+          <p className="mt-5 text-lg text-slate">An intelligent emergency alert and public safety platform designed to keep communities informed and connected during critical situations. It follows the same idea as public emergency alert systems in other countries, such as AMBER Alert in the United States.</p>
         </div>
         <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-3">
           {PILLARS.map((p, i) => (

@@ -11,6 +11,10 @@
 // Empty in the demo: the form still runs, but shows that sign-ups are not saved yet.
 export const WAITLIST_URL = import.meta.env.VITE_WAITLIST_URL ?? ''
 
+// Optional night-city photo for the hero (same image as the ALERT NG page on the DAMS site).
+// Put the file in public/img/ and set the name here, e.g. 'night-city.jpg'.
+export const HERO_PHOTO = ''
+
 export const CONTACT_EMAIL = 'alertnigeria.ng@gmail.com'
 export const COMPANY_URL = 'https://dams-technologies.vercel.app'
 
