@@ -8,9 +8,10 @@ import {NG_DOTS_FINE, NG_H, NG_PINS, NG_W} from './nigeria'
 type Pulse = {x: number; y: number; t0: number}
 const CYCLE = ['Lagos', 'Abuja', 'Kano', 'Port Harcourt', 'Enugu', 'Ibadan', 'Kaduna', 'Maiduguri']
 
-type Palette = {base: string; hot: [number, number, number]; cool: [number, number, number]; glow: string}
+type Palette = {base: string; hot: [number, number, number]; cool: [number, number, number]; glow: string; square?: boolean}
 const INK: Palette = {base: 'rgba(40,38,36,0.28)', hot: [217, 65, 43], cool: [40, 38, 36], glow: '217,65,43'}
 
+export type {Palette}
 export function LiveMap({className = '', onPulse, interactive = true, palette = INK}: {className?: string; onPulse?: (city: string) => void; interactive?: boolean; palette?: Palette}) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const pulses = useRef<Pulse[]>([])
@@ -71,9 +72,14 @@ export function LiveMap({className = '', onPulse, interactive = true, palette = 
         const gg = Math.round(h2 * (1 - hue) + c2 * hue)
         const bb = Math.round(h3 * (1 - hue) + c3 * hue)
         ctx.fillStyle = hot > 0.02 ? `rgba(${rr},${gg},${bb},${a})` : palette.base
-        ctx.beginPath()
-        ctx.arc(ox + x * s, oy + y * s, r * (1 + hot * 0.7), 0, Math.PI * 2)
-        ctx.fill()
+        if (palette.square) {
+          const q = r * 2.6 * (1 + hot * 0.25)
+          ctx.fillRect(ox + x * s - q / 2, oy + y * s - q / 2, q, q)
+        } else {
+          ctx.beginPath()
+          ctx.arc(ox + x * s, oy + y * s, r * (1 + hot * 0.7), 0, Math.PI * 2)
+          ctx.fill()
+        }
       }
       for (const p of pulses.current) {
         const age = (now - p.t0) / 1000

@@ -18,19 +18,19 @@ export function Legal({kind}: {kind: 'privacy' | 'terms'}) {
   const items = kind === 'privacy' ? PRIVACY : TERMS
   return (
     <main className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-      <a href="#home" className="text-sm font-medium text-signal underline underline-offset-4">← Back to home</a>
-      <h1 className="display mt-6 text-5xl sm:text-7xl">{kind === 'privacy' ? 'Privacy Policy' : 'Terms of Use'}</h1>
-      <p className="mt-4 rounded border border-line bg-paper px-4 py-3 text-sm text-stone">Placeholder pending approved legal copy from DAMSTECHNOLOGIES.</p>
+      <a href="#home" className="text-sm font-medium text-hazard underline underline-offset-4">← Back to home</a>
+      <h1 className="display mt-6 text-4xl sm:text-6xl">{kind === 'privacy' ? 'Privacy Policy' : 'Terms of Use'}</h1>
+      <p className="mt-4 rounded border border-white/10 bg-coal px-4 py-3 text-sm text-mute">Placeholder pending approved legal copy from DAMSTECHNOLOGIES.</p>
       <div className="mt-10 space-y-8">
         {items.map(([h, t]) => (
           <section key={h}>
-            <h2 className="display text-3xl">{h}</h2>
-            <p className="mt-2 text-stone">{t}</p>
+            <h2 className="font-display text-xl font-bold">{h}</h2>
+            <p className="mt-2 text-mute">{t}</p>
           </section>
         ))}
         <section>
-          <h2 className="display text-3xl">Contact</h2>
-          <p className="mt-2 text-stone">{CONTACT_EMAIL ? <>Email us at <a className="text-ink underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : 'Contact details will be added here.'}</p>
+          <h2 className="font-display text-xl font-bold">Contact</h2>
+          <p className="mt-2 text-mute">{CONTACT_EMAIL ? <>Email us at <a className="text-bone underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : 'Contact details will be added here.'}</p>
         </section>
       </div>
     </main>

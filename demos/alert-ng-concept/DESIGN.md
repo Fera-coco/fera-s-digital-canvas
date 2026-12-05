@@ -1,39 +1,38 @@
-# ALERT NG · Fera's Studio concept
+# ALERT NG · reimagined (Fera's Studio concept)
 
-Direction: a **public safety bulletin**. Instead of the usual dark "security tech" look, the site
-reads like a well-made civic notice: warm paper, ink, a serif masthead and one signal colour.
-Calm and trustworthy, so the subject never feels like fear-selling. Built in Fera's Studio's own
-language (cream walls, Instrument Serif, Space Mono labels). Not based on UXKIN examples.
+Direction: **signal over noise**. A loud, confident product site built from two ideas:
+caution-tape yellow (the universal colour for "pay attention", calmer than red) and the
+pixel, because an alert is a signal on a grid of places. Huge wide type with key words set
+in tilted highlight blocks; pixel edges break between sections. Independent of the DAMS
+navy/red system and of the Fera's Studio system. Not based on UXKIN examples.
 
 ## Colour
 | Token | Value | Role |
 |---|---|---|
-| cream | #F7F4EC | page background |
-| paper | #FFFDF8 | cards, notices, form |
-| wall | #EFEADD | alternate section background |
-| ink | #282624 | text, primary buttons, rules |
-| stone | #625C55 | secondary text (6:1 on cream) |
-| line | #DCD5C6 | hairlines and borders |
-| signal | #D9412B | the only alert colour: pulses, active states, key words in headings |
-| signal-soft | #F9C9BF | highlights, final call to action |
-| safe | #1E5A46 | success states (on the list) |
+| void | #0B0B0C | dark sections, text on light |
+| coal | #17171A | cards on dark |
+| bone | #F2EFE6 | light sections, text on dark |
+| hazard | #FFD43B | primary: highlight blocks, buttons, active nav, ticker |
+| flare | #FF5A1F | alert pulses and "!" only, never large areas |
+| mute | #9A978F | secondary text on dark (6.6:1 on void) |
+| ash | #4A4843 | secondary text on bone (8:1) |
 
 ## Typography
-- Display: Instrument Serif, italic for the emphasised word. 48–112px, line height 0.95.
-- Body: DM Sans, 17px / 1.6, 60–70 characters a line.
-- Labels: Space Mono, 11–12px, uppercase, 0.18em tracking.
+- Display: Unbounded 700–800, uppercase, 44–120px, line height 0.92, tracking -0.02em.
+- Body: Space Grotesk 17px / 1.6.
+- Labels: JetBrains Mono 11–12px, uppercase, 0.16em.
 
 ## Spacing and shape
-- 8px scale. Sections 96–128px tall padding on desktop, 72px on phones. Content width 1240px.
-- Radius 4px for cards and inputs, full round only for buttons and the status pill.
-- No drop shadows except the paper notice (one soft shadow). Hairline rules do the structuring.
+- 8px scale, sections 112px (desktop) / 80px (phone), width 1280px.
+- Radius: 28px for big panels, 16px cards, full for buttons and nav pill. No shadows on dark;
+  one hard 6px offset shadow (void) on light-section cards.
 
 ## Components
-- Buttons: ink fill (primary), ink outline (secondary). Hover darkens, focus ring signal.
-- Nav: text links with a signal underline for the active section.
-- Cards: paper on wall, 1px line border, a mono code in the corner (CAT-01).
-- Sign-up slip: the waitlist as a perforated ticket, echoing the studio's ticket desk.
+- Highlight block: hazard fill, void text, rotated -2deg to 2deg, for one or two words per heading.
+- Nav: dark pill group, active item filled hazard.
+- Buttons: hazard fill (primary), bone outline (secondary on dark).
+- Pixel edge: a row of squares that dissolves one section into the next.
 
 ## Imagery and icons
-- One line icon set, 1.6 stroke. No emoji. No photos of violence.
-- The Nigeria map as ink dots with signal ripples, always labelled "concept illustration".
+- Pixel map of Nigeria, squares light up hazard → flare around a signal. Always labelled concept.
+- One line icon set, 1.7 stroke, inside square tiles. No photos of violence, no emoji.

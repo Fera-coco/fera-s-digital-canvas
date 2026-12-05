@@ -1,11 +1,11 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import {Icon, Mark} from './icons'
 import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
 import {addDetails, clearError, joinWithEmail, NG_STATES, useWaitlist} from './waitlist'
-import {LiveMap} from './LiveMap'
+import {LiveMap, type Palette} from './LiveMap'
 import {Legal} from './Legal'
 
-/* ALERT NG, Fera's Studio concept: a public safety bulletin. See DESIGN.md. */
+/* ALERT NG reimagined: signal over noise. See DESIGN.md. */
 
 const NAV = [
   ['Home', '#home'],
@@ -14,6 +14,9 @@ const NAV = [
   ['How it works', '#how'],
   ['FAQ', '#faq'],
 ] as const
+
+const PIXEL: Palette = {base: 'rgba(242,239,230,0.13)', hot: [255, 90, 31], cool: [255, 212, 59], glow: '255,90,31', square: true}
+const rot = (deg: number) => ({'--r': `${deg}deg`}) as React.CSSProperties
 
 function useReveal(dep: unknown) {
   useEffect(() => {
@@ -76,12 +79,35 @@ function useActiveNav() {
   return {active, tap}
 }
 
-function Logo({light = false}: {light?: boolean}) {
+/* A row of squares that dissolves one section's colour into the next. */
+function PixelEdge({color, flip = false, seed = 1}: {color: string; flip?: boolean; seed?: number}) {
+  const cols = 48
+  const cells = useMemo(() => {
+    const out: [number, number][] = []
+    let r = seed * 9301
+    const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280
+    for (let c = 0; c < cols; c++) {
+      const h = 1 + Math.floor(rnd() * 3)
+      for (let k = 0; k < h; k++) out.push([c, k])
+      if (rnd() > 0.7) out.push([c, h + 1])
+    }
+    return out
+  }, [seed])
   return (
-    <a href="#home" className={`flex items-center gap-2 ${light ? 'text-cream' : 'text-ink'}`} aria-label="ALERT NG, home">
-      <Mark className="h-7 w-7" />
-      <span className="font-mono text-[15px] font-bold tracking-[0.06em]">
-        ALERT<span className="text-signal">.</span>NG
+    <svg viewBox={`0 0 ${cols} 5`} preserveAspectRatio="none" className={`block h-8 w-full sm:h-12 ${flip ? 'rotate-180' : ''}`} aria-hidden="true">
+      {cells.map(([c, k], i) => (
+        <rect key={i} x={c} y={5 - k - 1} width="1.02" height="1.02" fill={color} />
+      ))}
+    </svg>
+  )
+}
+
+function Logo() {
+  return (
+    <a href="#home" className="flex items-center gap-2.5" aria-label="ALERT NG, home">
+      <Mark className="h-8 w-8 text-bone" />
+      <span className="font-display text-[15px] font-extrabold tracking-tight">
+        ALERT<span className="text-hazard">NG</span>
       </span>
     </a>
   )
@@ -91,41 +117,40 @@ function Header() {
   const [open, setOpen] = useState(false)
   const {active, tap} = useActiveNav()
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-3.5 sm:px-8">
+    <header className="sticky top-0 z-50 bg-void/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3.5 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-coal p-1 lg:flex" aria-label="Main">
           {NAV.map(([l, h]) => {
             const on = active === h.slice(1)
             return (
-              <a key={h} href={h} onClick={() => tap(h.slice(1))} aria-current={on ? 'true' : undefined} className={`relative py-1 text-[15px] transition ${on ? 'text-ink' : 'text-stone hover:text-ink'}`}>
+              <a key={h} href={h} onClick={() => tap(h.slice(1))} aria-current={on ? 'true' : undefined} className={`rounded-full px-4 py-2 text-sm font-medium transition ${on ? 'bg-hazard text-void' : 'text-bone/70 hover:text-bone'}`}>
                 {l}
-                <span className={`absolute -bottom-0.5 left-0 h-[2px] bg-signal transition-all duration-300 ${on ? 'w-full' : 'w-0'}`} />
               </a>
             )
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#waitlist" className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream transition hover:bg-black sm:inline-flex">
+          <a href="#waitlist" className="hidden rounded-full bg-hazard px-5 py-2.5 text-sm font-semibold text-void transition hover:bg-bone sm:inline-flex">
             Join the waitlist
           </a>
-          <button type="button" onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
+          <button type="button" onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 lg:hidden" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-line px-5 pb-5 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-white/10 px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile">
           {NAV.map(([l, h]) => {
             const on = active === h.slice(1)
             return (
-              <a key={h} href={h} onClick={() => (tap(h.slice(1)), setOpen(false))} aria-current={on ? 'true' : undefined} className="flex items-center justify-between border-b border-line py-3.5">
-                <span className={`display text-3xl ${on ? '' : 'text-stone'}`}>{l}</span>
-                {on && <span className="h-2 w-2 rounded-full bg-signal" />}
+              <a key={h} href={h} onClick={() => (tap(h.slice(1)), setOpen(false))} aria-current={on ? 'true' : undefined} className="flex items-center justify-between border-b border-white/10 py-4">
+                <span className={`display text-2xl ${on ? 'text-hazard' : ''}`}>{l}</span>
+                <Icon name="arrow" className={`h-5 w-5 ${on ? 'text-hazard' : 'text-mute'}`} />
               </a>
             )
           })}
-          <a href="#waitlist" onClick={() => setOpen(false)} className="mt-4 flex justify-center rounded-full bg-ink py-3.5 font-medium text-cream">
+          <a href="#waitlist" onClick={() => setOpen(false)} className="mt-5 flex justify-center rounded-full bg-hazard py-4 font-semibold text-void">
             Join the waitlist
           </a>
         </nav>
@@ -134,15 +159,14 @@ function Header() {
   )
 }
 
-/* One-field signup used in the hero and on the sign-up slip. */
 function EmailJoin({after}: {after?: () => void}) {
   const w = useWaitlist()
   const [email, setEmail] = useState('')
   const [trap, setTrap] = useState('')
   if (w.step !== 'email')
     return (
-      <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full border border-safe/30 bg-paper px-5 py-3 text-sm font-medium text-safe">
-        <Icon name="check" className="h-4 w-4" strokeWidth={2.4} /> {w.step === 'done' ? 'You’re on the list' : 'Email saved. Finish your slip below'}
+      <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full bg-hazard px-5 py-3.5 text-sm font-semibold text-void">
+        <Icon name="check" className="h-4 w-4" strokeWidth={2.6} /> {w.step === 'done' ? 'You’re on the list' : 'Email saved. Finish your details'}
       </a>
     )
   return (
@@ -153,9 +177,9 @@ function EmailJoin({after}: {after?: () => void}) {
         await joinWithEmail(email, trap)
         after?.()
       }}
-      className="w-full max-w-md"
+      className="w-full max-w-lg"
     >
-      <div className="flex items-center gap-2 rounded-full border border-ink bg-paper p-1.5 pl-5 transition focus-within:ring-4 focus-within:ring-signal/15">
+      <div className="flex items-center gap-2 rounded-full bg-coal p-1.5 pl-6 ring-1 ring-white/15 transition focus-within:ring-2 focus-within:ring-hazard">
         <input
           type="email"
           inputMode="email"
@@ -165,19 +189,26 @@ function EmailJoin({after}: {after?: () => void}) {
             setEmail(e.target.value)
             clearError()
           }}
-          placeholder="Your email address"
+          placeholder="Enter your email"
           aria-label="Email address"
-          className="min-w-0 flex-1 bg-transparent py-2.5 outline-none placeholder:text-stone/60"
+          className="min-w-0 flex-1 bg-transparent py-3 outline-none placeholder:text-mute"
         />
         <input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} className="hidden" aria-hidden="true" />
-        <button type="submit" disabled={w.sending} className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-medium text-cream transition hover:bg-black disabled:opacity-60" aria-label="Join the waitlist">
-          {w.sending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-cream/40 border-t-cream" /> : <><span className="hidden sm:inline">Join the waitlist</span><Icon name="arrow" className="h-4 w-4" /></>}
+        <button type="submit" disabled={w.sending} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-hazard px-6 font-semibold text-void transition hover:bg-bone disabled:opacity-60" aria-label="Join the waitlist">
+          {w.sending ? (
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-void/30 border-t-void" />
+          ) : (
+            <>
+              <span className="hidden sm:inline">Get early access</span>
+              <Icon name="arrow" className="h-4 w-4" strokeWidth={2.2} />
+            </>
+          )}
         </button>
       </div>
       {w.error ? (
-        <p className="mt-2 pl-5 text-sm text-signal" role="alert">{w.error}</p>
+        <p className="mt-2 pl-6 text-sm font-medium text-flare" role="alert">{w.error}</p>
       ) : (
-        <p className="mt-2.5 pl-5 text-xs text-stone">
+        <p className="mt-2.5 pl-6 text-xs text-mute">
           By joining, you agree to receive product updates and accept our <a href="#/privacy" className="underline underline-offset-2">Privacy Policy</a>.
         </p>
       )}
@@ -185,76 +216,69 @@ function EmailJoin({after}: {after?: () => void}) {
   )
 }
 
-/* The hero notice: a printed bulletin with the live map inside. Clearly a concept. */
-function Notice() {
+function Hero() {
   const [city, setCity] = useState('Lagos')
   return (
-    <div className="relative mx-auto w-full max-w-[540px]">
-      <div className="relative rounded-[4px] border border-line bg-paper shadow-[0_30px_60px_-36px_rgba(40,38,36,.45)]">
-        <div className="perf-top h-2.5" aria-hidden="true" />
-        <div className="flex items-center justify-between border-b border-dashed border-line px-5 py-3">
-          <span className="label text-stone">Safety bulletin</span>
-          <span className="label inline-flex items-center gap-2 text-signal">
-            <span className="blink h-1.5 w-1.5 rounded-full bg-signal" /> Live concept
-          </span>
-        </div>
-        <div className="relative aspect-[600/488] w-full">
-          <LiveMap className="absolute inset-0 h-full w-full cursor-crosshair" onPulse={setCity} />
-        </div>
-        <div key={city} className="enter border-t border-dashed border-line px-5 py-4">
-          <p className="label text-stone">Alert · {city} area</p>
-          <p className="display mt-1 text-[1.9rem]">Security alert in your area.</p>
-          <p className="mt-1 text-[15px] text-stone">Avoid the reported location and follow updates from trusted sources.</p>
-        </div>
-      </div>
-      <span className="stamp absolute -right-3 -top-4 rounded-[4px] border-2 border-signal bg-cream/90 px-3 py-1 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-signal">Concept</span>
-      <p className="label mt-3 text-center text-stone/70">Illustration · <span className="hidden sm:inline">move or tap on the map</span><span className="sm:hidden">tap the map</span></p>
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink py-3">
-          <span className="label">No. 001 · Nigeria</span>
-          <span className="label hidden sm:inline">An emergency alerts &amp; public safety platform</span>
-          <span className="label inline-flex items-center gap-2 text-signal">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" /> In development
-          </span>
-        </div>
-      </div>
-      <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-16">
-        <div>
-          <h1 className="display text-[4rem] sm:text-[6rem] xl:text-[7.4rem]">
-            Stay aware.
-            <br />
-            Stay alert.
-            <br />
-            <em className="text-signal">Stay safe.</em>
+    <section id="home" className="grid-dots relative overflow-hidden">
+      <div className="relative mx-auto grid max-w-[1280px] gap-10 px-5 pb-12 pt-10 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-16 lg:pt-14">
+        <div className="relative z-10">
+          <p className="label inline-flex items-center gap-2.5 rounded-full border border-white/15 px-3.5 py-1.5 text-bone/80">
+            <span className="blink h-2 w-2 bg-flare" /> In development · Nigeria
+          </p>
+          <h1 className="display mt-7 text-[2.5rem] leading-[1.02] sm:text-[4.4rem] lg:text-[3.9rem] xl:text-[4.6rem]">
+            <span className="block whitespace-nowrap">Stay aware.</span>
+            <span className="block whitespace-nowrap">
+              Stay{' '}
+              <span className="hl hl-in" style={rot(-3)}>
+                alert.
+              </span>
+            </span>
+            <span className="block whitespace-nowrap">
+              Stay safe<span className="text-flare">!</span>
+            </span>
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lg text-stone">
+          <p className="mt-8 max-w-xl text-lg text-bone/70">
             Emergencies don’t always come with warnings. ALERT NG is being developed to help communities stay informed about security threats and emergencies around them through timely, location-relevant alerts.
           </p>
           <div className="mt-9">
             <EmailJoin after={() => document.getElementById('waitlist')?.scrollIntoView()} />
           </div>
         </div>
-        <Notice />
+
+        <div className="relative">
+          <div className="relative aspect-[600/488] w-full">
+            <LiveMap className="absolute inset-0 h-full w-full cursor-crosshair" palette={PIXEL} onPulse={setCity} />
+          </div>
+          <div key={city} className="drop absolute bottom-[8%] right-0 w-[78%] max-w-[330px] rounded-2xl bg-bone p-4 text-void shadow-[8px_8px_0_#ffd43b] sm:p-5">
+            <div className="flex items-center gap-2">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-void">
+                <Mark className="h-5 w-5 text-bone" />
+              </span>
+              <span className="text-[13px] font-semibold">ALERT NG</span>
+              <span className="label ml-auto text-ash">now</span>
+            </div>
+            <p className="mt-2.5 font-display text-[15px] font-bold uppercase leading-tight">
+              <span className="mr-1.5 inline-block h-2 w-2 bg-flare align-middle" />
+              Alert · {city} area
+            </p>
+            <p className="mt-1 text-[14px] leading-snug text-ash">Avoid the reported location and follow updates from trusted sources.</p>
+          </div>
+          <p className="label mt-2 text-mute/70">Concept illustration · tap the map</p>
+        </div>
       </div>
+      <Tape />
     </section>
   )
 }
 
-function Ticker() {
-  const items = ['Robbery', 'Kidnapping', 'Violence', 'Terrorism', 'Criminal activities', 'Other emergencies', 'Location-relevant alerts', 'Early access open']
+function Tape() {
+  const items = ['Stay aware', 'Robbery', 'Kidnapping', 'Violence', 'Terrorism', 'Criminal activities', 'Other emergencies', 'Early access open']
   return (
-    <div className="overflow-hidden border-y border-ink bg-ink py-3 text-cream" aria-hidden="true">
-      <div className="ticker flex w-max gap-10 whitespace-nowrap">
+    <div className="relative -rotate-1 overflow-hidden bg-hazard py-3.5 text-void" aria-hidden="true">
+      <div className="ticker flex w-max gap-8 whitespace-nowrap">
         {[...items, ...items].map((t, i) => (
-          <span key={i} className="label flex items-center gap-10 text-cream/80">
-            {t} <span className="text-signal">●</span>
+          <span key={i} className="flex items-center gap-8 font-display text-sm font-extrabold uppercase tracking-tight">
+            {t} <span className="h-2.5 w-2.5 bg-void" />
           </span>
         ))}
       </div>
@@ -262,76 +286,72 @@ function Ticker() {
   )
 }
 
-function SectionHead({no, label, title, aside}: {no: string; label: string; title: React.ReactNode; aside?: string}) {
+function Head({kicker, children, light = false, aside}: {kicker: string; children: React.ReactNode; light?: boolean; aside?: string}) {
   return (
-    <div data-reveal className="grid gap-6 border-t border-ink pt-5 lg:grid-cols-[0.35fr_1fr_0.6fr] lg:items-start">
-      <p className="label">
-        {no} · {label}
-      </p>
-      <h2 className="display text-5xl sm:text-7xl">{title}</h2>
-      {aside && <p className="text-stone lg:pt-3">{aside}</p>}
+    <div data-reveal className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <div>
+        <p className={`label ${light ? 'text-ash' : 'text-mute'}`}>{kicker}</p>
+        <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">{children}</h2>
+      </div>
+      {aside && <p className={`max-w-md text-lg lg:justify-self-end ${light ? 'text-ash' : 'text-bone/65'}`}>{aside}</p>}
     </div>
   )
 }
 
 function Problem() {
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead no="01" label="The problem" title={<>When every second matters, <em>information</em> matters.</>} aside="Many people learn about security incidents through forwarded messages, social media or word of mouth, often when it is already too late to act." />
-      <ol className="mt-14 grid gap-px overflow-hidden rounded-[4px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {PROBLEMS.map((p, i) => (
-          <li key={p.title} data-reveal style={{transitionDelay: `${i * 80}ms`}} className="flex flex-col bg-cream p-6 sm:p-7">
-            <div className="flex items-center justify-between">
-              <Icon name={p.icon} className="h-6 w-6" />
-              <span className="label text-stone">0{i + 1}</span>
-            </div>
-            <h3 className="display mt-10 text-3xl">{p.title}</h3>
-            <p className="mt-2 text-[15px] text-stone">{p.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <>
+      <div className="mt-10 bg-void">
+        <PixelEdge color="#f2efe6" seed={3} />
+      </div>
+      <section className="bg-bone text-void">
+        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+          <Head kicker="01 / The problem" light aside="Many people learn about security incidents through forwarded messages, social media or word of mouth, often when it is already too late to act.">
+            When every{' '}
+            <span className="hl" style={rot(2)}>
+              second
+            </span>{' '}
+            matters, information matters.
+          </Head>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROBLEMS.map((p, i) => (
+              <article key={p.title} data-reveal style={{transitionDelay: `${i * 80}ms`}} className="flex flex-col rounded-2xl border-2 border-void bg-bone p-6 shadow-[6px_6px_0_#0b0b0c] transition hover:-translate-y-1 hover:shadow-[10px_10px_0_#0b0b0c]">
+                <span className="grid h-12 w-12 place-items-center rounded-lg bg-void text-hazard">
+                  <Icon name={p.icon} className="h-6 w-6" />
+                </span>
+                <h3 className="mt-8 font-display text-lg font-bold uppercase leading-tight">{p.title}</h3>
+                <p className="mt-2 text-[15px] text-ash">{p.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div className="bg-void">
+        <PixelEdge color="#f2efe6" flip seed={7} />
+      </div>
+    </>
   )
 }
 
 function Intro() {
   return (
-    <section id="about" className="bg-wall py-24 sm:py-32">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <SectionHead no="02" label="Introducing ALERT NG" title={<>A smarter approach to <em>emergency awareness.</em></>} />
-        <p data-reveal className="mt-10 max-w-3xl text-xl leading-relaxed sm:ml-[26%] sm:text-2xl">
-          An intelligent emergency alert and public safety platform designed to keep communities informed and connected during critical situations, following the same idea as public alert systems in other countries, such as AMBER Alert in the United States.
-        </p>
-        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-ink/15">
-          {PILLARS.map((p, i) => (
-            <article key={p.title} data-reveal style={{transitionDelay: `${i * 100}ms`}} className="md:px-8 md:first:pl-0 md:last:pr-0">
-              <span className="display text-6xl text-signal">0{i + 1}</span>
-              <h3 className="display mt-4 text-3xl">{p.title}</h3>
-              <p className="mt-2 text-stone">{p.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Coverage() {
-  return (
-    <section id="coverage" className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead no="03" label="What it covers" title={<>Awareness across <em>different threats.</em></>} aside="Built for preparedness, not fear. One calm, consistent way to know what is happening around you." />
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((c, i) => (
-          <article key={c.title} data-reveal style={{transitionDelay: `${i * 60}ms`}} className="group relative rounded-[4px] border border-line bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-ink sm:p-7">
-            <span className="absolute -top-px left-6 h-1 w-10 bg-signal opacity-0 transition group-hover:opacity-100" />
-            <div className="flex items-start justify-between">
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 transition group-hover:border-signal group-hover:bg-signal group-hover:text-cream">
-                <Icon name={c.icon} className="h-6 w-6" />
-              </span>
-              <span className="label text-stone">Cat-0{i + 1}</span>
-            </div>
-            <h3 className="display mt-10 text-4xl">{c.title}</h3>
-            <p className="mt-2 text-[15px] text-stone">{c.text}</p>
+    <section id="about" className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+      <Head kicker="02 / Introducing ALERT NG" aside="It follows the same idea as public emergency alert systems in other countries, such as AMBER Alert in the United States.">
+        A{' '}
+        <span className="hl" style={rot(-2)}>
+          smarter
+        </span>{' '}
+        approach to emergency awareness.
+      </Head>
+      <div className="mt-14 grid gap-4 md:grid-cols-3">
+        {PILLARS.map((p, i) => (
+          <article key={p.title} data-reveal style={{transitionDelay: `${i * 100}ms`}} className="group relative overflow-hidden rounded-[28px] bg-coal p-7 sm:p-9">
+            <span className="display absolute -right-2 -top-4 text-[7rem] text-white/[0.04] transition group-hover:text-hazard/15">0{i + 1}</span>
+            <span className="relative grid h-14 w-14 place-items-center rounded-xl bg-hazard text-void">
+              <Icon name={p.icon} className="h-7 w-7" />
+            </span>
+            <h3 className="relative mt-10 font-display text-xl font-bold uppercase leading-tight">{p.title}</h3>
+            <p className="relative mt-3 text-bone/60">{p.text}</p>
           </article>
         ))}
       </div>
@@ -339,27 +359,72 @@ function Coverage() {
   )
 }
 
+function Coverage() {
+  const [on, setOn] = useState(0)
+  return (
+    <section id="coverage" className="mx-auto max-w-[1280px] px-5 pb-20 sm:px-8 sm:pb-28">
+      <Head kicker="03 / What ALERT NG covers" aside="Built for preparedness, not fear. One calm, consistent way to know what is happening around you.">
+        Awareness across{' '}
+        <span className="hl" style={rot(1.5)}>
+          different
+        </span>{' '}
+        threats.
+      </Head>
+      <div className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {CATEGORIES.map((c, i) => {
+          const a = on === i
+          return (
+            <button
+              key={c.title}
+              type="button"
+              data-reveal
+              style={{transitionDelay: `${i * 60}ms`}}
+              onMouseEnter={() => setOn(i)}
+              onClick={() => setOn(i)}
+              aria-pressed={a}
+              className={`flex min-h-[12rem] flex-col justify-between rounded-[22px] border p-5 text-left transition-colors duration-300 sm:min-h-[16rem] sm:p-7 ${a ? 'border-hazard bg-hazard text-void' : 'border-white/10 bg-coal hover:border-white/25'}`}
+            >
+              <div className="flex items-start justify-between">
+                <Icon name={c.icon} className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} />
+                <span className={`label ${a ? 'text-void/60' : 'text-mute'}`}>0{i + 1}</span>
+              </div>
+              <div>
+                <h3 className="font-display text-base font-extrabold uppercase leading-tight sm:text-2xl">{c.title}</h3>
+                <p className={`mt-2 hidden text-[15px] sm:block ${a ? 'text-void/75' : 'text-bone/55'}`}>{c.text}</p>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 function How() {
   return (
-    <section id="how" className="bg-ink py-24 text-cream sm:py-32">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div data-reveal className="grid gap-6 border-t border-cream/40 pt-5 lg:grid-cols-[0.35fr_1fr_0.6fr]">
-          <p className="label">04 · How it works</p>
-          <h2 className="display text-5xl sm:text-7xl">
-            Awareness starts with <em className="text-signal-soft">information.</em>
-          </h2>
+    <section id="how" className="relative overflow-hidden bg-coal">
+      <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+        <Head kicker="04 / How it works">
+          Awareness starts with{' '}
+          <span className="hl" style={rot(-2)}>
+            information.
+          </span>
+        </Head>
+        <div data-reveal className="relative mt-16">
+          <div className="track absolute left-0 right-0 top-[2.1rem] hidden h-3 overflow-hidden md:block" aria-hidden="true">
+            <div className="fill h-full bg-[repeating-linear-gradient(90deg,#ffd43b_0_12px,transparent_12px_20px)]" />
+          </div>
+          <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title}>
+                <span className={`relative z-10 grid h-[4.5rem] w-[4.5rem] place-items-center font-display text-2xl font-extrabold text-void ${i === 1 ? 'bg-flare' : 'bg-hazard'}`}>0{i + 1}</span>
+                <h3 className="mt-8 font-display text-2xl font-bold uppercase leading-tight">{s.title}</h3>
+                <p className="mt-3 max-w-xs text-bone/60">{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-          <span className="absolute left-0 right-0 top-[1.15rem] hidden h-px bg-cream/25 md:block" aria-hidden="true" />
-          {STEPS.map((s, i) => (
-            <li key={s.title} data-reveal style={{transitionDelay: `${i * 140}ms`}} className="relative">
-              <span className={`relative z-10 grid h-9 w-9 place-items-center rounded-full font-mono text-xs font-bold ${i === 0 ? 'bg-signal text-cream' : 'bg-cream text-ink'}`}>0{i + 1}</span>
-              <h3 className="display mt-8 text-4xl">{s.title}</h3>
-              <p className="mt-2 max-w-xs text-cream/65">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p data-reveal className="label mt-14 text-cream/50">A conceptual overview of the product vision, not a description of live workflows.</p>
+        <p data-reveal className="label mt-14 text-mute">A conceptual overview of the product vision, not a description of live workflows.</p>
       </div>
     </section>
   )
@@ -367,103 +432,113 @@ function How() {
 
 function Why() {
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead no="05" label="Why ALERT NG" title={<>Because being <em>informed</em> matters.</>} />
-      <ul className="mt-12 sm:ml-[26%]">
-        {WHY.map((w, i) => (
-          <li key={w} data-reveal style={{transitionDelay: `${i * 70}ms`}} className="group flex items-baseline gap-6 border-b border-line py-5">
-            <span className="label w-8 shrink-0 text-stone">0{i + 1}</span>
-            <span className="display flex-1 text-3xl transition group-hover:translate-x-1 sm:text-4xl">{w}</span>
-            <Icon name="arrow" className="h-5 w-5 shrink-0 text-signal opacity-0 transition group-hover:opacity-100" />
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      <div className="bg-coal">
+        <PixelEdge color="#ffd43b" seed={11} />
+      </div>
+      <section className="bg-hazard text-void">
+        <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+          <div data-reveal>
+            <p className="label text-void/60">05 / Why ALERT NG</p>
+            <h2 className="display mt-4 text-[2.5rem] sm:text-7xl">Because being informed matters.</h2>
+          </div>
+          <ul className="mt-12 border-t-2 border-void">
+            {WHY.map((w, i) => (
+              <li key={w} data-reveal style={{transitionDelay: `${i * 70}ms`}} className="group flex items-center gap-5 border-b-2 border-void py-5 sm:gap-8 sm:py-6">
+                <span className="font-display text-sm font-extrabold">0{i + 1}</span>
+                <span className="flex-1 font-display text-base font-bold uppercase leading-tight transition group-hover:translate-x-2 sm:text-3xl">{w}</span>
+                <Icon name="arrow" className="h-6 w-6 shrink-0 -rotate-45 transition group-hover:rotate-0" strokeWidth={2.2} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <div className="bg-void">
+        <PixelEdge color="#ffd43b" flip seed={5} />
+      </div>
+    </>
   )
 }
 
-/* The waitlist as a sign-up slip: email first, then name and state. */
 function Waitlist() {
   const w = useWaitlist()
   const [name, setName] = useState('')
   const [region, setRegion] = useState('')
-  const input = 'w-full rounded-[4px] border border-line bg-cream px-4 py-3.5 outline-none transition placeholder:text-stone/50 focus:border-ink focus:ring-4 focus:ring-signal/10'
+  const input = 'w-full rounded-xl border border-white/15 bg-void px-4 py-3.5 outline-none transition placeholder:text-mute focus:border-hazard'
+  const stepNo = w.step === 'email' ? 1 : w.step === 'details' ? 2 : 3
   return (
-    <section id="waitlist" className="bg-wall py-24 sm:py-32">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div data-reveal>
-          <p className="label">06 · Early access</p>
-          <h2 className="display mt-5 text-5xl sm:text-7xl">
-            Be among the <em>first</em> to know.
-          </h2>
-          <p className="mt-6 max-w-md text-lg text-stone">ALERT NG is currently under development. Join our early-access waitlist to receive product updates and be among the first to know when the platform becomes available.</p>
+    <section id="waitlist" className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="grid gap-10 overflow-hidden rounded-[32px] border border-white/10 bg-coal p-6 sm:p-10 lg:grid-cols-2 lg:p-14">
+        <div data-reveal className="flex flex-col justify-between gap-10">
+          <div>
+            <p className="label text-mute">06 / Early access</p>
+            <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">
+              Be among the{' '}
+              <span className="hl" style={rot(-2)}>
+                first
+              </span>{' '}
+              to know.
+            </h2>
+            <p className="mt-6 max-w-md text-lg text-bone/65">ALERT NG is currently under development. Join our early-access waitlist to receive product updates and be among the first to know when the platform becomes available.</p>
+          </div>
+          <div className="flex gap-2" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={`h-3 flex-1 transition-colors duration-500 ${n <= stepNo ? (n === 3 ? 'bg-flare' : 'bg-hazard') : 'bg-white/10'}`} />
+            ))}
+          </div>
         </div>
-
-        <div data-reveal className="flex overflow-hidden rounded-[4px] border border-line bg-paper shadow-[0_30px_60px_-40px_rgba(40,38,36,.5)]">
-          <div className="relative hidden w-24 shrink-0 flex-col items-center justify-between border-r border-dashed border-line bg-signal-soft/50 py-6 sm:flex">
-            <Mark className="h-8 w-8 text-ink" />
-            <span className="label rotate-180 text-ink [writing-mode:vertical-rl]">Early access · Admit one</span>
-            <span className="font-mono text-xs text-stone">No.{w.step === 'done' ? '✓' : '—'}</span>
-          </div>
-          <div className="flex-1 p-6 sm:p-9">
-            <div className="flex items-center justify-between border-b border-dashed border-line pb-4">
-              <p className="label">Sign-up slip</p>
-              <p className="label text-stone">Step {w.step === 'email' ? 1 : w.step === 'details' ? 2 : 3} of 3</p>
+        <div data-reveal className="flex flex-col justify-center rounded-[22px] bg-void p-6 sm:p-8">
+          {w.step === 'email' && (
+            <div className="drop">
+              <p className="font-display text-2xl font-bold uppercase">Start with your email</p>
+              <p className="mb-6 mt-1 text-mute">Step 1 of 3. It takes less than a minute.</p>
+              <EmailJoin />
             </div>
-            {w.step === 'email' && (
-              <div className="enter pt-7">
-                <p className="display text-4xl">Start with your email.</p>
-                <p className="mb-6 mt-1 text-stone">It takes less than a minute.</p>
-                <EmailJoin />
+          )}
+          {w.step === 'details' && (
+            <form
+              className="drop grid gap-4"
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault()
+                addDetails(name, region)
+              }}
+            >
+              <div>
+                <p className="font-display text-2xl font-bold uppercase">Almost there</p>
+                <p className="mt-1 text-mute">
+                  <span className="text-bone">{w.email}</span> is saved. Step 2 of 3.
+                </p>
               </div>
-            )}
-            {w.step === 'details' && (
-              <form
-                className="enter grid gap-4 pt-7"
-                noValidate
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  addDetails(name, region)
-                }}
-              >
-                <div>
-                  <p className="display text-4xl">Almost there.</p>
-                  <p className="mt-1 text-stone">
-                    <span className="text-ink">{w.email}</span> is saved. Add your name and state so updates are relevant to you.
-                  </p>
-                </div>
-                <label className="grid gap-1.5">
-                  <span className="label">Full name</span>
-                  <input className={input} value={name} onChange={(e) => (setName(e.target.value), clearError())} autoComplete="name" autoFocus />
-                </label>
-                <label className="grid gap-1.5">
-                  <span className="label">
-                    State <span className="text-stone">(optional)</span>
-                  </span>
-                  <select className={input} value={region} onChange={(e) => setRegion(e.target.value)}>
-                    <option value="">Select your state</option>
-                    {NG_STATES.map((s) => (
-                      <option key={s}>{s}</option>
-                    ))}
-                  </select>
-                </label>
-                {w.error && <p className="text-sm text-signal" role="alert">{w.error}</p>}
-                <button type="submit" disabled={w.sending} className="mt-2 flex h-14 items-center justify-center gap-2 rounded-full bg-ink font-medium text-cream transition hover:bg-black disabled:opacity-60">
-                  {w.sending ? 'Saving…' : <>Complete my slip <Icon name="arrow" className="h-4 w-4" /></>}
-                </button>
-              </form>
-            )}
-            {w.step === 'done' && (
-              <div className="enter pt-8" role="status">
-                <span className="inline-flex items-center gap-2 rounded-full border border-safe/30 px-3 py-1 text-sm text-safe">
-                  <Icon name="check" className="h-4 w-4" strokeWidth={2.4} /> Confirmed
-                </span>
-                <p className="display mt-5 text-5xl">You’re on the list!</p>
-                <p className="mt-2 max-w-sm text-stone">Thank you for your interest in ALERT NG. We’ll keep you updated as we get closer to launch.</p>
-                {!WAITLIST_URL && <p className="label mt-6 text-stone/70">Concept: sign-ups are saved once the waitlist is connected</p>}
-              </div>
-            )}
-          </div>
+              <label className="grid gap-1.5">
+                <span className="label text-mute">Full name</span>
+                <input className={input} value={name} onChange={(e) => (setName(e.target.value), clearError())} autoComplete="name" autoFocus />
+              </label>
+              <label className="grid gap-1.5">
+                <span className="label text-mute">State (optional)</span>
+                <select className={input} value={region} onChange={(e) => setRegion(e.target.value)}>
+                  <option value="">Select your state</option>
+                  {NG_STATES.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </label>
+              {w.error && <p className="text-sm text-flare" role="alert">{w.error}</p>}
+              <button type="submit" disabled={w.sending} className="mt-2 flex h-14 items-center justify-center gap-2 rounded-full bg-hazard font-semibold text-void transition hover:bg-bone disabled:opacity-60">
+                {w.sending ? 'Saving…' : <>Lock in my spot <Icon name="arrow" className="h-4 w-4" strokeWidth={2.2} /></>}
+              </button>
+            </form>
+          )}
+          {w.step === 'done' && (
+            <div className="drop text-center" role="status">
+              <span className="mx-auto grid h-20 w-20 place-items-center bg-hazard text-void">
+                <Icon name="check" className="h-10 w-10" strokeWidth={2.4} />
+              </span>
+              <p className="display mt-7 text-4xl">You’re on the list!</p>
+              <p className="mx-auto mt-3 max-w-sm text-mute">Thank you for your interest in ALERT NG. We’ll keep you updated as we get closer to launch.</p>
+              {!WAITLIST_URL && <p className="label mt-6 text-mute/70">Concept: sign-ups are saved once the waitlist is connected</p>}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -473,24 +548,34 @@ function Waitlist() {
 function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead no="07" label="FAQ" title={<>Questions, <em>answered.</em></>} />
-      <div className="mt-12 sm:ml-[26%]">
-        {FAQ.map((f, i) => (
-          <div key={f.q} data-reveal className="border-b border-line">
-            <button type="button" onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-6 text-left" aria-expanded={open === i}>
-              <span className="display text-2xl sm:text-3xl">{f.q}</span>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${open === i ? 'rotate-45 border-signal bg-signal text-cream' : 'border-ink/20'}`}>
-                <Icon name="plus" className="h-4 w-4" strokeWidth={2} />
-              </span>
-            </button>
-            <div className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-              <div className="overflow-hidden">
-                <p className="max-w-2xl pb-6 text-stone">{f.a}</p>
+    <section id="faq" className="mx-auto max-w-[1280px] px-5 pb-20 sm:px-8 sm:pb-28">
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div data-reveal>
+          <p className="label text-mute">07 / FAQ</p>
+          <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">
+            Got{' '}
+            <span className="hl" style={rot(2)}>
+              questions?
+            </span>
+          </h2>
+        </div>
+        <div className="space-y-2">
+          {FAQ.map((f, i) => (
+            <div key={f.q} data-reveal className={`overflow-hidden rounded-2xl border transition-colors ${open === i ? 'border-hazard bg-coal' : 'border-white/10'}`}>
+              <button type="button" onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-semibold" aria-expanded={open === i}>
+                {f.q}
+                <span className={`grid h-9 w-9 shrink-0 place-items-center transition ${open === i ? 'rotate-45 bg-hazard text-void' : 'bg-white/5'}`}>
+                  <Icon name="plus" className="h-4 w-4" strokeWidth={2.4} />
+                </span>
+              </button>
+              <div className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                <div className="overflow-hidden">
+                  <p className="px-6 pb-6 text-bone/65">{f.a}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -498,17 +583,20 @@ function Faq() {
 
 function FinalCta() {
   return (
-    <section className="bg-signal-soft">
-      <div data-reveal className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
-        <p className="label">08 · Join us</p>
-        <h2 className="display mt-6 max-w-4xl text-6xl sm:text-8xl">
-          Safety begins with <em>awareness.</em>
+    <section className="grid-dots relative overflow-hidden border-t border-white/10">
+      <div className="pointer-events-none absolute inset-y-0 right-[-10%] w-[60%] opacity-40 max-md:hidden">
+        <LiveMap className="h-full w-full" palette={PIXEL} interactive={false} />
+      </div>
+      <div data-reveal className="relative mx-auto max-w-[1280px] px-5 py-24 sm:px-8 sm:py-32">
+        <h2 className="display max-w-4xl text-[2.8rem] sm:text-[6rem]">
+          Safety begins with{' '}
+          <span className="hl" style={rot(-2)}>
+            awareness.
+          </span>
         </h2>
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
-          <p className="max-w-md text-lg">Be part of a future where communities are better informed and emergency information reaches the people who need it.</p>
-          <a href="#waitlist" className="inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 font-medium text-cream transition hover:bg-black">
-            Join the ALERT NG waitlist <Icon name="arrow" className="h-4 w-4" />
-          </a>
+        <p className="mt-8 max-w-lg text-lg text-bone/65">Be part of a future where communities are better informed and emergency information reaches the people who need it.</p>
+        <div className="mt-10">
+          <EmailJoin />
         </div>
       </div>
     </section>
@@ -517,37 +605,52 @@ function FinalCta() {
 
 function Footer() {
   return (
-    <footer className="bg-ink text-cream">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-white/10 bg-void">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo light />
-          <p className="mt-5 max-w-sm text-cream/60">ALERT NG is an emergency alerts and public safety platform under development by DAMSTECHNOLOGIES.</p>
+          <Logo />
+          <p className="mt-5 max-w-sm text-mute">ALERT NG is an emergency alerts and public safety platform under development by DAMSTECHNOLOGIES.</p>
         </div>
         <div>
-          <p className="label text-cream/45">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-cream/80">
+          <p className="label text-mute">Explore</p>
+          <ul className="mt-4 space-y-2.5 text-bone/80">
             {NAV.map(([l, h]) => (
               <li key={h}>
-                <a href={h} className="hover:text-cream">{l}</a>
+                <a href={h} className="hover:text-hazard">
+                  {l}
+                </a>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="label text-cream/45">Legal &amp; contact</p>
-          <ul className="mt-4 space-y-2.5 text-cream/80">
-            <li><a href="#/privacy" className="hover:text-cream">Privacy Policy</a></li>
-            <li><a href="#/terms" className="hover:text-cream">Terms of Use</a></li>
-            <li><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-cream">{CONTACT_EMAIL}</a></li>
+          <p className="label text-mute">Legal &amp; contact</p>
+          <ul className="mt-4 space-y-2.5 text-bone/80">
+            <li>
+              <a href="#/privacy" className="hover:text-hazard">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="#/terms" className="hover:text-hazard">Terms of Use</a>
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-hazard">{CONTACT_EMAIL}</a>
+            </li>
           </ul>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-cream/15 px-5 py-6 text-sm text-cream/50 sm:px-8">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-3 border-t border-white/10 px-5 py-6 text-sm text-mute sm:px-8">
         <p>
-          © {new Date().getFullYear()} ALERT NG. A <a href={COMPANY_URL} className="underline underline-offset-2 hover:text-cream">DAMSTECHNOLOGIES</a> product.
+          © {new Date().getFullYear()} ALERT NG. A{' '}
+          <a href={COMPANY_URL} className="underline underline-offset-2 hover:text-bone">
+            DAMSTECHNOLOGIES
+          </a>{' '}
+          product.
         </p>
         <p>
-          Concept by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-4 hover:text-cream">Fera's Studio</a>
+          Concept by{' '}
+          <a href="https://ferasstudio.vercel.app" className="underline underline-offset-4 hover:text-bone">
+            Fera's Studio
+          </a>
         </p>
       </div>
     </footer>
@@ -565,7 +668,6 @@ export default function App() {
       ) : (
         <main>
           <Hero />
-          <Ticker />
           <Problem />
           <Intro />
           <Coverage />

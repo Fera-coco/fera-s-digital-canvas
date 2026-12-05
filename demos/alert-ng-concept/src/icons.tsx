@@ -35,7 +35,7 @@ export function Icon({name, className = 'h-5 w-5', strokeWidth = 1.7}: {name: st
 export function Mark({className = 'h-8 w-8'}: {className?: string}) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <circle cx="32" cy="32" r="7" fill="#d9412b" />
+      <rect x="25" y="25" width="14" height="14" fill="#ffd43b" />
       <path d="M20 20a17 17 0 0 0 0 24M44 20a17 17 0 0 1 0 24" stroke="currentColor" strokeWidth="4.5" fill="none" strokeLinecap="round" />
       <path d="M11 11a29 29 0 0 0 0 42M53 11a29 29 0 0 1 0 42" stroke="currentColor" strokeOpacity=".45" strokeWidth="4.5" fill="none" strokeLinecap="round" />
     </svg>

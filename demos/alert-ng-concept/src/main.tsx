@@ -1,10 +1,8 @@
 import {StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'
-import '@fontsource/instrument-serif'
-import '@fontsource/instrument-serif/400-italic.css'
-import '@fontsource-variable/dm-sans'
-import '@fontsource/space-mono'
-import '@fontsource/space-mono/700.css'
+import '@fontsource-variable/unbounded'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
 import App from './App'
 
