@@ -8,7 +8,7 @@
 
 // Her WhatsApp number in international format, no plus or spaces (e.g. 2348012345678).
 // Left empty in the demo: WhatsApp then asks which chat to send the message to.
-export const WHATSAPP = ''
+export const WHATSAPP = '2349034265426'
 
 export const wa = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
