@@ -558,7 +558,7 @@ const Visits = ({ sb }: { sb: SupabaseClient }) => {
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-stone">Page views on your site. Your own visits are left out on this browser. No cookies and no personal details are stored.</p>
+        <p className="text-sm text-stone">Visitors are people, visits are separate trips to the site, page views are every page opened. Your own visits are left out on this browser. No cookies and no personal details are stored.</p>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Time range">
           {[7, 30, 90].map((d) => (
             <button
@@ -588,7 +588,7 @@ const Visits = ({ sb }: { sb: SupabaseClient }) => {
             <Stat k="New visitors" v={data.new_visitors} />
             <Stat k="Visits" v={data.sessions} />
             <Stat k="Page views" v={data.views} />
-            <Stat k="Today" v={today?.views ?? 0} />
+            <Stat k="Visitors today" v={today?.visitors ?? 0} />
           </dl>
 
           <section className="mt-6 rounded-2xl border border-ink/15 bg-paper p-6">
