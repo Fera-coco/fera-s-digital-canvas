@@ -21,7 +21,7 @@ const rot = (deg: number) => ({'--r': `${deg}deg`}) as React.CSSProperties
 function useReveal(dep: unknown) {
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+      (entries) => entries.forEach((e) => e.isIntersecting && ((e.target as HTMLElement).dataset.in = '1', io.unobserve(e.target))),
       {rootMargin: '0px 0px -10% 0px'},
     )
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))

@@ -36,10 +36,10 @@
 .hl-in { transform-origin: left center; animation: pop-hl .6s cubic-bezier(.7,0,.2,1) .25s both; }
 
 [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal][data-in] { opacity: 1; transform: none; }
 
 .track .fill { width: 0; transition: width 1.6s steps(12, end) .3s; }
-.in .track .fill { width: 100%; }
+[data-in] .track .fill { width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .blink, .ticker, .drop, .hl-in { animation: none !important; }
