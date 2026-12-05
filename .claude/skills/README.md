@@ -1,0 +1,10 @@
+# Design skills for Fera's Studio builds
+
+- **design-taste-frontend** (Taste Skill, MIT) from github.com/Leonxlnx/taste-skill @ 952435f.
+  Anti-generic website building, with a browser check (needs Node 22+ and Chrome).
+- **impeccable** (Apache 2.0) from github.com/pbakaus/impeccable @ fd00b34.
+  Instructions and references only. Its scripts folder is left out on purpose: the launcher
+  downloads and runs a prebuilt binary, which we don't allow. The skill falls back to reading
+  PRODUCT.md and DESIGN.md directly when the launcher is missing.
+
+Reviewed before adding. To update, re-check the new version the same way.
