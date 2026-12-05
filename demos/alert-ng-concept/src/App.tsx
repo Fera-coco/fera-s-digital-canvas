@@ -16,6 +16,15 @@ const NAV = [
 ] as const
 
 const PIXEL: Palette = {base: 'rgba(242,239,230,0.13)', hot: [255, 90, 31], cool: [255, 212, 59], glow: '255,90,31', square: true}
+/* One line under each Why point. Kept to intent, never claims the service is live. */
+const WHY_NOTE = [
+  'Know when something is happening close to you, so you can avoid it rather than walk into it.',
+  'Alerts are meant for the people in the affected area, not a flood of news from everywhere.',
+  'One place to check for safety updates, instead of piecing it together from group chats.',
+  'Helping reports reach the people who can act on them, alongside the communities affected.',
+  'Clear categories and a consistent format, so information is calm and easy to act on.',
+]
+
 const rot = (deg: number) => ({'--r': `${deg}deg`}) as React.CSSProperties
 
 function useReveal(dep: unknown) {
@@ -442,10 +451,13 @@ function Why() {
           </div>
           <ul className="mt-12 border-t-2 border-void">
             {WHY.map((w, i) => (
-              <li key={w} data-reveal style={{transitionDelay: `${i * 70}ms`}} className="group flex items-center gap-5 border-b-2 border-void py-5 sm:gap-8 sm:py-6">
-                <span className="font-display text-sm font-extrabold">0{i + 1}</span>
-                <span className="flex-1 font-display text-base font-bold uppercase leading-tight transition group-hover:translate-x-2 sm:text-3xl">{w}</span>
-                <Icon name="arrow" className="h-6 w-6 shrink-0 -rotate-45 transition group-hover:rotate-0" strokeWidth={2.2} />
+              <li key={w} data-reveal style={{transitionDelay: `${i * 70}ms`}} className="group flex items-start gap-5 border-b-2 border-void py-6 sm:gap-8 sm:py-7">
+                <span className="pt-1 font-display text-sm font-extrabold sm:pt-2.5">0{i + 1}</span>
+                <span className="flex-1 transition group-hover:translate-x-2">
+                  <span className="block font-display text-base font-bold uppercase leading-tight sm:text-3xl">{w}</span>
+                  <span className="mt-2 block max-w-2xl text-[15px] leading-snug text-void/70 sm:text-base">{WHY_NOTE[i]}</span>
+                </span>
+                <Icon name="arrow" className="mt-1 h-6 w-6 shrink-0 -rotate-45 transition group-hover:rotate-0 sm:mt-2" strokeWidth={2.2} />
               </li>
             ))}
           </ul>
