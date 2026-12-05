@@ -15,7 +15,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.3rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-navy antialiased; line-height: 1.6; }
   :focus-visible { outline: 2px solid var(--color-volt); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: rgba(59,130,255,.25); }

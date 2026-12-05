@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:clean": "VITE_NO_WATERMARK=1 tsc -b && VITE_NO_WATERMARK=1 vite build",
-    "publish-demo": "npm run build && rm -rf ../../public/demos/alert-ng && cp -r dist ../../public/demos/alert-ng",
+    "publish-demo": "npm run build:clean && rm -rf ../../public/demos/alert-ng && cp -r dist ../../public/demos/alert-ng",
     "preview": "vite preview"
   },
   "dependencies": {

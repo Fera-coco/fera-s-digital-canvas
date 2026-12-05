@@ -52,9 +52,47 @@ function Logo({onDark = true}: {onDark?: boolean}) {
   )
 }
 
+/* Highlight the menu item for the section on screen. A tapped item lights up straight away
+   and stays lit while the page glides there. */
+let tapped: {id: string; until: number} | null = null
+function useActiveNav() {
+  const [active, setActive] = useState('home')
+  useEffect(() => {
+    const ids = NAV.map(([, h]) => h.slice(1))
+    const on = () => {
+      if (tapped && Date.now() < tapped.until) return setActive(tapped.id)
+      tapped = null
+      const line = window.innerHeight * 0.35
+      let cur = 'home'
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) cur = id
+      }
+      if (document.getElementById('waitlist') && document.getElementById('waitlist')!.getBoundingClientRect().top <= line) {
+        const faq = document.getElementById('faq')
+        if (!faq || faq.getBoundingClientRect().top > line) cur = ''
+      }
+      setActive(cur)
+    }
+    on()
+    window.addEventListener('scroll', on, {passive: true})
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
+  }, [])
+  const tap = (id: string) => {
+    tapped = {id, until: Date.now() + 1200}
+    setActive(id)
+  }
+  return {active, tap}
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
+  const {active, tap} = useActiveNav()
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 30)
     on()
@@ -66,11 +104,15 @@ function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Logo />
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-          {NAV.map(([l, h]) => (
-            <a key={h} href={h} className="text-sm font-medium text-white/70 transition hover:text-white">
-              {l}
-            </a>
-          ))}
+          {NAV.map(([l, h]) => {
+            const on = active === h.slice(1)
+            return (
+              <a key={h} href={h} onClick={() => tap(h.slice(1))} aria-current={on ? 'true' : undefined} className={`relative py-1 text-sm font-medium transition ${on ? 'text-white' : 'text-white/60 hover:text-white'}`}>
+                {l}
+                <span className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-siren transition-all duration-300 ${on ? 'w-full' : 'w-0'}`} />
+              </a>
+            )
+          })}
         </nav>
         <div className="flex items-center gap-2">
           <a href="#waitlist" className="hidden rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy transition hover:bg-mist sm:inline-flex">
@@ -84,8 +126,8 @@ function Header() {
       {open && (
         <nav className="border-t border-white/10 px-5 pb-5 lg:hidden" aria-label="Mobile">
           {NAV.map(([l, h]) => (
-            <a key={h} href={h} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-white/10 py-3.5 text-lg font-medium text-white">
-              {l} <Icon name="arrow" className="h-4 w-4 text-volt" />
+            <a key={h} href={h} onClick={() => (tap(h.slice(1)), setOpen(false))} aria-current={active === h.slice(1) ? 'true' : undefined} className={`flex items-center justify-between border-b border-white/10 py-3.5 text-lg font-medium ${active === h.slice(1) ? 'text-white' : 'text-white/60'}`}>
+              <span className="flex items-center gap-3">{active === h.slice(1) && <span className="h-2 w-2 rounded-full bg-siren" />}{l}</span> <Icon name="arrow" className="h-4 w-4 text-volt" />
             </a>
           ))}
           <a href="#waitlist" onClick={() => setOpen(false)} className="mt-4 flex justify-center rounded-full bg-siren py-3.5 font-semibold text-white">
