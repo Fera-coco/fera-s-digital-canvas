@@ -548,7 +548,7 @@ function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-[1280px] px-5 pb-20 sm:px-8 sm:pb-28">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div data-reveal>
+        <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
           <p className="label text-mute">07 / FAQ</p>
           <h2 className="display mt-4 text-[2.3rem] sm:text-6xl">
             Got{' '}
@@ -556,6 +556,16 @@ function Faq() {
               questions?
             </span>
           </h2>
+          <p className="mt-6 max-w-sm text-lg text-bone/65">The short answers about what ALERT NG is, where it stands and how to get early access.</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-coal p-4 pr-6 transition hover:border-hazard">
+            <span className="grid h-11 w-11 place-items-center bg-hazard text-void">
+              <Icon name="mail" className="h-5 w-5" strokeWidth={2} />
+            </span>
+            <span>
+              <span className="label block text-mute">Still curious?</span>
+              <span className="font-semibold">{CONTACT_EMAIL}</span>
+            </span>
+          </a>
         </div>
         <div className="space-y-2">
           {FAQ.map((f, i) => (
