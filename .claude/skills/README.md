@@ -8,3 +8,4 @@
   PRODUCT.md and DESIGN.md directly when the launcher is missing.
 
 Reviewed before adding. To update, re-check the new version the same way.
+- **ui-libraries** (written for the studio): approved component libraries (Magic UI, Aceternity, 21st.dev) and inspiration (land-book), with the rules for using them on client sites.
