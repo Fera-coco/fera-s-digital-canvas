@@ -9,3 +9,4 @@
 
 Reviewed before adding. To update, re-check the new version the same way.
 - **ui-libraries** (written for the studio): approved component libraries (Magic UI, Aceternity, 21st.dev) and inspiration (land-book), with the rules for using them on client sites.
+- **new-site** (written for the studio): the full workflow for a new client site, from pasted client details to brief, design, build, checks, PR and client message.
