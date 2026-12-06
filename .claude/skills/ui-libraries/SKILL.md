@@ -16,6 +16,36 @@ These are places to pull ready-made website pieces from, or to look at for ideas
 | 21st.dev | Community-shared components | A specific piece the others don't have | Varies by author. Check each one's licence and read its code before using. |
 | land-book.com | Gallery of real landing pages | Ideas for layout, sections and flow when starting a new site | Inspiration only. Never copy a layout, copy or images. |
 
+### More free component libraries
+
+| Source | Use it for |
+|---|---|
+| reactbits.dev (React Bits) | Text animations and animated backgrounds. Free, open source. |
+| eldoraui.site (Eldora UI) | Extra animated sections. Free, open source. |
+| animata.design (Animata) | Small playful interactions and hover effects. Free, open source. |
+| ui.shadcn.com (shadcn/ui) | Plain, accessible building blocks (dialogs, tabs, forms) that the animated libraries sit on top of. Free. |
+
+### More inspiration (look, never copy)
+
+| Source | Good for |
+|---|---|
+| godly.website | Animated, high-end sites shown as video, to see motion |
+| awwwards.com | Award-winning sites, the top end of web design |
+| siteinspire.com | Clean, minimal, professional layouts |
+| lapa.ninja, httpster.net, minimal.gallery | More landing page and portfolio examples |
+| mobbin.com | Real app screens (mobile UX work). Mostly paid. |
+
+### Colour, type and assets
+
+| Source | Use it for |
+|---|---|
+| coolors.co | Building and checking colour palettes |
+| realtimecolors.com | Previewing a palette on a real page layout before committing |
+| typewolf.com | Font pairing ideas from real sites |
+| fontshare.com | Free fonts for commercial use |
+| lucide.dev | Icons (use these, never emoji) |
+| unsplash.com, pexels.com | Free stock photos when a client has none. Never use photos of real public figures. |
+
 scrolltide.co (prompt and template library) is not approved by default. Only use a prompt from it if Fera sends it, after reading it fully. Don't pay for it.
 
 ## Rules
