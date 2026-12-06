@@ -1,0 +1,8 @@
+{
+  "name": "hnl-demo",
+  "private": true,
+  "scripts": {
+    "publish-demo": "rm -rf ../../public/demos/hnl && cp -r site ../../public/demos/hnl",
+    "publish-demo:clean": "npm run publish-demo && rm ../../public/demos/hnl/watermark.js"
+  }
+}

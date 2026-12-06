@@ -50,6 +50,14 @@
       "destination": "/demos/osy-fashion-home/"
     },
     {
+      "source": "/demos/hnl",
+      "destination": "/demos/hnl/"
+    },
+    {
+      "source": "/demos/hnl/:path*",
+      "destination": "/demos/hnl/"
+    },
+    {
       "source": "/((?!api/)(?!concepts/)(?!demos/)(?!.*\\.).*)",
       "destination": "/"
     }
