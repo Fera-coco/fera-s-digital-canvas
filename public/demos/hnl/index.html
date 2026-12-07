@@ -20,7 +20,8 @@
 @font-face{font-family:Serif;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
 :root{--red:#D7261E;--red-deep:#A8170F;--ink:#121212;--cream:#F4F2EE;--paper:#FBFAF7;--pink:#F5B3D2;--blue:#8DB3F0;--grey:#D9D6D0;--muted:#5E5A55;--w:min(1240px,100% - 48px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{overflow-x:hidden;overflow-x:clip;position:relative}
 body{font-family:Archivo,system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -66,8 +67,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.94);backdro
 .pics figure:hover img{transform:scale(1.03)}
 .pics .a{left:0;top:0;transform:rotate(-3deg)}
 .pics .b{right:0;bottom:0;transform:rotate(3deg)}
-.sticker{position:absolute;right:4%;top:2%;width:118px;height:118px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:800;font-size:.8rem;line-height:1.15;text-transform:uppercase;transform:rotate(12deg);z-index:2;animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(372deg)}}
+.sticker{position:absolute;right:4%;top:2%;width:124px;height:124px;color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:800;font-size:.8rem;line-height:1.15;text-transform:uppercase;z-index:2}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--pink);animation:spin 20s linear infinite}
+.sticker span{position:relative;transform:rotate(-8deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* marquee */
 .band{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap}
@@ -181,7 +184,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 .js [data-r].in,.js.failsafe [data-r]{opacity:1;transform:none}
 .hero [data-e]{opacity:0;transform:translateY(26px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],.hero [data-e]{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sticker svg{animation:none}[data-r],.hero [data-e]{opacity:1;transform:none}}
 
 /* responsive */
 @media (max-width:1024px){
@@ -223,7 +226,6 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 @keyframes rise{to{transform:none}}
 @keyframes bf{to{opacity:1;filter:blur(0);transform:none}}
 /* hero photos drift with the scroll */
-.pics .a,.pics .b{transition:translate .1s linear;will-change:translate}
 /* staggered reveals */
 .card[data-r],.step[data-r]{transition-delay:calc(var(--i,0)*70ms)}
 .step .n{transition:transform .5s var(--out) .2s;transform:scale(.6)}
@@ -247,7 +249,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 /* detail: circular text spins around the logo */
 .ringwrap{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center}
 .ringwrap .ph{width:76%!important;max-width:none!important}
-.ring{position:absolute;inset:0;width:100%;height:100%;animation:turn 24s linear infinite}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-20deg)}
 .ring text{font:800 11.5px Archivo,sans-serif;letter-spacing:.32em;fill:var(--ink)}
 @keyframes turn{to{transform:rotate(360deg)}}
 /* footer: letters jump up one by one */
@@ -320,7 +322,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
         </div>
       </div>
       <div class="pics" data-e style="animation-delay:.2s">
-        <div class="sticker">First<br>drop<br>loading</div>
+        <div class="sticker"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l6.2 7.4 9.2-3 2.9 9.2 9.6 1.1-1 9.6 8.1 5.3-4.6 8.5 5.9 7.6-7.4 6.2 3 9.2-9.2 2.9-1.1 9.6-9.6-1-5.3 8.1-8.5-4.6L50 98l-6.2-7.4-9.2 3-2.9-9.2-9.6-1.1 1-9.6-8.1-5.3 4.6-8.5L2 50l7.4-6.2-3-9.2 9.2-2.9 1.1-9.6 9.6 1 5.3-8.1 8.5 4.6z"/></svg><span>First<br>drop<br>loading</span></div>
         <figure class="a"><img src="img/lifestyle-brown-back.webp" alt="Model in the brown oversized pinstripe shirt, back print with the gold HNL logo" width="585" height="1280" fetchpriority="high"></figure>
         <figure class="b"><img src="img/lifestyle-navy-back.webp" alt="Model in the navy oversized pinstripe shirt with the white HNL back print" width="585" height="1280"></figure>
       </div>
@@ -486,10 +488,8 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
   if(sp&&!reduce){sp.innerHTML=sp.textContent.split(' ').map(function(w){return '<span class="sw">'+w+'</span>'}).join(' ');}
   var sws=sp?sp.querySelectorAll('.sw'):[];
   /* hero photos drift */
-  var pa=document.querySelector('.pics .a'),pb=document.querySelector('.pics .b');
   var tick=false;
   function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
-    var y=scrollY;if(!reduce&&y<900){pa.style.translate='0 '+(y*-0.08)+'px';pb.style.translate='0 '+(y*0.06)+'px'}
     if(sws.length&&!reduce){var r=sp.getBoundingClientRect(),vh=innerHeight;var p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.35)));var n=Math.round(p*sws.length);
       for(var k=0;k<sws.length;k++)sws[k].classList.toggle('on',k<n)}
   })}
