@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DoorOpen } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import Visitor from "@/components/gallery/Visitor";
 import portrait from "@/assets/curator.webp";
@@ -1045,8 +1046,8 @@ const SpotDialog = ({
           <button type="button" onClick={onWalkAgain} className="btn-line">
             {t("Walk the gallery again")}
           </button>
-          <button type="button" onClick={onLeave} className="btn-line">
-            {t("Leave the exhibition 🚪")}
+          <button type="button" onClick={onLeave} className="btn-line inline-flex items-center gap-2">
+            {t("Leave the exhibition")} <DoorOpen aria-hidden className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
         <p className="mt-4 text-sm text-stone">{t("Before you go: the visitors' book is just behind you.")}</p>

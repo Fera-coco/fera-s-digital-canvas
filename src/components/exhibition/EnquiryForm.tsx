@@ -39,10 +39,9 @@ const EnquiryForm = () => {
       `Contact: ${contact.trim()}`,
       needs.length > 0 && `I need: ${needs.join(", ")}`,
       when && `When: ${when}`,
-      ``,
-      message.trim(),
+      message.trim() && `\n${message.trim()}`,
     ]
-      .filter((l) => l !== false && l !== "")
+      .filter((l): l is string => typeof l === "string" && l !== "")
       .join("\n");
   const waHref = () => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText())}`;
 

@@ -74,8 +74,8 @@ const Row = ({ item, currency }: { item: PriceItem; currency: Currency }) => {
           className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-ink"
           aria-label={tf("Ask about {name} on WhatsApp", { name: t(item.name) })}
         >
-          <span className="link-underline">{t("Ask about this")}</span>
-          <span aria-hidden>↗</span>
+          <span className="link-out">{t("Ask about this")}</span>
+          <span aria-hidden className="text-coral-ink">↗</span>
         </a>
       </div>
     </li>

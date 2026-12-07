@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { PenLine } from "lucide-react";
 import Visitor from "@/components/gallery/Visitor";
 import { getVisitor, loadVisitor } from "@/content/visitors";
 import {
@@ -131,7 +132,7 @@ const GuestbookWall = ({ dark = false, limit = 24, compact = false }: { dark?: b
               "bg-coral text-ink",
             )}
           >
-            {phase === "sending" ? t("Signing…") : t("Sign the book ✍")}
+            {phase === "sending" ? t("Signing…") : (<>{t("Sign the book")} <PenLine aria-hidden className="h-4 w-4" strokeWidth={1.75} /></>)}
           </button>
           {error && (
             <p role="alert" className={cn("text-sm md:col-span-3", dark ? "text-coral" : "text-coral-ink")}>
