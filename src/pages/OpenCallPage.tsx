@@ -552,7 +552,7 @@ const OpenCallPage = () => {
               <SwipeHint />
               <ol
                 className={cn(
-                  "mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 max-sm:mt-4",
+                  "mt-12 grid gap-x-5 sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-5 max-sm:mt-4",
                   SWIPE,
                 )}
               >
@@ -1026,7 +1026,8 @@ const ProjectCard = ({ s, i }: { s: Spot; i: number }) => {
       kind="flip"
       delay={i * 140}
       className={cn(
-        "flex flex-col border-t-2 pt-4",
+        /* on wider screens each card shares the row lines of its neighbours, so the progress bars line up */
+        "flex flex-col border-t-2 pt-4 sm:grid sm:row-span-7 sm:grid-rows-subgrid sm:content-start sm:pb-12",
         taken ? "border-ink" : "border-ink/20",
       )}
     >
@@ -1092,7 +1093,7 @@ const ProjectCard = ({ s, i }: { s: Spot; i: number }) => {
             ? t("Details shared once approved")
             : t("Apply to claim it")}
       </p>
-      {taken && (
+      {taken ? (
         <div className="mt-4" aria-label={`Progress: ${s.stage}`}>
           <div className="flex gap-1" aria-hidden>
             {Array.from({ length: total }, (_, k) => (
@@ -1106,19 +1107,25 @@ const ProjectCard = ({ s, i }: { s: Spot; i: number }) => {
             ))}
           </div>
         </div>
+      ) : (
+        <span aria-hidden />
       )}
-      {show && s.note && (
+      {show && s.note ? (
         <p className="mt-3 text-sm leading-relaxed text-ink/85">{t(s.note)}</p>
+      ) : (
+        <span aria-hidden />
       )}
-      {show && s.url && (
+      {show && s.url ? (
         <a
           href={s.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-out mt-3 inline-block text-sm"
+          className="link-out mt-3 inline-block justify-self-start text-sm"
         >
           {t("Visit the website ↗")}
         </a>
+      ) : (
+        <span aria-hidden />
       )}
     </Reveal>
   );

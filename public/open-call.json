@@ -4,23 +4,57 @@
   "spots": [
     {
       "number": "01",
-      "stage": "Development"
+      "stage": "Ready to launch",
+      "shareDetails": true,
+      "business": "Superb Naturals",
+      "category": "Hair care",
+      "country": "Nigeria",
+      "note": "Website done. Launching once the domain is connected.",
+      "image": "/open-call/superb-naturals.jpg",
+      "url": "https://ferasstudio.vercel.app/demos/superb-naturals/"
     },
     {
       "number": "02",
-      "stage": "Development"
+      "stage": "Ready to launch",
+      "shareDetails": true,
+      "business": "WOGVINTAGE HUB",
+      "category": "Fashion",
+      "country": "Nigeria",
+      "note": "Website done. Launching once the domain is connected.",
+      "image": "/open-call/wogvintage-hub.jpg",
+      "url": "https://ferasstudio.vercel.app/demos/wogvintage-hub/"
     },
     {
       "number": "03",
-      "stage": "Development"
+      "stage": "Review",
+      "shareDetails": true,
+      "business": "O.S.Y Fashion Home",
+      "category": "Fashion",
+      "country": "Nigeria",
+      "note": "First version shared. Adding the owner's feedback and new photos.",
+      "image": "/open-call/osy-fashion-home.jpg",
+      "url": ""
     },
     {
       "number": "04",
-      "stage": "Development"
+      "stage": "Review",
+      "shareDetails": true,
+      "business": "BizQueen Cleaning Services",
+      "category": "Cleaning services",
+      "country": "Nigeria",
+      "note": "Demo shared with the owner. Adding her feedback and final details.",
+      "image": "/open-call/bizqueen-cleaning.jpg",
+      "url": ""
     },
     {
       "number": "05",
-      "stage": "Development"
+      "stage": "Discovery",
+      "shareDetails": true,
+      "business": "DAMS TECHNOLOGIES",
+      "category": "Other",
+      "country": "Nigeria",
+      "note": "Business blueprint received. Planning the website.",
+      "url": ""
     }
   ],
   "_exampleConfirmedSpot": {
