@@ -210,6 +210,55 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 .drawer nav a{font-size:2.6rem;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-.03em;color:var(--ink)}
 .drawer .x{align-self:flex-end;background:none;border:0;color:var(--ink);width:44px;height:44px}
 .drawer .btn{margin-top:auto;align-self:flex-start}
+
+/* ---- motion (patterns adapted from Magic UI blur-fade, React Bits split text, circular text and scroll reveal; vanilla CSS/JS, no dependencies) ---- */
+:root{--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.645,.045,.355,1)}
+.btn:active,.arrows button:active,.mood a:active{transform:scale(.97)}
+/* hero headline: lines rise out of a mask, italic word blur-fades in */
+.split .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.split .w{display:inline-block;transform:translateY(105%);animation:rise .9s var(--out) forwards}
+.split .ln:nth-child(2) .w{animation-delay:.1s}
+.split .blur{overflow:visible;opacity:0;filter:blur(12px);transform:translateY(12px);animation:bf .9s var(--out) .32s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes bf{to{opacity:1;filter:blur(0);transform:none}}
+/* hero photos drift with the scroll */
+.pics .a,.pics .b{transition:translate .1s linear;will-change:translate}
+/* staggered reveals */
+.card[data-r],.step[data-r]{transition-delay:calc(var(--i,0)*70ms)}
+.step .n{transition:transform .5s var(--out) .2s;transform:scale(.6)}
+.step.in .n{transform:none}
+/* product tiles: shirt lifts and tilts on hover */
+@media (hover:hover) and (pointer:fine){
+  .tile.cut img{transition:transform .45s var(--out)}
+  .card:hover .tile.cut img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+  .tag{transition:transform .3s var(--out)}
+  .card:hover .tag{transform:rotate(-4deg) scale(1.06)}
+}
+/* edition tiles: colour wipe and arrow nudge */
+.mood a{position:relative;overflow:hidden;isolation:isolate}
+.mood a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:translateY(101%);transition:transform .4s var(--out)}
+.mood a svg{transition:transform .3s var(--out)}
+@media (hover:hover) and (pointer:fine){.mood a:hover::before{transform:none}.mood a:hover{color:#fff}.mood a:hover svg{transform:translateX(6px)}}
+.m-blue::before{background:var(--ink)!important}
+/* story: words light up as you read down */
+.scrub .sw{opacity:.22;transition:opacity .25s}
+.scrub .sw.on{opacity:1}
+/* detail: circular text spins around the logo */
+.ringwrap{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center}
+.ringwrap .ph{width:76%!important;max-width:none!important}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:turn 24s linear infinite}
+.ring text{font:800 11.5px Archivo,sans-serif;letter-spacing:.32em;fill:var(--ink)}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* footer: letters jump up one by one */
+.big span{display:inline-block;transform:translateY(60%);opacity:0;transition:transform .8s var(--out),opacity .6s}
+.big.in span{transform:none;opacity:1}
+.big span:nth-child(2){transition-delay:.08s}.big span:nth-child(3){transition-delay:.16s}
+.big[data-r]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .split .w,.split .blur{animation:none;transform:none;opacity:1;filter:none}
+  .ring{animation:none}.big span{transform:none;opacity:1}
+  .scrub .sw{opacity:1}.step .n{transform:none}
+}
 </style>
 </head>
 <body>
@@ -258,7 +307,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
     <div class="wrap">
       <div>
         <p class="label" data-e style="color:var(--ink)">Hustlers Never Lack · Nigeria</p>
-        <h1 class="heavy" data-e style="animation-delay:.08s;margin-top:18px">Hustle<br>never<span class="it">lacks.</span></h1>
+        <h1 class="heavy split" style="margin-top:18px" aria-label="Hustle never lacks."><span class="ln"><span class="w">Hustle</span></span><span class="ln"><span class="w">never</span></span><span class="ln it blur">lacks.</span></h1>
         <p class="lead" data-e style="animation-delay:.18s">Striped shirts, oversized pinstripes and face caps for people who keep going. Not just a brand. A lifestyle.</p>
         <div class="cta" data-e style="animation-delay:.26s">
           <a class="btn btn-ink wa" href="#" data-msg="Hi HNL, I'd like to join the list for the first drop."><svg class="ic"><use href="#i-wa"/></svg>Join the first drop</a>
@@ -291,37 +340,37 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
         <a class="more wa" href="#" data-msg="Hi HNL, I'd like to reserve a piece from the first drop.">Reserve on WhatsApp<svg class="ic"><use href="#i-out"/></svg></a>
       </div>
       <div class="row" id="row">
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:1">
           <div class="tile cut" style="background:var(--pink)"><span class="tag">FIRST DROP</span><img src="img/shirt-pink.webp" alt="Pink Edition striped shirt, folded, with the red and black HNL slash logo" width="699" height="603" loading="lazy"></div>
           <h3>Pink Edition shirt</h3>
           <div class="meta"><span>Price at drop</span><span class="dots"><i style="background:#F5B3D2"></i></span></div>
           <a class="reserve wa" href="#" data-msg="Hi HNL, I'd like to reserve the Pink Edition shirt.">Reserve this<svg class="ic"><use href="#i-out"/></svg></a>
         </article>
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:2">
           <div class="tile cut" style="background:var(--blue)"><span class="tag">FIRST DROP</span><img src="img/shirt-blue.webp" alt="Blue Edition striped shirt, folded, with the HNL slash logo" width="642" height="642" loading="lazy"></div>
           <h3>Blue Edition shirt</h3>
           <div class="meta"><span>Price at drop</span><span class="dots"><i style="background:#8DB3F0"></i></span></div>
           <a class="reserve wa" href="#" data-msg="Hi HNL, I'd like to reserve the Blue Edition shirt.">Reserve this<svg class="ic"><use href="#i-out"/></svg></a>
         </article>
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:3">
           <div class="tile cut" style="background:var(--grey)"><span class="tag">FIRST DROP</span><img src="img/shirt-black.webp" alt="Black Edition striped shirt, folded, with the HNL slash logo" width="636" height="637" loading="lazy"></div>
           <h3>Black Edition shirt</h3>
           <div class="meta"><span>Price at drop</span><span class="dots"><i style="background:#121212"></i></span></div>
           <a class="reserve wa" href="#" data-msg="Hi HNL, I'd like to reserve the Black Edition shirt.">Reserve this<svg class="ic"><use href="#i-out"/></svg></a>
         </article>
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:4">
           <div class="tile photo"><span class="tag">LIFESTYLE</span><img src="img/lifestyle-brown-front.webp" alt="Brown and gold oversized pinstripe shirt, front" width="585" height="1280" loading="lazy"></div>
           <h3>Lifestyle oversized, brown</h3>
           <div class="meta"><span>Price at drop</span><span class="dots"><i style="background:#4A2A1C"></i></span></div>
           <a class="reserve wa" href="#" data-msg="Hi HNL, I'd like to reserve the brown Lifestyle oversized shirt.">Reserve this<svg class="ic"><use href="#i-out"/></svg></a>
         </article>
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:5">
           <div class="tile photo"><span class="tag">LIFESTYLE</span><img src="img/lifestyle-navy-front.webp" alt="Navy and white oversized pinstripe shirt, front" width="585" height="1280" loading="lazy"></div>
           <h3>Lifestyle oversized, navy</h3>
           <div class="meta"><span>Price at drop</span><span class="dots"><i style="background:#16203A"></i></span></div>
           <a class="reserve wa" href="#" data-msg="Hi HNL, I'd like to reserve the navy Lifestyle oversized shirt.">Reserve this<svg class="ic"><use href="#i-out"/></svg></a>
         </article>
-        <article class="card" data-r>
+        <article class="card" data-r style="--i:0">
           <div class="tile soon"><div><p class="heavy">Face caps</p><span class="it">coming with the drop.</span></div></div>
           <h3>HNL face caps</h3>
           <div class="meta"><span>Price at drop</span></div>
@@ -352,7 +401,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
       <div data-r>
         <span class="label">The story</span>
         <h2 class="heavy">Not just a brand.<span class="it">A lifestyle.</span></h2>
-        <p>A hustler can face setbacks and moments of nothing, but the hunger to succeed never disappears. HNL is made for that hunger: clean shirts you can wear to the meeting, the event and the grind, with confidence in every stitch.</p>
+        <p class="scrub">A hustler can face setbacks and moments of nothing, but the hunger to succeed never disappears. HNL is made for that hunger: clean shirts you can wear to the meeting, the event and the grind, with confidence in every stitch.</p>
         <a class="btn btn-cream wa" href="#" data-msg="Hi HNL, I'd like to join the list for the first drop." style="margin-top:30px"><svg class="ic"><use href="#i-wa"/></svg>Join the first drop</a>
       </div>
     </div>
@@ -370,7 +419,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
           <li><svg class="ic"><use href="#i-shirt"/></svg>Face caps coming with the drop</li>
         </ul>
       </div>
-      <div class="ph" data-r><img src="img/logo-close.jpg" alt="Close up of the stitched HNL slash logo on a pink striped shirt" width="360" height="370" loading="lazy"></div>
+      <div class="ringwrap" data-r><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#circ">CONFIDENCE IN EVERY STITCH · HUSTLERS NEVER LACK · </textPath></text></svg><div class="ph"><img src="img/logo-close.jpg" alt="Close up of the stitched HNL slash logo on a pink striped shirt" width="360" height="370" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -378,9 +427,9 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
     <div class="wrap">
       <div class="head" data-r><h2 class="heavy">How to order<span class="it">three easy steps.</span></h2></div>
       <div class="steps">
-        <div class="step" data-r><div class="n"><svg class="ic"><use href="#i-shirt"/></svg></div><h3>Pick your piece</h3><p>Choose your edition from the first drop above.</p></div>
-        <div class="step" data-r><div class="n"><svg class="ic"><use href="#i-wa"/></svg></div><h3>Message us on WhatsApp</h3><p>Tell us the piece and your size. We confirm the price and your delivery details.</p></div>
-        <div class="step" data-r><div class="n"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Pay and receive</h3><p>Pay by bank transfer and we deliver to you, anywhere in Nigeria.</p></div>
+        <div class="step" data-r style="--i:1"><div class="n"><svg class="ic"><use href="#i-shirt"/></svg></div><h3>Pick your piece</h3><p>Choose your edition from the first drop above.</p></div>
+        <div class="step" data-r style="--i:2"><div class="n"><svg class="ic"><use href="#i-wa"/></svg></div><h3>Message us on WhatsApp</h3><p>Tell us the piece and your size. We confirm the price and your delivery details.</p></div>
+        <div class="step" data-r style="--i:3"><div class="n"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Pay and receive</h3><p>Pay by bank transfer and we deliver to you, anywhere in Nigeria.</p></div>
       </div>
     </div>
   </section>
@@ -399,7 +448,7 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 
 <footer>
   <div class="wrap">
-    <p class="big heavy">HNL</p>
+    <p class="big heavy" aria-label="HNL" data-r><span>H</span><span>N</span><span>L</span></p>
     <div class="fcols">
       <div><h4>Hustlers Never Lack</h4><p style="max-width:22rem;font-weight:500">Striped shirts, oversized pinstripes and face caps. Delivered anywhere in Nigeria.</p></div>
       <div><h4>Shop</h4><a href="#top">Home</a><a href="#drop">The drop</a><a href="#editions">Editions</a><a href="#details">Details</a><a href="#order">How to order</a></div>
@@ -424,6 +473,21 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
   row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   function step(d){var c=row.querySelector('.card');row.scrollBy({left:d*(c.offsetWidth+20),behavior:'smooth'})}
   document.getElementById('prev').onclick=function(){step(-1)};document.getElementById('next').onclick=function(){step(1)};
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* story paragraph: split into words, light them as the paragraph crosses the screen */
+  var sp=document.querySelector('.scrub');
+  if(sp&&!reduce){sp.innerHTML=sp.textContent.split(' ').map(function(w){return '<span class="sw">'+w+'</span>'}).join(' ');}
+  var sws=sp?sp.querySelectorAll('.sw'):[];
+  /* hero photos drift */
+  var pa=document.querySelector('.pics .a'),pb=document.querySelector('.pics .b');
+  var tick=false;
+  function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+    var y=scrollY;if(!reduce&&y<900){pa.style.translate='0 '+(y*-0.08)+'px';pb.style.translate='0 '+(y*0.06)+'px'}
+    if(sws.length&&!reduce){var r=sp.getBoundingClientRect(),vh=innerHeight;var p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.35)));var n=Math.round(p*sws.length);
+      for(var k=0;k<sws.length;k++)sws[k].classList.toggle('on',k<n)}
+  })}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
   var dr=document.querySelector('.drawer'),mb=document.querySelector('.menu');
   mb.onclick=function(){dr.classList.add('open');mb.setAttribute('aria-expanded','true')};
   dr.querySelector('.x').onclick=function(){dr.classList.remove('open');mb.setAttribute('aria-expanded','false')};
