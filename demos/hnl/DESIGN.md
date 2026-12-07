@@ -1,11 +1,10 @@
-# HNL demo, design
+# HNL demo, design (v2)
 
-Built with Taste Skill (tasteskill 2.5) on its own kit, as a static page.
+Redone after the first version was rejected, using three streetwear references Fera picked (Afterclash, ZERO1, Zanerobe).
 
-- **Kind:** product (a physical clothing brand), page type product, site-kind other. Photographs, flat colour and type. No effects.
-- **Palette:** the client's own colours from the HNL logo (start.mjs brand): ground #F4F2EE, surface #E8E5DF, ink #121212, muted #5E5A55, accent and action #D7261E (the logo's red), inverse ground #121212. The striped shirts bring the pink, blue and black.
-- **Type:** Archivo (wide, firm), dealt for product; chosen over the first pairing because the logo is a bold slanted sans.
-- **Hero:** product stage (dealt): the three Edition shirts cut out on the page ground across the wrap.
-- **Parts:** nav split, footer columns, close word, brand band, pill buttons, dots mark.
-- **Moment:** pinned-chapters on "How the drop works" (three steps, the picture changes with each).
-- **Rules:** no captions under pictures, icons not emoji, Home link in the nav, every action goes to WhatsApp, nothing invented (no prices, sizes or dates until he sends them).
+- **Look:** bold streetwear store. HNL red hero, black marquee band, cream ground, product row with tags, colour "edition" tiles, a dark story band and a red footer with a giant HNL.
+- **Palette:** HNL red #D7261E, ink #121212, cream #F4F2EE, with the shirts' own pink, blue and black for the edition tiles.
+- **Type:** Archivo at heavy weight and wide stretch for uppercase headlines, mixed with Instrument Serif italic for the second line (Afterclash mix).
+- **Sections:** top bar, header (Home link first), hero, marquee, The first drop (scroll row with progress bar and arrows), Find your edition, story, details, how to order, close, footer.
+- **Pictures:** each picture used once. Edition shirts as cut-outs on colour tiles; Lifestyle shirts as photos.
+- **Rules:** every action goes to WhatsApp with a prefilled message, icons not emoji, no prices or sizes invented ("Price at drop"), face caps shown as coming until he sends photos.
