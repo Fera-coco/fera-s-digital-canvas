@@ -69,7 +69,7 @@ const Exit = () => {
                     {t(s.label)}
                     <span
                       aria-hidden
-                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-coral text-base text-ink transition-transform duration-300 group-hover:rotate-45"
                     >
                       ↗
                     </span>

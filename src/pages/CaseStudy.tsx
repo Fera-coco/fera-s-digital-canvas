@@ -148,7 +148,7 @@ const CaseStudy = () => {
               {(ex.links.length > 0 || ex.linkNote) && (
                 <div className="col-span-2 md:col-span-1">
                   <dt className="label text-stone">{ex.links.length ? t("See it for yourself") : t("Launch")}</dt>
-                  <dd className="mt-2 space-y-2">
+                  <dd className="mt-3 flex flex-col items-start gap-3">
                     {ex.linkNote && <span className="block text-[0.95rem] leading-relaxed">{t(ex.linkNote)}</span>}
                     {ex.links.map((l) => (
                       <a
@@ -156,10 +156,15 @@ const CaseStudy = () => {
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-2 font-medium"
+                        className={cn(
+                          "group inline-flex items-center gap-3 rounded-full py-2 pl-5 pr-2 font-medium text-ink shadow-[0_8px_20px_-14px_rgba(40,38,36,.7)] transition-transform duration-300 ease-gallery hover:-translate-y-0.5",
+                          tone.bg,
+                        )}
                       >
-                        <span className="link-underline">{t(l.label)}</span>
-                        <span aria-hidden>↗</span>
+                        {t(l.label)}
+                        <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream transition-transform duration-300 group-hover:rotate-45">
+                          ↗
+                        </span>
                         <span className="sr-only"> {t("(opens in a new tab)")}</span>
                       </a>
                     ))}

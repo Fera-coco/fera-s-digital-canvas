@@ -228,7 +228,7 @@ const Header = () => {
               {t(site.email)}
             </a>
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="link-underline">
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="link-out">
                 {t(s.label)} ↗
               </a>
             ))}

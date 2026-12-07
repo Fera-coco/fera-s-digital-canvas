@@ -1115,7 +1115,7 @@ const ProjectCard = ({ s, i }: { s: Spot; i: number }) => {
           href={s.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 text-sm font-medium underline underline-offset-4"
+          className="link-out mt-3 inline-block text-sm"
         >
           {t("Visit the website ↗")}
         </a>

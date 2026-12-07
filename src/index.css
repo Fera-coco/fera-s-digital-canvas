@@ -148,6 +148,15 @@ body {
     background-size: 100% 1px;
   }
 
+  /* links that leave the site: always underlined in coral so they stand out */
+  .link-out {
+    @apply font-medium underline decoration-coral decoration-2 underline-offset-[5px] transition-colors duration-300;
+  }
+  .link-out:hover,
+  .link-out:focus-visible {
+    @apply decoration-ink;
+  }
+
   .rule {
     @apply h-px w-full bg-ink/15;
   }
