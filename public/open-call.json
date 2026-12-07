@@ -15,11 +15,25 @@
     },
     {
       "number": "02",
-      "stage": "Development"
+      "stage": "Development",
+      "shareDetails": true,
+      "business": "O.S.Y Fashion Home",
+      "category": "Made-to-measure womenswear",
+      "country": "Nigeria",
+      "note": "A website for custom orders, with measurements sent online.",
+      "image": "/open-call/osy-fashion-home.jpg",
+      "url": ""
     },
     {
       "number": "03",
-      "stage": "Development"
+      "stage": "Development",
+      "shareDetails": true,
+      "business": "BizQueen Cleaning Services",
+      "category": "Cleaning services",
+      "country": "Nigeria",
+      "note": "A cleaning services website with quotes on WhatsApp.",
+      "image": "/open-call/bizqueen-cleaning.jpg",
+      "url": ""
     },
     {
       "number": "04",
@@ -34,7 +48,14 @@
     },
     {
       "number": "05",
-      "stage": "Development"
+      "stage": "Review",
+      "shareDetails": true,
+      "business": "ALERT NG",
+      "category": "Safety alerts app",
+      "country": "Nigeria",
+      "note": "A waitlist website for an app that sends security alerts.",
+      "image": "/open-call/alert-ng.jpg",
+      "url": ""
     }
   ],
   "_exampleConfirmedSpot": {
