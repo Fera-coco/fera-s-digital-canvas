@@ -129,6 +129,8 @@ const CollectionPage = () => {
                 );
               })}
             </ol>
+            {/* fade the lower names so they never run into the room title */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-cream from-40% to-transparent" />
           </div>
 
           {/* The wall: the active exhibit */}
@@ -159,7 +161,7 @@ const CollectionPage = () => {
                   <span className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-peach">{t(ex.badge.label)}</span>
                 </span>
               )}
-              <span className="label absolute -bottom-7 left-0 text-stone">{t(ex.cover.caption)}</span>
+              <span className="label mt-4 block text-stone">{t(ex.cover.caption)}</span>
             </Link>
           </div>
 
@@ -206,10 +208,10 @@ const CollectionPage = () => {
           </div>
         </div>
 
-        {/* Room title, cropped by the floor */}
+        {/* Room title, whole, resting on the floor */}
         <p
           aria-hidden
-          className="display pointer-events-none absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(6rem,13vw,13rem)]"
+          className="display pointer-events-none absolute bottom-[3vh] left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(5rem,11vw,11rem)] leading-[0.9]"
         >
           {t("The")} <em className="italic">{t("Collection")}</em>
         </p>
