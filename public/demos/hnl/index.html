@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#D7261E">
+<script>/* hide reveal items only when scripts run; show everything anyway after 3s if something breaks */document.documentElement.classList.add('js');window.__hnlOk=false;setTimeout(function(){if(!window.__hnlOk)document.documentElement.classList.add('failsafe')},3000);</script>
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -77,7 +78,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.94);backdro
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding:110px 0}
+section{padding:110px 0;scroll-margin-top:72px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
 .head h2{font-size:clamp(2.6rem,5.4vw,4.6rem)}
 .head h2 .it{display:block;font-size:1.1em;line-height:.95}
@@ -176,8 +177,8 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 
 /* reveal */
-[data-r]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-[data-r].in{opacity:1;transform:none}
+.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js [data-r].in,.js.failsafe [data-r]{opacity:1;transform:none}
 .hero [data-e]{opacity:0;transform:translateY(26px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],.hero [data-e]{opacity:1;transform:none}}
@@ -467,7 +468,12 @@ footer{background:var(--red);color:var(--cream);padding:56px 0 34px}
   var WA='2348126334709';
   document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'Hi HNL!');a.target='_blank';a.rel='noopener'});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+  var rs=[].slice.call(document.querySelectorAll('[data-r]'));
+  rs.forEach(function(el){io.observe(el)});
+  /* also reveal on scroll position, so jumping straight to a section (menu links) never leaves it empty */
+  function sweep(){var vh=innerHeight;rs.forEach(function(el){if(!el.classList.contains('in')&&el.getBoundingClientRect().top<vh*0.96)el.classList.add('in')})}
+  addEventListener('scroll',sweep,{passive:true});addEventListener('hashchange',function(){setTimeout(sweep,60)});addEventListener('load',sweep);sweep();
+  window.__hnlOk=true;
   var row=document.getElementById('row'),prog=document.getElementById('prog');
   function upd(){var max=row.scrollWidth-row.clientWidth,f=row.clientWidth/row.scrollWidth;prog.style.width=(f*100)+'%';prog.style.transform='translateX('+(max>0?row.scrollLeft/max*(1/f-1)*100:0)+'%)'}
   row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
