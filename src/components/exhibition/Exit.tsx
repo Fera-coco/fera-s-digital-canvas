@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DoorOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import EnquiryForm from "@/components/exhibition/EnquiryForm";
 import GuestbookWall from "@/components/exhibition/GuestbookWall";
@@ -102,7 +103,7 @@ const Exit = () => {
             onClick={() => setLeaving(true)}
             className="inline-flex items-center gap-2 self-start rounded-full border border-cream/40 px-5 py-2.5 text-cream transition-colors hover:bg-cream hover:text-ink md:self-auto"
           >
-            {t("Leave the exhibition")} <span aria-hidden>🚪</span>
+            {t("Leave the exhibition")} <DoorOpen aria-hidden className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
       </div>

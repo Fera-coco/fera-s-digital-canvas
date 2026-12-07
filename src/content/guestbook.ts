@@ -30,7 +30,10 @@ export const validateSignature = (name: string, note: string) => {
 
 export async function loadSignatures(limit = 60): Promise<Signature[]> {
   const sb = await getSupabase();
-  const { data, error } = await sb.from("guestbook").select("id, created_at, name, note, visitor").order("created_at", { ascending: false }).limit(limit);
+  // a slow or blocked network shows the "resting" note instead of loading forever
+  const query = sb.from("guestbook").select("id, created_at, name, note, visitor").order("created_at", { ascending: false }).limit(limit);
+  const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000));
+  const { data, error } = await Promise.race([query, timeout]);
   if (error) throw error;
   return (data ?? []) as Signature[];
 }

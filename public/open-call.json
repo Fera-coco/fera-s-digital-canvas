@@ -1,12 +1,27 @@
 {
   "_howToEdit": "Edit this file to update The Open Call. A spot only counts as taken when its stage is Confirmed or later (Discovery, Design, Development, Review, Ready to launch, Launched). Keep 'Available' or 'Application received' for open spots. Set shareDetails to true only once the business has agreed to be shown publicly; until then only the stage is shown. Set applicationsOpen to false to close applications early (they also close automatically when all five spots are taken).",
-  "applicationsOpen": true,
+  "applicationsOpen": false,
   "spots": [
-    { "number": "01", "stage": "Available" },
-    { "number": "02", "stage": "Available" },
-    { "number": "03", "stage": "Available" },
-    { "number": "04", "stage": "Available" },
-    { "number": "05", "stage": "Available" }
+    {
+      "number": "01",
+      "stage": "Development"
+    },
+    {
+      "number": "02",
+      "stage": "Development"
+    },
+    {
+      "number": "03",
+      "stage": "Development"
+    },
+    {
+      "number": "04",
+      "stage": "Development"
+    },
+    {
+      "number": "05",
+      "stage": "Development"
+    }
   ],
   "_exampleConfirmedSpot": {
     "number": "01",

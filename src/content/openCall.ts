@@ -98,11 +98,15 @@ const loadFromFile = async (): Promise<OpenCallData> => {
   return clean(await r.json());
 };
 
+/* A slow or blocked network must not leave the page on "Checking the spots…" forever. */
+const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+  Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
+
 export function useOpenCall(): OpenCallState {
   const [state, setState] = useState<OpenCallState>({ status: "loading" });
   useEffect(() => {
     let alive = true;
-    (backendReady ? loadFromBackend().catch(loadFromFile) : loadFromFile())
+    (backendReady ? withTimeout(loadFromBackend(), 8000).catch(loadFromFile) : withTimeout(loadFromFile(), 8000))
       .then((data) => alive && setState({ status: "ready", data }))
       .catch(() => alive && setState({ status: "error" }));
     return () => {
