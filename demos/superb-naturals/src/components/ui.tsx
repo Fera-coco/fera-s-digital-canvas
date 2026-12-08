@@ -102,7 +102,7 @@ export function Footer() {
           <p className="mt-3 text-white/70">Orders, questions and delivery on WhatsApp. We deliver across Nigeria and internationally.</p>
         </div>
       </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/60">© 2026 Superb Natural Beauty Ventures · Website by Fera's Studio</div>
+      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/60">© 2026 Superb Natural Beauty Ventures · Website by <a href="https://ferasstudio.vercel.app" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">Fera's Studio</a></div>
     </footer>
   );
 }
