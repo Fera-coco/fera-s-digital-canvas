@@ -462,7 +462,7 @@ export const fr: Record<string, string> = {
   "The game marketplace. Player counts and point rates are demo values in the concept.": "La boutique de jeux. Les nombres de joueurs et les taux de points sont des valeurs de démonstration du concept.",
   "E-commerce website, design & development": "Site e-commerce, design et développement",
   "Client project": "Projet client",
-  "Open Call client": "Client de l'Open Call",
+  "Open Call 2026": "Open Call 2026",
   "An online store for a Nigerian hair business selling human hair, extensions and ponytails, with guest checkout, order tracking and bank-transfer payments.": "Une boutique en ligne pour une entreprise nigériane de cheveux qui vend des cheveux naturels, des extensions et des queues-de-cheval, avec paiement sans compte, suivi de commande et paiement par virement bancaire.",
   "Gracelink Empire is an e-commerce website I'm designing and building for a Nigerian hair business. It's in active development: the storefront, checkout and the owner's tools are working in a demo while the business's real products and details are connected.": "Gracelink Empire est un site e-commerce que je conçois et développe pour une entreprise nigériane de cheveux. Il est en cours de développement : la boutique, le paiement et les outils de la propriétaire fonctionnent en démo pendant que les vrais produits et informations de l'entreprise sont connectés.",
   "Front-end & back-end development": "Développement front-end et back-end",
