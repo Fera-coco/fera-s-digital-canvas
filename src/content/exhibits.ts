@@ -7,7 +7,7 @@
 
 export type Tone = "lavender" | "coral" | "mint" | "butter" | "blush" | "peach";
 
-export type Status = "Completed" | "Concept" | "In progress" | "Client project" | "Open Call client" | "Academic" | "Team project";
+export type Status = "Completed" | "Concept" | "In progress" | "Client project" | "Open Call 2026" | "Academic" | "Team project";
 
 export interface Shot {
   src: string;
@@ -791,13 +791,13 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "E-commerce website, Open Call",
     year: "2026",
-    statuses: ["Completed", "Client project", "Open Call client"],
+    statuses: ["Completed", "Client project", "Open Call 2026"],
     tone: "mint",
     summary:
       "An online store for a Nigerian natural hair care brand, with a cart, delivery by location and bank-transfer checkout that ends on the owner's WhatsApp.",
     intro:
-      "Superb Naturals makes hair growth oils, edge oil, shampoo, conditioner and beard care from raw herbs. It was the first business picked for the Open Call, my free website programme for five businesses in Nigeria and Benin. The site is finished and goes live on the brand's own domain.",
-    role: ["Web design", "Front-end development", "Open Call client"],
+      "Superb Naturals makes hair growth oils, edge oil, shampoo, conditioner and beard care from raw herbs. It was the first of five businesses chosen for the studio's 2026 Open Call. The site is finished and goes live on the brand's own domain.",
+    role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vercel"],
     links: [{ label: "Visit the website", href: "/demos/superb-naturals/" }],
     cover: {
@@ -835,6 +835,16 @@ export const exhibits: Exhibit[] = [
           { title: "Honest delivery", text: "Delivery fees come up at checkout by area, so the total is clear before anyone pays." },
         ],
       },
+      {
+        kicker: "Inside the store",
+        title: "Built to help people choose",
+        shots: [
+          { src: "/exhibits/oc-sn-cats.webp", alt: "Superb Naturals 'What does your hair need?' section with five hair concern cards: growth and thickness, thin edges, dandruff and itching, breakage, dry hard hair", caption: "Shop by hair concern, straight from the homepage.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-sn-routine.webp", alt: "Superb Naturals 'Not sure where to start?' panel with a Find my routine button beside a photo of a woman's braids", caption: "A short quiz for first-time buyers.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-sn-washday.webp", alt: "Superb Naturals 'Use them in this order' wash day routine: cleanse and condition, moisturise and seal, oil the scalp, finish the edges", caption: "Wash day, in the order the products are used.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-sn-shop.webp", alt: "Superb Naturals All products page with filters by hair concern and product type, and product cards for oils and shampoo", caption: "The shop, filtered by concern or product type.", width: 1520, height: 730, device: "desktop" },
+        ],
+      },
     ],
   },
   {
@@ -845,13 +855,13 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Fashion website, Open Call",
     year: "2026",
-    statuses: ["Completed", "Client project", "Open Call client"],
+    statuses: ["Completed", "Client project", "Open Call 2026"],
     tone: "lavender",
     summary:
       "A website for a Nigerian vintage shirt seller where every piece is one of a kind, with a bag and checkout that sends the order to his WhatsApp.",
     intro:
-      "WOGVINTAGE HUB sells unisex vintage shirts, and most pieces are one of a kind: when one sells, it's gone. It's one of the five Open Call businesses. The site is finished and goes live once the domain is connected.",
-    role: ["Web design", "Front-end development", "Open Call client"],
+      "WOGVINTAGE HUB sells unisex vintage shirts, and most pieces are one of a kind: when one sells, it's gone. It was one of five businesses chosen for the studio's 2026 Open Call. The site is finished and goes live once the domain is connected.",
+    role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     links: [{ label: "Visit the website", href: "https://wogvintage-hub.pages.dev/" }],
     cover: {
@@ -880,6 +890,15 @@ export const exhibits: Exhibit[] = [
           { title: "Loud, on purpose", text: "Cobalt and sunflower yellow, chosen with the owner, to match the prints he sells." },
         ],
       },
+      {
+        kicker: "Inside the shop",
+        title: "A rail you can scroll through",
+        shots: [
+          { src: "/exhibits/oc-wog-rail.webp", alt: "WOGVINTAGE HUB 'The rail' section: printed shirts hanging on a drawn rail, each tagged N13,000", caption: "The rail: shirts hang like they do in the shop.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-wog-tv.webp", alt: "WOGVINTAGE HUB 'Rail TV' section with three short videos of shirts on the rail", caption: "Rail TV: short videos from the shop.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-wog-how.webp", alt: "WOGVINTAGE HUB 'How to order' receipt: bag a shirt, add your address, pay by transfer, send receipt on WhatsApp", caption: "How to order, drawn as a receipt.", width: 1520, height: 730, device: "desktop" },
+        ],
+      },
     ],
   },
   {
@@ -890,13 +909,13 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Fashion website, Open Call",
     year: "2026",
-    statuses: ["In progress", "Client project", "Open Call client"],
+    statuses: ["In progress", "Client project", "Open Call 2026"],
     tone: "butter",
     summary:
       "A website for a made-to-measure womenswear designer, built around custom orders: customers send the style they want and their measurements online.",
     intro:
-      "O.S.Y Fashion Home sews made-to-measure womenswear in Nigeria and runs like a tailor shop. It's one of the five Open Call businesses. The first version is with the owner, and I'm adding her feedback and new photos.",
-    role: ["Web design", "Front-end development", "Open Call client"],
+      "O.S.Y Fashion Home sews made-to-measure womenswear in Nigeria and runs like a tailor shop. It was one of five businesses chosen for the studio's 2026 Open Call. The first version is with the owner, and I'm adding her feedback and new photos.",
+    role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     links: [],
     linkNote: "The live site will be linked here at launch.",
@@ -926,6 +945,16 @@ export const exhibits: Exhibit[] = [
           { title: "Gallery", text: "Past outfits sorted by gowns and dresses, kaftans and lace sets." },
         ],
       },
+      {
+        kicker: "Inside the site",
+        title: "From style to fitting",
+        shots: [
+          { src: "/exhibits/oc-osy-gallery.webp", alt: "O.S.Y Fashion Home gallery with filters for gowns and dresses, kaftans and lace sets, and photos of customers in their outfits", caption: "The gallery, filtered by style.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-osy-how.webp", alt: "O.S.Y 'How ordering works' in four steps: send your style, we tell you what we need, send your measurements, we sew and you try it on", caption: "How ordering works, in four steps.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-osy-order.webp", alt: "O.S.Y order form: your name, what we are making, your fabric, beside a What happens next card", caption: "The order form, with what happens next beside it.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-osy-measure.webp", alt: "O.S.Y 'How to take your measurements' guide with illustrated cards for shoulder, bust, under bust and waist", caption: "A measuring guide, one card per measurement.", width: 1520, height: 730, device: "desktop" },
+        ],
+      },
     ],
   },
   {
@@ -936,13 +965,13 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Service business website, Open Call",
     year: "2026",
-    statuses: ["In progress", "Client project", "Open Call client"],
+    statuses: ["In progress", "Client project", "Open Call 2026"],
     tone: "coral",
     summary:
       "A website for a deep and industrial cleaning company in Lagos, led by before-and-after photos of real jobs, with quotes on WhatsApp.",
     intro:
-      "BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside it. It's one of the five Open Call businesses. The demo is with the owner, and I'm adding her feedback and final details.",
-    role: ["Web design", "Front-end development", "Open Call client"],
+      "BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside it. It was one of five businesses chosen for the studio's 2026 Open Call. The demo is with the owner, and I'm adding her feedback and final details.",
+    role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     links: [],
     linkNote: "The live site will be linked here at launch.",
@@ -971,6 +1000,16 @@ export const exhibits: Exhibit[] = [
           { title: "Quotes on WhatsApp", text: "Every quote button opens a WhatsApp chat with her." },
         ],
       },
+      {
+        kicker: "Inside the site",
+        title: "Proof first, then the quote",
+        shots: [
+          { src: "/exhibits/oc-biz-work.webp", alt: "BizQueen 'Don't take our word for it' section with after photos of a cleaned bathtub and toilet, each with a See before button", caption: "Tap a photo to see the job before cleaning.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-biz-services.webp", alt: "BizQueen 'Two services, done properly': deep cleaning and industrial cleaning, each with a photo and a checklist", caption: "Two services, each with what's included.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-biz-quote.webp", alt: "BizQueen quote form: what do you need, what are we cleaning, with three steps ending in a quote on WhatsApp", caption: "The quote form, sent to WhatsApp.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-biz-areas.webp", alt: "BizQueen 'All over Lagos, and beyond it' with an area search and a list of Lagos areas served", caption: "Areas served, with a search box.", width: 1520, height: 730, device: "desktop" },
+        ],
+      },
     ],
   },
   {
@@ -980,13 +1019,13 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Product waitlist website, Open Call",
     year: "2026",
-    statuses: ["In progress", "Client project", "Open Call client"],
+    statuses: ["In progress", "Client project", "Open Call 2026"],
     tone: "blush",
     summary:
       "A waitlist website for ALERT NG, a security alert app in development by DAMS Technologies, explaining the app and collecting early sign-ups.",
     intro:
-      "DAMS Technologies took the fifth Open Call spot. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two versions are with the owner to choose from.",
-    role: ["Web design", "Front-end development", "Open Call client"],
+      "DAMS Technologies was the fifth business chosen for the studio's 2026 Open Call. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two versions are with the owner to choose from.",
+    role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     links: [],
     linkNote: "The live site will be linked here at launch.",
@@ -1013,6 +1052,15 @@ export const exhibits: Exhibit[] = [
           { title: "Show the alert", text: "A phone in the hero shows what an alert looks like, so the idea is clear at a glance." },
           { title: "Coverage", text: "A map of Nigeria shows where the app is meant to work." },
           { title: "One action", text: "Every section leads back to joining the waitlist." },
+        ],
+      },
+      {
+        kicker: "Inside the site",
+        title: "The problem, the idea, the coverage",
+        shots: [
+          { src: "/exhibits/oc-al-problem.webp", alt: "ALERT NG 'When every second matters, information matters' with four problem cards: delayed information, unaware communities, fragmented communication, limited emergency awareness", caption: "The problem the app answers.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-al-approach.webp", alt: "ALERT NG 'A smarter approach to emergency awareness' with three cards: emergency awareness, location-relevant communication, connected communities", caption: "The idea, in three parts.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-al-threats.webp", alt: "ALERT NG 'Awareness across different threats' on a dark background with cards for robbery, kidnapping and violence", caption: "The threats it will cover.", width: 1520, height: 730, device: "desktop" },
         ],
       },
     ],
