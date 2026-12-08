@@ -21,7 +21,7 @@ export const journeys: Record<VisitorId, Journey> = {
     id: "client",
     routeTitle: "From idea to website",
     intro: "Your route shows real websites built for businesses, what you can commission, and what it costs.",
-    route: ["gracelink-empire", "sweetsips", "brightdoor", "service-A", "service-C", "service-D", "prices", "guestbook"],
+    route: ["superb-naturals", "wogvintage-hub", "gracelink-empire", "brightdoor", "service-A", "service-C", "service-D", "prices", "guestbook"],
     shortcut: { label: "In a hurry? See services and prices", to: "/studio" },
     finale: {
       title: "Ready to get your business online?",
