@@ -7,7 +7,7 @@
 
 export type Tone = "lavender" | "coral" | "mint" | "butter" | "blush" | "peach";
 
-export type Status = "Completed" | "Concept" | "In progress" | "Client project" | "Academic" | "Team project";
+export type Status = "Completed" | "Concept" | "In progress" | "Client project" | "Open Call client" | "Academic" | "Team project";
 
 export interface Shot {
   src: string;
@@ -780,6 +780,238 @@ export const exhibits: Exhibit[] = [
         title: "Honest numbers are a design feature",
         body: [
           "The most useful parts of the site aren't visual tricks. They are numbers people usually have to ask for, shown clearly and early. Designing for trust meant deciding what to show before deciding how it looks.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "superb-naturals",
+    no: "08",
+    title: "Superb Naturals",
+    discipline: "both",
+    medium: "E-commerce website, Open Call",
+    year: "2026",
+    statuses: ["Completed", "Client project", "Open Call client"],
+    tone: "mint",
+    summary:
+      "An online store for a Nigerian natural hair care brand, with a cart, delivery by location and bank-transfer checkout that ends on the owner's WhatsApp.",
+    intro:
+      "Superb Naturals makes hair growth oils, edge oil, shampoo, conditioner and beard care from raw herbs. It was the first business picked for the Open Call, my free website programme for five businesses in Nigeria and Benin. The site is finished and goes live on the brand's own domain.",
+    role: ["Web design", "Front-end development", "Open Call client"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vercel"],
+    links: [{ label: "Visit the website", href: "/demos/superb-naturals/" }],
+    cover: {
+      src: "/exhibits/oc-superb.webp",
+      alt: "Superb Naturals homepage with the headline 'Unlock your hair's full potential.', a photo of a hair growth oil and Shop the range and Find my routine buttons",
+      caption: "Homepage. The products lead, with delivery and bank transfer named under the buttons.",
+      width: 1520,
+      height: 730,
+      device: "desktop",
+    },
+    sections: [
+      {
+        kicker: "The brief",
+        title: "A shop without an admin panel",
+        body: [
+          "The owner makes products to order and doesn't keep stock to update, so the site needed to take orders, not manage inventory. Customers order on the site and everything after the order happens on WhatsApp, where she already talks to them.",
+        ],
+      },
+      {
+        kicker: "How ordering works",
+        title: "From bag to WhatsApp in a few taps",
+        steps: [
+          "The customer adds products to the bag and enters their name, WhatsApp number and address.",
+          "They pick their area, which adds the delivery fee, and get an order number and the bank details to pay into.",
+          "One button opens the owner's WhatsApp with the whole order typed out, ready for the payment receipt.",
+          "She confirms the payment in the chat and tells them when the order goes out.",
+        ],
+      },
+      {
+        kicker: "Design decisions",
+        title: "Help choosing, not just buying",
+        points: [
+          { title: "Find my routine", text: "A short guide suggests products for the customer's hair, so first-time buyers know where to start." },
+          { title: "Wash day", text: "A section shows how the products fit into a wash day, in the order they're used." },
+          { title: "Honest delivery", text: "Delivery fees come up at checkout by area, so the total is clear before anyone pays." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wogvintage-hub",
+    no: "09",
+    title: "WOGVINTAGE HUB",
+    short: "WOGVINTAGE",
+    discipline: "both",
+    medium: "Fashion website, Open Call",
+    year: "2026",
+    statuses: ["Completed", "Client project", "Open Call client"],
+    tone: "lavender",
+    summary:
+      "A website for a Nigerian vintage shirt seller where every piece is one of a kind, with a bag and checkout that sends the order to his WhatsApp.",
+    intro:
+      "WOGVINTAGE HUB sells unisex vintage shirts, and most pieces are one of a kind: when one sells, it's gone. It's one of the five Open Call businesses. The site is finished and goes live once the domain is connected.",
+    role: ["Web design", "Front-end development", "Open Call client"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    links: [{ label: "Visit the website", href: "/demos/wogvintage-hub-blue/" }],
+    cover: {
+      src: "/exhibits/oc-wog.webp",
+      alt: "WOGVINTAGE HUB homepage: racks of printed vintage shirts behind the headline 'Loud prints for everyone.', with Shop the rail and Ask what's new buttons",
+      caption: "Homepage. His own rail of shirts behind the headline, and a band that says the price and how to order.",
+      width: 1520,
+      height: 730,
+      device: "desktop",
+    },
+    sections: [
+      {
+        kicker: "The brief",
+        title: "Stock that changes every week",
+        body: [
+          "New shirts arrive often and sell fast, and every shirt is one price. The site needed to show what's on the rail now and make ordering as quick as sending a message.",
+        ],
+      },
+      {
+        kicker: "Design decisions",
+        title: "Built like the rail in his shop",
+        points: [
+          { title: "One price, said once", text: "Every shirt costs the same, so the price sits in the band under the headline instead of being repeated on every card." },
+          { title: "Bag and WhatsApp checkout", text: "Customers add shirts to a bag, enter their delivery details and send the order to his WhatsApp with their payment receipt." },
+          { title: "Loud, on purpose", text: "Cobalt and sunflower yellow, chosen with the owner, to match the prints he sells." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "osy-fashion-home",
+    no: "10",
+    title: "O.S.Y Fashion Home",
+    short: "O.S.Y",
+    discipline: "both",
+    medium: "Fashion website, Open Call",
+    year: "2026",
+    statuses: ["In progress", "Client project", "Open Call client"],
+    tone: "butter",
+    summary:
+      "A website for a made-to-measure womenswear designer, built around custom orders: customers send the style they want and their measurements online.",
+    intro:
+      "O.S.Y Fashion Home sews made-to-measure womenswear in Nigeria and runs like a tailor shop. It's one of the five Open Call businesses. The first version is with the owner, and I'm adding her feedback and new photos.",
+    role: ["Web design", "Front-end development", "Open Call client"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    links: [],
+    linkNote: "The live site will be linked here at launch.",
+    cover: {
+      src: "/exhibits/oc-osy.webp",
+      alt: "O.S.Y Fashion Home homepage with the headline 'Made to measure, sewn to be seen.' and Start your order and Come in for a fitting buttons",
+      caption: "Homepage. Two ways in: order online or book a fitting.",
+      width: 1520,
+      height: 730,
+      device: "desktop",
+    },
+    sections: [
+      {
+        kicker: "The brief",
+        title: "A tailor shop, online",
+        body: [
+          "Most of her work is custom, so a plain gallery wasn't enough. The site walks customers through what a tailor needs: the style, the event date and the measurements.",
+        ],
+      },
+      {
+        kicker: "Design decisions",
+        title: "Every page answers a customer question",
+        points: [
+          { title: "Order", text: "Customers send the style they love and their event date." },
+          { title: "Measurements", text: "A guide to the measurements she needs, sent online instead of over the phone." },
+          { title: "Fitting and visit", text: "For customers who'd rather come in, with the details in one place." },
+          { title: "Gallery", text: "Past outfits sorted by gowns and dresses, kaftans and lace sets." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bizqueen-cleaning",
+    no: "11",
+    title: "BizQueen Cleaning Services",
+    short: "BizQueen",
+    discipline: "both",
+    medium: "Service business website, Open Call",
+    year: "2026",
+    statuses: ["In progress", "Client project", "Open Call client"],
+    tone: "coral",
+    summary:
+      "A website for a deep and industrial cleaning company in Lagos, led by before-and-after photos of real jobs, with quotes on WhatsApp.",
+    intro:
+      "BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside it. It's one of the five Open Call businesses. The demo is with the owner, and I'm adding her feedback and final details.",
+    role: ["Web design", "Front-end development", "Open Call client"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    links: [],
+    linkNote: "The live site will be linked here at launch.",
+    cover: {
+      src: "/exhibits/oc-bizqueen.webp",
+      alt: "BizQueen homepage with the headline 'We clean what others skip.' beside a before and after photo of a kitchen, and Get a free quote and See our work buttons",
+      caption: "Homepage. Her own before and after photos do the selling.",
+      width: 1520,
+      height: 730,
+      device: "desktop",
+    },
+    sections: [
+      {
+        kicker: "The brief",
+        title: "Show the work",
+        body: [
+          "Cleaning is hard to judge before you've seen it, so the site leads with real before and after photos from her jobs: rusted bathtubs, stained toilets, kitchens buried in dust.",
+        ],
+      },
+      {
+        kicker: "Design decisions",
+        title: "From photo to quote",
+        points: [
+          { title: "Before and after", text: "Each photo starts as the job was found; tapping it shows the finished result." },
+          { title: "Services and areas", text: "What she cleans and where she works, so customers know before they ask." },
+          { title: "Quotes on WhatsApp", text: "Every quote button opens a WhatsApp chat with her." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "alert-ng",
+    no: "12",
+    title: "ALERT NG",
+    discipline: "both",
+    medium: "Product waitlist website, Open Call",
+    year: "2026",
+    statuses: ["In progress", "Client project", "Open Call client"],
+    tone: "blush",
+    summary:
+      "A waitlist website for ALERT NG, a security alert app in development by DAMS Technologies, explaining the app and collecting early sign-ups.",
+    intro:
+      "DAMS Technologies took the fifth Open Call spot. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two versions are with the owner to choose from.",
+    role: ["Web design", "Front-end development", "Open Call client"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    links: [],
+    linkNote: "The live site will be linked here at launch.",
+    cover: {
+      src: "/exhibits/oc-alertng.webp",
+      alt: "ALERT NG homepage on a dark background with the headline 'Stay Aware. Stay Alert. Stay Safe.', an email waitlist field and a phone showing a security alert",
+      caption: "Homepage. The promise, the waitlist and a sample alert on one screen.",
+      width: 1520,
+      height: 730,
+      device: "desktop",
+    },
+    sections: [
+      {
+        kicker: "The brief",
+        title: "Explain an app that isn't out yet",
+        body: [
+          "The app is still being built, so the site's job is to explain what it will do and get people on the waitlist before launch.",
+        ],
+      },
+      {
+        kicker: "Design decisions",
+        title: "Calm, not alarming",
+        points: [
+          { title: "Show the alert", text: "A phone in the hero shows what an alert looks like, so the idea is clear at a glance." },
+          { title: "Coverage", text: "A map of Nigeria shows where the app is meant to work." },
+          { title: "One action", text: "Every section leads back to joining the waitlist." },
         ],
       },
     ],
