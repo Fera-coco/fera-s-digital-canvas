@@ -4,14 +4,14 @@
   "spots": [
     {
       "number": "01",
-      "stage": "Ready to launch",
+      "stage": "Launched",
       "shareDetails": true,
       "business": "Superb Naturals",
       "category": "Hair care",
       "country": "Nigeria",
-      "note": "Website done. Launching once the domain is connected.",
+      "note": "Live on its own domain.",
       "image": "/open-call/superb-naturals.jpg",
-      "url": "https://ferasstudio.vercel.app/demos/superb-naturals/"
+      "url": "https://superbnaturals.com.ng"
     },
     {
       "number": "02",
