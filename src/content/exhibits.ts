@@ -796,10 +796,10 @@ export const exhibits: Exhibit[] = [
     summary:
       "An online store for a Nigerian natural hair care brand, with a cart, delivery by location and bank-transfer checkout that ends on the owner's WhatsApp.",
     intro:
-      "Superb Naturals makes hair growth oils, edge oil, shampoo, conditioner and beard care from raw herbs. It was the first of five businesses chosen for the studio's 2026 Open Call. The site is finished and goes live on the brand's own domain.",
+      "Superb Naturals makes hair growth oils, edge oil, shampoo, conditioner and beard care from raw herbs. It was the first of five businesses chosen for the studio's 2026 Open Call. The site is live on the brand's own domain, superbnaturals.com.ng.",
     role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Vercel"],
-    links: [{ label: "Visit the website", href: "/demos/superb-naturals/" }],
+    links: [{ label: "Visit the website", href: "https://superbnaturals.com.ng" }],
     cover: {
       src: "/exhibits/oc-superb.webp",
       alt: "Superb Naturals homepage with the headline 'Unlock your hair's full potential.', a photo of a hair growth oil and Shop the range and Find my routine buttons",
