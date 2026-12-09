@@ -1024,14 +1024,14 @@ export const exhibits: Exhibit[] = [
     summary:
       "A waitlist website for ALERT NG, a security alert app in development by DAMS Technologies, explaining the app and collecting early sign-ups.",
     intro:
-      "DAMS Technologies was the fifth business chosen for the studio's 2026 Open Call. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two versions are with the owner to choose from.",
+      "DAMS Technologies was the fifth business chosen for the studio's 2026 Open Call. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two designs were shared, and the owner chose the studio's own take, built around caution-tape yellow.",
     role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     links: [],
     linkNote: "The live site will be linked here at launch.",
     cover: {
       src: "/exhibits/oc-alertng.webp",
-      alt: "ALERT NG homepage on a dark background with the headline 'Stay Aware. Stay Alert. Stay Safe.', an email waitlist field and a phone showing a security alert",
+      alt: "ALERT NG homepage on a black background with the headline 'Stay Aware. Stay Alert. Stay Safe.' and ALERT in a yellow block, an email field and a pixel map of Nigeria with a sample Lagos alert",
       caption: "Homepage. The promise, the waitlist and a sample alert on one screen.",
       width: 1520,
       height: 730,
@@ -1049,18 +1049,18 @@ export const exhibits: Exhibit[] = [
         kicker: "Design decisions",
         title: "Calm, not alarming",
         points: [
-          { title: "Show the alert", text: "A phone in the hero shows what an alert looks like, so the idea is clear at a glance." },
-          { title: "Coverage", text: "A map of Nigeria shows where the app is meant to work." },
+          { title: "Caution yellow, not red", text: "Yellow says pay attention without causing panic, so it carries the buttons and key words while red is kept for small alert marks." },
+          { title: "Show the alert", text: "A pixel map of Nigeria in the hero shows a sample alert, so the idea is clear at a glance." },
           { title: "One action", text: "Every section leads back to joining the waitlist." },
         ],
       },
       {
         kicker: "Inside the site",
-        title: "The problem, the idea, the coverage",
+        title: "The problem, how it works, early access",
         shots: [
-          { src: "/exhibits/oc-al-problem.webp", alt: "ALERT NG 'When every second matters, information matters' with four problem cards: delayed information, unaware communities, fragmented communication, limited emergency awareness", caption: "The problem the app answers.", width: 1520, height: 730, device: "desktop" },
-          { src: "/exhibits/oc-al-approach.webp", alt: "ALERT NG 'A smarter approach to emergency awareness' with three cards: emergency awareness, location-relevant communication, connected communities", caption: "The idea, in three parts.", width: 1520, height: 730, device: "desktop" },
-          { src: "/exhibits/oc-al-threats.webp", alt: "ALERT NG 'Awareness across different threats' on a dark background with cards for robbery, kidnapping and violence", caption: "The threats it will cover.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-al-problem.webp", alt: "ALERT NG 'When every second matters, information matters' on a cream background with four problem cards: delayed information, unaware communities, fragmented communication, limited emergency awareness", caption: "The problem the app answers.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-al-how.webp", alt: "ALERT NG 'Awareness starts with information' with three numbered steps joined by a dotted line: incident awareness, relevant alerts, authority awareness", caption: "How it will work, in three steps.", width: 1520, height: 730, device: "desktop" },
+          { src: "/exhibits/oc-al-waitlist.webp", alt: "ALERT NG 'Be among the first to know' early access panel with a three-step sign-up starting with an email field", caption: "The waitlist, in three short steps.", width: 1520, height: 730, device: "desktop" },
         ],
       },
     ],
