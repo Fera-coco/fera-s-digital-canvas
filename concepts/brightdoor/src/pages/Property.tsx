@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { agents, img, movingIn, naira, short, type Listing } from "../data/listings";
-import { Check, FeeBar, Heart, ListingCard, PriceLine, cx } from "../components/ui";
+import { AlertIcon, BoltIcon, Check, DotsIcon, DropIcon, FeeBar, Heart, ListingCard, PriceLine, ShieldIcon, TickIcon, cx } from "../components/ui";
 import { actions, allListings, useStore } from "../lib/store";
 
 export default function Property() {
@@ -59,9 +59,9 @@ export default function Property() {
           <section className="mt-12">
             <h2 className="font-display text-2xl font-semibold">Living here</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[["⚡", "Power", l.power], ["💧", "Water", l.water], ["🛡️", "Security", l.security]].map(([i, t, d]) => (
+              {([[BoltIcon, "Power", l.power, "bg-gold"], [DropIcon, "Water", l.water, "bg-lagoon"], [ShieldIcon, "Security", l.security, "bg-mint-soft"]] as const).map(([Icon, t, d, bg]) => (
                 <div key={t} className="rounded-2xl bg-paper p-4 shadow-card">
-                  <p className="text-xl" aria-hidden>{i}</p>
+                  <span className={cx("grid h-10 w-10 place-items-center rounded-full text-ink", bg)}><Icon className="h-5 w-5" /></span>
                   <p className="label mt-2">{t}</p>
                   <p className="mt-1 text-[15px] font-medium">{d}</p>
                 </div>
@@ -85,7 +85,7 @@ export default function Property() {
             <Booker l={l} />
             <ShareAndReport l={l} />
             <button onClick={() => actions.toggleCompare(l.slug)} aria-pressed={inCompare} className={cx("btn-ghost mt-3 w-full", inCompare && "!border-forest !bg-forest-soft text-forest")}>
-              {inCompare ? "✓ In your comparison" : "Add to compare"}
+              {inCompare ? <span className="inline-flex items-center gap-1.5"><TickIcon /> In your comparison</span> : "Add to compare"}
             </button>
           </div>
         </aside>
@@ -143,9 +143,9 @@ function TotalPackage({ l }: { l: Listing }) {
 }
 
 const DOC_STYLE = {
-  seen: { label: "Seen and checked", cls: "bg-forest-soft text-forest", icon: "✓" },
-  "in progress": { label: "In progress", cls: "bg-gold-soft text-ink", icon: "…" },
-  "not provided": { label: "Not provided", cls: "bg-clay-soft text-clay-ink", icon: "!" },
+  seen: { label: "Seen and checked", cls: "bg-forest-soft text-forest", icon: <TickIcon className="h-3.5 w-3.5" /> },
+  "in progress": { label: "In progress", cls: "bg-gold-soft text-ink", icon: <DotsIcon className="h-3.5 w-3.5" /> },
+  "not provided": { label: "Not provided", cls: "bg-clay-soft text-clay-ink", icon: <AlertIcon className="h-3.5 w-3.5" /> },
 } as const;
 
 function TitleCheck({ l }: { l: Listing }) {
@@ -240,7 +240,7 @@ function Booker({ l }: { l: Listing }) {
   if (done) {
     return (
       <div className="mt-5 rounded-2xl bg-forest-soft p-4">
-        <p className="font-bold text-forest">✓ Inspection requested</p>
+        <p className="inline-flex items-center gap-1.5 font-bold text-forest"><TickIcon /> Inspection requested</p>
         <p className="mt-1 text-sm">{agent.name} will confirm on WhatsApp. On a live site this opens WhatsApp with:</p>
         <p className="mt-2 rounded-xl bg-paper p-3 text-[13px] italic text-ink/80">{message}</p>
         <button className="mt-3 text-sm font-bold text-forest underline" onClick={() => setDone(false)}>Book another time</button>
