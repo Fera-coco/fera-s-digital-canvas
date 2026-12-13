@@ -21,6 +21,29 @@ export type Meta = {
 const sizeOf = (p: Product) => p.size ?? p.sizes?.map((s) => s.label).join(" / ");
 const priceOf = (p: Product) => (p.sizes ? `from ${naira(p.price)}` : naira(p.price));
 
+/* Shipping and returns for Google merchant listings, taken from the client's own
+   delivery and refund policies (data/delivery.ts). Nigeria only: international
+   orders are quoted on WhatsApp, so they are left out. The rate is the highest
+   fixed domestic fee; dispatch is 2 to 3 days after payment. */
+const maxFee = Math.max(...ZONES.flatMap((z) => (z.fee == null ? [] : [z.fee])));
+const shipping = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", currency: "NGN", maxValue: maxFee },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG" },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 3, unitCode: "DAY" },
+  },
+};
+/* Orders are non-refundable once dispatched; wrong or damaged items are handled
+   case by case, as the linked policy page explains. */
+const returns = (site: string) => ({
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "NG",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  merchantReturnLink: `${site}/refund-policy`,
+});
+
 export const productMeta = (p: Product, site: string): Meta => {
   const size = sizeOf(p);
   const desc = `${p.name}${size ? ` (${size})` : ""} by Superb Naturals, ${priceOf(p)}. ${p.tagline} ${p.benefits.slice(0, 2).join(". ")}${p.benefits.length ? "." : ""} Delivery across Nigeria.`
@@ -33,6 +56,9 @@ export const productMeta = (p: Product, site: string): Meta => {
     ...(s.label ? { name: s.label } : {}),
     url: `${site}/shop/${p.slug}`,
     seller: { "@type": "Organization", name: BRAND },
+    availability: "https://schema.org/InStock",
+    shippingDetails: shipping,
+    hasMerchantReturnPolicy: returns(site),
   }));
   return {
     path: `/shop/${p.slug}`,
