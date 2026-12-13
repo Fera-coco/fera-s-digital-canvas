@@ -603,7 +603,7 @@ export const exhibits: Exhibit[] = [
   {
     slug: "gracelink-empire",
     no: "06",
-    title: "Gracelink Empire",
+    title: "GL Hairs Store",
     discipline: "both",
     medium: "E-commerce website, design & development",
     year: "2026",
@@ -612,14 +612,14 @@ export const exhibits: Exhibit[] = [
     summary:
       "An online store for a Nigerian hair business selling human hair, extensions and ponytails, with guest checkout, order tracking and bank-transfer payments.",
     intro:
-      "Gracelink Empire is an e-commerce website I'm designing and building for a Nigerian hair business. It's in active development: the storefront, checkout and the owner's tools are working in a demo while the business's real products and details are connected.",
+      "GL Hairs Store is an e-commerce website I'm designing and building for a Nigerian hair business. It's in active development: the storefront, checkout and the owner's tools are working in a demo while the business's real products and details are connected.",
     role: ["Web design", "Front-end & back-end development", "Client project"],
     stack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
     links: [],
     linkNote: "Not public yet. The live site will be linked here at launch.",
     cover: {
       src: "/exhibits/gracelink-hero.webp",
-      alt: "Gracelink Empire homepage: straight human hair bundles on the left and curly ponytails on the right, with Shop Human Hair and Shop Ponytails buttons",
+      alt: "GL Hairs Store homepage: straight human hair bundles on the left and curly ponytails on the right, with Shop Human Hair and Shop Ponytails buttons",
       caption: "Homepage. Two product photos, straight bundles and curly ponytails, lead straight into the main categories.",
       width: 1520,
       height: 730,
