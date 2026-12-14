@@ -228,16 +228,18 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="bg-ink text-white">
-        <div className="mx-auto max-w-none px-4 pt-8 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 gap-4 text-[0.82rem] leading-8 sm:grid-cols-4">
-            <div><p className="font-bold text-accent">Shop</p><ul>{NAV.slice(0, 4).map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></div>
-            <div><p className="font-bold text-accent">Help</p><ul><li><a href="#track">Track order</a></li><li><a href="#size">Size guide</a></li><li>Returns in 7 days</li><li><a href={studioLink()} target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+      <footer className="bg-ink text-center text-white">
+        <div className="px-4 pt-10 sm:px-8 lg:px-12 lg:pt-14">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 text-[0.82rem] leading-8 lg:grid-cols-4 lg:text-sm">
+            <div><p className="font-bold text-accent">Shop</p><ul>{NAV.slice(0, 4).map(([l, h]) => <li key={h}><a href={h} className="hover:text-accent">{l}</a></li>)}</ul></div>
+            <div><p className="font-bold text-accent">Help</p><ul><li><a href="#track" className="hover:text-accent">Track order</a></li><li><a href="#size" className="hover:text-accent">Size guide</a></li><li>Returns in 7 days</li><li><a href={studioLink()} target="_blank" rel="noopener" className="hover:text-accent">WhatsApp us</a></li></ul></div>
+            <div><p className="font-bold text-accent">Visit</p><ul><li>Lekki Phase 1, Lagos</li><li>Mon to Sat, 10am to 7pm</li><li>Pickup available</li></ul></div>
+            <div><p className="font-bold text-accent">Pay with</p><ul><li>Card</li><li>Bank transfer</li><li>USSD</li></ul></div>
           </div>
-          <p className="mt-6 font-display text-[19vw] leading-[0.84] lg:text-[10rem]">Main<br /><span className="text-accent">Character</span></p>
-          <p className="py-4 text-[0.7rem] text-white/60">Photos are for display only. We do not own these pictures.</p>
+          <p className="mt-10 whitespace-nowrap font-display text-[19vw] leading-[0.84] lg:mt-14 lg:text-[13.6vw]">Main<br className="lg:hidden" /> <span className="text-accent">Character</span></p>
+          <p className="py-5 text-[0.7rem] text-white/60">Photos are for display only. We do not own these pictures.</p>
         </div>
-        <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/60">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+        <p className="border-t border-white/15 px-4 py-4 text-xs text-white/60">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
       <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl"><WhatsAppIcon className="h-7 w-7" /></a>
