@@ -25,7 +25,9 @@ const size = (a: number, b: number, c: number) => [
 ]
 
 export const PRODUCTS: Product[] = [
-  {id: 'pearl-birthday', name: 'Pearl birthday', category: 'Cakes', price: 65000, img: 'pearls', alt: 'Tall pink birthday cake covered in pearls with rose gold wavy candles', detail: 'Pink velvet · pearls and candles', tag: 'Bestseller',
+  {id: 'strawberry-choc', name: 'Strawberry chocolate', category: 'Cakes', price: 55000, img: 'strawchoc', alt: 'Chocolate layer cake with strawberry filling, pink strawberry frosting and fresh strawberries', detail: '4 layers · fresh strawberries', tag: 'Bestseller',
+    note: 'Four layers of moist chocolate sponge with fresh strawberry filling, covered in pink strawberry buttercream and whole strawberries.', options: size(55000, 84000, 122000), optionLabel: 'Size'},
+  {id: 'pearl-birthday', name: 'Pearl birthday', category: 'Cakes', price: 65000, img: 'pearls', alt: 'Tall pink birthday cake covered in pearls with rose gold wavy candles', detail: 'Pink velvet · pearls and candles',
     note: 'Tall pink velvet cake covered in white and rose gold pearls, with "Happy Birthday" on the front and wavy candles on top. Baked to order, 48 hours notice.', options: size(65000, 98000, 140000), optionLabel: 'Size'},
   {id: 'birthday-princess', name: 'Birthday princess', category: 'Cakes', price: 85000, img: 'ruffle', alt: 'Pink wafer paper ruffle cake with a jewelled crown on top', detail: 'Wafer ruffles · crown topper',
     note: 'Soft pink wafer paper ruffles all the way round, a jewelled crown on top and "Birthday Princess" in gold. Strawberry or vanilla inside.', options: size(85000, 125000, 175000), optionLabel: 'Size'},

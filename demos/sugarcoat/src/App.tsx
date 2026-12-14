@@ -61,8 +61,8 @@ export default function App() {
 
       <main id="home">
         <section className="relative flex h-[calc(100svh-6.5rem)] min-h-[38rem] max-h-[52rem] flex-col overflow-hidden bg-baby lg:h-[40rem] lg:min-h-0">
-          <img src={IMG('pearls')} alt="Tall pink birthday cake covered in pearls with rose gold candles" className="zoom absolute inset-0 h-full w-full object-cover object-[50%_72%] lg:inset-auto lg:bottom-16 lg:right-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:top-8 lg:h-auto lg:w-[25rem] lg:rounded-[14rem_14rem_2rem_2rem] lg:border-8 lg:border-white lg:object-[50%_62%] lg:shadow-2xl lg:shadow-wine/20" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,196,223,.95)_0%,rgba(255,196,223,.65)_30%,rgba(255,196,223,0)_50%,rgba(74,14,30,0)_70%,rgba(74,14,30,.55)_100%)] lg:bg-none" />
+          <img src={IMG('strawchoc')} alt="Slice of chocolate cake with strawberry filling and pink strawberry frosting being lifted out" className="zoom absolute inset-x-0 bottom-0 h-[72%] w-full object-cover object-[45%_70%] lg:inset-auto lg:bottom-16 lg:right-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:top-8 lg:h-auto lg:w-[25rem] lg:rounded-[14rem_14rem_2rem_2rem] lg:border-8 lg:border-white lg:object-[40%_60%] lg:shadow-2xl lg:shadow-wine/20" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#ffc4df_30%,rgba(255,196,223,.6)_38%,rgba(255,196,223,0)_50%,rgba(74,14,30,0)_70%,rgba(74,14,30,.55)_100%)] lg:bg-none" />
           <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pt-6 text-center sm:px-8 lg:justify-center lg:pt-0 lg:text-left">
             <div className="lg:max-w-[32rem]">
               <h1 className="rise font-display text-[3.4rem] text-hot sm:text-7xl lg:text-8xl">Love at<br /><span className="text-wine">first slice.</span></h1>
