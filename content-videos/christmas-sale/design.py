@@ -59,7 +59,7 @@ def avatar_fera(sz):
     return im
 CHAT=[('a','Fera, I\'m so tired 😩'),
 ('a','47 DMs on my new bags, and they\'re all "how much?" 😭'),
-('a','Most just say "I\'ll get back to you"'),
+('a','I\'ve been replying back to back since morning and I haven\'t even reached 15 😓'),
 ('f','Aww, I\'m so sorry 😔 And you\'re doing everything right, the price is even in your caption'),
 ('a','Abi! I don\'t know what else to do'),
 ('f','What if your customers could see everything without asking you? Like on your own website'),

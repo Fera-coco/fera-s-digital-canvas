@@ -157,10 +157,11 @@ for k,(n_,o_,s_) in enumerate(rows):
     if k<3: p.line((44,yy+70,836,yy+70),fill=(230,218,200),width=2)
 EL.append((pc,1010,0.5))
 EL.append((txt('Mon 14 – Sun 20 Dec  ·  Pay 50% to start',F('Inter-SemiBold.otf',38),(255,236,210,255)),1470,0.7))
-pill=Image.new('RGBA',(720,110),(0,0,0,0)); ImageDraw.Draw(pill).rounded_rectangle((0,0,719,109),radius=55,fill=(255,214,102,255))
-ImageDraw.Draw(pill).text((360,55),'DM @feras.studiowebdesign',font=F('Inter-Bold.otf',40),fill=(60,20,10),anchor='mm')
-EL.append((pill,1555,0.85))
-EL.append((txt("Fera’s Studio",ImageFont.truetype('IS-normal.ttf',58),(255,236,210,255)),1720,1.0))
+pill=Image.new('RGBA',(820,230),(0,0,0,0)); _pd=ImageDraw.Draw(pill); _pd.rounded_rectangle((0,0,819,229),radius=40,fill=(255,214,102,255))
+for _k,(_l,_v) in enumerate([('TikTok','@feras.studiowebdesign'),('Instagram','@ferasstudiohq'),('WhatsApp','0810 035 0910')]):
+    _y=45+_k*70; _pd.text((60,_y),_l,font=F('Inter-SemiBold.otf',32),fill=(120,50,20),anchor='lm'); _pd.text((770,_y),_v,font=F('Inter-Bold.otf',38),fill=(60,20,10),anchor='rm')
+EL.append((pill,1540,0.85))
+EL.append((txt("Fera’s Studio",ImageFont.truetype('IS-normal.ttf',58),(255,236,210,255)),1790,1.0))
 def end_frame(t):
     f=END_BG.copy()
     for j in range(3): f+=glow[j]*(0.5+0.5*math.sin(t*2.2+j*2.1))*0.6
