@@ -100,12 +100,12 @@ export default function App() {
             </div>
           </div>
           {/* Laptops: words beside the photos */}
-          <div className="hidden h-[36rem] grid-cols-[1.2fr_1fr_0.8fr] gap-1 overflow-hidden lg:grid xl:h-[40rem]">
-            <div className="flex flex-col py-10 pl-[max(2rem,calc((100vw-72rem)/2+2rem))] pr-6">
+          <div className="hidden h-[calc(100svh-11.4rem)] min-h-[30rem] grid-cols-[1.2fr_1fr_0.8fr] gap-1 overflow-hidden lg:grid">
+            <div className="flex flex-col justify-center gap-[3vh] py-[4vh] pl-[max(2rem,calc((100vw-72rem)/2+2rem))] pr-6">
               <p className="rise text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-accent">New drop · December</p>
-              <h1 className="rise mt-4 font-display text-[5.6rem] leading-[0.86] xl:text-[6.6rem]">Be the<br />main<br /><span className="text-accent">character</span></h1>
-              <p className="rise mt-4 max-w-xs text-muted">Dresses, sets and tops for every owambe, dinner and date.</p>
-              <div className="rise mt-auto flex gap-2">
+              <h1 className="rise font-display text-[min(5.6rem,12vh)] leading-[0.86] xl:text-[min(6.6rem,13vh)]">Be the<br />main<br /><span className="text-accent">character</span></h1>
+              <p className="rise max-w-xs text-muted">Dresses, sets and tops for every owambe, dinner and date.</p>
+              <div className="rise flex gap-2">
                 <a href="#new" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-sm font-bold text-white transition hover:bg-accent">Shop the drop</a>
                 <a href="#size" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-sm font-bold transition hover:bg-ink hover:text-white">Find your size</a>
               </div>
