@@ -65,7 +65,7 @@ export default function App() {
           <div className="rise absolute inset-x-5 bottom-6 text-white sm:inset-x-auto sm:bottom-auto sm:left-12 sm:top-1/2 sm:max-w-md sm:-translate-y-1/2">
             <p className="text-xs font-extrabold tracking-[0.14em] text-white/85">NEW DROP</p>
             <h1 className="mt-2 text-[2.6rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl">One shape.<br />All the shades.</h1>
-            <p className="mt-3 text-white/90">The Dome top handle in 6 colours, {naira(dome.price)}.</p>
+            <p className="mt-3 text-white/90">The Dome top handle, {naira(dome.price)}.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button type="button" onClick={() => setSheet(dome)} className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-bold text-ink">Shop the drop <Icon name="arrow" className="h-5 w-5" /></button>
               <a href="#shop" className="inline-flex h-12 items-center rounded-full border border-white/70 px-6 font-bold">See all bags</a>
@@ -105,10 +105,7 @@ export default function App() {
                     {p.tag && <span className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[0.68rem] font-extrabold ${p.was ? 'bg-pop text-white' : 'bg-white'}`}>{p.tag}</span>}
                     <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white"><Icon name="heart" className="h-4 w-4" /></span>
                   </div>
-                  <span className="mt-2.5 flex gap-1.5" aria-label={`${p.colours.length} colours`}>
-                    {p.colours.map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full border-2 border-white ring-1 ring-[#d4d4d4]" style={{background: c}} />)}
-                  </span>
-                  <p className="mt-1.5 text-[0.95rem] font-bold">{p.name}</p>
+                  <p className="mt-2.5 text-[0.95rem] font-bold">{p.name}</p>
                   <p className="font-extrabold tabular-nums">{naira(p.price)} {p.was && <s className="ml-1 text-sm font-medium text-muted">{naira(p.was)}</s>}</p>
                 </button>
               </li>
