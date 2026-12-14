@@ -61,7 +61,7 @@ export default function App() {
     <>
       <p className="flex justify-between bg-ink px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-wide text-white sm:justify-center sm:gap-6"><span>Free Lagos delivery over ₦70,000</span><a href="#new" className="text-accent">Shop now ›</a></p>
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-none items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
           <button type="button" className="-ml-2 grid h-11 w-11 place-items-center lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Icon name={menu ? 'close' : 'menu'} className="h-6 w-6" /></button>
           <a href="#home" className="flex items-center font-display text-[1.7rem] leading-none">Main<Spark className="mx-0.5 h-5 w-5 text-accent" />Character</a>
           <div className="flex items-center">
@@ -72,7 +72,7 @@ export default function App() {
             </button>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 pb-2.5 text-[0.8rem] font-bold sm:px-8 lg:justify-center" aria-label="Main">
+        <nav className="mx-auto flex max-w-none gap-5 overflow-x-auto px-4 pb-2.5 text-[0.8rem] font-bold sm:px-8 lg:px-12 lg:justify-center" aria-label="Main">
           {NAV.map(([l, h]) => <a key={h} href={h} className={`flex-none pb-1 ${h === '#home' ? 'border-b-2 border-ink' : 'nav-link'}`}>{l}</a>)}
           <a href="#adire" className="flex-none pb-1 text-sale">Sale</a>
         </nav>
@@ -100,11 +100,11 @@ export default function App() {
             </div>
           </div>
           {/* Laptops: words beside the photos */}
-          <div className="hidden h-[calc(100svh-11.4rem)] min-h-[30rem] grid-cols-[1.2fr_1fr_0.8fr] gap-1 overflow-hidden lg:grid">
-            <div className="flex flex-col justify-center gap-[3vh] py-[4vh] pl-[max(2rem,calc((100vw-72rem)/2+2rem))] pr-6">
+          <div className="hidden h-[calc(100svh-11.4rem)] min-h-[30rem] grid-cols-[1.1fr_1fr_0.8fr] gap-1 overflow-hidden lg:grid">
+            <div className="flex flex-col justify-center gap-[3vh] py-[4vh] pl-12 pr-8 xl:pl-16">
               <p className="rise text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-accent">New drop · December</p>
-              <h1 className="rise font-display text-[min(5.6rem,12vh)] leading-[0.86] xl:text-[min(6.6rem,13vh)]">Be the<br />main<br /><span className="text-accent">character</span></h1>
-              <p className="rise max-w-xs text-muted">Dresses, sets and tops for every owambe, dinner and date.</p>
+              <h1 className="rise font-display text-[min(13vh,7.4vw)] leading-[0.86]">Be the<br />main<br /><span className="text-accent">character</span></h1>
+              <p className="rise max-w-sm text-muted xl:text-lg">Dresses, sets and tops for every owambe, dinner and date.</p>
               <div className="rise flex gap-2">
                 <a href="#new" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-sm font-bold text-white transition hover:bg-accent">Shop the drop</a>
                 <a href="#size" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-sm font-bold transition hover:bg-ink hover:text-white">Find your size</a>
@@ -122,8 +122,8 @@ export default function App() {
         </section>
 
         <section className="py-8">
-          <h2 className="mx-auto max-w-6xl px-4 font-display text-[2rem] sm:px-8">The trend report</h2>
-          <ul className="mx-auto mt-3 flex max-w-6xl snap-x gap-2 overflow-x-auto px-4 pb-2 sm:px-8 lg:grid lg:grid-cols-4">
+          <h2 className="mx-auto max-w-none px-4 font-display text-[2rem] sm:px-8 lg:px-12">The trend report</h2>
+          <ul className="mx-auto mt-3 flex max-w-none snap-x gap-2 overflow-x-auto px-4 pb-2 sm:px-8 lg:px-12 lg:grid lg:grid-cols-4">
             {TREND.map((t) => (
               <li key={t.name} className="w-40 flex-none snap-start lg:w-auto">
                 <a href="#shop" onClick={() => { setCat(t.cat); setSize(null) }} className="group block">
@@ -136,8 +136,8 @@ export default function App() {
         </section>
 
         <section id="new" className="py-4">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-8"><h2 className="font-display text-[2rem]">New arrival</h2><a href="#shop" onClick={() => setCat('All')} className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-bold text-white">See all</a></div>
-          <ul className="mx-auto mt-3 flex max-w-6xl snap-x gap-2.5 overflow-x-auto px-4 pb-2 sm:px-8 lg:grid lg:grid-cols-3">
+          <div className="mx-auto flex max-w-none items-center justify-between px-4 sm:px-8 lg:px-12"><h2 className="font-display text-[2rem]">New arrival</h2><a href="#shop" onClick={() => setCat('All')} className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-bold text-white">See all</a></div>
+          <ul className="mx-auto mt-3 flex max-w-none snap-x gap-2.5 overflow-x-auto px-4 pb-2 sm:px-8 lg:px-12 lg:grid lg:grid-cols-3">
             {newIn.map((p) => (
               <li key={p.id} className="w-64 flex-none snap-start lg:w-auto">
                 <button type="button" onClick={() => setSheet(p)} className="flex w-full gap-3 rounded-2xl bg-soft p-2.5 text-left transition hover:bg-line">
@@ -149,14 +149,14 @@ export default function App() {
           </ul>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
+        <section className="mx-auto max-w-none px-4 py-8 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between"><h2 className="font-display text-[2rem]">Best seller</h2><a href="#shop" onClick={() => setCat('All')} className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-bold text-white">See all</a></div>
           <ul className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-6 lg:grid-cols-4">{best.map((p) => <Card key={p.id} p={p} />)}</ul>
         </section>
 
         <section id="adire" className="relative h-[27rem] overflow-hidden lg:h-[34rem]">
           <img src={IMG('adire')} alt="Two women in green and blue adire hooded kaftans on a blue background" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_40%] lg:object-[50%_30%]" />
-          <div className="relative mx-auto max-w-6xl px-[1.1rem] pt-7 text-white sm:px-8 lg:pt-16">
+          <div className="relative mx-auto max-w-none px-[1.1rem] pt-7 text-white sm:px-8 lg:px-12 lg:pt-16">
             <p className="font-display text-2xl text-[#c8f26a]">20% off</p>
             <h2 className="font-display text-[3.4rem] leading-[0.86] lg:text-8xl">The adire<br />edit</h2>
             <p className="mt-2 max-w-[11rem] text-[0.82rem] opacity-90 lg:max-w-xs lg:text-base">Hand-dyed in Abeokuta, made for Lagos.</p>
@@ -164,7 +164,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+        <section className="mx-auto max-w-none px-4 py-10 sm:px-8 lg:px-12">
           <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-accent">Shop the look</p>
           <h2 className="font-display text-[2rem]">Get the whole fit</h2>
           <div className="mt-4 grid grid-cols-[minmax(0,10.5rem)_1fr] gap-3 sm:grid-cols-[16rem_1fr] lg:max-w-3xl">
@@ -182,7 +182,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="size" className="mx-auto max-w-6xl px-4 pb-4 sm:px-8">
+        <section id="size" className="mx-auto max-w-none px-4 pb-4 sm:px-8 lg:px-12">
           <h2 className="font-display text-[2rem]">Find your size</h2>
           <p className="mt-1 text-[0.82rem] text-muted">Tap your UK size and we only show what's in stock for you.</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -191,7 +191,7 @@ export default function App() {
           {size && <a href="#shop" className="mt-3 inline-block text-[0.82rem] font-bold text-accent">{inSize} pieces in UK {size} ›</a>}
         </section>
 
-        <section id="shop" className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
+        <section id="shop" className="mx-auto max-w-none px-4 py-8 sm:px-8 lg:px-12">
           <div className="flex items-end justify-between gap-3"><h2 className="font-display text-[2rem]">Shop all</h2>{size && <button type="button" onClick={() => setSize(null)} className="rounded-full bg-soft px-3 py-1.5 text-xs font-bold">UK {size} ✕</button>}</div>
           <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by category">
             {CATS.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`h-9 flex-none rounded-full px-4 text-xs font-bold transition ${cat === c ? 'bg-ink text-white' : 'bg-soft hover:bg-line'}`}>{c}</button>)}
@@ -207,17 +207,17 @@ export default function App() {
         </section>
 
         <section className="py-8">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 sm:px-8"><h2 className="font-display text-[1.9rem]">#MainCharacterNG</h2><span className="text-[0.7rem] font-bold">Tag us to be featured</span></div>
-          <ul className="mx-auto mt-3 grid max-w-6xl grid-cols-3 gap-[3px] lg:grid-cols-6">{UGC.map((im) => <li key={im}><img src={IMG(im)} alt="" loading="lazy" className="aspect-square w-full object-cover" /></li>)}</ul>
+          <div className="mx-auto flex max-w-none items-center justify-between gap-2 px-4 sm:px-8 lg:px-12"><h2 className="font-display text-[1.9rem]">#MainCharacterNG</h2><span className="text-[0.7rem] font-bold">Tag us to be featured</span></div>
+          <ul className="mx-auto mt-3 grid max-w-none grid-cols-3 gap-[3px] lg:grid-cols-6">{UGC.map((im) => <li key={im}><img src={IMG(im)} alt="" loading="lazy" className="aspect-square w-full object-cover" /></li>)}</ul>
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pb-8 text-center sm:px-8">
+        <section className="mx-auto max-w-3xl px-4 pb-8 text-center sm:px-8 lg:px-12">
           <span className="tracking-widest text-accent">★★★★★</span>
           <p className="mt-2 font-display text-2xl leading-tight sm:text-3xl">Your Google reviews show here, pulled in live from your profile.</p>
           <a href={studioLink()} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-bold underline underline-offset-4">Write a review</a>
         </section>
 
-        <section id="track" className="mx-auto max-w-6xl px-4 pb-12 sm:px-8">
+        <section id="track" className="mx-auto max-w-none px-4 pb-12 sm:px-8 lg:px-12">
           <div className="rounded-2xl bg-soft p-5 sm:p-8">
             <h2 className="font-display text-[2rem]">Track your order</h2>
             <form className="mt-3 flex flex-col gap-2.5 sm:flex-row" onSubmit={(e) => { e.preventDefault(); show('Your order update is on its way to WhatsApp') }}>
@@ -229,7 +229,7 @@ export default function App() {
       </main>
 
       <footer className="bg-ink text-white">
-        <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-8">
+        <div className="mx-auto max-w-none px-4 pt-8 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 gap-4 text-[0.82rem] leading-8 sm:grid-cols-4">
             <div><p className="font-bold text-accent">Shop</p><ul>{NAV.slice(0, 4).map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></div>
             <div><p className="font-bold text-accent">Help</p><ul><li><a href="#track">Track order</a></li><li><a href="#size">Size guide</a></li><li>Returns in 7 days</li><li><a href={studioLink()} target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
