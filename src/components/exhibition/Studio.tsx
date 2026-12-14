@@ -3,8 +3,14 @@ import { commissions } from "@/content/services";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
 
-const Studio = () => (
-  <section aria-labelledby="studio-title" className="pb-24 pt-[calc(var(--header-h)+3rem)] md:pb-32 md:pt-[calc(var(--header-h)+5rem)]">
+const Studio = ({ afterSale = false }: { afterSale?: boolean }) => (
+  <section
+    aria-labelledby="studio-title"
+    className={cn(
+      "pb-24 md:pb-32",
+      afterSale ? "pt-20 md:pt-28" : "pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]",
+    )}
+  >
     <div className="gallery-x">
       <header className="grid grid-cols-1 gap-8 lg:grid-cols-12" data-reveal>
         <div className="lg:col-span-7">

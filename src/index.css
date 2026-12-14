@@ -47,8 +47,14 @@ body {
     --bar-h: 0px;
     --header-h: calc(4.25rem + var(--bar-h));
   }
+  /* two short lines on phones, one line from tablet up */
   html.sale-on {
-    --bar-h: 2.25rem;
+    --bar-h: 3rem;
+  }
+  @media (min-width: 640px) {
+    html.sale-on {
+      --bar-h: 2.25rem;
+    }
   }
 
   * {

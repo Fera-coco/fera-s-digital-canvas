@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { christmasSale, formatPrice, isSaleOn, priceGroups, salePackages } from "@/content/pricing";
+import { christmasSale, formatPrice, isSaleOn, priceGroups, saleFromItems, salePackages } from "@/content/pricing";
 
 const at = (iso: string) => Date.parse(iso);
 
@@ -19,6 +19,20 @@ describe("packages", () => {
       expect(p.sale!.ngn).toBe(p.ngn * (1 - christmasSale.percent / 100));
       expect(p.sale!.xof).toBe((p.sale!.ngn / 1000) * 400);
     }
+  });
+  it("puts every website on sale, including the quoted ones", () => {
+    expect(saleFromItems.map((p) => p.name)).toEqual(["Website redesign", "Custom interactive website"]);
+    for (const p of [...salePackages, ...saleFromItems]) {
+      expect(p.xof).toBe((p.ngn / 1000) * 400);
+      expect(p.sale!.ngn).toBe(p.ngn * 0.75);
+      expect(p.sale!.xof).toBe((p.sale!.ngn / 1000) * 400);
+    }
+    const redesign = saleFromItems[0];
+    expect(formatPrice(redesign, "NGN", true)).toMatchObject({ lead: "From", amount: "₦90,000", was: "₦120,000" });
+  });
+  it("keeps other services at their normal price", () => {
+    for (const g of priceGroups.slice(1)) for (const i of g.items) expect(i.sale).toBeUndefined();
+    for (const i of priceGroups[0].extras?.items ?? []) expect(i.sale).toBeUndefined();
   });
   it("shows normal prices once the sale is off", () => {
     const full = priceGroups[0].items.find((i) => i.name === "Full store")!;

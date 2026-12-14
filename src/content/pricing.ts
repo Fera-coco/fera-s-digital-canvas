@@ -76,8 +76,8 @@ export const priceGroups: PriceGroup[] = [
         free: "A domain of your choice for the first year, plus Google Business Profile setup",
         sale: { ngn: 487500, xof: 195000 },
       },
-      { name: "Website redesign", includes: "A visual and structural refresh of an existing website, quoted according to its size and condition.", ngn: 120000, xof: 52000, from: true },
-      { name: "Custom interactive website", includes: "A fully custom design, new or as a complete redesign of an existing site, with an interactive 3D homepage and animations throughout. Quoted according to the number of pages and features.", ngn: 400000, xof: 180000, from: true },
+      { name: "Website redesign", includes: "A visual and structural refresh of an existing website, quoted according to its size and condition.", ngn: 120000, xof: 48000, from: true, sale: { ngn: 90000, xof: 36000 } },
+      { name: "Custom interactive website", includes: "A fully custom design, new or as a complete redesign of an existing site, with an interactive 3D homepage and animations throughout. Quoted according to the number of pages and features.", ngn: 400000, xof: 160000, from: true, sale: { ngn: 300000, xof: 120000 } },
     ],
     extras: {
       title: "Website add-ons",
@@ -224,8 +224,9 @@ export const christmasSale = {
 
 export const isSaleOn = (now: number = Date.now()) => now >= christmasSale.start && now < christmasSale.end;
 
-/** The four website packages on sale. */
-export const salePackages = priceGroups[0].items.filter((i) => i.sale);
+/** Every website is on sale: the four fixed-price packages get cards, the quoted ones ("From") a line below. */
+export const salePackages = priceGroups[0].items.filter((i) => i.sale && !i.from);
+export const saleFromItems = priceGroups[0].items.filter((i) => i.sale && i.from);
 
 export const whatsapp = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 

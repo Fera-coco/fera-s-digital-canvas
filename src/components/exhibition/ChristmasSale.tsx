@@ -1,8 +1,7 @@
 import { Gift, MessageCircle, Star, TreePine } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useCurrency } from "@/hooks/use-currency";
 import { useSaleOn } from "@/hooks/use-sale";
-import { christmasSale, money, salePackages, whatsapp, type Currency, type PriceItem } from "@/content/pricing";
+import { christmasSale, money, saleFromItems, salePackages, whatsapp, type Currency, type PriceItem } from "@/content/pricing";
 import { CurrencySwitch } from "@/components/exhibition/PriceList";
 import { t, tf } from "@/lib/i18n";
 
@@ -68,7 +67,7 @@ const Card = ({ item, currency }: { item: PriceItem; currency: Currency }) => {
   );
 };
 
-/* The Christmas sale on the home page. Renders nothing once the sale is over. */
+/* The Christmas sale at the top of the pricing page (/studio). Renders nothing once the sale is over. */
 const ChristmasSale = () => {
   const on = useSaleOn();
   const [currency, choose] = useCurrency();
@@ -78,7 +77,7 @@ const ChristmasSale = () => {
     <section
       id="christmas-sale"
       aria-labelledby="christmas-sale-title"
-      className="relative scroll-mt-[var(--header-h)] overflow-hidden border-t border-ink/10 bg-wall/60 py-20 md:py-24"
+      className="relative overflow-hidden pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+4.5rem)]"
     >
       {accents.map(({ Icon, className }, i) => (
         <Icon key={i} aria-hidden strokeWidth={1.5} className={`pointer-events-none absolute ${className}`} />
@@ -112,11 +111,47 @@ const ChristmasSale = () => {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-3 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+        <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+          {saleFromItems.map((item) => {
+            const was = currency === "NGN" ? item.ngn : item.xof;
+            const now = currency === "NGN" ? item.sale!.ngn : item.sale!.xof;
+            return (
+              <li key={item.name} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <p className="flex items-center gap-2 font-medium">
+                  <Star aria-hidden className="h-3 w-3 shrink-0 fill-coral text-coral" strokeWidth={1.75} />
+                  {t(item.name)}
+                </p>
+                <p className="tabular-nums">
+                  <span className="mr-1 text-sm text-stone">{t("From")}</span>
+                  <s className="mr-2 text-sm text-stone">
+                    <span className="sr-only">{t("Was")} </span>
+                    {t(money(was, currency))}
+                  </s>
+                  <span className="sr-only">{t("Christmas sale price")} </span>
+                  <span className="font-serif text-2xl">{t(money(now, currency))}</span>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-8 flex flex-col gap-3 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
           <p>{t("Every package includes 30 days of free fixes after launch.")}</p>
-          <Link to="/studio#prices" className="link-underline w-fit font-medium text-ink">
-            {t("See the full price list and add-ons")} <span aria-hidden>→</span>
-          </Link>
+          <a
+            href="#prices"
+            onClick={(e) => {
+              const target = document.getElementById("prices");
+              if (!target) return;
+              e.preventDefault();
+              // land the price list just under the fixed header (html already scrolls smoothly unless motion is reduced)
+              const header = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+              window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - header });
+              history.replaceState(null, "", "#prices");
+            }}
+            className="link-underline w-fit font-medium text-ink"
+          >
+            {t("See full price list")} <span aria-hidden>↓</span>
+          </a>
         </div>
       </div>
     </section>
