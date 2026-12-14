@@ -165,11 +165,11 @@ export default function App() {
         </section>
 
         <section className="mx-auto max-w-none px-4 py-10 sm:px-8 lg:px-12">
-          <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-accent">Shop the look</p>
-          <h2 className="font-display text-[2rem]">Get the whole fit</h2>
-          <div className="mt-4 grid grid-cols-[minmax(0,10.5rem)_1fr] gap-3 sm:grid-cols-[16rem_1fr] lg:max-w-3xl">
+          <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-accent lg:text-center">Shop the look</p>
+          <h2 className="font-display text-[2rem] lg:text-center lg:text-5xl">Get the whole fit</h2>
+          <div className="mt-4 grid grid-cols-[minmax(0,10.5rem)_1fr] gap-3 sm:grid-cols-[16rem_1fr] lg:mx-auto lg:mt-8 lg:max-w-4xl lg:grid-cols-[22rem_1fr] lg:gap-6">
             <div className="relative">
-              <img src={IMG('red-corset')} alt={top.alt} loading="lazy" className="h-64 w-full rounded-2xl object-cover object-[50%_22%] sm:h-96" />
+              <img src={IMG('red-corset')} alt={top.alt} loading="lazy" className="h-64 w-full rounded-2xl object-cover object-[50%_22%] sm:h-96 lg:h-[30rem]" />
               <button type="button" onClick={() => setSheet(top)} aria-label={`See ${top.name}`} className="absolute left-[52%] top-[27%] grid h-6 w-6 place-items-center rounded-full bg-white text-sm font-extrabold shadow-[0_0_0_6px_rgba(255,255,255,.4)]">+</button>
               <button type="button" onClick={() => setSheet(jeans)} aria-label={`See ${jeans.name}`} className="absolute left-[38%] top-[68%] grid h-6 w-6 place-items-center rounded-full bg-white text-sm font-extrabold shadow-[0_0_0_6px_rgba(255,255,255,.4)]">+</button>
             </div>
