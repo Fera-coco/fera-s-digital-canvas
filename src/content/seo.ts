@@ -129,7 +129,7 @@ export const PAGES = {
       "Online stores and business websites built by Fera's Studio for Nigerian customers: wigs, handbags, cakes, fashion, hair care, cleaning and real estate. Phone first, prices in naira, WhatsApp ready.",
     heading: "Websites that bring in orders",
     crumb: "Websites",
-    image: "/storefronts/99j-calm.webp",
+    image: "/storefronts/99j-luxe.webp",
     imageAlt: "99J wig store on a phone",
     body: [
       "A wall of business websites designed and built by Fera's Studio. Each one works on a phone first and opens the live site when tapped.",

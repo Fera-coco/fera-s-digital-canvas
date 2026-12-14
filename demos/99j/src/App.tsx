@@ -4,7 +4,7 @@ import {PRODUCTS, TEXTURES, type Product} from './content'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
 const NAV = [['Home', '#home'], ['Wigs', '#shop'], ['Bundles', '#bundles'], ['Custom colour', '#custom'], ['Track order', '#track']] as const
-const CIRCLES = [['Straight', 'b-straight'], ['Body wave', 'b-bodywave'], ['Deep wave', 'deep'], ['Curly', 'b-curly']] as const
+const CIRCLES = [['Straight', 'sleek-bob'], ['Body wave', 'highlight-bw'], ['Deep wave', 'loose-deep'], ['Curly', 'pixie-curl']] as const
 
 export default function App() {
   const cart = useCart()
@@ -50,10 +50,10 @@ export default function App() {
 
       <main id="home">
         <section className="relative h-[35rem] overflow-hidden bg-soft sm:h-[42rem]">
-          <img src={IMG('bang')} alt="Body wave wig with curtain bangs on a glossy mannequin" className="zoom absolute inset-0 h-full w-full object-cover object-[center_20%]" />
+          <img src={IMG('hero-duo')} alt="Two models, one in a platinum blonde wig and one in a long jet black straight wig" className="zoom absolute inset-0 h-full w-full object-cover object-[center_25%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/50" />
           <div className="rise absolute inset-x-0 bottom-9 px-4 text-center text-white sm:bottom-14">
-            <p className="caps !text-[0.6rem]">The curtain bang unit</p>
+            <p className="caps !text-[0.6rem]">Raw hair, HD lace</p>
             <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">Luxury hair,</h1>
             <p className="script -mt-2 text-[2.8rem] leading-tight sm:text-7xl">made to be seen</p>
             <a href="#shop" className="btn-line on-dark mt-4">Shop wigs</a>
@@ -83,6 +83,10 @@ export default function App() {
         </section>
 
         <section id="custom" className="mt-16 bg-blush px-6 py-14 text-center sm:py-20">
+          <div className="mx-auto mb-8 grid max-w-md grid-cols-2 gap-3">
+            <img src={IMG('burgundy-bob')} alt="Burgundy layered bob wig on a mannequin" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src={IMG('blonde-waves')} alt="Platinum blonde wig in Hollywood waves" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+          </div>
           <h2 className="disp text-[1.6rem] sm:text-4xl">Your colour,</h2>
           <p className="script -mt-1 text-[2.3rem] leading-tight text-pink sm:text-6xl">your length</p>
           <p className="mx-auto mt-3 max-w-sm text-[0.9rem] leading-relaxed text-muted">99J, honey, copper or ginger. Built to order and fitted with you on a video call. Ready in 5 working days.</p>
@@ -129,7 +133,8 @@ export default function App() {
       <footer className="border-t border-line px-4 py-12 text-center">
         <p className="disp pl-[0.3em] text-3xl tracking-[0.3em]">99J</p>
         <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">{NAV.map(([l, h]) => <li key={h}><a href={h} className="caps !text-[0.6rem] text-muted hover:text-ink">{l}</a></li>)}</ul>
-        <p className="mt-6 text-xs text-muted">Card, transfer and USSD · Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+        <p className="mx-auto mt-6 max-w-sm text-xs leading-relaxed text-muted">Photos are for display only. We do not own these pictures.</p>
+        <p className="mt-2 text-xs text-muted">Card, transfer and USSD · Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
       <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid h-13 w-13 place-items-center rounded-full bg-[#25D366] text-white shadow-lg" style={{width: '3.25rem', height: '3.25rem'}}><WhatsAppIcon className="h-6 w-6" /></a>
