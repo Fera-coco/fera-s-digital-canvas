@@ -145,7 +145,7 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
               className="btn-primary flex-1"
             >
               <Icon name="bag" className="h-5 w-5" />
-              Add to bag · {naira(price * qty)}
+              Add to box · {naira(price * qty)}
             </button>
           </div>
         </div>
@@ -179,17 +179,17 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
   const delivery = cart.total >= BRAND.freeDeliveryFrom || cart.total === 0 ? 0 : BRAND.deliveryFee
   return (
     <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
-      <button type="button" tabIndex={-1} aria-label="Close bag" onClick={onClose} className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
+      <button type="button" tabIndex={-1} aria-label="Close box" onClick={onClose} className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
       <aside
         ref={ref}
         role="dialog"
         aria-modal="true"
-        aria-label="Your bag"
+        aria-label="Your box"
         className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-bg shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-2xl">Your bag {cart.count > 0 && <span className="text-muted">({cart.count})</span>}</h2>
-          <button type="button" data-autofocus onClick={onClose} className="-mr-2 grid h-11 w-11 place-items-center rounded-full hover:bg-soft" aria-label="Close bag" tabIndex={open ? 0 : -1}>
+          <h2 className="font-display text-2xl">Your box {cart.count > 0 && <span className="text-muted">({cart.count})</span>}</h2>
+          <button type="button" data-autofocus onClick={onClose} className="-mr-2 grid h-11 w-11 place-items-center rounded-full hover:bg-soft" aria-label="Close box" tabIndex={open ? 0 : -1}>
             <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
@@ -201,7 +201,7 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
             <span className="grid h-16 w-16 place-items-center rounded-full bg-soft">
               <Icon name="bag" className="h-7 w-7" />
             </span>
-            <p className="font-display text-2xl">Your bag is empty</p>
+            <p className="font-display text-2xl">Your box is empty</p>
             <p className="text-sm text-muted">Add something you love and it will wait for you here.</p>
             <a href="#shop" onClick={onClose} className="btn-primary mt-2" tabIndex={open ? 0 : -1}>
               Start shopping
@@ -293,7 +293,7 @@ function ConceptCheckout({total, onBack}: {total: number; onBack: () => void}) {
           Get a store like this
         </a>
         <button type="button" onClick={onBack} className="w-full py-3 text-sm font-medium underline underline-offset-4">
-          Back to my bag
+          Back to my box
         </button>
       </div>
     </div>

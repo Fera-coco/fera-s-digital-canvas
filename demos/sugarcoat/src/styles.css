@@ -1,21 +1,37 @@
 @import "tailwindcss";
 @import "./base.css";
 
-/* Sugarcoat: white, cocoa for type, cherry for prices and buttons, hot pink and baby pink as the bakery colours. */
+/* Sugarcoat: pure white, hot pink and baby pink as the bakery colours, deep wine for type, cherry for the loud bits. */
 @theme {
   --color-bg: #ffffff;
-  --color-ink: #3b1a10;
-  --color-accent: #e8002d;
+  --color-ink: #4a0e1e;
+  --color-accent: #ff2e93;
   --color-accent-ink: #ffffff;
-  --color-accent-deep: #b80024;
+  --color-accent-deep: #d81b78;
   --color-hot: #ff2e93;
   --color-baby: #ffc4df;
-  --color-muted: #7a5a4f;
+  --color-cherry: #e8002d;
+  --color-wine: #4a0e1e;
+  --color-muted: #7d5560;
   --color-soft: #fff0f6;
-  --color-line: #ecd9d2;
+  --color-line: #f3d3e2;
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bagel Fat One", ui-rounded, system-ui, sans-serif;
 }
-.btn-primary { border-radius: 0; }
-.btn-ghost { border-radius: 0; }
+.font-display { font-weight: 400; line-height: .95; }
+.btn-primary { background: var(--color-hot); color: #fff; font-weight: 700; }
+.btn-primary:hover { background: var(--color-accent-deep); }
+.pill { display: inline-flex; flex: none; align-items: center; height: 2.25rem; border: 1.5px solid var(--color-hot); color: var(--color-hot); background: #fff; border-radius: 999px; padding: 0 .9rem; font-size: .8rem; font-weight: 700; transition: background .2s, color .2s; }
+.pill:hover, .pill[aria-current] { background: var(--color-hot); color: #fff; }
+.sticker { display: inline-block; background: var(--color-hot); color: #fff; border-radius: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: .3rem .6rem; transform: rotate(-4deg); }
+.field { height: 3rem; width: 100%; border-radius: .7rem; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; padding: 0 .9rem; font-size: .9rem; outline: none; }
+.field:focus { border-color: var(--color-baby); }
+.field option { color: #4a0e1e; }
+.field::placeholder { color: rgba(255,255,255,.55); }
+.field::-webkit-calendar-picker-indicator { filter: invert(1); }
+.tilt { animation: none; }
+@keyframes spinslow { to { transform: rotate(360deg) } }
+.spin-slow { animation: spinslow 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-slow { animation: none; } }
+html, body { overflow-x: clip; }

@@ -1,3 +1,2 @@
-import '@fontsource/dm-serif-display'
-import '@fontsource/dm-serif-display/400-italic.css'
-import '@fontsource-variable/inter'
+import '@fontsource/bagel-fat-one/latin-400.css'
+import '@fontsource-variable/dm-sans'
