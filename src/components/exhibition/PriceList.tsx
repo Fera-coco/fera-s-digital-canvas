@@ -1,15 +1,27 @@
+import { Gift } from "lucide-react";
 import { useCurrency } from "@/hooks/use-currency";
+import { useSaleOn } from "@/hooks/use-sale";
 import { formatPrice, howItWorks, priceGroups, terms, whatsapp, type Currency, type PriceItem } from "@/content/pricing";
 import { WHATSAPP_DISPLAY } from "@/content/openCall";
 import { mailto, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { t, tf } from "@/lib/i18n";
 
-export const Price = ({ item, currency }: { item: PriceItem; currency: Currency }) => {
-  const p = formatPrice(item, currency);
+export const Price = ({ item, currency, onSale = false }: { item: PriceItem; currency: Currency; onSale?: boolean }) => {
+  const p = formatPrice(item, currency, onSale);
   return (
+    // On phones a sale price stacks under the struck-through one, so the row never runs past the card.
     <span className="tabular-nums shrink-0 whitespace-nowrap text-right">
-      {p.lead && <span className="mr-1 text-sm text-stone">{t(p.lead)}</span>}
+      <span className={p.was ? "block sm:inline" : undefined}>
+        {p.lead && <span className="mr-1 text-sm text-stone">{t(p.lead)}</span>}
+        {p.was && (
+          <s className="text-sm text-stone sm:mr-2">
+            <span className="sr-only">{t("Was")} </span>
+            {t(p.was)}
+          </s>
+        )}
+      </span>
+      {p.was && <span className="sr-only">{t("Christmas sale price")} </span>}
       <span className="font-serif text-[1.55rem] leading-none">{t(p.amount)}</span>
       {p.per && <span className="ml-1 text-sm text-stone">{t(p.per)}</span>}
     </span>
@@ -53,20 +65,32 @@ export const CurrencySwitch = ({
   </div>
 );
 
-const Row = ({ item, currency }: { item: PriceItem; currency: Currency }) => {
-  const p = formatPrice(item, currency);
+const Row = ({ item, currency, onSale }: { item: PriceItem; currency: Currency; onSale: boolean }) => {
+  const p = formatPrice(item, currency, onSale);
   const ask = whatsapp(
-    `Hi Fera, I'm interested in "${item.name}" (${[p.lead, p.amount, p.per].filter(Boolean).join(" ")}). Here's a bit about my business:\n`,
+    p.was
+      ? `Hi Fera, I'm interested in the "${item.name}" Christmas sale price (${p.amount}, was ${p.was}). Here's a bit about my business:\n`
+      : `Hi Fera, I'm interested in "${item.name}" (${[p.lead, p.amount, p.per].filter(Boolean).join(" ")}). Here's a bit about my business:\n`,
   );
   return (
     <li className="group py-4">
       <div className="flex items-baseline gap-3">
         <h4 className="text-[1.05rem] font-medium">{t(item.name)}</h4>
         <span aria-hidden className="mb-1 min-w-6 flex-1 border-b border-dotted border-ink/30" />
-        <Price item={item} currency={currency} />
+        <Price item={item} currency={currency} onSale={onSale} />
       </div>
       <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-        <p className="max-w-xl text-sm leading-relaxed text-stone">{t(item.includes)}</p>
+        <div className="max-w-xl">
+          <p className="text-sm leading-relaxed text-stone">{t(item.includes)}</p>
+          {item.free && (
+            <p className="mt-2 inline-flex items-start gap-1.5 rounded-full bg-coral-soft/60 px-3 py-1 text-xs font-medium text-coral-ink">
+              <Gift aria-hidden className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              <span>
+                {t("Free:")} {t(item.free)}
+              </span>
+            </p>
+          )}
+        </div>
         <a
           href={ask}
           target="_blank"
@@ -84,6 +108,7 @@ const Row = ({ item, currency }: { item: PriceItem; currency: Currency }) => {
 
 const PriceList = () => {
   const [currency, choose] = useCurrency();
+  const onSale = useSaleOn();
 
   return (
     <section id="prices" aria-labelledby="prices-title" className="scroll-mt-[calc(var(--header-h)+1rem)] bg-wall/60 py-20 md:py-28">
@@ -151,7 +176,7 @@ const PriceList = () => {
                 <div className="lg:col-span-8">
                   <ul className="divide-y divide-ink/10 border-y border-ink/10">
                     {g.items.map((it) => (
-                      <Row key={it.name} item={it} currency={currency} />
+                      <Row key={it.name} item={it} currency={currency} onSale={onSale} />
                     ))}
                   </ul>
 
@@ -160,7 +185,7 @@ const PriceList = () => {
                       <p className="label text-stone">{t(g.extras.title)}</p>
                       <ul className="mt-2 divide-y divide-ink/10 border-y border-ink/10">
                         {g.extras.items.map((it) => (
-                          <Row key={it.name} item={it} currency={currency} />
+                          <Row key={it.name} item={it} currency={currency} onSale={onSale} />
                         ))}
                       </ul>
                     </div>
@@ -208,6 +233,14 @@ const PriceList = () => {
               </span>
               {t("A 60% deposit is required before work begins; the remaining 40% is due before final handover.")}
             </li>
+            {onSale && (
+              <li className="flex gap-2">
+                <span aria-hidden className="text-stone">
+                  ·
+                </span>
+                {t("During the Christmas sale (until Sunday 20 December), website packages start with a 50% payment instead.")}
+              </li>
+            )}
             {terms.map((term) => (
               <li key={term} className="flex gap-2">
                 <span aria-hidden className="text-stone">

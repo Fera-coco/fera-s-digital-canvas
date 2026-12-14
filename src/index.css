@@ -43,7 +43,18 @@ body {
     --ring: 254 40% 38%;
     --radius: 0.25rem;
 
-    --header-h: 4.25rem;
+    /* the Christmas sale bar sits on top of the header while the sale is on */
+    --bar-h: 0px;
+    --header-h: calc(4.25rem + var(--bar-h));
+  }
+  /* two short lines on phones, one line from tablet up */
+  html.sale-on {
+    --bar-h: 3rem;
+  }
+  @media (min-width: 640px) {
+    html.sale-on {
+      --bar-h: 2.25rem;
+    }
   }
 
   * {

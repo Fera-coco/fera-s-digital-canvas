@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { roomFor, rooms, site, WALK } from "@/content/site";
 import { OPEN_CALL_PATH } from "@/content/openCall";
 import { cn } from "@/lib/utils";
+import SaleBar from "@/components/exhibition/SaleBar";
 import { applyLang, getLang, t, tf } from "@/lib/i18n";
 
 /*
@@ -56,7 +57,8 @@ const Header = () => {
           dark ? "bg-ink/85 text-cream" : "bg-cream/85 text-ink",
         )}
       >
-        <div className="gallery-x grid h-full grid-cols-[1fr_auto] items-center gap-3 max-sm:px-4 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
+        <SaleBar />
+        <div className="gallery-x grid h-[calc(var(--header-h)-var(--bar-h))] grid-cols-[1fr_auto] items-center gap-3 max-sm:px-4 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
           <Link to="/" className="flex items-baseline gap-2 justify-self-start" aria-label={tf("{studio}, back to the entrance", { studio: site.studio })}>
             <span className="display text-[1.4rem] leading-none sm:text-[1.65rem]">{t("Fera's Studio")}</span>
           </Link>

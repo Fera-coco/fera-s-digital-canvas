@@ -15,7 +15,13 @@ export interface PriceItem {
   ngn: number;
   xof: number;
   from?: boolean;
-  per?: "month";
+  per?: "month" | "update";
+  /** Add-on prices shown as "+₦20,000". */
+  plus?: boolean;
+  /** What comes free with the package. */
+  free?: string;
+  /** Christmas sale price, shown only while the sale is on (see christmasSale). */
+  sale?: { ngn: number; xof: number };
 }
 
 export interface PriceGroup {
@@ -39,27 +45,54 @@ export const priceGroups: PriceGroup[] = [
     for: "For businesses that need a professional website or a better way to present and sell their products online.",
     tone: "bg-coral",
     items: [
-      { name: "Landing page", includes: "A focused, single-page website for a service, campaign or offer.", ngn: 90000, xof: 40000 },
-      { name: "Starter business website", includes: "Up to 4 pages, responsive layout, contact and enquiry links, basic on-page SEO.", ngn: 180000, xof: 80000 },
-      { name: "Business Website Plus", includes: "Up to 7 pages, expanded business information and page structure, responsive design.", ngn: 250000, xof: 110000 },
-      { name: "Product catalogue website", includes: "Up to 30 products, categories and WhatsApp enquiry links. No online payment checkout.", ngn: 220000, xof: 95000 },
-      { name: "Starter e‑commerce website", includes: "Product listings, cart, standard checkout arrangement and basic order notifications.", ngn: 350000, xof: 155000 },
-      { name: "Website redesign", includes: "A visual and structural refresh of an existing website, quoted according to its size and condition.", ngn: 120000, xof: 52000, from: true },
-      { name: "Custom interactive website", includes: "A fully custom design, new or as a complete redesign of an existing site, with an interactive 3D homepage and animations throughout. Quoted according to the number of pages and features.", ngn: 400000, xof: 180000, from: true },
+      {
+        name: "Landing page",
+        includes: "One page for one thing: a product launch, an event, a sale or a personal brand.",
+        ngn: 150000,
+        xof: 60000,
+        sale: { ngn: 112500, xof: 45000 },
+      },
+      {
+        name: "Business website",
+        includes: "Up to 5 pages. Customers see your services and prices, then book you or request a quote. Every booking comes to your email.",
+        ngn: 300000,
+        xof: 120000,
+        free: "Google Business Profile setup",
+        sale: { ngn: 225000, xof: 90000 },
+      },
+      {
+        name: "Online store",
+        includes: "Customers add to cart and pay on the site. Every order comes to your email, and we add your new products.",
+        ngn: 450000,
+        xof: 180000,
+        free: "Your .com.ng name for the first year",
+        sale: { ngn: 337500, xof: 135000 },
+      },
+      {
+        name: "Full store",
+        includes: "Everything in the Online store, plus your own admin panel (add products, mark sold out, see orders) and order tracking for your customers.",
+        ngn: 650000,
+        xof: 260000,
+        free: "A domain of your choice for the first year, plus Google Business Profile setup",
+        sale: { ngn: 487500, xof: 195000 },
+      },
+      { name: "Website redesign", includes: "A visual and structural refresh of an existing website, quoted according to its size and condition.", ngn: 120000, xof: 48000, from: true, sale: { ngn: 90000, xof: 36000 } },
+      { name: "Custom interactive website", includes: "A fully custom design, new or as a complete redesign of an existing site, with an interactive 3D homepage and animations throughout. Quoted according to the number of pages and features.", ngn: 400000, xof: 160000, from: true, sale: { ngn: 300000, xof: 120000 } },
     ],
     extras: {
       title: "Website add-ons",
       items: [
-        { name: "Additional page", includes: "One extra page on any website package.", ngn: 20000, xof: 9000 },
-        { name: "Additional 20 product uploads", includes: "Twenty more products added to a catalogue or shop.", ngn: 25000, xof: 11000 },
-        { name: "Domain connection", includes: "Connecting your domain to the website.", ngn: 15000, xof: 7000 },
-        { name: "Business email setup", includes: "An email address on your own domain.", ngn: 20000, xof: 9000 },
-        { name: "Website maintenance", includes: "Routine updates and basic checks.", ngn: 30000, xof: 13000, per: "month" },
+        { name: "Booking dashboard", includes: "For a business website: see and manage every booking in one place.", ngn: 150000, xof: 60000, plus: true },
+        { name: "Extra page", includes: "One more page on any website.", ngn: 20000, xof: 8000, plus: true },
+        { name: "Business email", includes: "An email address on your own domain.", ngn: 20000, xof: 8000, plus: true },
+        { name: "Store product update", includes: "We add up to 10 products to your store in each update.", ngn: 5000, xof: 2000, per: "update" },
+        { name: "Upgrade to Full store", includes: "Already on the Online store? Move up to the Full store by paying the difference.", ngn: 200000, xof: 80000 },
       ],
     },
     notes: [
-      "A standard four-page business website typically takes 5 to 7 working days once all content and information have been supplied. Larger projects may take longer.",
-      "Domain registration, hosting, paid integrations, premium plugins and other third-party charges are paid separately by the client.",
+      "Every package includes 30 days of free fixes after launch.",
+      "A business website typically takes 5 to 7 working days once all content and information have been supplied. Larger projects may take longer.",
+      "Unless a package includes it, domain registration, hosting, paid integrations, premium plugins and other third-party charges are paid separately by the client.",
     ],
   },
   {
@@ -162,16 +195,40 @@ export const terms = [
   "All prices are introductory and may be reviewed as the studio grows.",
 ];
 
-export const formatPrice = (item: PriceItem, c: Currency) => {
+export const money = (n: number, c: Currency) =>
+  c === "NGN" ? `₦${n.toLocaleString("en-NG")}` : `CFA ${n.toLocaleString("en-NG")}`;
+
+/** Price parts for display. Pass onSale = isSaleOn() to get the Christmas price where there is one. */
+export const formatPrice = (item: PriceItem, c: Currency, onSale = false) => {
   const n = c === "NGN" ? item.ngn : item.xof;
-  const amount = c === "NGN" ? `₦${n.toLocaleString("en-NG")}` : `CFA ${n.toLocaleString("en-NG")}`;
-  return { lead: item.from ? "From" : "", amount, per: item.per ? "/ month" : "" };
+  const s = onSale && item.sale ? (c === "NGN" ? item.sale.ngn : item.sale.xof) : undefined;
+  return {
+    lead: item.from ? "From" : "",
+    amount: (item.plus ? "+" : "") + money(s ?? n, c),
+    was: s !== undefined ? money(n, c) : "",
+    per: item.per === "month" ? "/ month" : item.per === "update" ? "/ update" : "",
+  };
 };
+
+/*
+  The Christmas sale: 25% off every website, Monday 14 to Sunday 20 December 2026
+  (Africa/Lagos, UTC+1), pay 50% to start. Everything about it (the bar, the home
+  page section, the struck-through prices) switches off by itself at the end.
+*/
+export const christmasSale = {
+  start: Date.parse("2026-12-14T00:00:00+01:00"),
+  end: Date.parse("2026-12-21T00:00:00+01:00"), // the first moment after Sunday 20 December
+  percent: 25,
+  deposit: 50,
+};
+
+export const isSaleOn = (now: number = Date.now()) => now >= christmasSale.start && now < christmasSale.end;
+
+/** Every website is on sale: the four fixed-price packages get cards, the quoted ones ("From") a line below. */
+export const salePackages = priceGroups[0].items.filter((i) => i.sale && !i.from);
+export const saleFromItems = priceGroups[0].items.filter((i) => i.sale && i.from);
 
 export const whatsapp = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 /** Lowest price in a group, for "from" summaries. */
-export const fromPrice = (g: PriceGroup, c: Currency) => {
-  const min = Math.min(...g.items.map((i) => (c === "NGN" ? i.ngn : i.xof)));
-  return c === "NGN" ? `₦${min.toLocaleString("en-NG")}` : `CFA ${min.toLocaleString("en-NG")}`;
-};
+export const fromPrice = (g: PriceGroup, c: Currency) => money(Math.min(...g.items.map((i) => (c === "NGN" ? i.ngn : i.xof))), c);
