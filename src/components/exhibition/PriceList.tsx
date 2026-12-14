@@ -10,14 +10,17 @@ import { t, tf } from "@/lib/i18n";
 export const Price = ({ item, currency, onSale = false }: { item: PriceItem; currency: Currency; onSale?: boolean }) => {
   const p = formatPrice(item, currency, onSale);
   return (
+    // On phones a sale price stacks under the struck-through one, so the row never runs past the card.
     <span className="tabular-nums shrink-0 whitespace-nowrap text-right">
-      {p.lead && <span className="mr-1 text-sm text-stone">{t(p.lead)}</span>}
-      {p.was && (
-        <s className="mr-2 text-sm text-stone">
-          <span className="sr-only">{t("Was")} </span>
-          {t(p.was)}
-        </s>
-      )}
+      <span className={p.was ? "block sm:inline" : undefined}>
+        {p.lead && <span className="mr-1 text-sm text-stone">{t(p.lead)}</span>}
+        {p.was && (
+          <s className="text-sm text-stone sm:mr-2">
+            <span className="sr-only">{t("Was")} </span>
+            {t(p.was)}
+          </s>
+        )}
+      </span>
       {p.was && <span className="sr-only">{t("Christmas sale price")} </span>}
       <span className="font-serif text-[1.55rem] leading-none">{t(p.amount)}</span>
       {p.per && <span className="ml-1 text-sm text-stone">{t(p.per)}</span>}
