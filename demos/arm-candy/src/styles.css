@@ -25,3 +25,4 @@
 .pink-btn { display: block; width: 100%; text-align: center; background: var(--color-blush); padding: 0.75rem 0; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color .25s; }
 .pink-btn:hover { background: #fbcfe5; }
 .card-img { border-radius: 0; }
+html, body { overflow-x: clip; }

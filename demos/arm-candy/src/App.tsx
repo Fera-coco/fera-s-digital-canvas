@@ -1,9 +1,10 @@
 import {useCallback, useMemo, useState} from 'react'
 import {Icon, Stars, WhatsAppIcon} from './icons'
-import {BUDGETS, CATS, PRODUCTS, SIZES, SPOTLIGHT, type Cat, type Product, type SizeClass} from './content'
+import {BRAND, BUDGETS, CATS, PRODUCTS, SIZES, SPOTLIGHT, type Cat, type Product, type SizeClass} from './content'
+import {TrackOrder, useActiveSection} from './track'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
-const NAV = [['Home', '#home'], ['Shop', '#shop'], ['How to order', '#how'], ['Delivery', '#how'], ['Track order', '#track']] as const
+const NAV = [['Home', '#home'], ['Shop', '#shop'], ['How to order', '#how'], ['Delivery', '#delivery'], ['Track order', '#track']] as const
 
 function Flower({className = '', color = 'var(--color-doodle)'}: {className?: string; color?: string}) {
   return (
@@ -23,6 +24,7 @@ export default function App() {
   const [spot, setSpot] = useState(0)
   const [size, setSize] = useState<SizeClass | null>(null)
   const [budget, setBudget] = useState<number | null>(null)
+  const active = useActiveSection(['home', 'shop', 'how', 'delivery', 'track'])
   const [toast, show] = useToast()
   useReveal()
   const closeSheet = useCallback(() => setSheet(null), [])
@@ -40,12 +42,12 @@ export default function App() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-8">
+        <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-8 lg:px-12">
           <a href="#home" className="flex items-center gap-2">
             <Flower className="h-6 w-6" color="#111" />
             <span><span className="block text-[1.1rem] font-semibold leading-none tracking-tight">arm candy</span><span className="tiny mt-1 block !text-[0.52rem] !tracking-[0.06em] text-muted">[ your online bag boutique ]</span></span>
           </a>
-          <nav className="tiny hidden gap-6 text-muted lg:flex" aria-label="Main">{NAV.map(([l, h], i) => <a key={l} href={h} className={i === 0 ? 'text-ink' : 'hover:text-ink'}>{l}</a>)}</nav>
+          <nav className="tiny hidden gap-6 text-muted lg:flex" aria-label="Main">{NAV.map(([l, h]) => <a key={l} href={h} aria-current={active === h.slice(1) ? 'page' : undefined} className={active === h.slice(1) ? 'border-b-2 border-doodle pb-0.5 text-ink' : 'hover:text-ink'}>{l}</a>)}</nav>
           <div className="flex items-center gap-1">
             <a href="#shop" className="grid h-10 w-10 place-items-center" aria-label="Search bags"><Icon name="search" className="h-5 w-5" strokeWidth={1.5} /></a>
             <button type="button" onClick={() => setBag(true)} className="relative grid h-10 w-10 place-items-center" aria-label={`Open bag, ${cart.count} items`}>
@@ -56,14 +58,14 @@ export default function App() {
             <button type="button" className="grid h-10 w-10 place-items-center lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Icon name={menu ? 'close' : 'menu'} className="h-5 w-5" strokeWidth={1.5} /></button>
           </div>
         </div>
-        <nav className="tiny mx-auto flex max-w-6xl gap-5 overflow-x-auto whitespace-nowrap px-4 pb-3 text-[#9a9a9a] lg:hidden" aria-label="Quick links">{NAV.map(([l, h], i) => <a key={l} href={h} className={i === 0 ? 'text-ink' : ''}>{l}</a>)}</nav>
+        <nav className="tiny mx-auto flex max-w-6xl gap-5 overflow-x-auto whitespace-nowrap px-4 pb-3 text-[#9a9a9a] lg:hidden" aria-label="Quick links">{NAV.map(([l, h]) => <a key={l} href={h} aria-current={active === h.slice(1) ? 'page' : undefined} className={active === h.slice(1) ? 'border-b-2 border-doodle pb-0.5 text-ink' : ''}>{l}</a>)}</nav>
         <nav aria-label="Mobile" className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${menu ? 'max-h-96 border-t border-line' : 'max-h-0'}`}>
-          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={l}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-line py-3.5 font-semibold last:border-0">{l}<Icon name="arrow" className="h-4 w-4" /></a></li>)}</ul>
+          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={l}><a href={h} onClick={() => setMenu(false)} className={`flex items-center justify-between border-b border-line py-3.5 font-semibold last:border-0 ${active === h.slice(1) ? 'text-doodle' : ''}`}>{l}<Icon name="arrow" className="h-4 w-4" /></a></li>)}</ul>
         </nav>
       </header>
 
       <main id="home" className="mx-auto max-w-6xl px-4 sm:px-8">
-        <section className="relative mt-1 h-[26rem] overflow-hidden sm:h-[34rem]">
+        <section className="relative mx-[calc(50%-50vw)] mt-1 h-[26rem] overflow-hidden sm:h-[34rem] lg:h-[calc(100svh-5.5rem)] lg:min-h-[32rem]">
           <img src={IMG('hero-minis')} alt="Smiling model wearing a jacket covered in colourful croc mini bags" className="zoom h-full w-full object-cover object-[center_30%]" />
           <Flower className="absolute left-4 top-5 h-12 w-12 -rotate-12" />
           <Flower className="absolute right-6 top-8 h-10 w-10 rotate-12" />
@@ -164,8 +166,16 @@ export default function App() {
           <ol className="mt-4 space-y-2.5 text-[0.92rem]">
             <li><b>1.</b> Add your bag and pick delivery</li>
             <li><b>2.</b> Pay by card, transfer or USSD</li>
-            <li><b>3.</b> Same day in Lagos if you order by 1pm, nationwide in 2 to 4 days</li>
+            <li><b>3.</b> We pack it and send your tracking number</li>
           </ol>
+          <div id="delivery" className="mt-6 scroll-mt-28 border-t border-ink/10 pt-5">
+            <h3 className="hand text-[1.8rem] leading-none">delivery</h3>
+            <ul className="mt-3 space-y-2 text-[0.92rem]">
+              <li><b>Lagos:</b> same day if you order by 1pm, {naira(BRAND.deliveryFee)}</li>
+              <li><b>Rest of Nigeria:</b> 2 to 4 days by courier</li>
+              <li><b>Free delivery</b> on orders over {naira(BRAND.freeDeliveryFrom)}</li>
+            </ul>
+          </div>
         </section>
 
         <section className="py-12 text-center">
@@ -176,10 +186,7 @@ export default function App() {
 
         <section id="track" className="scroll-mt-28 border-t border-line pb-12 pt-10">
           <h2 className="hand text-[2rem] leading-none">track your order</h2>
-          <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); show('Your order update is on its way to WhatsApp') }}>
-            <label className="flex-1"><span className="sr-only">Order number</span><input required placeholder="Order number, e.g. AC-2041" className="h-12 w-full border border-line px-4 text-sm outline-none focus:border-ink" /></label>
-            <button className="pink-btn sm:!w-40">Track</button>
-          </form>
+          <div className="mt-4"><TrackOrder prefix="AC" current={3} rider="Seun" steps={[{title: 'Order received', note: 'Mon, 10:02am'}, {title: 'Payment confirmed', note: 'Mon, 10:05am'}, {title: 'Gift wrapped and packed', note: 'Mon, 11:40am'}, {title: 'Out for delivery', note: 'Same day in Lagos'}, {title: 'Delivered', note: 'Enjoy your new bag'}]} inputClass="h-12 w-full border border-line px-4 text-sm outline-none focus:border-ink" buttonClass="pink-btn sm:!w-40" /></div>
         </section>
       </main>
 

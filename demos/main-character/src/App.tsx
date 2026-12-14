@@ -1,6 +1,7 @@
 import {useCallback, useMemo, useState} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
 import {CATS, PRODUCTS, SIZES, type Product} from './content'
+import {TrackOrder, useActiveSection} from './track'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
 const NAV = [['Home', '#home'], ['New in', '#new'], ['Dresses', '#shop'], ['Adire edit', '#adire'], ['Find your size', '#size'], ['Track order', '#track']] as const
@@ -33,6 +34,7 @@ export default function App() {
   const [size, setSize] = useState<string | null>(null)
   const [lookSize, setLookSize] = useState('10')
   const [saved, setSaved] = useState<string[]>([])
+  const active = useActiveSection(['home', 'new', 'shop', 'adire', 'size', 'track'])
   const [toast, show] = useToast()
   useReveal()
   const closeSheet = useCallback(() => setSheet(null), [])
@@ -73,11 +75,11 @@ export default function App() {
           </div>
         </div>
         <nav className="mx-auto flex max-w-none gap-5 overflow-x-auto px-4 pb-2.5 text-[0.8rem] font-bold sm:px-8 lg:px-12 lg:justify-center" aria-label="Main">
-          {NAV.map(([l, h]) => <a key={h} href={h} className={`flex-none pb-1 ${h === '#home' ? 'border-b-2 border-ink' : 'nav-link'}`}>{l}</a>)}
+          {NAV.map(([l, h]) => <a key={h} href={h} aria-current={active === h.slice(1) ? 'page' : undefined} className={`flex-none pb-1 ${active === h.slice(1) ? 'border-b-2 border-ink' : 'nav-link'}`}>{l}</a>)}
           <a href="#adire" className="flex-none pb-1 text-sale">Sale</a>
         </nav>
         <nav aria-label="Mobile" className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${menu ? 'max-h-[30rem] border-t border-line' : 'max-h-0'}`}>
-          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-line py-3 font-display text-3xl last:border-0">{l}<Icon name="arrow" className="h-5 w-5 text-accent" /></a></li>)}</ul>
+          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className={`flex items-center justify-between border-b border-line py-3 font-display text-3xl last:border-0 ${active === h.slice(1) ? 'text-accent' : ''}`}>{l}<Icon name="arrow" className="h-5 w-5 text-accent" /></a></li>)}</ul>
         </nav>
       </header>
 
@@ -220,10 +222,7 @@ export default function App() {
         <section id="track" className="mx-auto max-w-none px-4 pb-12 sm:px-8 lg:px-12">
           <div className="rounded-2xl bg-soft p-5 sm:p-8">
             <h2 className="font-display text-[2rem]">Track your order</h2>
-            <form className="mt-3 flex flex-col gap-2.5 sm:flex-row" onSubmit={(e) => { e.preventDefault(); show('Your order update is on its way to WhatsApp') }}>
-              <label className="flex-1"><span className="sr-only">Order number</span><input required placeholder="Order number, e.g. MC-2041" className="h-12 w-full rounded-full border border-line bg-white px-5 outline-none focus:border-ink" /></label>
-              <button className="h-12 rounded-full bg-ink px-8 text-sm font-bold text-white transition hover:bg-accent">Track</button>
-            </form>
+            <div className="mt-3"><TrackOrder prefix="MC" current={3} rider="Ifeanyi" steps={[{title: 'Order received', note: 'Fri, 8:47pm'}, {title: 'Payment confirmed', note: 'Fri, 8:52pm'}, {title: 'Checked and packed', note: 'Sat, 10:15am'}, {title: 'Out for delivery', note: 'Lagos dispatch'}, {title: 'Delivered', note: 'Ready for your moment'}]} inputClass="h-12 w-full rounded-full border border-line bg-white px-5 outline-none focus:border-ink" buttonClass="h-12 rounded-full bg-ink px-8 text-sm font-bold text-white transition hover:bg-accent" /></div>
           </div>
         </section>
       </main>
