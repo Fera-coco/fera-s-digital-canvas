@@ -1,6 +1,7 @@
 import {useCallback, useState, type ReactNode} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
 import {FLAVOURS, INSTA, PRODUCTS, SIZES, type Category, type Product} from './content'
+import {TrackOrder, useActiveSection} from './track'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
 const NAV = [['Home', '#home'], ['Cakes', '#menu'], ['Flavours', '#flavours'], ['Order for a date', '#order'], ['Track order', '#track']] as const
@@ -32,6 +33,7 @@ export default function App() {
   const [cat, setCat] = useState<Category | null>(null)
   const [sizeI, setSizeI] = useState(0)
   const [flavour, setFlavour] = useState('Pink velvet')
+  const active = useActiveSection(['home', 'menu', 'flavours', 'order', 'track'])
   const [toast, show] = useToast()
   useReveal()
   const closeSheet = useCallback(() => setSheet(null), [])
@@ -48,14 +50,14 @@ export default function App() {
             <Icon name={menu ? 'close' : 'menu'} className="h-6 w-6" />
           </button>
           <a href="#home" className="font-display text-[2rem] text-hot">sugarcoat</a>
-          <nav className="hidden gap-2 lg:flex" aria-label="Main">{NAV.map(([l, h]) => <a key={h} href={h} className="pill" aria-current={h === '#home' ? 'page' : undefined}>{l}</a>)}</nav>
+          <nav className="hidden gap-2 lg:flex" aria-label="Main">{NAV.map(([l, h]) => <a key={h} href={h} className="pill" aria-current={active === h.slice(1) ? 'page' : undefined}>{l}</a>)}</nav>
           <button type="button" onClick={() => setBag(true)} className="relative -mr-2 grid h-11 w-11 place-items-center" aria-label={`Open box, ${cart.count} items`}>
             <Icon name="bag" className="h-6 w-6" />
             {cart.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-hot px-1 text-[0.68rem] font-bold text-white">{cart.count}</span>}
           </button>
         </div>
         <nav aria-label="Mobile" className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${menu ? 'max-h-96' : 'max-h-0'}`}>
-          <ul className="px-4 pb-3">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-hot/25 py-3.5 font-display text-2xl last:border-0">{l}<Icon name="arrow" className="h-5 w-5 text-hot" /></a></li>)}</ul>
+          <ul className="px-4 pb-3">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className={`flex items-center justify-between border-b border-hot/25 py-3.5 font-display text-2xl last:border-0 ${active === h.slice(1) ? 'text-hot' : ''}`}>{l}<Icon name="arrow" className="h-5 w-5 text-hot" /></a></li>)}</ul>
         </nav>
       </header>
 
@@ -186,10 +188,7 @@ export default function App() {
         <section id="track" className="mx-auto max-w-6xl px-4 pb-14 sm:px-8">
           <div className="rounded-3xl bg-soft p-5 sm:p-8">
             <h2 className="font-display text-3xl">Track your order</h2>
-            <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); show('Your order update is on its way to WhatsApp') }}>
-              <label className="flex-1"><span className="sr-only">Order number</span><input required placeholder="Order number, e.g. SC-310" className="h-12 w-full rounded-full border border-line bg-white px-5 outline-none focus:border-hot" /></label>
-              <button className="btn-primary">Track</button>
-            </form>
+            <div className="mt-4"><TrackOrder prefix="SC" current={3} rider="Kunle" eta="Today, 3pm to 5pm" steps={[{title: 'Order received', note: 'Thu, 6:20pm'}, {title: 'Payment confirmed', note: 'Thu, 6:24pm'}, {title: 'Baked and decorated', note: 'Sat, 11:30am'}, {title: 'Out for delivery', note: 'Packed upright and cooled'}, {title: 'Delivered', note: 'Time to cut the cake'}]} inputClass="h-12 w-full rounded-full border border-line bg-white px-5 outline-none focus:border-hot" buttonClass="btn-primary" /></div>
           </div>
         </section>
       </main>
@@ -201,8 +200,8 @@ export default function App() {
             <div><p className="font-bold text-baby">Explore</p><ul className="mt-2 space-y-1.5">{NAV.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></div>
             <div><p className="font-bold text-baby">Say hello</p><ul className="mt-2 space-y-1.5"><li><a href={studioLink()} target="_blank" rel="noopener">WhatsApp</a></li><li>Instagram</li><li>Lekki, Lagos</li><li>Card, transfer and USSD</li></ul></div>
           </div>
-          <p className="mt-8 font-display text-[19vw] leading-[0.8] text-baby lg:text-[11rem]">sugarcoat</p>
-          <p className="py-4 text-xs text-white/70">Photos are for display only. We do not own these pictures.</p>
+          <p className="mt-8 overflow-hidden whitespace-nowrap pb-[0.12em] font-display text-[17vw] leading-[1] text-baby lg:text-[min(11rem,15vw)]">sugarcoat</p>
+          <p className="pb-4 pt-2 text-xs text-white/70">Photos are for display only. We do not own these pictures.</p>
         </div>
         <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>

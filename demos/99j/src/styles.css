@@ -29,3 +29,4 @@ body { font-weight: 350; }
 .btn-line.on-dark:hover { background: #fff; color: var(--color-ink); border-color: #fff; }
 .card-img { border-radius: 0; }
 .btn-primary, .btn-ghost { border-radius: 0 !important; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; }
+html, body { overflow-x: clip; }
