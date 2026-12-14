@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Main Character: white base, black type, tangerine for bold bands and buttons. No pink, no blue. */
+@theme {
+  --color-bg: #ffffff;
+  --color-ink: #0b0b0b;
+  --color-accent: #ff5a1f;
+  --color-accent-ink: #ffffff;
+  --color-accent-deep: #d9420c;
+  --color-muted: #5c5c5c;
+  --color-soft: #f2f2f2;
+  --color-line: #e8e8e8;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+.font-display { font-stretch: 62%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+.card-img { border-radius: 1rem; }

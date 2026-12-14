@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* 99J: pure white and bright pink, black for type. Bodoni Moda for the voice, Manrope for everything else. */
+@theme {
+  --color-bg: #ffffff;
+  --color-ink: #0b0b0b;
+  --color-accent: #ff1f8e;
+  --color-accent-ink: #ffffff;
+  --color-accent-deep: #d10f6e;
+  --color-pink: #ff4fa3;
+  --color-blush: #ffe3f0;
+  --color-muted: #5c5c5c;
+  --color-soft: #fff0f7;
+  --color-line: #f6d6e6;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", Didot, ui-serif, Georgia, serif;
+}
+
+.card-img { border-radius: 1.1rem; }

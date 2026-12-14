@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* arm candy: white shop, black type and buttons, light grey behind photos. The bags bring the colour. */
+@theme {
+  --color-bg: #ffffff;
+  --color-ink: #0b0b0b;
+  --color-accent: #0b0b0b;
+  --color-accent-ink: #ffffff;
+  --color-accent-deep: #333333;
+  --color-pop: #ff5a1f;
+  --color-muted: #5c5c5c;
+  --color-soft: #f4f4f4;
+  --color-line: #ececec;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+}
+.font-display { font-weight: 800; letter-spacing: -0.02em; }
+.card-img { border-radius: 0.9rem; }
