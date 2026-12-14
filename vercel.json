@@ -2,6 +2,22 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/demos/bizqueen-cleaning",
+      "destination": "/demos/bizqueen-cleaning/"
+    },
+    {
+      "source": "/demos/bizqueen-cleaning/:path*",
+      "destination": "/demos/bizqueen-cleaning/"
+    },
+    {
+      "source": "/demos/alert-ng",
+      "destination": "/demos/alert-ng/"
+    },
+    {
+      "source": "/demos/alert-ng/:path*",
+      "destination": "/demos/alert-ng/"
+    },
+    {
       "source": "/demos/99j",
       "destination": "/demos/99j/"
     },

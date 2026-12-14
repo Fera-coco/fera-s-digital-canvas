@@ -122,6 +122,20 @@ export const PAGES = {
     heading: "The Exit: contact Fera",
     crumb: "Contact",
   },
+  websites: {
+    path: "/websites",
+    title: "Websites for Nigerian businesses | Fera's Studio",
+    description:
+      "Online stores and business websites built by Fera's Studio for Nigerian customers: wigs, handbags, cakes, fashion, hair care, cleaning and real estate. Phone first, prices in naira, WhatsApp ready.",
+    heading: "Websites that bring in orders",
+    crumb: "Websites",
+    image: "/storefronts/99j.webp",
+    imageAlt: "99J wig store on a phone",
+    body: [
+      "A wall of business websites designed and built by Fera's Studio. Each one works on a phone first and opens the live site when tapped.",
+      "Sites: 99J (wigs and bundles), Superb Naturals (natural hair care), arm candy (handbags), WOGVINTAGE HUB (vintage clothing), Sugarcoat (cakes and pastries), BizQueen Cleaning (cleaning services), Main Character (women's clothing), Brightdoor Homes (real estate) and ALERT NG (safety app waitlist).",
+    ],
+  },
   openCall: {
     path: "/open-call",
     title: "Free website for small businesses in Nigeria & Benin | The Open Call by Fera's Studio",

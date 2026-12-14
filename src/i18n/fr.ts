@@ -1,5 +1,21 @@
 /* French translations. Keys are the English text exactly as it appears in the code. */
 export const fr: Record<string, string> = {
+  "For business owners": "Pour les entreprises",
+  "Websites that": "Des sites web qui",
+  "bring in orders.": "rapportent des commandes.",
+  "Online stores and business websites built for Nigerian customers: phone first, prices in naira, WhatsApp ready. Tap any screen to open the live site and try it.": "Boutiques en ligne et sites d'entreprise pensés pour les clients nigérians : d'abord sur téléphone, prix en naira, prêts pour WhatsApp. Touchez un écran pour ouvrir le site en ligne et l'essayer.",
+  "Business websites": "Sites d'entreprise",
+  "Websites, row one": "Sites web, première rangée",
+  "Websites, row two": "Sites web, deuxième rangée",
+  "Open the site": "Ouvrir le site",
+  "Your store next": "Votre site, le prochain",
+  "Want one like these": "Vous en voulez un comme ceux-ci",
+  "for your business?": "pour votre entreprise ?",
+  "Send your products, prices and photos on WhatsApp. Your site is designed around your business and ready to share with customers.": "Envoyez vos produits, prix et photos sur WhatsApp. Votre site est conçu autour de votre entreprise, prêt à partager avec vos clients.",
+  "Message Fera on WhatsApp": "Écrire à Fera sur WhatsApp",
+  "See packages and prices": "Voir les formules et les prix",
+  "Hi Fera, I saw the websites you built. I'd like a website for my business.": "Bonjour Fera, j'ai vu les sites que vous avez créés. J'aimerais un site pour mon entreprise.",
+
   "The Open Call · Application": "L'Appel ouvert · Candidature",
   "Apply for a free website": "Postulez pour un site web gratuit",
   "Three short cards, about three minutes. Fera's Studio reviews every application and replies by WhatsApp or email.": "Trois courtes fiches, environ trois minutes. Fera's Studio étudie chaque candidature et répond par WhatsApp ou par e-mail.",
@@ -1079,6 +1095,7 @@ export const fr: Record<string, string> = {
 
 /* Text built from parts (labels with numbers and names). */
 export const frPatterns: [RegExp, (m: RegExpMatchArray) => string][] = [
+  [/^(.+) on a phone: (.+)$/, (m) => `${m[1]} sur un téléphone : ${m[2]}`],
   [/^Exhibit (\d+): (.+)$/, (m) => `Œuvre ${m[1]} : ${m[2]}`],
   [/^Commission ([A-Z]): (.+)$/, (m) => `Commande ${m[1]} : ${fr[m[2]] ?? m[2]}`],
   [/^Room (\d+)$/, (m) => `Salle ${m[1]}`],

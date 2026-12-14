@@ -11,6 +11,7 @@ export default function App() {
   const [bag, setBag] = useState(false)
   const [menu, setMenu] = useState(false)
   const [q, setQ] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
   const [cat, setCat] = useState<(typeof CATS)[number]>('All')
   const [toast, show] = useToast()
   useReveal()
@@ -34,38 +35,48 @@ export default function App() {
           <nav className="mx-auto hidden gap-7 text-sm font-bold text-muted lg:flex" aria-label="Main">
             {NAV.map(([l, h]) => <a key={h} href={h} className="nav-link hover:text-ink">{l}</a>)}
           </nav>
+          <button type="button" onClick={() => setSearchOpen((o) => !o)} className="grid h-11 w-11 place-items-center" aria-label={searchOpen ? 'Close search' : 'Search bags'} aria-expanded={searchOpen}>
+            <Icon name={searchOpen ? 'close' : 'search'} className="h-6 w-6" />
+          </button>
           <button type="button" onClick={() => setBag(true)} className="relative -mr-2 grid h-11 w-11 place-items-center" aria-label={`Open bag, ${cart.count} items`}>
             <Icon name="bag" className="h-6 w-6" />
             {cart.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-pop px-1 text-[0.68rem] font-bold text-white">{cart.count}</span>}
           </button>
         </div>
+        {searchOpen && (
+          <div className="mx-auto max-w-6xl px-4 pb-3 sm:px-8">
+            <label className="flex h-12 items-center gap-2 rounded-xl bg-soft px-4 text-muted">
+              <Icon name="search" className="h-5 w-5" />
+              <span className="sr-only">Search bags</span>
+              <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value) document.getElementById('shop')?.scrollIntoView({behavior: 'smooth'}) }} placeholder="Search mini bags, chain bags, crossbody" className="h-full flex-1 bg-transparent text-ink outline-none" />
+            </label>
+          </div>
+        )}
         <nav aria-label="Mobile" className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${menu ? 'max-h-96 border-t border-line' : 'max-h-0'}`}>
           <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-line py-3.5 text-xl font-bold last:border-0">{l}<Icon name="arrow" className="h-5 w-5" /></a></li>)}</ul>
         </nav>
       </header>
 
       <main id="home" className="mx-auto max-w-6xl px-4 sm:px-8">
-        <label className="mt-4 flex h-12 items-center gap-2 rounded-xl bg-soft px-4 text-muted">
-          <Icon name="search" className="h-5 w-5" />
-          <span className="sr-only">Search bags</span>
-          <input value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value) document.getElementById('shop')?.scrollIntoView({behavior: 'smooth'}) }} placeholder="Search mini bags, chain bags, crossbody" className="h-full flex-1 bg-transparent text-ink outline-none" />
-        </label>
 
-        <section id="new" className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-          <div className="relative h-[31rem] overflow-hidden rounded-3xl sm:h-[34rem]">
-            <img src={IMG('trio')} alt="Pink, white and orange dome top handle bags" className="zoom h-full w-full object-cover object-top" />
-            <div className="rise absolute inset-x-3 bottom-3 rounded-2xl bg-white p-4 sm:inset-x-4 sm:bottom-4 sm:max-w-sm sm:p-5">
-              <p className="text-xs font-extrabold tracking-[0.1em] text-pop">NEW DROP</p>
-              <h1 className="mt-1 text-[1.65rem] font-extrabold leading-[1.02] tracking-tight sm:text-[2rem]">One shape. All the shades.</h1>
-              <p className="mt-1.5 text-sm text-muted">The Dome top handle in 6 colours, {naira(dome.price)}.</p>
-              <button type="button" onClick={() => setSheet(dome)} className="btn-primary mt-3 h-11 px-5 text-sm">Shop the drop <Icon name="arrow" className="h-4 w-4" /></button>
+        <section id="new" className="relative mt-4 h-[34rem] overflow-hidden rounded-3xl sm:h-[38rem]">
+          <img src={IMG('trio')} alt="Pink, white and orange dome top handle bags" className="zoom absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/0 sm:bg-gradient-to-r sm:from-black/60 sm:via-black/20" />
+          <div className="rise absolute inset-x-5 bottom-6 text-white sm:inset-x-auto sm:bottom-auto sm:left-12 sm:top-1/2 sm:max-w-md sm:-translate-y-1/2">
+            <p className="text-xs font-extrabold tracking-[0.14em] text-white/85">NEW DROP</p>
+            <h1 className="mt-2 text-[2.6rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl">One shape.<br />All the shades.</h1>
+            <p className="mt-3 text-white/90">The Dome top handle in 6 colours, {naira(dome.price)}.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <button type="button" onClick={() => setSheet(dome)} className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-bold text-ink">Shop the drop <Icon name="arrow" className="h-5 w-5" /></button>
+              <a href="#shop" className="inline-flex h-12 items-center rounded-full border border-white/70 px-6 font-bold">See all bags</a>
             </div>
           </div>
-          <div className="hidden grid-rows-2 gap-4 lg:grid">
-            <img src={IMG('lilac-model')} alt="Woman holding a lilac top handle bag" className="h-full w-full rounded-3xl object-cover" />
-            <img src={IMG('rocks')} alt="Green, pink and orange bags among flowers" className="h-full w-full rounded-3xl object-cover" />
-          </div>
         </section>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+          <a href="#shop" className="relative block h-48 overflow-hidden rounded-3xl sm:h-72"><img src={IMG('lilac-model')} alt="Woman holding a lilac top handle bag" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold">New in</span></a>
+          <a href="#edit" className="relative block h-48 overflow-hidden rounded-3xl sm:h-72"><img src={IMG('rocks')} alt="Green, pink and orange bags among flowers" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold">Under ₦25k</span></a>
+        </div>
 
         <ul className="-mx-4 mt-6 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:justify-between sm:px-0">
           {([['Mini bags', 'lilac-flap'], ['Chain bags', 'heart'], ['Crossbody', 'yellow-green'], ['Top handle', 'stack'], ['Pouches', 'clothesline']] as const).map(([c, img]) => (

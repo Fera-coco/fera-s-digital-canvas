@@ -12,6 +12,7 @@ import CollectionPage from "./pages/CollectionPage";
 import CuratorPage from "./pages/CuratorPage";
 import StudioPage from "./pages/StudioPage";
 import ContactPage from "./pages/ContactPage";
+import StorefrontsPage from "./pages/StorefrontsPage";
 import CaseStudy from "./pages/CaseStudy";
 import NotFound from "./pages/NotFound";
 import OpenCallPage from "./pages/OpenCallPage";
@@ -56,6 +57,8 @@ const App = () => (
         <Route path="/curator" element={<CuratorPage />} />
         <Route path="/studio" element={<StudioPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/websites" element={<StorefrontsPage />} />
+        <Route path="/storefronts" element={<StorefrontsPage />} />
         <Route path="/open-call" element={<OpenCallPage />} />
         <Route path="/site-web-gratuit" element={<OpenCallPage />} />
         <Route path="/apply" element={<OpenCallApply />} />
