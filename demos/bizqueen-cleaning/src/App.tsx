@@ -91,10 +91,10 @@ function Header() {
 function Slider() {
   const [pos, setPos] = useState(50)
   return (
-    <figure className="relative w-full lg:mx-auto lg:max-w-[34rem]">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-ink shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)] sm:aspect-[5/4] lg:aspect-[4/5] lg:max-h-[calc(100svh-10rem)]">
-        <img src={IMG('kit-hero-before')} alt="A BizQueen kitchen before cleaning: a ladder and dirt across the floor" className="absolute inset-0 h-full w-full object-cover object-[30%_60%]" />
-        <img src={IMG('kit-after')} alt="The same kitchen after a BizQueen deep clean" className="absolute inset-0 h-full w-full object-cover object-[60%_55%]" style={{clipPath: `inset(0 0 0 ${pos}%)`}} />
+    <figure className="relative w-full">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-ink shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)] sm:aspect-[16/10] lg:max-h-[calc(100svh-9rem)]">
+        <img src={IMG('hero-before')} alt="A BizQueen kitchen before cleaning: a ladder and dirt across the floor" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={IMG('hero-after')} alt="The same kitchen after a BizQueen deep clean" className="absolute inset-0 h-full w-full object-cover" style={{clipPath: `inset(0 0 0 ${pos}%)`}} />
         <span className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white" style={{left: `${pos}%`}} />
         <span className="pointer-events-none absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-lg" style={{left: `${pos}%`}}>
           <Icon name="back" className="absolute left-1.5 h-3.5 w-3.5" strokeWidth={2.4} /><Icon name="arrow" className="absolute right-1.5 h-3.5 w-3.5" strokeWidth={2.4} />
@@ -121,7 +121,7 @@ const PROMISES = [
 function Hero() {
   return (
     <section id="home" className="bg-white">
-      <div className="grid items-center gap-8 px-5 pb-14 pt-8 sm:px-8 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:px-12 lg:py-10 xl:px-20">
+      <div className="grid items-center gap-8 px-5 pb-12 pt-8 sm:px-8 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-12 lg:py-8 xl:px-16">
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-royal sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-crown" /> Deep and industrial cleaning
@@ -258,7 +258,7 @@ function Work() {
 
 function Services() {
   return (
-    <section id="services" className="bg-ice py-20 sm:py-28">
+    <section id="services" className="bg-ice py-14 sm:py-20">
       <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -328,7 +328,7 @@ function Gallery() {
 
 function Reviews() {
   return (
-    <section id="reviews" className="bg-cream py-20 sm:py-24">
+    <section id="reviews" className="bg-cream py-14 sm:py-20">
       <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
         <p data-reveal className="text-sm font-bold uppercase tracking-[0.18em] text-royal">What clients say</p>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -353,9 +353,9 @@ function Checklist() {
   const [tab, setTab] = useState(0)
   const room = ROOMS[tab]
   return (
-    <section className="bg-cream py-20 sm:py-28">
-      <div className="grid items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="flex flex-col justify-between gap-8">
+    <section className="bg-cream py-14 sm:py-20">
+      <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
+        <div data-reveal className="flex flex-col gap-8">
           <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">The BizQueen checklist</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">No corner left behind.</h2>
@@ -579,8 +579,8 @@ function Quote() {
   const steps = ['Tell us about the space', 'We send your quote', 'We come and clean']
   return (
     <section id="quote" className="relative bg-royal py-20 text-white sm:py-28">
-      <div className="grid items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="flex flex-col justify-between gap-10">
+      <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
+        <div data-reveal className="flex flex-col gap-10">
           <div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Free quote</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
@@ -611,7 +611,7 @@ function Areas() {
   return (
     <section id="areas" className="px-5 lg:px-12 xl:px-20 py-20 sm:px-8 sm:py-28">
       <div className="grid items-stretch gap-12 lg:grid-cols-2">
-        <div data-reveal className="flex flex-col justify-between gap-8">
+        <div data-reveal className="flex flex-col gap-8">
           <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">Where we work</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">All over Lagos, and beyond it.</h2>
@@ -683,7 +683,7 @@ function Areas() {
 function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-ice py-20 sm:py-28">
+    <section id="faq" className="bg-ice py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div data-reveal className="text-center">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">FAQ</p>
