@@ -1,3 +1,4 @@
-import '@fontsource-variable/bodoni-moda'
-import '@fontsource-variable/bodoni-moda/wght-italic.css'
-import '@fontsource-variable/manrope'
+import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/cormorant-garamond/wght-italic.css'
+import '@fontsource/pinyon-script'
+import '@fontsource-variable/jost'

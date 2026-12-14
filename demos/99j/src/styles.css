@@ -1,21 +1,31 @@
 @import "tailwindcss";
 @import "./base.css";
 
-/* 99J: pure white and bright pink, black for type. Bodoni Moda for the voice, Manrope for everything else. */
+/* 99J, calm luxury: pure white, near-black type, one blush pink for small details.
+   Cormorant Garamond in spaced capitals for headings, Pinyon Script for one word, Jost for text. */
 @theme {
   --color-bg: #ffffff;
-  --color-ink: #0b0b0b;
-  --color-accent: #ff1f8e;
+  --color-ink: #111111;
+  --color-accent: #111111;
   --color-accent-ink: #ffffff;
-  --color-accent-deep: #d10f6e;
-  --color-pink: #ff4fa3;
-  --color-blush: #ffe3f0;
-  --color-muted: #5c5c5c;
-  --color-soft: #fff0f7;
-  --color-line: #f6d6e6;
+  --color-accent-deep: #000000;
+  --color-pink: #d9468c;
+  --color-blush: #fbf1f6;
+  --color-muted: #5f5f5f;
+  --color-soft: #f6f6f6;
+  --color-line: #ececec;
 
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bodoni Moda Variable", Didot, ui-serif, Georgia, serif;
+  --font-sans: "Jost Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond Variable", ui-serif, Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
 }
 
-.card-img { border-radius: 1.1rem; }
+body { font-weight: 350; }
+.caps { text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.68rem; font-weight: 450; }
+.disp { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.05; }
+.script { font-family: var(--font-script); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0 1.8rem; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.68rem; font-weight: 450; transition: background-color .3s, color .3s; }
+.btn-line:hover { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+.btn-line.on-dark:hover { background: #fff; color: var(--color-ink); border-color: #fff; }
+.card-img { border-radius: 0; }
+.btn-primary, .btn-ghost { border-radius: 0 !important; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.72rem; }
