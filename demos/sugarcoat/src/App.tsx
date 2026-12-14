@@ -38,7 +38,6 @@ export default function App() {
   const closeBag = useCallback(() => setBag(false), [])
   const shown = cat ? PRODUCTS.filter((p) => p.category === cat) : PRODUCTS.filter((p) => p.category === 'Cakes')
   const total = SIZES[sizeI].price + (FLAVOURS.find((f) => f.name === flavour)?.extra ?? 0)
-  const hero = PRODUCTS[3]
 
   return (
     <>
@@ -61,26 +60,20 @@ export default function App() {
       </header>
 
       <main id="home">
-        <section className="relative overflow-hidden bg-baby">
-          <div className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:pb-16">
-            <Spark className="absolute left-5 top-3 h-5 w-5 text-white" />
-            <Spark className="absolute right-8 top-14 h-7 w-7 text-hot" />
-            <div className="text-center lg:text-left">
-              <nav className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-6 lg:hidden" aria-label="Quick links">{NAV.map(([l, h]) => <a key={h} href={h} className="pill" aria-current={h === '#home' ? 'page' : undefined}>{l}</a>)}</nav>
-              <h1 className="rise font-display text-[3.7rem] text-hot sm:text-8xl">Love at<br /><span className="text-wine">first slice.</span></h1>
-              <p className="rise mx-auto mt-4 max-w-sm text-[0.95rem] lg:mx-0 lg:text-lg">Birthday cakes, wedding tiers, bentos and slice boxes, baked to order in Lagos.</p>
-              <div className="rise mt-6 flex justify-center gap-2 lg:justify-start">
-                <a href="#order" className="btn-primary px-6">Order a cake</a>
-                <a href="#menu" onClick={() => setCat('Boxes')} className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[0.95rem] font-bold text-hot transition hover:bg-soft">Today's treats</a>
-              </div>
+        <section className="relative flex h-[calc(100svh-6.5rem)] min-h-[38rem] max-h-[52rem] flex-col overflow-hidden bg-baby lg:h-[40rem] lg:min-h-0">
+          <img src={IMG('pearls')} alt="Tall pink birthday cake covered in pearls with rose gold candles" className="zoom absolute inset-0 h-full w-full object-cover object-[50%_72%] lg:inset-auto lg:bottom-16 lg:right-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:top-8 lg:h-auto lg:w-[25rem] lg:rounded-[14rem_14rem_2rem_2rem] lg:border-8 lg:border-white lg:object-[50%_62%] lg:shadow-2xl lg:shadow-wine/20" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,196,223,.95)_0%,rgba(255,196,223,.65)_30%,rgba(255,196,223,0)_50%,rgba(74,14,30,0)_70%,rgba(74,14,30,.55)_100%)] lg:bg-none" />
+          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pt-6 text-center sm:px-8 lg:justify-center lg:pt-0 lg:text-left">
+            <div className="lg:max-w-[32rem]">
+              <h1 className="rise font-display text-[3.4rem] text-hot sm:text-7xl lg:text-8xl">Love at<br /><span className="text-wine">first slice.</span></h1>
+              <p className="rise mx-auto mt-3 max-w-xs text-[0.95rem] font-medium lg:mx-0 lg:mt-5 lg:max-w-md lg:text-lg">Birthday cakes, wedding tiers and slice boxes, baked to order in Lagos.</p>
             </div>
-            <div className="relative mx-auto mt-8 aspect-square w-[min(19rem,82vw)] lg:mt-0 lg:w-[28rem]">
-              <img src={IMG('pearls')} alt="Tall pink birthday cake covered in pearls" className="zoom h-full w-full rounded-full border-8 border-white object-cover object-[50%_62%]" />
-              <span className="absolute -left-3 top-6 -rotate-12 grid h-24 w-24 place-items-center rounded-full bg-cherry text-center text-[0.68rem] font-extrabold uppercase leading-tight text-white lg:h-28 lg:w-28">Baked to<br />order in<br />Lagos</span>
-              <button type="button" onClick={() => setSheet(hero)} className="absolute -right-3 bottom-6 flex items-center gap-2 rounded-2xl bg-white p-2 pr-3 text-left shadow-xl shadow-wine/20 transition hover:-translate-y-0.5">
-                <img src={IMG(hero.img)} alt="" className="h-11 w-11 rounded-xl object-cover" />
-                <span><span className="flex gap-px text-hot">{'★★★★★'}</span><b className="block text-[0.78rem] leading-tight">{hero.name}</b><span className="text-[0.72rem] font-bold text-cherry">from {naira(hero.price)}</span></span>
-              </button>
+            <div className="rise mt-auto pb-7 lg:mt-7 lg:pb-0">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur lg:border-0 lg:bg-transparent lg:p-0 lg:text-sm lg:text-wine lg:backdrop-blur-none"><span className="text-baby lg:text-hot">★★★★★</span>Baked fresh for every order</p>
+              <div className="flex justify-center gap-2 lg:justify-start">
+                <a href="#order" className="btn-primary px-5 sm:px-6">Order a cake</a>
+                <a href="#menu" className="inline-flex h-12 items-center rounded-full bg-white px-5 text-[0.95rem] font-bold text-wine transition hover:bg-soft sm:px-6">See the menu</a>
+              </div>
             </div>
           </div>
         </section>
