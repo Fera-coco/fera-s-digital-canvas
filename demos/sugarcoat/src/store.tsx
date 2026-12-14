@@ -107,7 +107,7 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <button type="button" className="fade-in absolute inset-0 bg-black/50" aria-label="Close" tabIndex={-1} onClick={onClose} />
       <div ref={ref} className="sheet-in relative max-h-[92svh] w-full overflow-y-auto rounded-t-[1.6rem] bg-bg sm:grid sm:max-w-4xl sm:grid-cols-2 sm:rounded-[1.2rem]">
-        <img src={IMG(p.img)} alt={p.alt} className="aspect-[4/5] max-h-[36svh] w-full object-cover sm:max-h-none sm:h-full" />
+        <img src={IMG(p.img)} alt={p.alt} className="h-[38svh] w-full bg-soft object-contain sm:h-full" />
         <div className="flex flex-col p-5 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>

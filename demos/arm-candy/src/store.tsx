@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
-import {BRAND, PRODUCTS, type Product} from './content'
+import {BRAND, GIFT_WRAP, PRODUCTS, type Product} from './content'
 
 /* Shared storefront parts: cart, product sheet, bag, demo checkout and toast.
    Each store's own layout lives in App.tsx; products and prices in content.ts. */
@@ -107,7 +107,7 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <button type="button" className="fade-in absolute inset-0 bg-black/50" aria-label="Close" tabIndex={-1} onClick={onClose} />
       <div ref={ref} className="sheet-in relative max-h-[92svh] w-full overflow-y-auto rounded-t-[1.6rem] bg-bg sm:grid sm:max-w-4xl sm:grid-cols-2 sm:rounded-[1.2rem]">
-        <img src={IMG(p.img)} alt={p.alt} className="aspect-[4/5] max-h-[36svh] w-full object-cover sm:max-h-none sm:h-full" />
+        <img src={IMG(p.img)} alt={p.alt} className="h-[38svh] w-full bg-soft object-contain sm:h-full" />
         <div className="flex flex-col p-5 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -119,7 +119,21 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
             </button>
           </div>
           <p className="mt-2 text-2xl font-semibold tabular-nums">{naira(price)}</p>
+          {p.stock !== undefined && p.stock > 0 && p.stock <= 3 && <p className="tiny mt-2 !font-bold text-[#c2185b]">Only {p.stock} left</p>}
           <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">{p.note}</p>
+          <div className="mt-5 border-t border-line pt-4">
+            <p className="hand text-2xl leading-none">what fits inside?</p>
+            <p className="mt-1 text-xs text-muted">{p.size} · {p.sizeClass}</p>
+            <ul className="mt-2">
+              {p.fits.map(([t, ok]) => (
+                <li key={t} className="flex items-center justify-between border-b border-line py-2 text-sm last:border-0">
+                  {t}
+                  <Icon name={ok ? 'check' : 'close'} className={`h-4 w-4 ${ok ? 'text-[#1a7f43]' : 'text-[#b3261e]'}`} strokeWidth={2.2} />
+                  <span className="sr-only">{ok ? 'fits' : 'does not fit'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           {p.options && (
             <fieldset className="mt-6">
               <legend className="mb-2.5 text-sm font-semibold">{p.optionLabel ?? 'Choose'}</legend>
@@ -133,6 +147,12 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
               </div>
             </fieldset>
           )}
+          {p.stock === 0 ? (
+            <div className="mt-auto pt-7">
+              <p className="mb-3 text-sm text-muted">Sold out for now. We'll message you on WhatsApp when it's back.</p>
+              <a href={studioLink()} target="_blank" rel="noopener" className="btn-primary w-full">Notify me on WhatsApp</a>
+            </div>
+          ) : (
           <div className="mt-auto flex items-center gap-3 pt-7">
             <Stepper qty={qty} setQty={(q) => setQty(Math.max(1, q))} label={p.name} />
             <button
@@ -148,6 +168,7 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
               Add to bag · {naira(price * qty)}
             </button>
           </div>
+          )}
         </div>
       </div>
     </div>
@@ -176,7 +197,12 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
   useEffect(() => {
     if (!open) setCheckout(false)
   }, [open])
+  const [gift, setGift] = useState(false)
+  const [giftNote, setGiftNote] = useState('')
   const delivery = cart.total >= BRAND.freeDeliveryFrom || cart.total === 0 ? 0 : BRAND.deliveryFee
+  const deal = cart.count >= 2 ? Math.round(cart.total * 0.1) : 0
+  const wrap = gift && cart.count > 0 ? GIFT_WRAP : 0
+  const grand = cart.total - deal + wrap + delivery
   return (
     <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
       <button type="button" tabIndex={-1} aria-label="Close bag" onClick={onClose} className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
@@ -195,7 +221,7 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
         </div>
 
         {checkout ? (
-          <ConceptCheckout total={cart.total + delivery} onBack={() => setCheckout(false)} />
+          <ConceptCheckout total={grand} onBack={() => setCheckout(false)} />
         ) : cart.lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="grid h-16 w-16 place-items-center rounded-full bg-soft">
@@ -240,6 +266,20 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
               })}
             </ul>
             <div className="border-t border-line px-5 pb-6 pt-4">
+              <div className="mb-3 border border-line p-3">
+                <label className="flex cursor-pointer items-center gap-3 text-sm">
+                  <input type="checkbox" checked={gift} onChange={(e) => setGift(e.target.checked)} className="peer sr-only" tabIndex={open ? 0 : -1} />
+                  <span aria-hidden="true" className={`relative h-[22px] w-[38px] shrink-0 rounded-full transition ${gift ? 'bg-ink' : 'bg-line'} peer-focus-visible:ring-2 peer-focus-visible:ring-doodle`}><span className={`absolute top-[3px] h-4 w-4 rounded-full bg-white transition-all ${gift ? 'left-[19px]' : 'left-[3px]'}`} /></span>
+                  <span className="flex-1">Make it a gift: wrap with ribbon</span>
+                  <b className="tabular-nums">+{naira(GIFT_WRAP)}</b>
+                </label>
+                {gift && (
+                  <label className="mt-3 block"><span className="sr-only">Gift note</span>
+                    <textarea value={giftNote} onChange={(e) => setGiftNote(e.target.value)} maxLength={120} rows={2} placeholder="Write a note, we'll handwrite it on a card" className="hand w-full resize-none border border-dashed border-doodle p-2 text-xl leading-tight outline-none" tabIndex={open ? 0 : -1} />
+                  </label>
+                )}
+              </div>
+              {cart.count === 1 && <p className="mb-3 bg-blush px-3 py-2 text-[0.82rem]"><b>Add 1 more bag</b> and get 10% off both.</p>}
               {BRAND.freeDeliveryFrom > 0 && (
                 <p className="mb-3 rounded-lg bg-soft px-3 py-2 text-[0.82rem]">
                   {delivery === 0
@@ -249,8 +289,10 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
               )}
               <dl className="space-y-1.5 text-sm">
                 <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="tabular-nums">{naira(cart.total)}</dd></div>
+                {deal > 0 && <div className="flex justify-between text-[#1a7f43]"><dt>Buy 2 deal (10% off)</dt><dd className="tabular-nums">−{naira(deal)}</dd></div>}
+                {wrap > 0 && <div className="flex justify-between"><dt className="text-muted">Gift wrap</dt><dd className="tabular-nums">{naira(wrap)}</dd></div>}
                 <div className="flex justify-between"><dt className="text-muted">Delivery in Lagos</dt><dd className="tabular-nums">{delivery === 0 ? 'Free' : naira(delivery)}</dd></div>
-                <div className="flex justify-between pt-2 text-base font-semibold"><dt>Total</dt><dd className="tabular-nums">{naira(cart.total + delivery)}</dd></div>
+                <div className="flex justify-between pt-2 text-base font-semibold"><dt>Total</dt><dd className="tabular-nums">{naira(grand)}</dd></div>
               </dl>
               <button type="button" tabIndex={open ? 0 : -1} onClick={() => setCheckout(true)} className="btn-primary mt-4 w-full">
                 Checkout

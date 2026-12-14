@@ -1,168 +1,196 @@
 import {useCallback, useMemo, useState} from 'react'
 import {Icon, Stars, WhatsAppIcon} from './icons'
-import {CATS, PRODUCTS, type Product} from './content'
+import {BUDGETS, CATS, PRODUCTS, SIZES, SPOTLIGHT, type Cat, type Product, type SizeClass} from './content'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
-const NAV = [['Home', '#home'], ['Shop', '#shop'], ['New in', '#new'], ['Under ₦25k', '#edit'], ['Track order', '#track']] as const
+const NAV = [['Home', '#home'], ['Shop', '#shop'], ['How to order', '#how'], ['Delivery', '#how'], ['Track order', '#track']] as const
+
+function Flower({className = '', color = 'var(--color-doodle)'}: {className?: string; color?: string}) {
+  return (
+    <svg viewBox="0 0 60 60" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" className={className} aria-hidden="true">
+      <path d="M30 26c-4-10-14-12-14-4 0 6 9 7 14 4zM34 28c9-6 18-2 13 5-4 5-11 1-13-5zM32 34c5 9 1 18-5 13-5-4-1-11 5-13zM27 33c-9 4-17-1-12-7 4-5 10 0 12 7zM30 26c2-9 11-13 12-6 1 5-6 8-12 6z" />
+      <circle cx="30" cy="30" r="3" />
+    </svg>
+  )
+}
 
 export default function App() {
   const cart = useCart()
   const [sheet, setSheet] = useState<Product | null>(null)
   const [bag, setBag] = useState(false)
   const [menu, setMenu] = useState(false)
-  const [q, setQ] = useState('')
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [cat, setCat] = useState<(typeof CATS)[number]>('All')
+  const [cat, setCat] = useState<Cat | 'All'>('All')
+  const [spot, setSpot] = useState(0)
+  const [size, setSize] = useState<SizeClass | null>(null)
+  const [budget, setBudget] = useState<number | null>(null)
   const [toast, show] = useToast()
   useReveal()
   const closeSheet = useCallback(() => setSheet(null), [])
   const closeBag = useCallback(() => setBag(false), [])
-  const list = useMemo(
-    () => PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && p.name.toLowerCase().includes(q.trim().toLowerCase())),
-    [cat, q],
-  )
-  const dome = PRODUCTS.find((p) => p.id === 'dome')!
+  const list = useMemo(() => PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && (!size || p.sizeClass === size) && (budget === null || (p.price >= BUDGETS[budget].min && p.price <= BUDGETS[budget].max))), [cat, size, budget])
+  const filtered = cat !== 'All' || size !== null || budget !== null
+  const clear = () => { setCat('All'); setSize(null); setBudget(null) }
+  const spots = SPOTLIGHT.map((id) => PRODUCTS.find((p) => p.id === id)!)
+  const cur = spots[spot]
+  const go = (d: number) => setSpot((s) => (s + d + spots.length) % spots.length)
+  const pickCat = (c: Cat) => { setCat(c); document.getElementById('shop')?.scrollIntoView({behavior: 'smooth'}) }
+  const quickAdd = (p: Product) => { if (p.options) setSheet(p); else { cart.add(p.id, undefined); show(`${p.name} added to your bag`) } }
+  const chip = (on: boolean) => `tiny shrink-0 border px-3 py-2.5 ${on ? 'border-ink bg-ink text-white' : 'border-ink/80'}`
 
   return (
     <>
-      <p className="bg-ink px-4 py-2.5 text-center text-[0.78rem] font-semibold text-white">Same-day Lagos delivery before 1pm · Pay by card, transfer or USSD</p>
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-8">
-          <button type="button" className="-ml-2 grid h-11 w-11 place-items-center lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-            <Icon name={menu ? 'close' : 'menu'} className="h-6 w-6" />
-          </button>
-          <a href="#home" className="flex-1 text-2xl font-extrabold tracking-tight lg:flex-none">arm candy<span className="text-pop">.</span></a>
-          <nav className="mx-auto hidden gap-7 text-sm font-bold text-muted lg:flex" aria-label="Main">
-            {NAV.map(([l, h]) => <a key={h} href={h} className="nav-link hover:text-ink">{l}</a>)}
-          </nav>
-          <button type="button" onClick={() => setSearchOpen((o) => !o)} className="grid h-11 w-11 place-items-center" aria-label={searchOpen ? 'Close search' : 'Search bags'} aria-expanded={searchOpen}>
-            <Icon name={searchOpen ? 'close' : 'search'} className="h-6 w-6" />
-          </button>
-          <button type="button" onClick={() => setBag(true)} className="relative -mr-2 grid h-11 w-11 place-items-center" aria-label={`Open bag, ${cart.count} items`}>
-            <Icon name="bag" className="h-6 w-6" />
-            {cart.count > 0 && <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-pop px-1 text-[0.68rem] font-bold text-white">{cart.count}</span>}
-          </button>
-        </div>
-        {searchOpen && (
-          <div className="mx-auto max-w-6xl px-4 pb-3 sm:px-8">
-            <label className="flex h-12 items-center gap-2 rounded-xl bg-soft px-4 text-muted">
-              <Icon name="search" className="h-5 w-5" />
-              <span className="sr-only">Search bags</span>
-              <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value) document.getElementById('shop')?.scrollIntoView({behavior: 'smooth'}) }} placeholder="Search mini bags, chain bags, crossbody" className="h-full flex-1 bg-transparent text-ink outline-none" />
-            </label>
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pb-2 pt-4 sm:px-8">
+          <a href="#home" className="flex items-center gap-2">
+            <Flower className="h-6 w-6" color="#111" />
+            <span><span className="block text-[1.1rem] font-semibold leading-none tracking-tight">arm candy</span><span className="tiny mt-1 block !text-[0.52rem] !tracking-[0.06em] text-muted">[ your online bag boutique ]</span></span>
+          </a>
+          <nav className="tiny hidden gap-6 text-muted lg:flex" aria-label="Main">{NAV.map(([l, h], i) => <a key={l} href={h} className={i === 0 ? 'text-ink' : 'hover:text-ink'}>{l}</a>)}</nav>
+          <div className="flex items-center gap-1">
+            <a href="#shop" className="grid h-10 w-10 place-items-center" aria-label="Search bags"><Icon name="search" className="h-5 w-5" strokeWidth={1.5} /></a>
+            <button type="button" onClick={() => setBag(true)} className="relative grid h-10 w-10 place-items-center" aria-label={`Open bag, ${cart.count} items`}>
+              <Icon name="bag" className="h-5 w-5" strokeWidth={1.5} />
+              {cart.count > 0 && <span className="absolute right-0.5 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-doodle px-1 text-[0.6rem] font-bold text-white">{cart.count}</span>}
+            </button>
+            <a href={studioLink()} target="_blank" rel="noopener" className="tiny ml-1 hidden bg-blush px-3 py-2.5 !font-bold sm:block">WhatsApp</a>
+            <button type="button" className="grid h-10 w-10 place-items-center lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><Icon name={menu ? 'close' : 'menu'} className="h-5 w-5" strokeWidth={1.5} /></button>
           </div>
-        )}
+        </div>
+        <nav className="tiny mx-auto flex max-w-6xl gap-5 overflow-x-auto whitespace-nowrap px-4 pb-3 text-[#9a9a9a] lg:hidden" aria-label="Quick links">{NAV.map(([l, h], i) => <a key={l} href={h} className={i === 0 ? 'text-ink' : ''}>{l}</a>)}</nav>
         <nav aria-label="Mobile" className={`overflow-hidden transition-[max-height] duration-500 lg:hidden ${menu ? 'max-h-96 border-t border-line' : 'max-h-0'}`}>
-          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={h}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-line py-3.5 text-xl font-bold last:border-0">{l}<Icon name="arrow" className="h-5 w-5" /></a></li>)}</ul>
+          <ul className="px-4 py-2">{NAV.map(([l, h]) => <li key={l}><a href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-line py-3.5 font-semibold last:border-0">{l}<Icon name="arrow" className="h-4 w-4" /></a></li>)}</ul>
         </nav>
       </header>
 
       <main id="home" className="mx-auto max-w-6xl px-4 sm:px-8">
-
-        <section id="new" className="relative mt-4 h-[34rem] overflow-hidden rounded-3xl sm:h-[38rem]">
-          <img src={IMG('trio')} alt="Pink, white and orange dome top handle bags" className="zoom absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/0 sm:bg-gradient-to-r sm:from-black/60 sm:via-black/20" />
-          <div className="rise absolute inset-x-5 bottom-6 text-white sm:inset-x-auto sm:bottom-auto sm:left-12 sm:top-1/2 sm:max-w-md sm:-translate-y-1/2">
-            <p className="text-xs font-extrabold tracking-[0.14em] text-white/85">NEW DROP</p>
-            <h1 className="mt-2 text-[2.6rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl">One shape.<br />All the shades.</h1>
-            <p className="mt-3 text-white/90">The Dome top handle in 6 colours, {naira(dome.price)}.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" onClick={() => setSheet(dome)} className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-bold text-ink">Shop the drop <Icon name="arrow" className="h-5 w-5" /></button>
-              <a href="#shop" className="inline-flex h-12 items-center rounded-full border border-white/70 px-6 font-bold">See all bags</a>
-            </div>
-          </div>
+        <section className="relative mt-1 h-[26rem] overflow-hidden sm:h-[34rem]">
+          <img src={IMG('hero-minis')} alt="Smiling model wearing a jacket covered in colourful croc mini bags" className="zoom h-full w-full object-cover object-[center_30%]" />
+          <Flower className="absolute left-4 top-5 h-12 w-12 -rotate-12" />
+          <Flower className="absolute right-6 top-8 h-10 w-10 rotate-12" />
+          <Flower className="absolute bottom-24 right-10 h-11 w-11" />
+          <p className="hand rise absolute bottom-6 left-5 -rotate-6 text-[3rem] leading-[0.85] text-blush drop-shadow-[0_1px_8px_rgba(0,0,0,.3)] sm:text-7xl">this week's<br />bags</p>
+          <a href="#shop" className="tiny absolute bottom-6 right-4 bg-white px-4 py-3 !font-bold">Shop now</a>
         </section>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-          <a href="#shop" className="relative block h-48 overflow-hidden rounded-3xl sm:h-72"><img src={IMG('lilac-model')} alt="Woman holding a lilac top handle bag" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold">New in</span></a>
-          <a href="#edit" className="relative block h-48 overflow-hidden rounded-3xl sm:h-72"><img src={IMG('rocks')} alt="Green, pink and orange bags among flowers" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1.5 text-sm font-bold">Under ₦25k</span></a>
-        </div>
-
-        <ul className="-mx-4 mt-6 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:justify-between sm:px-0">
-          {([['Mini bags', 'lilac-flap'], ['Chain bags', 'heart'], ['Crossbody', 'yellow-green'], ['Top handle', 'stack'], ['Pouches', 'clothesline']] as const).map(([c, img]) => (
-            <li key={c} className="shrink-0">
-              <a href="#shop" onClick={() => setCat(c)} className="flex flex-col items-center gap-2 text-xs font-bold">
-                <img src={IMG(img)} alt="" className="h-[4.5rem] w-[4.5rem] rounded-full object-cover sm:h-24 sm:w-24" />{c}
-              </a>
-            </li>
+        <ul className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:justify-between sm:px-0">
+          {CATS.map((c) => (
+            <li key={c.name} className="shrink-0"><button type="button" onClick={() => pickCat(c.name)} className="flex w-[4.4rem] flex-col items-center gap-2 sm:w-24">
+              <img src={IMG(c.img)} alt="" className="aspect-square w-full rounded-xl object-cover" />
+              <span className={`text-[0.66rem] ${cat === c.name ? 'font-bold' : 'text-muted'}`}>{c.name}</span>
+            </button></li>
           ))}
         </ul>
 
-        <section id="shop" className="py-10">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{cat === 'All' ? 'Just landed' : cat}</h2>
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by category">
-              {CATS.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${cat === c ? 'bg-ink text-white' : 'bg-soft'}`}>{c}</button>)}
+        <section className="relative py-12 text-center" aria-label="Choose a bag">
+          <Flower className="absolute right-6 top-8 h-9 w-9 rotate-12" />
+          <h2 className="hand text-[2rem] sm:text-5xl">choose a bag:</h2>
+          <div className="mt-3 flex items-center justify-between sm:justify-center sm:gap-10">
+            <button type="button" onClick={() => go(-1)} className="grid h-11 w-11 place-items-center text-3xl" aria-label="Previous bag">&#8249;</button>
+            <button type="button" onClick={() => setSheet(cur)} className="block" aria-label={`Open ${cur.name}`}>
+              <img key={cur.id} src={IMG(cur.img)} alt={cur.alt} className="rise aspect-square w-[15.5rem] rounded-full object-cover sm:w-80" style={{objectPosition: cur.pos}} />
+            </button>
+            <button type="button" onClick={() => go(1)} className="grid h-11 w-11 place-items-center text-3xl" aria-label="Next bag">&#8250;</button>
+          </div>
+          <p className="mt-3 font-semibold">{cur.name}</p>
+          <p className="text-sm text-muted tabular-nums">{naira(cur.price)}</p>
+          <div className="mt-4 flex justify-center gap-2">
+            {spots.map((p, i) => <button key={p.id} type="button" onClick={() => setSpot(i)} aria-label={p.name} aria-pressed={i === spot}><img src={IMG(p.img)} alt="" className={`h-12 w-12 rounded-lg object-cover ${i === spot ? 'outline outline-2 outline-offset-2 outline-doodle' : ''}`} /></button>)}
+          </div>
+        </section>
+
+        <section id="shop" className="scroll-mt-28">
+          <div className="flex items-end justify-between">
+            <h2 className="hand text-[2rem] leading-none sm:text-5xl">{cat === 'All' ? 'just landed' : cat.toLowerCase()}</h2>
+            {filtered ? <button type="button" onClick={clear} className="tiny text-muted underline underline-offset-4">Clear filters</button> : <span className="tiny text-muted">{PRODUCTS.length} bags</span>}
+          </div>
+          <div className="mt-4 space-y-2">
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Shop by budget">
+              <span className="hand shrink-0 self-center pr-1 text-xl">budget:</span>
+              {BUDGETS.map((b, i) => <button key={b.label} type="button" aria-pressed={budget === i} onClick={() => setBudget(budget === i ? null : i)} className={chip(budget === i)}>{b.label}</button>)}
+            </div>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Shop by size">
+              <span className="hand shrink-0 self-center pr-1 text-xl">size:</span>
+              {SIZES.map((z) => <button key={z} type="button" aria-pressed={size === z} onClick={() => setSize(size === z ? null : z)} className={chip(size === z)}>{z}</button>)}
             </div>
           </div>
-          {list.length === 0 && <p className="mt-8 rounded-2xl bg-soft p-6 text-center text-muted">No bags match "{q}". Try "mini" or "chain".</p>}
-          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+          {list.length === 0 && <p className="mt-6 bg-blush p-5 text-center text-sm">No bags match all of those. <button type="button" onClick={clear} className="font-semibold underline">Clear filters</button></p>}
+          <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-4">
             {list.map((p) => (
               <li key={p.id} data-reveal>
                 <button type="button" onClick={() => setSheet(p)} className="group block w-full text-left">
-                  <div className="card-img relative overflow-hidden bg-soft">
-                    <img src={IMG(p.img)} alt={p.alt} loading="lazy" className="aspect-square w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-                    {p.tag && <span className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[0.68rem] font-extrabold ${p.was ? 'bg-pop text-white' : 'bg-white'}`}>{p.tag}</span>}
-                    <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white"><Icon name="heart" className="h-4 w-4" /></span>
+                  <div className="relative overflow-hidden bg-soft">
+                    <img src={IMG(p.img)} alt={p.alt} loading="lazy" className={`aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03] ${p.stock === 0 ? 'opacity-70 grayscale-[.6]' : ''}`} style={{objectPosition: p.pos}} />
+                    {p.stock !== undefined && p.stock > 0 && p.stock <= 3
+                      ? <span className="tiny absolute left-2 top-2 bg-white px-2 py-1 !text-[0.56rem] !font-bold text-[#c2185b]">Only {p.stock} left</span>
+                      : p.tag && p.stock !== 0 && <span className="tiny absolute left-2 top-2 bg-white px-2 py-1 !text-[0.56rem] !font-bold">{p.tag}</span>}
+                    {p.stock === 0 && <span className="tiny absolute inset-x-2 bottom-2 bg-ink py-1.5 text-center !font-bold text-white">Sold out</span>}
                   </div>
-                  <span className="mt-2.5 flex gap-1.5" aria-label={`${p.colours.length} colours`}>
-                    {p.colours.map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full border-2 border-white ring-1 ring-[#d4d4d4]" style={{background: c}} />)}
-                  </span>
-                  <p className="mt-1.5 text-[0.95rem] font-bold">{p.name}</p>
-                  <p className="font-extrabold tabular-nums">{naira(p.price)} {p.was && <s className="ml-1 text-sm font-medium text-muted">{naira(p.was)}</s>}</p>
+                  <div className="mt-2.5 flex items-start justify-between gap-2">
+                    <span className="tiny !text-[0.62rem] leading-snug">{p.name}</span>
+                    <span className="whitespace-nowrap text-[0.78rem] font-semibold tabular-nums">{naira(p.price)}</span>
+                  </div>
                 </button>
+                {p.stock === 0
+                  ? <a href={studioLink()} target="_blank" rel="noopener" className="pink-btn mt-2.5 border border-ink !bg-white">Notify me on WhatsApp</a>
+                  : <button type="button" onClick={() => quickAdd(p)} className="pink-btn mt-2.5">{p.options ? 'Choose colour' : 'Add to bag'}</button>}
               </li>
             ))}
+            {budget === 0 && (
+              <li className="flex flex-col items-center justify-center bg-blush p-4 text-center">
+                <Flower className="h-10 w-10" />
+                <p className="hand mt-1 text-2xl leading-none">gift idea?</p>
+                <p className="mt-2 text-xs text-muted">Everything under ₦20k can be gift wrapped with a handwritten note. Just switch it on in your bag.</p>
+              </li>
+            )}
           </ul>
         </section>
 
-        <section id="edit" data-reveal className="grid overflow-hidden rounded-3xl bg-soft md:grid-cols-2">
-          <img src={IMG('picnic')} alt="Pastel bags laid out on a picnic blanket" className="h-64 w-full object-cover md:h-full" />
-          <div className="p-6 sm:p-10">
-            <h2 className="text-3xl font-extrabold tracking-tight">Under ₦25,000</h2>
-            <p className="mt-2 text-muted">Cute minis for brunch, church and everything in between.</p>
-            <ul className="mt-5 space-y-3">
-              {PRODUCTS.filter((p) => p.price < 25000).map((p) => (
-                <li key={p.id}><button type="button" onClick={() => setSheet(p)} className="flex w-full items-center gap-3 rounded-2xl bg-white p-2 text-left"><img src={IMG(p.img)} alt="" className="h-14 w-14 rounded-xl object-cover" /><span className="flex-1 font-bold">{p.name}</span><span className="pr-2 font-extrabold tabular-nums">{naira(p.price)}</span></button></li>
-              ))}
-            </ul>
+        <section className="mt-12 grid overflow-hidden bg-blush md:grid-cols-2" data-reveal>
+          <img src={IMG('pastel-stack')} alt="Model holding a stack of pastel padlock totes" loading="lazy" className="aspect-[4/5] w-full object-cover object-top md:aspect-auto md:h-[34rem]" />
+          <div className="relative flex flex-col justify-center px-6 py-8 md:px-12">
+            <Flower className="absolute right-5 top-5 h-12 w-12 rotate-12" />
+            <p className="hand text-[2.6rem] leading-[0.9] md:text-6xl">pick your colour</p>
+            <p className="mt-3 max-w-sm text-sm text-muted">The pastel padlock tote comes in pink, mint, yellow and lilac. It fits a laptop and still looks cute.</p>
+            <div className="mt-5 flex gap-2.5" aria-hidden="true">
+              {['#F6B8CF', '#7FD9C9', '#F6E27A', '#CDBBE8'].map((c) => <span key={c} className="h-8 w-8 rounded-full border-2 border-white shadow-sm" style={{background: c}} />)}
+            </div>
+            <button type="button" onClick={() => setSheet(PRODUCTS.find((p) => p.id === 'padlock-tote')!)} className="pink-btn mt-6 !w-auto self-start !bg-ink px-6 text-white">Shop the padlock tote · {naira(38000)}</button>
           </div>
         </section>
 
-        <ul className="grid grid-cols-2 gap-3 py-10 lg:grid-cols-4">
-          {[['truck', 'Lagos same day', 'Order before 1pm'], ['clock', 'Nationwide', '2 to 4 working days'], ['shield', 'Pay safely', 'Card, transfer, USSD'], ['return', 'Easy swaps', 'Within 3 days']].map(([i, t, d]) => (
-            <li key={t} data-reveal className="rounded-2xl border border-line p-4"><Icon name={i} className="h-6 w-6" /><p className="mt-2 font-extrabold">{t}</p><p className="text-sm text-muted">{d}</p></li>
-          ))}
-        </ul>
-
-        <section data-reveal className="flex flex-col gap-4 rounded-3xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:p-8">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink"><Icon name="check" className="h-6 w-6" strokeWidth={2.4} /></span>
-          <div className="flex-1">
-            <span className="text-[#FFD400]"><Stars /></span>
-            <p className="mt-1 text-white/85">Your Google reviews show here, pulled in live. Happy customers get a review link on WhatsApp after delivery.</p>
-          </div>
-          <a href={studioLink()} target="_blank" rel="noopener" className="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-extrabold text-ink">Read reviews</a>
+        <section id="how" className="relative mt-4 scroll-mt-28 overflow-hidden bg-blush px-5 py-7 sm:px-10">
+          <Flower className="absolute -right-2 -top-2 h-16 w-16 rotate-12" />
+          <h2 className="hand text-[2.1rem] leading-none">how to order</h2>
+          <ol className="mt-4 space-y-2.5 text-[0.92rem]">
+            <li><b>1.</b> Add your bag and pick delivery</li>
+            <li><b>2.</b> Pay by card, transfer or USSD</li>
+            <li><b>3.</b> Same day in Lagos if you order by 1pm, nationwide in 2 to 4 days</li>
+          </ol>
         </section>
 
-        <section id="track" data-reveal className="my-10 rounded-3xl border border-line p-6 sm:p-10">
-          <h2 className="text-2xl font-extrabold tracking-tight">Track your order</h2>
+        <section className="py-12 text-center">
+          <div className="flex justify-center text-doodle"><Stars className="h-4 w-4" /></div>
+          <p className="hand mt-2 text-[1.9rem] leading-tight">your Google reviews show here</p>
+          <p className="mx-auto mt-1 max-w-xs text-sm text-muted">Pulled in live from your profile. Every customer gets a review link after delivery.</p>
+        </section>
+
+        <section id="track" className="scroll-mt-28 border-t border-line pb-12 pt-10">
+          <h2 className="hand text-[2rem] leading-none">track your order</h2>
           <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); show('Your order update is on its way to WhatsApp') }}>
-            <label className="flex-1"><span className="sr-only">Order number</span><input required placeholder="Order number, e.g. AC-2041" className="h-12 w-full rounded-full border border-line px-5 outline-none focus:border-ink" /></label>
-            <button className="btn-primary">Track</button>
+            <label className="flex-1"><span className="sr-only">Order number</span><input required placeholder="Order number, e.g. AC-2041" className="h-12 w-full border border-line px-4 text-sm outline-none focus:border-ink" /></label>
+            <button className="pink-btn sm:!w-40">Track</button>
           </form>
         </section>
       </main>
 
-      <footer className="bg-soft">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div><p className="text-3xl font-extrabold tracking-tight">arm candy<span className="text-pop">.</span></p><p className="mt-2 max-w-xs text-sm text-muted">Cute bags for every outing. Lagos and nationwide.</p></div>
-          <ul className="space-y-2 text-sm font-bold">{NAV.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul>
-          <ul className="space-y-2 text-sm text-muted"><li>Payments</li><li>Delivery and returns</li><li>Contact us</li></ul>
-        </div>
-        <p className="border-t border-line px-4 py-5 text-center text-xs text-muted">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+      <footer className="border-t border-line px-4 py-10 text-center">
+        <p className="text-2xl font-semibold tracking-tight">arm candy</p>
+        <ul className="tiny mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-muted">{NAV.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+        <p className="mx-auto mt-5 max-w-sm text-xs text-muted">Photos are for display only. We do not own these pictures.</p>
+        <p className="mt-2 text-xs text-muted">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
-      <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl"><WhatsAppIcon className="h-7 w-7" /></a>
+      <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid place-items-center rounded-full bg-[#25D366] text-white shadow-lg" style={{width: '3.25rem', height: '3.25rem'}}><WhatsAppIcon className="h-6 w-6" /></a>
       <ProductSheet p={sheet} onClose={closeSheet} cart={cart} onAdded={(n) => show(`${n} added to your bag`)} />
       <Bag open={bag} onClose={closeBag} cart={cart} />
       <Toast msg={toast} />

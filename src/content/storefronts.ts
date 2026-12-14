@@ -12,13 +12,13 @@ export interface Storefront {
 }
 
 export const storefronts: Storefront[] = [
-  { slug: "99j", name: "99J", kind: "Wigs and bundles", href: "/demos/99j/", image: "/storefronts/99j.webp" },
+  { slug: "99j", name: "99J", kind: "Wigs and bundles", href: "/demos/99j/", image: "/storefronts/99j-luxe.webp" },
   { slug: "superb-naturals", name: "Superb Naturals", kind: "Natural hair care", href: "https://superbnaturals.com.ng", external: true, image: "/storefronts/superb-naturals.webp" },
-  { slug: "arm-candy", name: "arm candy", kind: "Handbags", href: "/demos/arm-candy/", image: "/storefronts/arm-candy.webp" },
-  { slug: "wogvintage-hub", name: "WOGVINTAGE HUB", kind: "Vintage clothing", href: "https://wogvintage-hub.pages.dev/", external: true, image: "/storefronts/wogvintage-hub.webp" },
+  { slug: "arm-candy", name: "arm candy", kind: "Handbags", href: "/demos/arm-candy/", image: "/storefronts/arm-candy-boutique.webp" },
+  { slug: "wogvintage-hub", name: "WOGVINTAGE HUB", kind: "Vintage clothing", href: "https://wogvintage-hub.pages.dev/", external: true, image: "/storefronts/wogvintage-live.webp" },
   { slug: "sugarcoat", name: "Sugarcoat", kind: "Cakes and pastries", href: "/demos/sugarcoat/", image: "/storefronts/sugarcoat.webp" },
   { slug: "bizqueen-cleaning", name: "BizQueen Cleaning", kind: "Cleaning services", href: "/demos/bizqueen-cleaning/", image: "/storefronts/bizqueen-cleaning.webp" },
   { slug: "main-character", name: "Main Character", kind: "Women's clothing", href: "/demos/main-character/", image: "/storefronts/main-character.webp" },
   { slug: "brightdoor", name: "Brightdoor Homes", kind: "Real estate", href: "/concepts/brightdoor/", image: "/storefronts/brightdoor.webp" },
-  { slug: "alert-ng", name: "ALERT NG", kind: "Safety app waitlist", href: "/demos/alert-ng/", image: "/storefronts/alert-ng.webp" },
+  { slug: "alert-ng", name: "ALERT NG", kind: "Safety app waitlist", href: "/demos/alert-ng-concept/", image: "/storefronts/alert-ng-concept.webp" },
 ];

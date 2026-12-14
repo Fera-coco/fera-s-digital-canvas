@@ -2,6 +2,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/demos/alert-ng-concept",
+      "destination": "/demos/alert-ng-concept/"
+    },
+    {
+      "source": "/demos/alert-ng-concept/:path*",
+      "destination": "/demos/alert-ng-concept/"
+    },
+    {
       "source": "/demos/bizqueen-cleaning",
       "destination": "/demos/bizqueen-cleaning/"
     },
