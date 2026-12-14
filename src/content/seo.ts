@@ -204,7 +204,7 @@ const studioNode = () => ({
   ],
   availableLanguage: ["English", "French"],
   currenciesAccepted: "NGN, XOF",
-  priceRange: "₦20,000 – ₦400,000+",
+  priceRange: "₦20,000 – ₦650,000+",
   founder: { "@id": PERSON_ID },
   sameAs: site.studioProfiles,
   knowsAbout: ["Website design", "Web development", "E-commerce websites", "SEO", "Google Business Profile", "UX/UI design", "Social media design"],

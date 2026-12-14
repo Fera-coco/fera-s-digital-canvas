@@ -5,6 +5,7 @@ import { exhibits } from "@/content/exhibits";
 import { getVisitor, loadVisitor, saveVisitor, visitors, type VisitorId } from "@/content/visitors";
 import { getJourney, resetProgress } from "@/content/journeys";
 import RouteSlip from "@/components/exhibition/RouteSlip";
+import ChristmasSale from "@/components/exhibition/ChristmasSale";
 import { usePageMeta } from "@/hooks/use-exhibition";
 import { PAGES } from "@/content/seo";
 import { cn } from "@/lib/utils";
@@ -177,6 +178,7 @@ const TicketDesk = () => {
           <p className="label mt-4 text-stone">{t("Walk with ← → or A / D, scroll, or the on-screen arrows · press E to look closer")}</p>
         </div>
       </div>
+      <ChristmasSale />
       {/* Mobile: keep the way in within thumb reach, since the ticket sits far below */}
       {!slip && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 p-3 backdrop-blur lg:hidden">
