@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import NextRoom from "@/components/exhibition/NextRoom";
 import { usePageMeta } from "@/hooks/use-exhibition";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /*
   Business websites: a moving wall of phone screenshots, one per business site the studio has built.
-  Each screenshot opens the live site. Two rows drift in opposite directions and pause on hover or focus;
+  Each screenshot opens the live site. Two rows drift in opposite directions, pause on hover, focus or touch, and loop when scrolled;
   with reduced motion the rows sit still and scroll sideways instead.
 */
 
@@ -47,18 +48,93 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => (
   </li>
 );
 
-const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?: boolean; label: string }) => (
-  <div className="sf-row group/row relative overflow-x-auto overflow-y-visible py-4 [scrollbar-width:none]" role="region" aria-label={label}>
-    <ul className={cn("sf-track flex w-max gap-5 sm:gap-8", reverse && "sf-reverse")}>
-      {items.map((s) => (
-        <Shot key={s.slug} s={s} />
-      ))}
-      {items.map((s) => (
-        <Shot key={`${s.slug}-copy`} s={s} copy />
-      ))}
-    </ul>
-  </div>
-);
+/* Each row is a real horizontal scroller holding the list twice. It drifts on its own and wraps
+   back to the start when it reaches the copy, so swiping or scrolling never runs into empty space. */
+const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?: boolean; label: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let paused = false;
+    let raf = 0;
+    let last = performance.now();
+    let pos = 0;
+    const half = () => el.scrollWidth / 2;
+    const wrap = () => {
+      const h = half();
+      if (!h) return;
+      if (el.scrollLeft >= h) el.scrollLeft -= h;
+      else if (el.scrollLeft <= 0) el.scrollLeft += h;
+    };
+    const start = () => {
+      if (reverse) el.scrollLeft = half() / 2;
+      pos = el.scrollLeft;
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      if (!paused && !still) {
+        pos += (reverse ? -1 : 1) * dt * 0.035;
+        const h = half();
+        if (h) {
+          if (pos >= h) pos -= h;
+          if (pos <= 0) pos += h;
+        }
+        el.scrollLeft = pos;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const pause = () => (paused = true);
+    const resume = () => {
+      paused = false;
+      pos = el.scrollLeft;
+      last = performance.now();
+    };
+    const onScroll = () => {
+      wrap();
+      if (paused) pos = el.scrollLeft;
+    };
+    let touchTimer = 0;
+    const onTouch = () => {
+      pause();
+      window.clearTimeout(touchTimer);
+      touchTimer = window.setTimeout(resume, 2500);
+    };
+    start();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("mouseenter", pause);
+    el.addEventListener("mouseleave", resume);
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resume);
+    el.addEventListener("touchstart", onTouch, { passive: true });
+    el.addEventListener("wheel", onTouch, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(touchTimer);
+      el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("mouseenter", pause);
+      el.removeEventListener("mouseleave", resume);
+      el.removeEventListener("focusin", pause);
+      el.removeEventListener("focusout", resume);
+      el.removeEventListener("touchstart", onTouch);
+      el.removeEventListener("wheel", onTouch);
+    };
+  }, [reverse]);
+  return (
+    <div ref={ref} className="sf-row relative overflow-x-auto overflow-y-visible py-4 [scrollbar-width:none]" role="region" aria-label={label}>
+      <ul className="flex w-max gap-5 pr-5 sm:gap-8 sm:pr-8">
+        {items.map((s) => (
+          <Shot key={s.slug} s={s} />
+        ))}
+        {items.map((s) => (
+          <Shot key={`${s.slug}-copy`} s={s} copy />
+        ))}
+      </ul>
+    </div>
+  );
+};
 
 const StorefrontsPage = () => {
   usePageMeta(PAGES.websites);
