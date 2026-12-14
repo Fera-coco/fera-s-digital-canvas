@@ -114,7 +114,7 @@ function Slider() {
 
 const PROMISES = [
   ['badge', 'CAC registered', CAC],
-  ['spray', 'Free quotes', 'No fixed prices'],
+  ['receipt', 'Free quotes', 'No fixed prices'],
   ['pin', 'Lagos and beyond', 'Based in Sangotedo, Ajah'],
 ] as const
 
