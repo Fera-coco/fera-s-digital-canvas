@@ -1,1 +1,2 @@
-import '@fontsource-variable/manrope'
+import '@fontsource/caveat'
+import '@fontsource-variable/inter'
