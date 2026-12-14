@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Honey & Oven: cocoa, honey, cream and a little blush. Fraunces (soft) for the voice, DM Sans for the menu. */
+@theme {
+  --color-bg: #fcf5ec;
+  --color-ink: #2a1712;
+  --color-accent: #eaa53d;
+  --color-accent-ink: #2a1712;
+  --color-accent-deep: #9a5a10;
+  --color-muted: #6e574c;
+  --color-soft: #f6e4de;
+  --color-line: #ead8c8;
+  --color-blush: #f3c9cc;
+
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+}
+
+.card-img { border-radius: 1.25rem; }
+.font-display { font-variation-settings: "SOFT" 100, "WONK" 0; }
+
+@keyframes spin { to { transform: rotate(360deg) } }
+.spin { animation: spin 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

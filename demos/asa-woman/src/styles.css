@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Àṣà Woman: warm white, ink and marigold, with a cobalt accent from the adire.
+   Bricolage Grotesque does the shouting, Instrument Serif italic does the whispering. */
+@theme {
+  --color-bg: #fffaf1;
+  --color-ink: #141312;
+  --color-accent: #f4b81c;
+  --color-accent-ink: #141312;
+  --color-accent-deep: #855600;
+  --color-muted: #5f584d;
+  --color-soft: #f5ecda;
+  --color-line: #e6dac3;
+  --color-cobalt: #1d3fa8;
+
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+.card-img { border-radius: .9rem; }
+.font-display { font-variation-settings: "wdth" 85; font-weight: 700; letter-spacing: -0.03em; }
+.whisper { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; font-variation-settings: normal; }

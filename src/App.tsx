@@ -16,6 +16,7 @@ import CaseStudy from "./pages/CaseStudy";
 import NotFound from "./pages/NotFound";
 import OpenCallPage from "./pages/OpenCallPage";
 import OpenCallApply from "./pages/OpenCallApply";
+import StorefrontsPage from "./pages/StorefrontsPage";
 
 const OpenCallAdmin = lazy(() => import("./pages/OpenCallAdmin"));
 
@@ -56,6 +57,7 @@ const App = () => (
         <Route path="/curator" element={<CuratorPage />} />
         <Route path="/studio" element={<StudioPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/storefronts" element={<StorefrontsPage />} />
         <Route path="/open-call" element={<OpenCallPage />} />
         <Route path="/site-web-gratuit" element={<OpenCallPage />} />
         <Route path="/apply" element={<OpenCallApply />} />

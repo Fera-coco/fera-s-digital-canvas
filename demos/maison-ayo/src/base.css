@@ -1,0 +1,41 @@
+/* Shared storefront base. Brand tokens and overrides live in styles.css. */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-ink antialiased; line-height: 1.55; }
+  :focus-visible { outline: 2.5px solid var(--color-accent-deep); outline-offset: 3px; border-radius: 6px; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  .eyebrow { @apply text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-accent-deep; }
+  .btn-primary { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[0.95rem] font-semibold text-bg transition hover:bg-accent-deep; }
+  .btn-ghost { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-current px-6 text-[0.95rem] font-semibold transition; }
+  .tag { @apply rounded-full bg-bg px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-ink; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1.5px; background: currentColor; transition: right .35s ease; }
+  .nav-link:hover::after { right: 0; }
+}
+
+@keyframes bump { 30% { transform: scale(1.18) } 60% { transform: scale(.94) } }
+.bump { animation: bump .45s ease; }
+@keyframes fade { from { opacity: 0 } }
+.fade-in { animation: fade .3s ease both; }
+@keyframes sheet { from { transform: translateY(40px); opacity: 0 } }
+.sheet-in { animation: sheet .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes toast { from { transform: translateY(16px); opacity: 0 } }
+.toast-in { animation: toast .3s ease both; }
+@keyframes rise { from { transform: translateY(26px); opacity: 0 } }
+.rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes zoom { from { transform: scale(1.08) } }
+.zoom { animation: zoom 2.4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes marquee { to { transform: translateX(-50%) } }
+.marquee { animation: marquee 38s linear infinite; }
+
+[data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+[data-reveal].in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bump, .fade-in, .sheet-in, .toast-in, .rise, .zoom, .marquee { animation: none !important; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Ola Hair Atelier: espresso, ember and cream. Bodoni for the voice, Manrope for the work. */
+@theme {
+  --color-bg: #f7f0e7;
+  --color-ink: #1b120d;
+  --color-accent: #f06d2b;
+  --color-accent-ink: #1b120d;
+  --color-accent-deep: #a8441a;
+  --color-muted: #6a5a4f;
+  --color-soft: #eee3d5;
+  --color-line: #ddcfbf;
+
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", ui-serif, Georgia, serif;
+}
+
+.card-img { border-radius: 2px; }
