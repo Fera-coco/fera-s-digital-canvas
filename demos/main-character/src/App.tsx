@@ -82,21 +82,42 @@ export default function App() {
       </header>
 
       <main id="home">
-        <section className="pt-3">
-          <h1 className="rise mx-auto max-w-6xl px-3 text-center font-display text-[clamp(4.4rem,21vw,7.5rem)] leading-[0.86]">Be the <br className="lg:hidden" />main<br className="lg:hidden" /> character</h1>
-          <div className="relative z-10 overflow-hidden bg-ink py-2.5 text-white" aria-hidden="true">
-            <div className="marquee flex w-max gap-4 font-display text-lg">{Array.from({length: 16}, (_, i) => <span key={i} className="flex items-center gap-4">New drop<Spark className="h-3.5 w-3.5 text-accent" /></span>)}</div>
-          </div>
-          <div className="relative h-[34rem] overflow-hidden bg-[linear-gradient(160deg,#ff8a3d,#ff5a1f_45%,#e8346a)] lg:h-[40rem]">
-            <img src={IMG('red-corset')} alt="Woman in a red tweed corset top and wide leg jeans" className="zoom absolute inset-0 h-full w-full object-cover object-[50%_18%] lg:left-auto lg:right-[8%] lg:w-[34rem]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(0,0,0,.65))] lg:bg-[linear-gradient(90deg,rgba(0,0,0,.35),transparent_55%)]" />
-            <button type="button" onClick={() => setSheet(byId('zigzag-mini'))} className="absolute left-3.5 top-5 w-24 rounded-xl border-[1.5px] border-white/80 bg-white/10 p-1.5 text-[0.65rem] text-white backdrop-blur-sm transition hover:-translate-y-1 lg:left-[8%] lg:top-10 lg:w-32"><img src={IMG('zigzag')} alt="" className="h-20 w-full rounded-md object-cover lg:h-28" /><span className="mt-1 block">New <b>arrival</b></span></button>
-            <button type="button" onClick={() => setSheet(byId('corset-mini'))} className="absolute right-3.5 top-44 w-24 rounded-xl border-[1.5px] border-white/80 bg-white/10 p-1.5 text-[0.65rem] text-white backdrop-blur-sm transition hover:-translate-y-1 lg:right-[4%] lg:w-32"><img src={IMG('white-corset')} alt="" className="h-20 w-full rounded-md object-cover lg:h-28" /><span className="mt-1 block">Night <b>out</b></span></button>
-            <div className="absolute inset-x-4 bottom-5 text-white sm:inset-x-8 lg:bottom-auto lg:left-[8%] lg:top-1/2 lg:max-w-sm lg:-translate-y-1/2">
-              <p className="text-2xl font-extrabold leading-tight lg:text-4xl">New season.<br />Your moment.</p>
-              <p className="mt-2 max-w-[15rem] text-[0.82rem] opacity-90 lg:max-w-xs lg:text-base">Dresses, sets and tops made to turn heads at every owambe, dinner and date.</p>
-              <a href="#new" className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-white transition hover:bg-accent">Shop the drop ›</a>
+        <section>
+          {/* Phones and tablets: three photos with one big line */}
+          <div className="relative h-[calc(100svh-8.5rem)] min-h-[32rem] max-h-[46rem] bg-ink lg:hidden">
+            <div className="grid h-full grid-cols-3 gap-[3px]">
+              <button type="button" onClick={() => setSheet(byId('corset-mini'))} aria-label="See the corset mini dress"><img src={IMG('white-corset')} alt="" className="zoom h-full w-full object-cover object-[50%_25%]" /></button>
+              <button type="button" onClick={() => setSheet(byId('red-corset-top'))} aria-label="See the red tweed corset top"><img src={IMG('red-corset')} alt="" className="zoom h-full w-full object-cover object-[50%_14%]" /></button>
+              <button type="button" onClick={() => setSheet(byId('zigzag-mini'))} aria-label="See the zigzag lace-up mini"><img src={IMG('zigzag')} alt="" className="zoom h-full w-full object-cover object-[50%_40%]" /></button>
             </div>
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_42%,rgba(0,0,0,.78))]" />
+            <div className="absolute inset-x-3.5 bottom-5 text-white sm:inset-x-8">
+              <h1 className="rise font-display text-[clamp(4rem,20vw,8rem)] leading-[0.86]">Be the main<br />character</h1>
+              <div className="rise mt-3 flex flex-col items-start gap-3">
+                <p className="text-[0.8rem] opacity-85">Night out, day date, owambe. Pick your moment.</p>
+                <a href="#new" className="inline-flex h-11 flex-none items-center rounded-full bg-white px-5 text-sm font-bold text-ink">Shop now</a>
+              </div>
+            </div>
+          </div>
+          {/* Laptops: words beside the photos */}
+          <div className="hidden h-[36rem] grid-cols-[1.2fr_1fr_0.8fr] gap-1 overflow-hidden lg:grid xl:h-[40rem]">
+            <div className="flex flex-col py-10 pl-[max(2rem,calc((100vw-72rem)/2+2rem))] pr-6">
+              <p className="rise text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-accent">New drop · December</p>
+              <h1 className="rise mt-4 font-display text-[5.6rem] leading-[0.86] xl:text-[6.6rem]">Be the<br />main<br /><span className="text-accent">character</span></h1>
+              <p className="rise mt-4 max-w-xs text-muted">Dresses, sets and tops for every owambe, dinner and date.</p>
+              <div className="rise mt-auto flex gap-2">
+                <a href="#new" className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-sm font-bold text-white transition hover:bg-accent">Shop the drop</a>
+                <a href="#size" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-sm font-bold transition hover:bg-ink hover:text-white">Find your size</a>
+              </div>
+            </div>
+            <button type="button" onClick={() => setSheet(byId('red-corset-top'))} className="block h-full min-h-0 overflow-hidden" aria-label="See the red tweed corset top"><img src={IMG('red-corset')} alt="Woman in a red tweed corset top and wide leg jeans" className="zoom h-full w-full object-cover object-[50%_14%] transition duration-700 hover:scale-[1.03]" /></button>
+            <div className="grid min-h-0 grid-rows-2 gap-1">
+              <button type="button" onClick={() => setSheet(byId('corset-mini'))} className="block h-full min-h-0 overflow-hidden" aria-label="See the corset mini dress"><img src={IMG('white-corset')} alt="Woman in an ivory corset mini dress" className="h-full w-full object-cover object-[50%_30%] transition duration-700 hover:scale-[1.03]" /></button>
+              <button type="button" onClick={() => setSheet(byId('zigzag-mini'))} className="block h-full min-h-0 overflow-hidden" aria-label="See the zigzag lace-up mini"><img src={IMG('zigzag')} alt="Green zigzag stripe mini dress" className="h-full w-full object-cover object-[50%_40%] transition duration-700 hover:scale-[1.03]" /></button>
+            </div>
+          </div>
+          <div className="overflow-hidden bg-ink py-2.5 text-white" aria-hidden="true">
+            <div className="marquee flex w-max gap-4 font-display text-lg">{Array.from({length: 16}, (_, i) => <span key={i} className="flex items-center gap-4">New drop<Spark className="h-3.5 w-3.5 text-accent" /></span>)}</div>
           </div>
         </section>
 
