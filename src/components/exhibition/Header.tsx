@@ -68,7 +68,7 @@ const Header = () => {
             <span
               className="inline-block h-2 w-2 rounded-full"
               style={{
-                background: pathname === WALK.path ? WALK.tone : pathname === OPEN_CALL_PATH ? "#F28B79" : (current?.tone ?? "#282624"),
+                background: pathname === WALK.path ? WALK.tone : pathname === OPEN_CALL_PATH || pathname === "/storefronts" ? "#F28B79" : (current?.tone ?? "#282624"),
               }}
               aria-hidden
             />
@@ -76,6 +76,8 @@ const Header = () => {
               <span className={dark ? "text-cream" : "text-ink"}>{t(WALK.label)}</span>
             ) : pathname === OPEN_CALL_PATH ? (
               <span className={dark ? "text-cream" : "text-ink"}>{t("Special exhibition · The Open Call")}</span>
+            ) : pathname === "/storefronts" ? (
+              <span className={dark ? "text-cream" : "text-ink"}>{t("Special exhibition · Storefronts")}</span>
             ) : current ? (
               <>
                 {t("Room")} {t(current.no)} <span aria-hidden>·</span>{" "}
@@ -176,6 +178,14 @@ const Header = () => {
                 className="rounded-full border border-ink/70 px-4 py-2 text-sm font-medium"
               >
                 {t("Special exhibition: The Open Call")}
+              </Link>
+              <Link
+                to="/storefronts"
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className="rounded-full border border-ink/70 px-4 py-2 text-sm font-medium"
+              >
+                {t("Storefronts")}
               </Link>
               <Link
                 to={WALK.path}

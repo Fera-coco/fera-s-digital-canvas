@@ -58,6 +58,38 @@
       "destination": "/demos/hnl/"
     },
     {
+      "source": "/demos/ola-hair",
+      "destination": "/demos/ola-hair/"
+    },
+    {
+      "source": "/demos/ola-hair/:path*",
+      "destination": "/demos/ola-hair/"
+    },
+    {
+      "source": "/demos/maison-ayo",
+      "destination": "/demos/maison-ayo/"
+    },
+    {
+      "source": "/demos/maison-ayo/:path*",
+      "destination": "/demos/maison-ayo/"
+    },
+    {
+      "source": "/demos/honey-oven",
+      "destination": "/demos/honey-oven/"
+    },
+    {
+      "source": "/demos/honey-oven/:path*",
+      "destination": "/demos/honey-oven/"
+    },
+    {
+      "source": "/demos/asa-woman",
+      "destination": "/demos/asa-woman/"
+    },
+    {
+      "source": "/demos/asa-woman/:path*",
+      "destination": "/demos/asa-woman/"
+    },
+    {
       "source": "/((?!api/)(?!concepts/)(?!demos/)(?!.*\\.).*)",
       "destination": "/"
     }

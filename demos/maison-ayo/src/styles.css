@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Maison Ayo: noir, ivory and soft gold. Cormorant for the voice, Inter Tight for the details. */
+@theme {
+  --color-bg: #f5f1ea;
+  --color-ink: #111010;
+  --color-accent: #c9a76a;
+  --color-accent-ink: #111010;
+  --color-accent-deep: #8a6a33;
+  --color-muted: #615b53;
+  --color-soft: #ebe5da;
+  --color-line: #dcd4c6;
+
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond Variable", ui-serif, Georgia, serif;
+}
+
+.card-img { border-radius: 0; background: #ece6dc; }
+.btn-primary { border-radius: 0; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+.tag { border-radius: 0; }

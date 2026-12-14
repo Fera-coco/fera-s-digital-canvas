@@ -122,6 +122,20 @@ export const PAGES = {
     heading: "The Exit: contact Fera",
     crumb: "Contact",
   },
+  storefronts: {
+    path: "/storefronts",
+    title: "Online store designs for Nigerian brands | Storefronts by Fera's Studio",
+    description:
+      "A wall of online stores designed and built by Fera's Studio: wigs, handbags, cakes, women's fashion, hair care and real estate. Mobile first, prices in naira, with cart and checkout.",
+    heading: "Storefronts: online stores built to sell",
+    crumb: "Storefronts",
+    image: "/storefronts/ola-hair.webp",
+    imageAlt: "Ola Hair Atelier concept store on a phone",
+    body: [
+      "Storefronts is a collection of online stores designed and built by Fera's Studio. Each one works on a phone first, shows prices in naira, and has a product grid, cart and checkout.",
+      "Concept stores: Ola Hair Atelier (luxury wigs), Maison Ayo (leather handbags), Honey & Oven (cakes and pastries), Àṣà Woman (women's clothing) and Brightdoor Homes (Lagos real estate). Client store: Superb Naturals (natural hair care).",
+    ],
+  },
   openCall: {
     path: "/open-call",
     title: "Free website for small businesses in Nigeria & Benin | The Open Call by Fera's Studio",
