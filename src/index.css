@@ -445,12 +445,4 @@ body {
 .motion-ok .slip-bump { animation: slip-bump 0.6s ease 2; }
 
 /* Business websites wall: two rows drifting in opposite directions, paused on hover or keyboard focus. */
-@keyframes sf-drift { to { transform: translateX(-50%); } }
-.sf-track { animation: sf-drift 60s linear infinite; }
-.sf-track.sf-reverse { animation-direction: reverse; animation-duration: 70s; }
 .sf-row::-webkit-scrollbar { display: none; }
-.sf-wall:hover .sf-track,
-.sf-wall:focus-within .sf-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .sf-track { animation: none; }
-}
