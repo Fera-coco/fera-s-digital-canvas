@@ -1,6 +1,6 @@
 import {useCallback, useMemo, useState} from 'react'
 import {Icon, Stars, WhatsAppIcon} from './icons'
-import {CATS, PRODUCTS, SPOTLIGHT, type Cat, type Product} from './content'
+import {BUDGETS, CATS, PRODUCTS, SIZES, SPOTLIGHT, type Cat, type Product, type SizeClass} from './content'
 import {Bag, IMG, ProductSheet, Toast, naira, studioLink, useCart, useReveal, useToast} from './store'
 
 const NAV = [['Home', '#home'], ['Shop', '#shop'], ['How to order', '#how'], ['Delivery', '#how'], ['Track order', '#track']] as const
@@ -21,16 +21,21 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [cat, setCat] = useState<Cat | 'All'>('All')
   const [spot, setSpot] = useState(0)
+  const [size, setSize] = useState<SizeClass | null>(null)
+  const [budget, setBudget] = useState<number | null>(null)
   const [toast, show] = useToast()
   useReveal()
   const closeSheet = useCallback(() => setSheet(null), [])
   const closeBag = useCallback(() => setBag(false), [])
-  const list = useMemo(() => PRODUCTS.filter((p) => cat === 'All' || p.category === cat), [cat])
+  const list = useMemo(() => PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && (!size || p.sizeClass === size) && (budget === null || (p.price >= BUDGETS[budget].min && p.price <= BUDGETS[budget].max))), [cat, size, budget])
+  const filtered = cat !== 'All' || size !== null || budget !== null
+  const clear = () => { setCat('All'); setSize(null); setBudget(null) }
   const spots = SPOTLIGHT.map((id) => PRODUCTS.find((p) => p.id === id)!)
   const cur = spots[spot]
   const go = (d: number) => setSpot((s) => (s + d + spots.length) % spots.length)
   const pickCat = (c: Cat) => { setCat(c); document.getElementById('shop')?.scrollIntoView({behavior: 'smooth'}) }
   const quickAdd = (p: Product) => { if (p.options) setSheet(p); else { cart.add(p.id, undefined); show(`${p.name} added to your bag`) } }
+  const chip = (on: boolean) => `tiny shrink-0 border px-3 py-2.5 ${on ? 'border-ink bg-ink text-white' : 'border-ink/80'}`
 
   return (
     <>
@@ -96,24 +101,47 @@ export default function App() {
         <section id="shop" className="scroll-mt-28">
           <div className="flex items-end justify-between">
             <h2 className="hand text-[2rem] leading-none sm:text-5xl">{cat === 'All' ? 'just landed' : cat.toLowerCase()}</h2>
-            {cat !== 'All' ? <button type="button" onClick={() => setCat('All')} className="tiny text-muted underline underline-offset-4">See all</button> : <span className="tiny text-muted">{PRODUCTS.length} bags</span>}
+            {filtered ? <button type="button" onClick={clear} className="tiny text-muted underline underline-offset-4">Clear filters</button> : <span className="tiny text-muted">{PRODUCTS.length} bags</span>}
           </div>
+          <div className="mt-4 space-y-2">
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Shop by budget">
+              <span className="hand shrink-0 self-center pr-1 text-xl">budget:</span>
+              {BUDGETS.map((b, i) => <button key={b.label} type="button" aria-pressed={budget === i} onClick={() => setBudget(budget === i ? null : i)} className={chip(budget === i)}>{b.label}</button>)}
+            </div>
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Shop by size">
+              <span className="hand shrink-0 self-center pr-1 text-xl">size:</span>
+              {SIZES.map((z) => <button key={z} type="button" aria-pressed={size === z} onClick={() => setSize(size === z ? null : z)} className={chip(size === z)}>{z}</button>)}
+            </div>
+          </div>
+          {list.length === 0 && <p className="mt-6 bg-blush p-5 text-center text-sm">No bags match all of those. <button type="button" onClick={clear} className="font-semibold underline">Clear filters</button></p>}
           <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-4">
             {list.map((p) => (
               <li key={p.id} data-reveal>
                 <button type="button" onClick={() => setSheet(p)} className="group block w-full text-left">
                   <div className="relative overflow-hidden bg-soft">
-                    <img src={IMG(p.img)} alt={p.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" style={{objectPosition: p.pos}} />
-                    {p.tag && <span className="tiny absolute left-2 top-2 bg-white px-2 py-1 !text-[0.56rem] !font-bold">{p.tag}</span>}
+                    <img src={IMG(p.img)} alt={p.alt} loading="lazy" className={`aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03] ${p.stock === 0 ? 'opacity-70 grayscale-[.6]' : ''}`} style={{objectPosition: p.pos}} />
+                    {p.stock !== undefined && p.stock > 0 && p.stock <= 3
+                      ? <span className="tiny absolute left-2 top-2 bg-white px-2 py-1 !text-[0.56rem] !font-bold text-[#c2185b]">Only {p.stock} left</span>
+                      : p.tag && p.stock !== 0 && <span className="tiny absolute left-2 top-2 bg-white px-2 py-1 !text-[0.56rem] !font-bold">{p.tag}</span>}
+                    {p.stock === 0 && <span className="tiny absolute inset-x-2 bottom-2 bg-ink py-1.5 text-center !font-bold text-white">Sold out</span>}
                   </div>
                   <div className="mt-2.5 flex items-start justify-between gap-2">
                     <span className="tiny !text-[0.62rem] leading-snug">{p.name}</span>
                     <span className="whitespace-nowrap text-[0.78rem] font-semibold tabular-nums">{naira(p.price)}</span>
                   </div>
                 </button>
-                <button type="button" onClick={() => quickAdd(p)} className="pink-btn mt-2.5">{p.options ? 'Choose colour' : 'Add to bag'}</button>
+                {p.stock === 0
+                  ? <a href={studioLink()} target="_blank" rel="noopener" className="pink-btn mt-2.5 border border-ink !bg-white">Notify me on WhatsApp</a>
+                  : <button type="button" onClick={() => quickAdd(p)} className="pink-btn mt-2.5">{p.options ? 'Choose colour' : 'Add to bag'}</button>}
               </li>
             ))}
+            {budget === 0 && (
+              <li className="flex flex-col items-center justify-center bg-blush p-4 text-center">
+                <Flower className="h-10 w-10" />
+                <p className="hand mt-1 text-2xl leading-none">gift idea?</p>
+                <p className="mt-2 text-xs text-muted">Everything under ₦20k can be gift wrapped with a handwritten note. Just switch it on in your bag.</p>
+              </li>
+            )}
           </ul>
         </section>
 
