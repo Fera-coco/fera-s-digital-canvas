@@ -2,6 +2,38 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/demos/99j",
+      "destination": "/demos/99j/"
+    },
+    {
+      "source": "/demos/99j/:path*",
+      "destination": "/demos/99j/"
+    },
+    {
+      "source": "/demos/arm-candy",
+      "destination": "/demos/arm-candy/"
+    },
+    {
+      "source": "/demos/arm-candy/:path*",
+      "destination": "/demos/arm-candy/"
+    },
+    {
+      "source": "/demos/sugarcoat",
+      "destination": "/demos/sugarcoat/"
+    },
+    {
+      "source": "/demos/sugarcoat/:path*",
+      "destination": "/demos/sugarcoat/"
+    },
+    {
+      "source": "/demos/main-character",
+      "destination": "/demos/main-character/"
+    },
+    {
+      "source": "/demos/main-character/:path*",
+      "destination": "/demos/main-character/"
+    },
+    {
       "source": "/concepts/brightdoor",
       "destination": "/concepts/brightdoor/"
     },

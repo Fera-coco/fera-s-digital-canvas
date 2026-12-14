@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Sugarcoat: white, cocoa for type, cherry for prices and buttons, hot pink and baby pink as the bakery colours. */
+@theme {
+  --color-bg: #ffffff;
+  --color-ink: #3b1a10;
+  --color-accent: #e8002d;
+  --color-accent-ink: #ffffff;
+  --color-accent-deep: #b80024;
+  --color-hot: #ff2e93;
+  --color-baby: #ffc4df;
+  --color-muted: #7a5a4f;
+  --color-soft: #fff0f6;
+  --color-line: #ecd9d2;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+}
+.btn-primary { border-radius: 0; }
+.btn-ghost { border-radius: 0; }
