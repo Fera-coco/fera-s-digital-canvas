@@ -17,7 +17,7 @@ export const storefronts: Storefront[] = [
   { slug: "arm-candy", name: "arm candy", kind: "Handbags", href: "/demos/arm-candy/", image: "/storefronts/arm-candy-boutique.webp" },
   { slug: "wogvintage-hub", name: "WOGVINTAGE HUB", kind: "Vintage clothing", href: "https://wogvintage-hub.pages.dev/", external: true, image: "/storefronts/wogvintage-live.webp" },
   { slug: "sugarcoat", name: "Sugarcoat", kind: "Cakes and pastries", href: "/demos/sugarcoat/", image: "/storefronts/sugarcoat-slice.webp" },
-  { slug: "bizqueen-cleaning", name: "BizQueen Cleaning", kind: "Cleaning services", href: "/demos/bizqueen-cleaning/", image: "/storefronts/bizqueen-cleaning.webp" },
+  { slug: "bizqueen-cleaning", name: "BizQueen Cleaning", kind: "Cleaning services", href: "/demos/bizqueen-cleaning/", image: "/storefronts/bizqueen-clean.webp" },
   { slug: "main-character", name: "Main Character", kind: "Women's clothing", href: "/demos/main-character/", image: "/storefronts/main-character-red.webp" },
   { slug: "brightdoor", name: "Brightdoor Homes", kind: "Real estate", href: "/concepts/brightdoor/", image: "/storefronts/brightdoor.webp" },
   { slug: "alert-ng", name: "ALERT NG", kind: "Safety app waitlist", href: "/demos/alert-ng-concept/", image: "/storefronts/alert-ng-concept.webp" },

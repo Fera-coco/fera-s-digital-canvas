@@ -10,6 +10,15 @@
 // Left empty in the demo: WhatsApp then asks which chat to send the message to.
 export const WHATSAPP = '2349034265426'
 
+// Confirmed by the owner (Dec 2026): CAC registration, address, email, two new services
+// she also offers (furniture washing, rug cleaning), quotes instead of fixed prices, order by WhatsApp, email or call.
+export const PHONE = '+2349034265426'
+export const PHONE_SHOW = '0903 426 5426'
+export const EMAIL = 'bqcleaningservices25@gmail.com'
+export const ADDRESS = '25 Oke Baale Street, Corner Bus Stop, Sangotedo, Ajah, Lagos'
+export const CAC = 'BN 8456653'
+export const mail = (subject: string, body: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
 export const wa = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
 export const SERVICES = [
@@ -27,6 +36,32 @@ export const SERVICES = [
     line: 'Heavy-duty cleaning for factories, warehouses, offices and new buildings, planned around how your site works.',
     included: ['Factory and warehouse floors', 'Offices and staff areas', 'After-construction and renovation clean-up', 'Washrooms and canteens', 'Walls, glass and high surfaces', 'Waste and debris cleared from the site'],
   },
+  {
+    id: 'construction',
+    name: 'After-construction',
+    icon: 'crane',
+    line: 'Dust, paint splashes and cement cleared from new and renovated buildings before you move in.',
+    included: [],
+  },
+  {
+    id: 'furniture',
+    name: 'Furniture washing',
+    icon: 'sofa',
+    line: 'Sofas and chairs washed, stains lifted and the fabric left fresh.',
+    included: [],
+  },
+  {
+    id: 'rug',
+    name: 'Rug cleaning',
+    icon: 'rug',
+    line: 'Rugs and carpets deep washed, dried and brought back to life.',
+    included: [],
+  },
+] as const
+
+export const REVIEWS = [
+  {quote: 'Bisola in actual facts you did incredible well.', name: 'Mrs Jennifer C.'},
+  {quote: 'Great job ma.', name: 'Zizi C.'},
 ] as const
 
 export const SPACES = [
