@@ -1,14 +1,15 @@
 import {useEffect, useState} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
-import {FAQ, LAGOS_AREAS, ROOMS, SERVICES, SPACES, WHEN, wa} from './content'
-import {DemoBanner, Watermark} from './Watermark'
+import {ADDRESS, CAC, EMAIL, FAQ, LAGOS_AREAS, PHONE, PHONE_SHOW, REVIEWS, ROOMS, SERVICES, SPACES, WHEN, mail, wa} from './content'
 
 const IMG = (n: string) => `${import.meta.env.BASE_URL}img/${n}.jpg`
+const ASSET = (n: string) => `${import.meta.env.BASE_URL}img/${n}`
 
 const NAV = [
   ['Home', '#home'],
-  ['Our work', '#work'],
   ['Services', '#services'],
+  ['Our work', '#work'],
+  ['Reviews', '#reviews'],
   ['Areas', '#areas'],
   ['FAQ', '#faq'],
 ] as const
@@ -52,8 +53,8 @@ function Logo({light = false}: {light?: boolean}) {
 function Header() {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+      <div className="flex items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
         <Logo />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {NAV.map(([label, href]) => (
@@ -72,7 +73,7 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-line bg-cream px-5 pb-5 pt-2 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-line bg-white px-5 pb-5 pt-2 lg:hidden" aria-label="Mobile">
           {NAV.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-line py-3.5 font-display text-2xl">
               {label} <Icon name="arrow" className="h-4 w-4 text-royal" />
@@ -87,57 +88,79 @@ function Header() {
   )
 }
 
+function Slider() {
+  const [pos, setPos] = useState(50)
+  return (
+    <figure className="relative w-full">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-ink shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)] sm:aspect-[16/10] lg:max-h-[calc(100svh-9rem)]">
+        <img src={IMG('hero-before')} alt="A BizQueen kitchen before cleaning: a ladder and dirt across the floor" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={IMG('hero-after')} alt="The same kitchen after a BizQueen deep clean" className="absolute inset-0 h-full w-full object-cover" style={{clipPath: `inset(0 0 0 ${pos}%)`}} />
+        <span className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white" style={{left: `${pos}%`}} />
+        <span className="pointer-events-none absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-lg" style={{left: `${pos}%`}}>
+          <Icon name="back" className="absolute left-1.5 h-3.5 w-3.5" strokeWidth={2.4} /><Icon name="arrow" className="absolute right-1.5 h-3.5 w-3.5" strokeWidth={2.4} />
+        </span>
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
+        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-crown px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-ink">After</span>
+        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Drag to compare before and after" className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+      </div>
+      <div className="absolute -bottom-5 left-4 hidden rounded-2xl bg-ink px-5 py-3 text-white shadow-[0_14px_30px_rgba(11,27,63,.3)] lg:-left-6 lg:block">
+        <p className="font-display text-2xl text-crown">Free quote</p>
+        <p className="text-xs text-white/75">WhatsApp, email or call</p>
+      </div>
+      <figcaption className="mt-3 text-center text-sm text-muted lg:hidden">A real BizQueen kitchen. Drag to see the difference.</figcaption>
+    </figure>
+  )
+}
+
+const PROMISES = [
+  ['badge', 'CAC registered', CAC],
+  ['receipt', 'Free quotes', 'No fixed prices'],
+  ['pin', 'Lagos and beyond', 'Based in Sangotedo, Ajah'],
+] as const
+
 function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-cream">
-      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-16">
-        <div className="flex flex-col gap-6">
-          <div>
-          <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-royal">
-            <span className="h-1 w-8 rounded-full bg-crown" /> Deep &amp; industrial cleaning
+    <section id="home" className="bg-white">
+      <div className="grid items-center gap-8 px-5 pb-12 pt-8 sm:px-8 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-12 lg:py-8 xl:px-16">
+        <div>
+          <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-royal sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-crown" /> Deep and industrial cleaning
           </p>
-          <h1 className="mt-5 font-display text-[3.1rem] leading-[0.98] tracking-[-0.01em] text-ink sm:text-[4.2rem] lg:text-[5.6rem]">
-            We clean what others <em className="text-royal">skip.</em>
+          <h1 className="mt-4 font-display text-[3.2rem] leading-[0.98] text-ink sm:text-7xl xl:text-[5.6rem]">
+            We clean what<br />others <em className="text-royal">skip.</em>
           </h1>
-          </div>
-          <div>
-          <p className="max-w-lg text-lg leading-relaxed text-muted lg:text-xl">
-            Rusted bathtubs, stained toilets, kitchens buried in dust. BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside Lagos.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#quote" className="inline-flex items-center gap-2 rounded-full bg-royal px-7 py-4 font-bold text-white transition hover:bg-royal-deep">
-              Get a free quote <Icon name="arrow" className="h-4 w-4" />
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">Homes, offices, factories and new buildings, in Lagos and outside Lagos. Send a photo, get a free quote.</p>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <a href="#quote" className="inline-flex items-center gap-2.5 rounded-full bg-royal py-1.5 pl-6 pr-1.5 font-bold text-white transition hover:bg-royal-deep">
+              Get a free quote <span className="grid h-9 w-9 place-items-center rounded-full bg-crown text-ink"><Icon name="arrow" className="h-4 w-4 -rotate-45" strokeWidth={2.4} /></span>
             </a>
-            <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-4 font-bold text-ink transition hover:border-royal hover:text-royal">
-              See our work
+            <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full border-[1.5px] border-ink px-6 py-3 font-bold transition hover:bg-ink hover:text-white">
+              WhatsApp us
             </a>
           </div>
-          </div>
+          <ul className="mt-9 grid grid-cols-3 gap-2 rounded-2xl bg-ice p-3.5 lg:flex lg:gap-8 lg:bg-transparent lg:p-0">
+            {PROMISES.map(([icon, title, sub]) => (
+              <li key={title} className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
+                <Icon name={icon} className="h-6 w-6 shrink-0 text-royal" />
+                <span className="leading-tight"><b className="block text-[0.8rem] sm:text-sm">{title}</b><span className="text-[0.7rem] text-muted sm:text-xs">{sub}</span></span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="relative mx-auto w-full max-w-[560px] pb-16 lg:h-full lg:pb-0">
-          <figure className="relative ml-auto w-[84%] overflow-hidden rounded-[26px] lg:absolute lg:bottom-16 lg:right-0 lg:top-0 shadow-[0_30px_60px_-30px_rgba(11,27,63,.55)]">
-            <img src={IMG('kit-after2')} alt="A clean kitchen with orange cabinets after a BizQueen deep clean" className="aspect-[4/5] w-full object-cover lg:aspect-auto lg:h-full" />
-            <span className="absolute right-4 top-4 rounded-full bg-royal px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white">After</span>
-          </figure>
-          <figure className="absolute bottom-4 left-0 w-[40%] -rotate-[4deg] lg:bottom-2 rounded-md bg-white p-2.5 shadow-[0_24px_40px_-18px_rgba(11,27,63,.55)]">
-            <img src={IMG('kit-hero-before')} alt="The same kitchen before cleaning: a ladder and dirt across the floor" className="aspect-[4/5] w-full rounded-sm object-cover" />
-            <span className="absolute left-5 top-5 rounded-full bg-ink/85 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
-          </figure>
-        </div>
+        <Slider />
       </div>
     </section>
   )
 }
 
 function Strip() {
-  const words = ['Bathtubs', 'Toilets', 'Kitchens', 'Floors', 'Offices', 'Factories', 'New buildings', 'Lagos', 'Outside Lagos']
+  const words = ['Bathtubs', 'Toilets', 'Kitchens', 'Sofas', 'Rugs', 'Floors', 'Offices', 'Factories', 'New buildings']
   return (
-    <div className="overflow-hidden bg-royal py-4 text-white" aria-hidden="true">
+    <div className="overflow-hidden bg-crown py-3.5 text-ink" aria-hidden="true">
       <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-2xl italic">
         {[...words, ...words].map((w, i) => (
           <span key={i} className="flex items-center gap-8">
-            {w} <span className="h-1.5 w-1.5 rotate-45 bg-crown" />
+            {w} <span className="h-1.5 w-1.5 rotate-45 bg-royal" />
           </span>
         ))}
       </div>
@@ -191,7 +214,7 @@ function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
 
 function Work() {
   return (
-    <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <section id="work" className="px-5 lg:px-12 xl:px-20 py-20 sm:px-8 sm:py-28">
       <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Our work</p>
@@ -235,39 +258,89 @@ function Work() {
 
 function Services() {
   return (
-    <section id="services" className="bg-ice py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">What we do</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Two services, done properly.</h2>
+    <section id="services" className="bg-ice py-14 sm:py-20">
+      <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Our services</p>
+            <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Five ways we <em className="text-royal">clean.</em></h2>
+          </div>
+          <p className="max-w-sm text-muted">Every space is different, so every job gets its own quote. Tap a service to ask about it.</p>
         </div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {SERVICES.map((s, i) => (
-            <article key={s.id} data-reveal style={{transitionDelay: `${i * 120}ms`}} className={`flex flex-col overflow-hidden rounded-[28px] ${i === 0 ? 'bg-white' : 'bg-ink text-white'}`}>
-              <img src={IMG(i === 0 ? 'wc-room' : 'kit-after')} alt="" className="h-56 w-full object-cover sm:h-64" loading="lazy" />
-              <div className="flex flex-1 flex-col p-7 sm:p-9">
-                <h3 className="font-display text-4xl">{s.name}</h3>
-                <p className={`mt-3 max-w-md ${i === 0 ? 'text-muted' : 'text-white/70'}`}>{s.line}</p>
-                <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                  {s.included.map((t) => (
-                    <li key={t} className="flex gap-2.5 text-[0.95rem]">
-                      <Icon name="check" className={`mt-1 h-4 w-4 shrink-0 ${i === 0 ? 'text-royal' : 'text-crown'}`} strokeWidth={2.6} />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <a href={wa(`Hello BizQueen! I'd like a quote for ${s.name.toLowerCase()}.`)} target="_blank" rel="noreferrer" className={`mt-auto inline-flex items-center gap-2 self-start whitespace-nowrap pt-8 font-bold underline decoration-2 underline-offset-[6px] ${i === 0 ? 'text-royal decoration-crown' : 'text-white decoration-crown'}`}>
-                  Ask about {s.name.toLowerCase()} <Icon name="arrow" className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s, i) => {
+            const dark = i === 0
+            return (
+              <a key={s.id} href="#quote" data-reveal style={{transitionDelay: `${i * 80}ms`}} className={`group flex gap-4 rounded-[24px] border p-6 transition hover:-translate-y-1 sm:flex-col ${dark ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-royal/40'}`}>
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${dark ? 'bg-crown text-ink' : 'bg-ice text-royal'}`}><Icon name={s.icon} className="h-7 w-7" /></span>
+                <span className="flex-1">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-display text-2xl">{s.name}</span>
+                  </span>
+                  <span className={`mt-1.5 block text-[0.92rem] leading-relaxed ${dark ? 'text-white/75' : 'text-muted'}`}>{s.line}</span>
+                  <span className={`mt-4 inline-flex items-center gap-1.5 text-sm font-bold ${dark ? 'text-crown' : 'text-royal'}`}>Get a quote <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                </span>
+              </a>
+            )
+          })}
+          <a href={wa("Hello BizQueen! I'm not sure which service I need.")} target="_blank" rel="noreferrer" data-reveal className="flex flex-col justify-center gap-3 rounded-[24px] bg-royal p-6 text-white transition hover:bg-royal-deep">
+            <span className="font-display text-2xl">Not sure what you need?</span>
+            <span className="text-[0.92rem] text-white/80">Send us a photo of the space on WhatsApp and we'll tell you.</span>
+            <span className="inline-flex items-center gap-2 font-bold text-crown"><WhatsAppIcon className="h-5 w-5" /> Chat with us</span>
+          </a>
         </div>
-        <div data-reveal className="mt-6 flex flex-wrap gap-2.5">
-          {['Homes', 'Offices', 'Factories', 'Warehouses', 'New buildings', 'Shops'].map((t) => (
-            <span key={t} className="rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-semibold">
-              {t}
-            </span>
+      </div>
+    </section>
+  )
+}
+
+function Gallery() {
+  const [play, setPlay] = useState(false)
+  return (
+    <section className="px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12 xl:px-20">
+      <div data-reveal className="max-w-2xl">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Finished spaces</p>
+        <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Spaces we've <em className="text-royal">finished.</em></h2>
+      </div>
+      <div className="mt-10 grid gap-3 lg:h-[36rem] lg:grid-cols-[1.1fr_1fr_1fr] lg:grid-rows-2">
+        <div data-reveal className="relative min-h-0 overflow-hidden rounded-[22px] bg-ink lg:row-span-2">
+          {play ? (
+            <video src={ASSET('site-cleanup.mp4')} poster={ASSET('site-cleanup.jpg')} controls autoPlay playsInline className="h-[26rem] w-full bg-black object-contain lg:h-full" />
+          ) : (
+            <button type="button" onClick={() => setPlay(true)} className="group relative grid h-[22rem] w-full place-items-center lg:h-full" aria-label="Play the site clean-up video">
+              <img src={ASSET('site-cleanup.jpg')} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute inset-0 bg-ink/45" />
+              <span className="relative flex flex-col items-center gap-3 text-white">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-crown text-ink shadow-[0_0_0_10px_rgba(255,194,14,.3)] transition group-hover:scale-110"><Icon name="play" className="ml-1 h-6 w-6 fill-current" /></span>
+                <b className="text-lg">Watch a site clean-up</b>
+                <span className="text-sm text-white/80">After-construction job, 2 min</span>
+              </span>
+            </button>
+          )}
+        </div>
+        <img data-reveal src={IMG('room-bright')} alt="A bright empty room with clean white floor tiles after a BizQueen clean" loading="lazy" className="h-72 min-h-0 w-full rounded-[22px] object-cover lg:row-span-2 lg:h-full" />
+        <img data-reveal src={IMG('bath-glass')} alt="A clean bathroom with a glass shower and white tiles" loading="lazy" className="h-56 min-h-0 w-full rounded-[22px] object-cover object-[50%_70%] lg:h-full" />
+        <img data-reveal src={IMG('bath-clean')} alt="A clean bathroom with a sink, toilet and bathtub" loading="lazy" className="h-56 min-h-0 w-full rounded-[22px] object-cover lg:h-full" />
+      </div>
+    </section>
+  )
+}
+
+function Reviews() {
+  return (
+    <section id="reviews" className="bg-cream py-14 sm:py-20">
+      <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
+        <p data-reveal className="text-sm font-bold uppercase tracking-[0.18em] text-royal">What clients say</p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {REVIEWS.map((r, i) => (
+            <figure key={r.name} data-reveal style={{transitionDelay: `${i * 100}ms`}} className="rounded-[24px] bg-white p-7 sm:p-9">
+              <Icon name="quote" className="h-8 w-8 text-crown" strokeWidth={2.4} />
+              <blockquote className="mt-3 font-display text-3xl leading-tight sm:text-4xl">“{r.quote}”</blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 text-sm">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-royal font-bold text-white">{r.name.replace('Mrs ', '')[0]}</span>
+                <b>{r.name}</b><span className="text-muted">on WhatsApp</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -280,9 +353,9 @@ function Checklist() {
   const [tab, setTab] = useState(0)
   const room = ROOMS[tab]
   return (
-    <section className="bg-cream py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="flex flex-col justify-between gap-8">
+    <section className="bg-cream py-14 sm:py-20">
+      <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
+        <div data-reveal className="flex flex-col gap-8">
           <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">The BizQueen checklist</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">No corner left behind.</h2>
@@ -363,7 +436,7 @@ function QuoteBuilder() {
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
           <p className="font-display text-2xl">Get your free quote</p>
-          <p className="text-sm text-muted">Three quick steps. Sent straight to WhatsApp.</p>
+          <p className="text-sm text-muted">Three quick steps. Send it by WhatsApp, email or a call.</p>
         </div>
         <span className="shrink-0 rounded-full bg-ice px-3 py-1 text-xs font-bold text-royal">Step {Math.min(step + 1, 3)} of 3</span>
       </div>
@@ -378,7 +451,7 @@ function QuoteBuilder() {
           <fieldset>
             <legend className={label}>What do you need?</legend>
             <div className="grid grid-cols-2 gap-2">
-              {['Deep cleaning', 'Industrial cleaning'].map((s) => (
+              {SERVICES.map((x) => x.name).map((s) => (
                 <button key={s} type="button" onClick={() => setService(s)} className={chip(service === s)} aria-pressed={service === s}>
                   {s}
                 </button>
@@ -467,9 +540,13 @@ function QuoteBuilder() {
           <div className="rounded-2xl bg-[#e9f6ee] p-3">
             <div className="ml-auto max-w-[92%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-4 py-3 text-[0.88rem] leading-relaxed text-[#111b21] shadow-sm">{message}</div>
           </div>
-          <a href={wa(message)} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-wa py-4 font-bold text-white transition hover:brightness-110">
-            <WhatsAppIcon /> Send on WhatsApp
-          </a>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-muted">Send my request by</p>
+          <div className="mt-2.5 grid grid-cols-3 gap-2">
+            <a href={wa(message)} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1.5 rounded-2xl bg-wa py-3.5 text-sm font-bold text-white transition hover:brightness-110"><WhatsAppIcon /> WhatsApp</a>
+            <a href={mail(`Quote request from ${name.trim() || 'the website'}`, message)} className="flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-white py-3.5 text-sm font-bold text-ink transition hover:border-royal"><Icon name="mail" /> Email</a>
+            <a href={`tel:${PHONE}`} className="flex flex-col items-center gap-1.5 rounded-2xl bg-crown py-3.5 text-sm font-bold text-ink transition hover:brightness-105"><Icon name="phone" /> Call</a>
+          </div>
+          <p className="mt-2.5 text-center text-xs text-muted">Calling? Have your answers above ready. {PHONE_SHOW}</p>
           <button type="button" onClick={() => setStep(0)} className="mt-3 w-full text-center text-sm font-semibold text-muted underline-offset-4 hover:text-royal hover:underline">
             Change my answers
           </button>
@@ -499,11 +576,11 @@ function QuoteBuilder() {
 
 
 function Quote() {
-  const steps = ['Tell us about the space', 'We send your quote on WhatsApp', 'We come and clean']
+  const steps = ['Tell us about the space', 'We send your quote', 'We come and clean']
   return (
     <section id="quote" className="relative bg-royal py-20 text-white sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="flex flex-col justify-between gap-10">
+      <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
+        <div data-reveal className="flex flex-col gap-10">
           <div>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Free quote</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
@@ -532,9 +609,9 @@ function Areas() {
   const hit = term.length > 1 ? LAGOS_AREAS.find((a) => a.toLowerCase().includes(term) || term.includes(a.toLowerCase())) : undefined
   const shown = LAGOS_AREAS.filter((a) => a !== 'VI').slice(0, 24)
   return (
-    <section id="areas" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <section id="areas" className="px-5 lg:px-12 xl:px-20 py-20 sm:px-8 sm:py-28">
       <div className="grid items-stretch gap-12 lg:grid-cols-2">
-        <div data-reveal className="flex flex-col justify-between gap-8">
+        <div data-reveal className="flex flex-col gap-8">
           <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">Where we work</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">All over Lagos, and beyond it.</h2>
@@ -606,7 +683,7 @@ function Areas() {
 function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="bg-ice py-20 sm:py-28">
+    <section id="faq" className="bg-ice py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div data-reveal className="text-center">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">FAQ</p>
@@ -660,10 +737,10 @@ function Cta() {
 function Footer() {
   return (
     <footer className="bg-ink pb-24 pt-16 text-white sm:pb-14">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="grid gap-10 px-5 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-sm text-white/65">Deep cleaning and industrial cleaning for homes, offices, factories and new buildings, in Lagos and outside Lagos.</p>
+          <p className="mt-5 max-w-sm text-white/65">Deep cleaning, industrial cleaning, furniture washing and rug cleaning for homes, offices, factories and new buildings, in Lagos and outside Lagos.</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-crown">Pages</p>
@@ -682,13 +759,13 @@ function Footer() {
           <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-wa px-5 py-3 font-bold transition hover:brightness-110">
             <WhatsAppIcon /> Chat on WhatsApp
           </a>
-          <p className="mt-4 flex items-center gap-2 text-white/70">
-            <Icon name="pin" className="h-4 w-4" /> Lagos, Nigeria
-          </p>
+          <a href={`mailto:${EMAIL}`} className="mt-4 flex items-center gap-2 break-all text-white/80 hover:text-white"><Icon name="mail" className="h-4 w-4 shrink-0" /> {EMAIL}</a>
+          <a href={`tel:${PHONE}`} className="mt-2.5 flex items-center gap-2 text-white/80 hover:text-white"><Icon name="phone" className="h-4 w-4 shrink-0" /> {PHONE_SHOW}</a>
+          <p className="mt-2.5 flex gap-2 text-white/70"><Icon name="pin" className="mt-1 h-4 w-4 shrink-0" /> {ADDRESS}</p>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-between gap-3 border-t border-white/10 px-5 pt-6 text-sm text-white/50 sm:px-8">
-        <p>© {new Date().getFullYear()} BizQueen Cleaning Services</p>
+      <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-white/10 px-5 pt-6 text-sm text-white/50 sm:px-8">
+        <p>© {new Date().getFullYear()} BQ Cleaning Services · CAC {CAC}</p>
         <p>
           Website by{' '}
           <a href="https://ferasstudio.vercel.app" className="text-white/80 underline underline-offset-4 hover:text-white">
@@ -712,13 +789,14 @@ export default function App() {
   useReveal()
   return (
     <>
-      <DemoBanner />
       <Header />
       <main>
         <Hero />
         <Strip />
-        <Work />
         <Services />
+        <Work />
+        <Gallery />
+        <Reviews />
         <Checklist />
         <Quote />
         <Areas />
@@ -727,7 +805,6 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWa />
-      <Watermark />
     </>
   )
 }
