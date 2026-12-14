@@ -145,11 +145,16 @@ export default function App() {
           </ul>
         </section>
 
-        <section className="relative mt-12 h-[24rem] overflow-hidden sm:h-[30rem]" data-reveal>
-          <img src={IMG('pastel-stack')} alt="Model holding a stack of pastel padlock totes" loading="lazy" className="h-full w-full object-cover object-[center_20%]" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-black/55 p-5">
-            <p className="hand text-[2.4rem] leading-[0.9] text-white">pick your colour</p>
-            <button type="button" onClick={() => setSheet(PRODUCTS.find((p) => p.id === 'padlock-tote')!)} className="pink-btn mt-3 !w-auto px-5">Shop the padlock tote</button>
+        <section className="mt-12 grid overflow-hidden bg-blush md:grid-cols-2" data-reveal>
+          <img src={IMG('pastel-stack')} alt="Model holding a stack of pastel padlock totes" loading="lazy" className="aspect-[4/5] w-full object-cover object-top md:aspect-auto md:h-[34rem]" />
+          <div className="relative flex flex-col justify-center px-6 py-8 md:px-12">
+            <Flower className="absolute right-5 top-5 h-12 w-12 rotate-12" />
+            <p className="hand text-[2.6rem] leading-[0.9] md:text-6xl">pick your colour</p>
+            <p className="mt-3 max-w-sm text-sm text-muted">The pastel padlock tote comes in pink, mint, yellow and lilac. It fits a laptop and still looks cute.</p>
+            <div className="mt-5 flex gap-2.5" aria-hidden="true">
+              {['#F6B8CF', '#7FD9C9', '#F6E27A', '#CDBBE8'].map((c) => <span key={c} className="h-8 w-8 rounded-full border-2 border-white shadow-sm" style={{background: c}} />)}
+            </div>
+            <button type="button" onClick={() => setSheet(PRODUCTS.find((p) => p.id === 'padlock-tote')!)} className="pink-btn mt-6 !w-auto self-start !bg-ink px-6 text-white">Shop the padlock tote · {naira(38000)}</button>
           </div>
         </section>
 
