@@ -54,7 +54,7 @@ export function DemoBanner() {
   return (
     <p className="bg-ink px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
       Demo website by{' '}
-      <a href="https://ferasportfolio.vercel.app" className="underline underline-offset-2">
+      <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">
         Fera's Studio
       </a>
       . Launching soon on its own domain.

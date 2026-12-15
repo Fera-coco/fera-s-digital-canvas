@@ -120,6 +120,7 @@ export const fr: Record<string, string> = {
   "rooms · choose where to go": "salles · choisissez où aller",
   "Special exhibition: The Open Call": "Exposition spéciale : l'Appel ouvert",
   "Take the gallery walk →": "Faire la visite de la galerie →",
+  "See the business websites →": "Voir les sites web d'entreprises →",
   "You are here": "Vous êtes ici",
   "Open for freelance projects and collaborations.": "Ouvert aux projets freelance et aux collaborations.",
   "Leaving the exhibition": "Vous quittez l'exposition",

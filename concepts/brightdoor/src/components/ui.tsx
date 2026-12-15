@@ -23,7 +23,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function DemoBanner() {
   return (
     <div className="bg-ink px-4 py-2 text-center text-[12px] text-cream/85">
-      Concept website by <a className="font-semibold text-gold underline-offset-2 hover:underline" href="https://ferasportfolio.vercel.app">Fera's Studio</a>. Listings, prices and agents are samples.
+      Concept website by <a className="font-semibold text-gold underline-offset-2 hover:underline" href="https://ferasstudio.vercel.app/websites">Fera's Studio</a>. Listings, prices and agents are samples.
     </div>
   );
 }
@@ -76,7 +76,7 @@ export function Footer() {
         <div className="text-sm">
           <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">About this site</p>
           <p className="mt-3">
-            A concept by <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold hover:underline">Fera's Studio</a>, built to show what a Lagos estate agency website can do. Photos from Unsplash.
+            A concept by <a href="https://ferasstudio.vercel.app/websites" className="font-semibold text-gold hover:underline">Fera's Studio</a>, built to show what a Lagos estate agency website can do. Photos from Unsplash.
           </p>
         </div>
       </div>

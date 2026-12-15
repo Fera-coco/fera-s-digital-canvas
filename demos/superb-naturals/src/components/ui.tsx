@@ -37,7 +37,7 @@ export function Header() {
       {/* demo banner: hidden on the live site (built with VITE_SITE_URL) */}
       {!import.meta.env.VITE_SITE_URL && (
         <div className="bg-leaf px-4 py-2 text-center text-[0.78rem] font-medium text-white">
-          Demo website by <a href="/" className="font-bold text-butter underline-offset-2 hover:underline">Fera's Studio</a>. Launching soon on its own domain.
+          Demo website by <a href="https://ferasstudio.vercel.app/websites" className="font-bold text-butter underline-offset-2 hover:underline">Fera's Studio</a>. Launching soon on its own domain.
         </div>
       )}
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur">
@@ -102,7 +102,7 @@ export function Footer() {
           <p className="mt-3 text-white/70">Orders, questions and delivery on WhatsApp. We deliver across Nigeria and internationally.</p>
         </div>
       </div>
-      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/60">© 2026 Superb Natural Beauty Ventures · Website by <a href="https://ferasstudio.vercel.app" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">Fera's Studio</a></div>
+      <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/60">© 2026 Superb Natural Beauty Ventures · Website by <a href="https://ferasstudio.vercel.app/websites" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">Fera's Studio</a></div>
     </footer>
   );
 }

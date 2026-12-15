@@ -73,7 +73,7 @@ export function Layout() {
           </ul>
           <p className="text-sm text-cream/60 sm:col-span-2">
             © {new Date().getFullYear()} {shop.shopName}. Website by{' '}
-            <a href="https://ferasportfolio.vercel.app" className="underline hover:text-gold">
+            <a href="https://ferasstudio.vercel.app/websites" className="underline hover:text-gold">
               Fera's Studio
             </a>
             .

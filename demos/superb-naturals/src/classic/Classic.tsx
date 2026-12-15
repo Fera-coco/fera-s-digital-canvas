@@ -26,7 +26,7 @@ export function ClassicHeader() {
       <div className="bg-ink px-4 py-2.5 text-center text-[0.78rem] text-white">
         Order online or on WhatsApp · Pay by bank transfer ·{" "}
         <span className="text-white/60">
-          Demo by <a href="/" className="underline underline-offset-2">Fera's Studio</a>
+          Demo by <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a>
         </span>
       </div>
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-white">

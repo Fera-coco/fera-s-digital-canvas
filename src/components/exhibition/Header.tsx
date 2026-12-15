@@ -170,6 +170,14 @@ const Header = () => {
             </p>
             <div className="flex flex-wrap gap-2">
               <Link
+                to="/websites"
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className="rounded-full bg-coral px-4 py-2 text-sm font-medium text-ink"
+              >
+                {t("See the business websites →")}
+              </Link>
+              <Link
                 to={OPEN_CALL_PATH}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}

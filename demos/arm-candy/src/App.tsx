@@ -194,7 +194,7 @@ export default function App() {
         <p className="text-2xl font-semibold tracking-tight">arm candy</p>
         <ul className="tiny mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-muted">{NAV.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
         <p className="mx-auto mt-5 max-w-sm text-xs text-muted">Photos are for display only. We do not own these pictures.</p>
-        <p className="mt-2 text-xs text-muted">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+        <p className="mt-2 text-xs text-muted">Website by <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
       <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid place-items-center rounded-full bg-[#25D366] text-white shadow-lg" style={{width: '3.25rem', height: '3.25rem'}}><WhatsAppIcon className="h-6 w-6" /></a>
