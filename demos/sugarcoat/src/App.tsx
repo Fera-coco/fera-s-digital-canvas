@@ -200,7 +200,7 @@ export default function App() {
             <div><p className="font-bold text-baby">Explore</p><ul className="mt-2 space-y-1.5">{NAV.map(([l, h]) => <li key={h}><a href={h}>{l}</a></li>)}</ul></div>
             <div><p className="font-bold text-baby">Say hello</p><ul className="mt-2 space-y-1.5"><li><a href={studioLink()} target="_blank" rel="noopener">WhatsApp</a></li><li>Instagram</li><li>Lekki, Lagos</li><li>Card, transfer and USSD</li></ul></div>
           </div>
-          <p className="mt-8 overflow-hidden whitespace-nowrap pb-[0.12em] font-display text-[17vw] leading-[1] text-baby lg:text-[min(11rem,15vw)]">sugarcoat</p>
+          <p className="mt-8 whitespace-nowrap pb-[0.32em] font-display text-[16vw] leading-[1] text-baby lg:text-[min(11rem,14vw)]">sugarcoat</p>
           <p className="pb-4 pt-2 text-xs text-white/70">Photos are for display only. We do not own these pictures.</p>
         </div>
         <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
