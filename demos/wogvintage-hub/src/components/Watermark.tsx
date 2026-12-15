@@ -22,7 +22,7 @@ export function DemoBanner() {
   return (
     <p className="bg-ink px-4 py-2 text-center text-xs font-medium tracking-wide text-cream/90 sm:text-sm">
       Demo website by{' '}
-      <a href="https://ferasportfolio.vercel.app" className="underline decoration-gold underline-offset-2 hover:text-gold">
+      <a href="https://ferasstudio.vercel.app/websites" className="underline decoration-gold underline-offset-2 hover:text-gold">
         Fera's Studio
       </a>
       . Launching soon on its own domain.

@@ -203,7 +203,7 @@ export default function App() {
           <p className="mt-8 overflow-hidden whitespace-nowrap pb-[0.12em] font-display text-[17vw] leading-[1] text-baby lg:text-[min(11rem,15vw)]">sugarcoat</p>
           <p className="pb-4 pt-2 text-xs text-white/70">Photos are for display only. We do not own these pictures.</p>
         </div>
-        <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+        <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">Website by <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
       <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl"><WhatsAppIcon className="h-7 w-7" /></a>

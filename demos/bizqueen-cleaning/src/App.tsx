@@ -768,7 +768,7 @@ function Footer() {
         <p>© {new Date().getFullYear()} BQ Cleaning Services · CAC {CAC}</p>
         <p>
           Website by{' '}
-          <a href="https://ferasstudio.vercel.app" className="text-white/80 underline underline-offset-4 hover:text-white">
+          <a href="https://ferasstudio.vercel.app/websites" className="text-white/80 underline underline-offset-4 hover:text-white">
             Fera's Studio
           </a>
         </p>

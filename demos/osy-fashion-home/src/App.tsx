@@ -416,7 +416,7 @@ export default function App() {
         <p className="mt-4 text-center font-serif text-[clamp(1.6rem,4vw,3rem)] font-semibold italic text-gold-soft">Elegance Redefined</p>
         <p className="mt-10 border-t border-cream/15 py-5 text-center text-xs text-cream/50">
           Made-to-measure womenswear · Open {HOURS} · © {new Date().getFullYear()} O.S.Y Fashion Home · Website by{' '}
-          <a href="https://ferasportfolio.vercel.app" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
+          <a href="https://ferasstudio.vercel.app/websites" className="font-semibold text-gold-soft hover:underline">Fera's Studio</a>
         </p>
       </footer>
 

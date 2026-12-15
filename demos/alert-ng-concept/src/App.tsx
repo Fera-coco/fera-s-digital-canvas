@@ -668,7 +668,7 @@ function Footer() {
         </p>
         <p>
           Concept by{' '}
-          <a href="https://ferasstudio.vercel.app" className="underline underline-offset-4 hover:text-bone">
+          <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-4 hover:text-bone">
             Fera's Studio
           </a>
         </p>

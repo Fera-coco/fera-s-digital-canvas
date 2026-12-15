@@ -666,7 +666,7 @@ function Footer() {
         <p>© {new Date().getFullYear()} ALERT NG. A {COMPANY_URL ? <a href={COMPANY_URL} className="text-white/70 underline underline-offset-2 hover:text-white">DAMSTECHNOLOGIES</a> : 'DAMSTECHNOLOGIES'} product.</p>
         <p>
           Website by{' '}
-          <a href="https://ferasstudio.vercel.app" className="text-white/70 underline underline-offset-4 hover:text-white">
+          <a href="https://ferasstudio.vercel.app/websites" className="text-white/70 underline underline-offset-4 hover:text-white">
             Fera's Studio
           </a>
         </p>

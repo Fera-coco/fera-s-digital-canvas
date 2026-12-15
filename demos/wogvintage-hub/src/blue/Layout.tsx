@@ -68,7 +68,7 @@ export function BlueLayout() {
           </ul>
           <p className="text-sm text-white/60 sm:col-span-2">
             © {new Date().getFullYear()} {shop.shopName}. Website by{' '}
-            <a href="https://ferasportfolio.vercel.app" className="underline hover:text-sun">
+            <a href="https://ferasstudio.vercel.app/websites" className="underline hover:text-sun">
               Fera's Studio
             </a>
             .

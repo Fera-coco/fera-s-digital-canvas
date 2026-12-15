@@ -238,7 +238,7 @@ export default function App() {
           <p className="mt-10 whitespace-nowrap font-display text-[19vw] leading-[0.84] lg:mt-14 lg:text-[13.6vw]">Main<br className="lg:hidden" /> <span className="text-accent">Character</span></p>
           <p className="py-5 text-[0.7rem] text-white/60">Photos are for display only. We do not own these pictures.</p>
         </div>
-        <p className="border-t border-white/15 px-4 py-4 text-xs text-white/60">Website by <a href="https://ferasstudio.vercel.app" className="underline underline-offset-2">Fera's Studio</a></p>
+        <p className="border-t border-white/15 px-4 py-4 text-xs text-white/60">Website by <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
       <a href={studioLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-5 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl"><WhatsAppIcon className="h-7 w-7" /></a>
