@@ -20,6 +20,8 @@ export type Order = {
   total: number;
   totalText: string;
   when: string;
+  /* Set once the owner confirms payment; carried in the later links. */
+  paid?: number;
 };
 
 export const DEFAULT_FROM = "Superb Naturals <orders@superbnaturals.com.ng>";
@@ -117,6 +119,9 @@ export const row = (label: string, value: string) =>
 
 export const button = (href: string, label: string) =>
   `<a href="${esc(href)}" style="display:inline-block;background:${C.leaf};color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">${label}</a>`;
+
+export const buttonAlt = (href: string, label: string) =>
+  `<a href="${esc(href)}" style="display:inline-block;background:#ffffff;color:${C.blush};text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:999px;border:2px solid ${C.blush};">${label}</a>`;
 
 export const itemsTable = (o: Order, totalLabel = o.totalText) => `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:15px;">
