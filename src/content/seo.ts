@@ -264,7 +264,7 @@ export const jsonLd = (m: PageMeta) => {
       email: `mailto:${site.email}`,
       worksFor: { "@id": STUDIO_ID },
       knowsAbout: ["UX design", "UI design", "Product design", "Web development", "Front-end development", "React"],
-      sameAs: [...site.socials.map((s) => s.href), "https://github.com/Fera-coco", "https://fera-designs.vercel.app"],
+      sameAs: [...site.socials.map((s) => s.href), "https://github.com/Fera-coco", "https://ferababs.vercel.app"],
     },
     {
       "@type": m.type === "profile" ? "ProfilePage" : "WebPage",
