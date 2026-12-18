@@ -55,9 +55,22 @@ export const toggleLove = (slug: string) =>
   set((s) => ({ ...s, loved: s.loved.includes(slug) ? s.loved.filter((x) => x !== slug) : [...s.loved, slug] }));
 
 export const placeOrder = (o: Omit<Order, "ref" | "at" | "lines">) => {
-  const ref = "SN-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const ref = "SN-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
   set((s) => ({ ...s, orders: [{ ...o, ref, lines: s.cart, at: new Date().toISOString() }, ...s.orders].slice(0, 10), cart: [] }));
   return ref;
+};
+
+/* Live site only: asks the server to email the order to the owner and,
+   if they gave an address, to the customer. The Resend key stays on the
+   server (api/order.ts). keepalive lets it finish while the page moves on;
+   if it fails, the WhatsApp step still works as before. */
+export const sendOrderEmails = (o: { ref: string; lines: Line[]; zone: string; name: string; phone: string; email: string; area: string; address: string; note: string; website: string }) => {
+  if (!import.meta.env.VITE_SITE_URL) return;
+  try {
+    fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(o), keepalive: true }).catch(() => {});
+  } catch {
+    /* network unavailable */
+  }
 };
 
 export const cartCount = (s: State) => s.cart.reduce((n, l) => n + l.qty, 0);

@@ -4,14 +4,14 @@ import { fromKey, img, naira, waLink } from "../data/products";
 import { WaIcon } from "../components/ui";
 import { Bank } from "../components/icons";
 import { BANK, ZONES, zoneById } from "../data/delivery";
-import { placeOrder, setQty, useStore } from "../lib/store";
+import { placeOrder, sendOrderEmails, setQty, useStore } from "../lib/store";
 
 const total = (lines: { slug: string; qty: number }[]) => lines.reduce((t, l) => t + (fromKey(l.slug)?.price ?? 0) * l.qty, 0);
 
 export function Cart() {
   const s = useStore();
   const nav = useNavigate();
-  const [f, setF] = useState({ name: "", phone: "", email: "", zone: "", area: "", address: "", note: "" });
+  const [f, setF] = useState({ name: "", phone: "", email: "", zone: "", area: "", address: "", note: "", website: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const sub = total(s.cart);
   const z = zoneById(f.zone);
@@ -27,7 +27,10 @@ export function Cart() {
     if (f.address.trim().length < 8) x.address = "Please add your full delivery address.";
     setErr(x);
     if (Object.keys(x).length) return;
-    const ref = placeOrder({ name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), zone: z!.label, fee: z!.fee, area: f.area.trim(), address: f.address.trim(), note: f.note.trim() });
+    const lines = s.cart;
+    const details = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), area: f.area.trim(), address: f.address.trim(), note: f.note.trim() };
+    const ref = placeOrder({ ...details, zone: z!.label, fee: z!.fee });
+    sendOrderEmails({ ref, lines, zone: z!.id, website: f.website, ...details });
     nav(`/order/${ref}`);
   };
 
@@ -97,6 +100,7 @@ export function Cart() {
           <Field label="City or town" error={err.area}><input className="field" placeholder="e.g. Ikeja" value={f.area} onChange={set("area")} /></Field>
           <Field label="Delivery address" error={err.address}><textarea className="field min-h-24" autoComplete="street-address" value={f.address} onChange={set("address")} /></Field>
           <Field label="Note (optional)"><input className="field" placeholder="Landmark, best time to call…" value={f.note} onChange={set("note")} /></Field>
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={f.website} onChange={set("website")} />
         </div>
         <div className="mt-6 rounded-2xl bg-butter-soft p-4 text-sm">
           <p className="flex items-center gap-2 font-bold"><Bank size={18} /> You'll pay by bank transfer</p>
