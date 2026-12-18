@@ -18,40 +18,25 @@
 */
 import { fromKey, WHATSAPP } from "../src/data/products";
 import { BANK, zoneById } from "../src/data/delivery";
+import { C, DEFAULT_FROM, button, esc, itemsTable, lagosTime, lineText, naira, row, sendEmail, shell, signOrder, waNumber, type Line, type Order } from "./_shared";
 
 export const config = { runtime: "edge" };
 
 const REF = /^SN-[A-Z0-9]{5,8}$/;
 const PHONE = /^(\+?234|0)[789][01]\d{8}$/;
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
-const DEFAULT_FROM = "Superb Naturals <orders@superbnaturals.com.ng>";
 
 const reply = (status: number, body: Record<string, unknown> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-const naira = (n: number) => "₦" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /* Plain text from the form: trimmed, single-spaced, capped. */
 const clean = (v: unknown, max: number) =>
   // oxlint-disable-next-line no-control-regex
   typeof v === "string" ? v.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").replace(/[ \t]+/g, " ").trim().slice(0, max) : "";
 
-const lagosTime = (d: Date) =>
-  new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Lagos",
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  }).format(d);
 
-type Line = { label: string; qty: number; price: number };
 
 export default async function handler(req: Request) {
   if (req.method !== "POST") return reply(405, { error: "method" });
@@ -110,16 +95,10 @@ export default async function handler(req: Request) {
   const total = products + (fee ?? 0);
   const totalText = naira(total) + (fee === null ? " + delivery" : "");
   const when = lagosTime(new Date());
-  const order = { ref, name, phone, email, area, address, note, zone: zone.label, fee, lines, products, total, totalText, when };
+  const order: Order = { ref, name, phone, email, area, address, note, zone: zone.label, fee, lines, products, total, totalText, when };
+  const paidLink = `${new URL(req.url).origin}/api/paid?t=${await signOrder(order, key)}`;
 
-  const send = (payload: Record<string, unknown>, idem: string) =>
-    fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${key}`, "content-type": "application/json", "idempotency-key": idem },
-      body: JSON.stringify(payload),
-    }).then(async (r) => {
-      if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
-    });
+  const send = (payload: Record<string, unknown>, idem: string) => sendEmail(key, payload, idem);
 
   const jobs: Promise<void>[] = [
     send(
@@ -128,8 +107,8 @@ export default async function handler(req: Request) {
         to: [owner],
         ...(email ? { reply_to: email } : {}),
         subject: `New order ${ref} | ${totalText}`,
-        html: ownerHtml(order),
-        text: ownerText(order),
+        html: ownerHtml(order, paidLink),
+        text: ownerText(order, paidLink),
       },
       `order-${ref}-owner`,
     ),
@@ -158,64 +137,7 @@ export default async function handler(req: Request) {
 
 /* ---------- Email content ---------- */
 
-type Order = {
-  ref: string;
-  name: string;
-  phone: string;
-  email: string;
-  area: string;
-  address: string;
-  note: string;
-  zone: string;
-  fee: number | null;
-  lines: Line[];
-  products: number;
-  total: number;
-  totalText: string;
-  when: string;
-};
-
-const C = { ink: "#1a2a20", stone: "#5f6b63", leaf: "#1e6b3e", leafSoft: "#ddefd9", blush: "#e0457b", cream: "#fbf6ee", paper: "#fffdf9" };
-
-const waNumber = (phone: string) => {
-  const d = phone.replace(/\D/g, "");
-  return d.startsWith("234") ? d : "234" + d.replace(/^0/, "");
-};
-
-const shell = (title: string, inner: string) => `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
-<body style="margin:0;background:${C.cream};font-family:Arial,Helvetica,sans-serif;color:${C.ink};">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.cream};padding:24px 12px;">
-<tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${C.paper};border-radius:16px;overflow:hidden;">
-<tr><td style="background:${C.leaf};padding:20px 28px;color:#ffffff;font-size:20px;font-weight:bold;letter-spacing:0.3px;">Superb Naturals</td></tr>
-<tr><td style="padding:28px;">${inner}</td></tr>
-</table>
-<p style="font-size:12px;color:${C.stone};margin:16px 0 0;">superbnaturals.com.ng</p>
-</td></tr></table>
-</body></html>`;
-
-const itemsTable = (o: Order) => `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:15px;">
-<tr><th align="left" style="padding:8px 0;border-bottom:2px solid ${C.leafSoft};color:${C.stone};font-size:12px;text-transform:uppercase;">Product</th>
-<th align="center" style="padding:8px 0;border-bottom:2px solid ${C.leafSoft};color:${C.stone};font-size:12px;text-transform:uppercase;">Qty</th>
-<th align="right" style="padding:8px 0;border-bottom:2px solid ${C.leafSoft};color:${C.stone};font-size:12px;text-transform:uppercase;">Amount</th></tr>
-${o.lines
-  .map(
-    (l) => `<tr><td style="padding:10px 0;border-bottom:1px solid ${C.leafSoft};">${esc(l.label)}<br><span style="color:${C.stone};font-size:13px;">${naira(l.price)} each</span></td>
-<td align="center" style="padding:10px 0;border-bottom:1px solid ${C.leafSoft};">${l.qty}</td>
-<td align="right" style="padding:10px 0;border-bottom:1px solid ${C.leafSoft};">${naira(l.price * l.qty)}</td></tr>`,
-  )
-  .join("")}
-<tr><td colspan="2" style="padding:10px 0 4px;">Products</td><td align="right" style="padding:10px 0 4px;">${naira(o.products)}</td></tr>
-<tr><td colspan="2" style="padding:4px 0;">Delivery (${esc(o.zone)})</td><td align="right" style="padding:4px 0;">${o.fee !== null ? naira(o.fee) : "To be quoted"}</td></tr>
-<tr><td colspan="2" style="padding:10px 0;font-size:18px;font-weight:bold;border-top:2px solid ${C.leafSoft};">Total</td><td align="right" style="padding:10px 0;font-size:18px;font-weight:bold;border-top:2px solid ${C.leafSoft};">${esc(o.totalText)}</td></tr>
-</table>`;
-
-const row = (label: string, value: string) =>
-  `<tr><td valign="top" style="padding:6px 12px 6px 0;color:${C.stone};font-size:14px;white-space:nowrap;">${label}</td><td style="padding:6px 0;font-size:15px;">${value}</td></tr>`;
-
-function ownerHtml(o: Order) {
+function ownerHtml(o: Order, paidLink: string) {
   const wa = `https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(`Hello ${o.name.split(" ")[0]}, thank you for your Superb Naturals order ${o.ref}.`)}`;
   return shell(
     `New order ${o.ref}`,
@@ -232,11 +154,15 @@ ${o.note ? row("Note", esc(o.note)) : ""}
 ${row("Order time", esc(o.when))}
 </table>
 <h2 style="font-size:16px;margin:0 0 4px;">Order</h2>
-${itemsTable(o)}`,
+${itemsTable(o)}
+<div style="margin:28px 0 0;padding:20px;border-radius:12px;background:${C.leafSoft};text-align:center;">
+${button(paidLink, "Mark as paid")}
+<p style="margin:12px 0 0;font-size:13px;color:${C.stone};">Tap this once the customer's proof of payment arrives on WhatsApp. You'll get a "Paid ${esc(o.ref)}" email to keep.</p>
+</div>`,
   );
 }
 
-function ownerText(o: Order) {
+function ownerText(o: Order, paidLink: string) {
   return [
     `New order ${o.ref} | ${o.totalText}`,
     `Placed ${o.when} (Lagos time). Payment not confirmed yet.`,
@@ -247,10 +173,12 @@ function ownerText(o: Order) {
     `Deliver to: ${o.address}, ${o.area} (${o.zone})`,
     o.note ? `Note: ${o.note}` : "",
     "",
-    ...o.lines.map((l) => `${l.qty} x ${l.label} = ${naira(l.price * l.qty)}`),
+    ...lineText(o),
     `Products: ${naira(o.products)}`,
     `Delivery (${o.zone}): ${o.fee !== null ? naira(o.fee) : "to be quoted"}`,
     `Total: ${o.totalText}`,
+    "",
+    `Mark as paid (after the proof of payment arrives): ${paidLink}`,
   ]
     .filter((x, i, a) => x !== "" || a[i - 1] !== "")
     .join("\n");
@@ -283,7 +211,7 @@ ${row("Narration", esc(o.ref))}
 </table>
 </div>
 <p style="margin:20px 0 12px;font-size:15px;">Then send a screenshot of your transfer on WhatsApp so we can confirm it.</p>
-<a href="${esc(proofLink(o))}" style="display:inline-block;background:${C.leaf};color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px;">Send proof on WhatsApp</a>
+${button(proofLink(o), "Send proof on WhatsApp")}
 <p style="margin:20px 0 0;font-size:14px;color:${C.stone};">Delivering to: ${esc(o.address)}, ${esc(o.area)}.<br>Orders are dispatched within 2–3 days after payment is confirmed. Questions? Just reply to this email.</p>`,
   );
 }
@@ -292,7 +220,7 @@ function customerText(o: Order) {
   return [
     `Thank you, ${o.name.split(" ")[0]}! We've received your Superb Naturals order ${o.ref}.`,
     "",
-    ...o.lines.map((l) => `${l.qty} x ${l.label} = ${naira(l.price * l.qty)}`),
+    ...lineText(o),
     `Products: ${naira(o.products)}`,
     `Delivery (${o.zone}): ${o.fee !== null ? naira(o.fee) : "to be quoted on WhatsApp"}`,
     `Total: ${o.totalText}`,
