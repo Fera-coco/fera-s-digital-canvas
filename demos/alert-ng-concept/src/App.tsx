@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react'
 import {Icon, Mark} from './icons'
-import {CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
+import {APP_URL, CATEGORIES, COMPANY_URL, CONTACT_EMAIL, FAQ, PILLARS, PROBLEMS, STEPS, WAITLIST_URL, WHY} from './content'
 import {addDetails, clearError, joinWithEmail, NG_STATES, useWaitlist} from './waitlist'
 import {LiveMap, type Palette} from './LiveMap'
 import {Legal} from './Legal'
@@ -140,6 +140,9 @@ function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
+          <a href={APP_URL} className="hidden rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-bone transition hover:border-hazard hover:text-hazard md:inline-flex">
+            Open the app
+          </a>
           <a href="#waitlist" className="hidden rounded-full bg-hazard px-5 py-2.5 text-sm font-semibold text-void transition hover:bg-bone sm:inline-flex">
             Join the waitlist
           </a>
@@ -161,6 +164,9 @@ function Header() {
           })}
           <a href="#waitlist" onClick={() => setOpen(false)} className="mt-5 flex justify-center rounded-full bg-hazard py-4 font-semibold text-void">
             Join the waitlist
+          </a>
+          <a href={APP_URL} className="mt-3 flex justify-center rounded-full border border-white/20 py-4 font-semibold text-bone">
+            Open the app
           </a>
         </nav>
       )}
@@ -654,6 +660,9 @@ function Footer() {
             </li>
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-hazard">{CONTACT_EMAIL}</a>
+            </li>
+            <li>
+              <a href={APP_URL} className="hover:text-hazard">app.stayalert.ng</a>
             </li>
           </ul>
         </div>
