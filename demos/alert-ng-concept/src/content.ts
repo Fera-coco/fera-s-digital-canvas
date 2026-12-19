@@ -17,6 +17,7 @@ export const HERO_PHOTO = ''
 
 export const CONTACT_EMAIL = 'alertnigeria.ng@gmail.com'
 export const COMPANY_URL = 'https://dams-technologies.vercel.app'
+export const APP_URL = 'https://app.stayalert.ng'
 
 export const PROBLEMS = [
   {icon: 'clock', title: 'Delayed information', text: 'News of an incident often arrives late, through forwarded messages and social media.'},
