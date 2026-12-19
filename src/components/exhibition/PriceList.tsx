@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Gift } from "lucide-react";
 import { useCurrency } from "@/hooks/use-currency";
 import { useSaleOn } from "@/hooks/use-sale";
@@ -231,16 +232,8 @@ const PriceList = () => {
               <span aria-hidden className="text-stone">
                 ·
               </span>
-              {t("A 60% deposit is required before work begins; the remaining 40% is due before final handover.")}
+              {t("A 50% deposit is required before work begins; the remaining 50% is due before launch.")}
             </li>
-            {onSale && (
-              <li className="flex gap-2">
-                <span aria-hidden className="text-stone">
-                  ·
-                </span>
-                {t("During the Christmas sale (until Sunday 20 December), website packages start with a 50% payment instead.")}
-              </li>
-            )}
             {terms.map((term) => (
               <li key={term} className="flex gap-2">
                 <span aria-hidden className="text-stone">
@@ -250,6 +243,12 @@ const PriceList = () => {
               </li>
             ))}
           </ul>
+          <p className="px-5 pb-6 text-sm md:px-6">
+            <Link to="/terms" className="link-out font-medium">
+              {t("Read the full client agreement and refund policy")}
+            </Link>{" "}
+            <span aria-hidden className="text-coral-ink">→</span>
+          </p>
         </details>
 
         {/* ask */}

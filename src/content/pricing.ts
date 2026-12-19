@@ -181,9 +181,9 @@ export const priceGroups: PriceGroup[] = [
 export const howItWorks = [
   { title: "Enquiry and brief", text: "Tell us about your business, your goals and what you need." },
   { title: "Scope and quote", text: "We confirm the deliverables, timeline and final price before work begins." },
-  { title: "Deposit and kickoff", text: "A 60% deposit secures the project and starts the work." },
+  { title: "Deposit and kickoff", text: "A 50% deposit secures the project and starts the work." },
   { title: "Design and delivery", text: "We share progress, gather your feedback and complete the agreed work." },
-  { title: "Final payment and handover", text: "The remaining 40% is paid before final files, credentials or website handover." },
+  { title: "Final payment and handover", text: "The remaining 50% is paid before launch, final files, credentials or website handover." },
 ];
 
 export const terms = [
