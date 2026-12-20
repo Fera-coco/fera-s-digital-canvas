@@ -37,25 +37,25 @@
     },
     {
       "number": "04",
-      "stage": "Review",
+      "stage": "Launched",
       "shareDetails": true,
       "business": "BizQueen Cleaning Services",
       "category": "Cleaning services",
       "country": "Nigeria",
-      "note": "Demo shared with the owner. Adding her feedback and final details.",
+      "note": "Live now. Moving to its own domain soon.",
       "image": "/open-call/bizqueen-cleaning.jpg",
-      "url": ""
+      "url": "https://ferasstudio.vercel.app/demos/bizqueen-cleaning/"
     },
     {
       "number": "05",
-      "stage": "Development",
+      "stage": "Launched",
       "shareDetails": true,
       "business": "DAMS TECHNOLOGIES",
       "category": "Other",
       "country": "Nigeria",
-      "note": "Design chosen. Finishing the ALERT NG site for launch.",
+      "note": "ALERT NG is live on its own domain.",
       "image": "/demos/alert-ng-concept/og.jpg",
-      "url": ""
+      "url": "https://stayalert.ng"
     }
   ],
   "_exampleConfirmedSpot": {

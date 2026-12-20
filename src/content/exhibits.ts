@@ -965,16 +965,15 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Service business website, Open Call",
     year: "2026",
-    statuses: ["In progress", "Client project", "Open Call 2026"],
+    statuses: ["Completed", "Client project", "Open Call 2026"],
     tone: "coral",
     summary:
       "A website for a deep and industrial cleaning company in Lagos, led by before-and-after photos of real jobs, with quotes on WhatsApp.",
     intro:
-      "BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside it. It was one of five businesses chosen for the studio's 2026 Open Call. The demo is with the owner, and I'm adding her feedback and final details.",
+      "BizQueen cleans homes, offices, factories and new buildings, in Lagos and outside it. It was one of five businesses chosen for the studio's 2026 Open Call. The site is live, with her services, before-and-after photos and a quote form.",
     role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
-    links: [],
-    linkNote: "The live site will be linked here at launch.",
+    links: [{ label: "Visit the website", href: "https://ferasstudio.vercel.app/demos/bizqueen-cleaning/" }],
     cover: {
       src: "/exhibits/oc-bizqueen.webp",
       alt: "BizQueen homepage with the headline 'We clean what others skip.' beside a before and after photo of a kitchen, and Get a free quote and See our work buttons",
@@ -1019,7 +1018,7 @@ export const exhibits: Exhibit[] = [
     discipline: "both",
     medium: "Product waitlist website, Open Call",
     year: "2026",
-    statuses: ["In progress", "Client project", "Open Call 2026"],
+    statuses: ["Completed", "Client project", "Open Call 2026"],
     tone: "blush",
     summary:
       "A waitlist website for ALERT NG, a security alert app in development by DAMS Technologies, explaining the app and collecting early sign-ups.",
@@ -1027,8 +1026,7 @@ export const exhibits: Exhibit[] = [
       "DAMS Technologies was the fifth business chosen for the studio's 2026 Open Call. The business already had its own website, so its Open Call site is for ALERT NG, an app it's building to keep communities informed about security threats and emergencies near them. Two designs were shared, and the owner chose the studio's own take, built around caution-tape yellow.",
     role: ["Web design", "Front-end development"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
-    links: [],
-    linkNote: "The live site will be linked here at launch.",
+    links: [{ label: "Visit the website", href: "https://stayalert.ng" }],
     cover: {
       src: "/exhibits/oc-alertng.webp",
       alt: "ALERT NG homepage on a black background with the headline 'Stay Aware. Stay Alert. Stay Safe.' and ALERT in a yellow block, an email field and a pixel map of Nigeria with a sample Lagos alert",
