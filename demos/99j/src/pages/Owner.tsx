@@ -5,9 +5,12 @@ import {IMG, naira} from '../store'
 import {getLang, pDetail, pName, tr} from '../i18n'
 import {iso, nextDays, toggleDayOff, toggleSoldOut, useShared} from '../demoState'
 import {LangSwitch} from '../App'
+import {LiveView} from './LiveView'
+import {StoreStatus} from './StoreStatus'
+import {Notifications} from './Notifications'
 
 /* Owner dashboard preview. Everything here is sample data that lives in this browser only. */
-type Tab = 'orders' | 'appointments' | 'stock'
+type Tab = 'live' | 'orders' | 'appointments' | 'stock' | 'status' | 'notify'
 type Order = {id: string; name: string; phone: string; item: string; amount: number; where: string; whereFr: string; img: string; status: number}
 
 const ORDERS: Order[] = [
@@ -31,15 +34,20 @@ const APPTS: Appt[] = [
 ]
 
 export function OwnerPage({onPackages, packages}: {onPackages: () => void; packages: ReactNode}) {
-  const [tab, setTab] = useState<Tab>('orders')
+  const [tab, setTab] = useState<Tab>('live')
+  const {lock} = useShared()
   const NAV: [Tab, string, string][] = [
+    ['live', 'globe', tr('Live view', 'En direct')],
     ['orders', 'bag', tr('Orders', 'Commandes')],
     ['appointments', 'calendar', tr('Appointments', 'Rendez-vous')],
     ['stock', 'tag', tr('Wigs & stock', 'Perruques et stock')],
+    ['status', 'shield', tr('Store status', 'Statut boutique')],
+    ['notify', 'bell', tr('Notifications', 'Notifications')],
   ]
   return (
     <div className="min-h-svh bg-white">
       <p className="caps bg-ink px-4 py-2.5 text-center !text-[0.58rem] text-white">{tr('Owner view · demo · these orders and bookings are not real', 'Espace gérante · démo · ces commandes et réservations sont fictives')}</p>
+      {lock.on && <button type="button" onClick={() => setTab('status')} className="block w-full bg-pink px-4 py-2.5 text-center text-xs text-white">{tr('Your store is locked. Customers see the countdown page. Manage', 'Votre boutique est verrouillée. Les clientes voient le compte à rebours. Gérer')} →</button>}
       <div className="flex flex-col lg:flex-row">
         <aside className="border-b border-line lg:min-h-[calc(100svh-2.25rem)] lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between px-5 py-4 lg:block lg:px-6 lg:py-7">
@@ -55,9 +63,12 @@ export function OwnerPage({onPackages, packages}: {onPackages: () => void; packa
           </nav>
         </aside>
         <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10">
+          {tab === 'live' && <LiveView />}
           {tab === 'orders' && <Orders />}
           {tab === 'appointments' && <Appointments />}
           {tab === 'stock' && <Stock />}
+          {tab === 'status' && <StoreStatus />}
+          {tab === 'notify' && <Notifications />}
         </main>
       </div>
       {packages}

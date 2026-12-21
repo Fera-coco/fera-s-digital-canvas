@@ -11,6 +11,8 @@ import {TrackPage} from './pages/Track'
 import {OwnerPage} from './pages/Owner'
 import {ProductPage} from './pages/Product'
 import {pName} from './i18n'
+import {LockedPage} from './pages/Locked'
+import {hasEarlyAccess, useShared} from './demoState'
 
 /* Pages live in the hash so the demo works as one static build: #/shop/wigs, #/book, #/owner. */
 type Route = {page: 'home' | 'shop' | 'book' | 'track' | 'owner' | 'product'; cat: ShopCat; id?: string}
@@ -71,6 +73,9 @@ export default function App() {
     ['book', tr('Book', 'Rendez-vous'), '#/book'],
     ['track', tr('Track order', 'Suivre ma commande'), '#/track'],
   ]
+
+  const {lock} = useShared()
+  if (lock.on && route.page !== 'owner' && !hasEarlyAccess()) return <LockedPage lock={lock} />
 
   if (route.page === 'owner') return <OwnerPage onPackages={() => setPacks(true)} packages={<Packages open={packs} onClose={() => setPacks(false)} />} />
 
