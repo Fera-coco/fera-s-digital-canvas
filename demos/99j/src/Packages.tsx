@@ -14,7 +14,7 @@ const FEATURES: [string, string, boolean][] = [
   ['Owner dashboard with every order in one place', 'Tableau de bord avec toutes les commandes', true],
   ['Add wigs and change prices yourself', 'Ajoutez des perruques et changez les prix vous-même', true],
   ['Sold out switch for each product', 'Bouton épuisé pour chaque produit', true],
-  ['Salon bookings with deposits and a calendar', 'Réservations salon avec acompte et calendrier', true],
+  ['Salon bookings, home service and wig drop-offs, with a calendar', 'Réservations salon, domicile et dépôts de perruque, avec calendrier', true],
   ['Sales totals for the week and month', 'Chiffre de la semaine et du mois', true],
 ]
 

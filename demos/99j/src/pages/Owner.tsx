@@ -22,11 +22,12 @@ const ORDERS: Order[] = [
 type Appt = {id: string; day: number; time: string; name: string; phone: string; service: [string, string]; where: [string, string]}
 const APPTS: Appt[] = [
   {id: 'a1', day: 0, time: '9:00', name: 'Hauwa Musa', phone: '0810 *** 2284', service: ['Frontal install', 'Pose de frontal'], where: ['Salon, Lekki', 'Salon, Lekki']},
-  {id: 'a2', day: 0, time: '13:30', name: 'Ngozi Okeke', phone: '0803 *** 3309', service: ['Colouring, honey', 'Coloration miel'], where: ['Salon, Lekki', 'Salon, Lekki']},
-  {id: 'a3', day: 0, time: '16:30', name: 'Kemi Adeyemi', phone: '0909 *** 7788', service: ['Wig revamp', 'Remise à neuf'], where: ['Home, Ajah', 'Domicile, Ajah']},
+  {id: 'a2', day: 0, time: '13:30', name: 'Ngozi Okeke', phone: '0803 *** 3309', service: ['Colouring, honey blonde, natural hair', 'Coloration blond miel, cheveux naturels'], where: ['Salon, Lekki', 'Salon, Lekki']},
+  {id: 'a3', day: 0, time: 'Drop-off', name: 'Kemi Adeyemi', phone: '0909 *** 7788', service: ['Wig revamp', 'Remise à neuf'], where: ['Dispatch rider', 'Coursier']},
   {id: 'a4', day: 1, time: '10:30', name: 'Aisha Lawal', phone: '0816 *** 4410', service: ['Knotless braids', 'Tresses sans nœuds'], where: ['Salon, Lekki', 'Salon, Lekki']},
   {id: 'a5', day: 3, time: '15:00', name: 'Grace Edet', phone: '0705 *** 6612', service: ['Closure install', 'Pose de closure'], where: ['Home, Ikoyi', 'Domicile, Ikoyi']},
-  {id: 'a6', day: 3, time: '16:30', name: 'Bisi Ogun', phone: '0813 *** 9021', service: ['Wig making', 'Confection de perruque'], where: ['Salon, Lekki', 'Salon, Lekki']},
+  {id: 'a7', day: 2, time: 'Drop-off', name: 'Zara Ibrahim', phone: '0814 *** 3376', service: ['Colouring, ruby red wig', 'Coloration perruque rouge rubis'], where: ['At the salon', 'Au salon']},
+  {id: 'a6', day: 3, time: 'Drop-off', name: 'Bisi Ogun', phone: '0813 *** 9021', service: ['Wig making from bundles', 'Confection avec mèches'], where: ['At the salon', 'Au salon']},
 ]
 
 export function OwnerPage({onPackages, packages}: {onPackages: () => void; packages: ReactNode}) {
@@ -166,21 +167,21 @@ function Appointments() {
             const c = confirmed[a.id]
             return (
               <li key={a.id} className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4">
-                <p className="w-16 font-display text-2xl tabular-nums">{a.time}</p>
+                <p className={`w-16 tabular-nums ${a.time === 'Drop-off' ? 'text-[0.66rem] uppercase tracking-[0.12em] text-pink' : 'font-display text-2xl'}`}>{a.time === 'Drop-off' ? tr('Drop-off', 'Dépôt') : a.time}</p>
                 <div className="min-w-[9rem] flex-1"><p className="text-sm font-medium">{a.name}</p><p className="text-[0.8rem] text-muted">{a.phone}</p></div>
                 <p className="w-40 text-sm">{tr(...a.service)}</p>
                 <p className="hidden w-32 text-[0.8rem] text-muted md:block">{tr(...a.where)}</p>
-                <span className={`rounded-full px-3 py-1 text-xs ${c ? 'bg-ink text-white' : 'bg-blush text-[#8f2457]'}`}>{c ? tr('Confirmed · deposit paid', 'Confirmé · acompte payé') : tr('New · deposit paid', 'Nouveau · acompte payé')}</span>
+                <span className={`rounded-full px-3 py-1 text-xs ${c ? 'bg-ink text-white' : 'bg-blush text-[#8f2457]'}`}>{a.time === 'Drop-off' ? (c ? tr('Received · pay on collection', 'Reçue · paiement au retrait') : tr('Coming in · pay on collection', 'Attendue · paiement au retrait')) : c ? tr('Confirmed · deposit paid', 'Confirmé · acompte payé') : tr('New · deposit paid', 'Nouveau · acompte payé')}</span>
                 <div className="ml-auto flex gap-2">
-                  {!c && <button type="button" onClick={() => setConfirmed({...confirmed, [a.id]: true})} className="h-10 bg-ink px-3.5 text-[0.62rem] uppercase tracking-[0.14em] text-white">{tr('Confirm', 'Confirmer')}</button>}
-                  <button type="button" onClick={() => setReminded({...reminded, [a.id]: true})} className="h-10 border border-ink px-3.5 text-[0.62rem] uppercase tracking-[0.14em] hover:bg-ink hover:text-white">{reminded[a.id] ? tr('Reminder sent', 'Rappel envoyé') : tr('Send reminder', 'Envoyer un rappel')}</button>
+                  {!c && <button type="button" onClick={() => setConfirmed({...confirmed, [a.id]: true})} className="h-10 bg-ink px-3.5 text-[0.62rem] uppercase tracking-[0.14em] text-white">{a.time === 'Drop-off' ? tr('Mark received', 'Marquer reçue') : tr('Confirm', 'Confirmer')}</button>}
+                  {(a.time !== 'Drop-off' || c) && <button type="button" onClick={() => setReminded({...reminded, [a.id]: true})} className="h-10 border border-ink px-3.5 text-[0.62rem] uppercase tracking-[0.14em] hover:bg-ink hover:text-white">{a.time === 'Drop-off' ? (reminded[a.id] ? tr('Told her it is ready', 'Cliente prévenue') : tr("Tell her it's ready", 'Prévenir : prête')) : reminded[a.id] ? tr('Reminder sent', 'Rappel envoyé') : tr('Send reminder', 'Envoyer un rappel')}</button>}
                 </div>
               </li>
             )
           })}
         </ul>
       )}
-      <p className="text-[0.8rem] text-muted">{tr('Every booking comes with a ₦10,000 deposit. Blocked days disappear from the booking page straight away.', 'Chaque rendez-vous est confirmé par un acompte. Les jours fermés disparaissent tout de suite de la page de réservation.')}</p>
+      <p className="text-[0.8rem] text-muted">{tr('Salon and home bookings come with a deposit. Wig drop-offs pay on collection. Blocked days disappear from the booking page straight away.', 'Les rendez-vous au salon et à domicile sont confirmés par un acompte. Les dépôts de perruque se paient au retrait. Les jours fermés disparaissent tout de suite de la page de réservation.')}</p>
     </div>
   )
 }

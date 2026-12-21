@@ -95,15 +95,44 @@ export const PRODUCTS: Product[] = [
 
 export const TEXTURES = ['All', 'Straight', 'Body wave', 'Deep wave', 'Curly'] as const
 
-/* Salon services for the booking page. Deposit holds the slot. */
+/* Salon services for the booking page.
+   visit: the client comes to the salon (or the stylist goes to her, where home service makes sense) at a set time.
+   dropoff: the wig is dropped at the salon (or sent with a dispatch rider) and collected when it's ready.
+   colour: on a wig (drop-off) or on natural hair (salon visit), any colour. */
 export const DEPOSIT = 10000
 export const HOME_SERVICE_FEE = 10000
-export type Service = {id: string; name: string; nameFr: string; price: number; time: string; timeFr: string; img: string}
+export type ServiceMode = 'visit' | 'dropoff' | 'colour'
+export type Service = {
+  id: string
+  name: string
+  nameFr: string
+  price: number
+  img: string
+  mode: ServiceMode
+  home?: boolean
+  time: string
+  timeFr: string
+  readyDays?: number
+  about: string
+  aboutFr: string
+}
 export const SERVICES: Service[] = [
-  {id: 'frontal', name: 'Frontal install', nameFr: 'Pose de frontal', price: 25000, time: '2 hrs', timeFr: '2 h', img: 'lace-cut'},
-  {id: 'closure', name: 'Closure install', nameFr: 'Pose de closure', price: 18000, time: '1.5 hrs', timeFr: '1 h 30', img: 'curling'},
-  {id: 'revamp', name: 'Wig revamp', nameFr: 'Remise à neuf de perruque', price: 15000, time: '2 hrs', timeFr: '2 h', img: 'wig-wash'},
-  {id: 'colour', name: 'Colouring, 99J or honey', nameFr: 'Coloration, 99J ou miel', price: 35000, time: '3 hrs', timeFr: '3 h', img: 'ginger-bw'},
-  {id: 'making', name: 'Wig making from your bundles', nameFr: 'Confection avec vos mèches', price: 30000, time: '2 days', timeFr: '2 jours', img: 'bundle-rack'},
-  {id: 'braids', name: 'Knotless braids', nameFr: 'Tresses sans nœuds', price: 28000, time: '5 hrs', timeFr: '5 h', img: 'braids'},
+  {id: 'frontal', name: 'Frontal install', nameFr: 'Pose de frontal', price: 25000, img: 'lace-cut', mode: 'visit', home: true, time: '2 hrs', timeFr: '2 h',
+    about: 'We cut the lace, lay the hairline and style your frontal unit.', aboutFr: 'Nous coupons la lace, posons la ligne de cheveux et coiffons votre frontal.'},
+  {id: 'closure', name: 'Closure install', nameFr: 'Pose de closure', price: 18000, img: 'curling', mode: 'visit', home: true, time: '1.5 hrs', timeFr: '1 h 30',
+    about: 'Closure unit installed, blended and styled the way you want it.', aboutFr: 'Closure posée, fondue et coiffée comme vous le souhaitez.'},
+  {id: 'braids', name: 'Knotless braids', nameFr: 'Tresses sans nœuds', price: 28000, img: 'braids', mode: 'visit', home: true, time: '5 hrs', timeFr: '5 h',
+    about: 'Medium knotless braids. Braiding hair not included.', aboutFr: 'Tresses moyennes sans nœuds. Mèches à tresser non incluses.'},
+  {id: 'colour', name: 'Colouring, any colour', nameFr: 'Coloration, toutes couleurs', price: 30000, img: 'ginger-bw', mode: 'colour', time: '3 hrs', timeFr: '3 h', readyDays: 3,
+    about: 'Any colour you want, on a wig or on your natural hair.', aboutFr: 'La couleur de votre choix, sur une perruque ou sur vos cheveux naturels.'},
+  {id: 'revamp', name: 'Wig revamp', nameFr: 'Remise à neuf de perruque', price: 15000, img: 'wig-wash', mode: 'dropoff', time: 'Ready in 2 days', timeFr: 'Prête en 2 jours', readyDays: 2,
+    about: 'Wash, deep condition, re-curl or straighten, and restyle. Drop the wig off, collect it fresh.', aboutFr: 'Lavage, soin, bouclage ou lissage, et coiffage. Déposez la perruque, récupérez-la comme neuve.'},
+  {id: 'making', name: 'Wig making from your bundles', nameFr: 'Confection avec vos mèches', price: 30000, img: 'bundle-rack', mode: 'dropoff', time: 'Ready in 3 days', timeFr: 'Prête en 3 jours', readyDays: 3,
+    about: 'Drop off your bundles and closure or frontal. We make the unit to your head size.', aboutFr: 'Déposez vos mèches et votre closure ou frontal. Nous faisons la perruque à votre tour de tête.'},
+]
+/* Colour on a wig costs a little more than on natural hair. */
+export const WIG_COLOUR_PRICE = 35000
+export const COLOURS: [string, string][] = [
+  ['99J burgundy', 'Bordeaux 99J'], ['Honey blonde', 'Blond miel'], ['Ginger', 'Cuivré'], ['613 blonde', 'Blond 613'],
+  ['Ruby red', 'Rouge rubis'], ['Chocolate brown', 'Brun chocolat'], ['Jet black', 'Noir de jais'], ['Something else', 'Autre couleur'],
 ]
