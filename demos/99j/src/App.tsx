@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
 import {type Product} from './content'
-import {Bag, ProductSheet, Toast, studioLink, useCart, useReveal, useToast, type Cart} from './store'
+import {Bag, Toast, studioLink, useCart, useReveal, useToast, type Cart} from './store'
 import {setLang, tr, useLang} from './i18n'
 import {Packages} from './Packages'
 import {HomePage} from './pages/Home'
@@ -9,14 +9,17 @@ import {ShopPage, type ShopCat} from './pages/Shop'
 import {BookPage} from './pages/Book'
 import {TrackPage} from './pages/Track'
 import {OwnerPage} from './pages/Owner'
+import {ProductPage} from './pages/Product'
+import {pName} from './i18n'
 
 /* Pages live in the hash so the demo works as one static build: #/shop/wigs, #/book, #/owner. */
-type Route = {page: 'home' | 'shop' | 'book' | 'track' | 'owner'; cat: ShopCat}
+type Route = {page: 'home' | 'shop' | 'book' | 'track' | 'owner' | 'product'; cat: ShopCat; id?: string}
 const CATS: Record<string, ShopCat> = {wigs: 'Wigs', extensions: 'Extensions', ponytails: 'Ponytails'}
 function parse(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/')
   const [p, c] = parts
   if (p === 'shop' || p === 'bundles') return {page: 'shop', cat: CATS[c] ?? (p === 'bundles' ? 'Extensions' : 'All')}
+  if (p === 'product' && c) return {page: 'product', cat: 'All', id: c}
   if (p === 'book' || p === 'track' || p === 'owner') return {page: p, cat: 'All'}
   return {page: 'home', cat: 'All'}
 }
@@ -33,28 +36,33 @@ function useRoute() {
   return route
 }
 
-export type StoreKit = {cart: Cart; open: (p: Product) => void}
+export type StoreKit = {cart: Cart; open: (p: Product) => void; add: (p: Product, option: string | undefined, qty: number) => void}
 
 export default function App() {
   const lang = useLang()
   const route = useRoute()
   const cart = useCart()
-  const [sheet, setSheet] = useState<Product | null>(null)
   const [bag, setBag] = useState(false)
   const [menu, setMenu] = useState(false)
   const [packs, setPacks] = useState(false)
   const [toast, show] = useToast()
   useReveal()
-  const closeSheet = useCallback(() => setSheet(null), [])
   const closeBag = useCallback(() => setBag(false), [])
-  const kit: StoreKit = {cart, open: setSheet}
+  const kit: StoreKit = {
+    cart,
+    open: (p) => { location.hash = `#/product/${p.id}` },
+    add: (p, option, qty) => {
+      cart.add(p.id, option, qty)
+      show(tr(`${pName(p)} added to your bag`, `${pName(p)} ajouté au panier`))
+    },
+  }
 
   useEffect(() => setMenu(false), [route])
   useEffect(() => {
     document.title = route.page === 'owner' ? '99J | Owner dashboard (demo)' : tr('99J | Raw hair, wigs and bundles', '99J | Cheveux bruts, perruques et mèches')
   }, [route, lang])
 
-  const active = route.page === 'shop' ? (route.cat === 'Wigs' ? 'wigs' : route.cat === 'Extensions' ? 'ext' : 'shop') : route.page
+  const active = route.page === 'product' ? 'shop' : route.page === 'shop' ? (route.cat === 'Wigs' ? 'wigs' : route.cat === 'Extensions' ? 'ext' : 'shop') : route.page
   const NAV: [string, string, string][] = [
     ['home', tr('Home', 'Accueil'), '#/'],
     ['shop', tr('Shop', 'Boutique'), '#/shop'],
@@ -105,6 +113,7 @@ export default function App() {
         {route.page === 'shop' && <ShopPage kit={kit} start={route.cat} />}
         {route.page === 'book' && <BookPage />}
         {route.page === 'track' && <TrackPage />}
+        {route.page === 'product' && <ProductPage id={route.id!} kit={kit} />}
       </main>
 
       <footer className="border-t border-line px-4 py-12 text-center">
@@ -115,13 +124,11 @@ export default function App() {
         <p className="mt-2 text-xs text-muted">{tr('Card, transfer and USSD', 'Carte, virement et Mobile Money')} · {tr('Website by', 'Site par')} <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a></p>
       </footer>
 
-      <button type="button" onClick={() => setPacks(true)} className="fixed bottom-5 left-4 z-30 flex h-11 items-center gap-2 rounded-full bg-pink px-4 text-[0.62rem] sm:h-12 sm:px-5 sm:text-[0.7rem] font-medium uppercase tracking-[0.18em] text-white shadow-lg">
-        <Icon name="layout" className="h-4 w-4" strokeWidth={1.6} />
-        <span className="sm:hidden">{tr('Packages', 'Formules')}</span>
+      <button type="button" onClick={() => setPacks(true)} aria-label={tr('See packages', 'Voir les formules')} className="fixed bottom-4 left-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-pink text-white shadow-lg sm:bottom-5 sm:flex sm:h-12 sm:w-auto sm:items-center sm:gap-2 sm:px-5 sm:text-[0.7rem] sm:font-medium sm:uppercase sm:tracking-[0.18em]">
+        <Icon name="layout" className="h-5 w-5 sm:h-4 sm:w-4" strokeWidth={1.6} />
         <span className="hidden sm:inline">{tr('See packages', 'Voir les formules')}</span>
       </button>
-      <a href={studioLink()} target="_blank" rel="noopener" aria-label={tr('Chat on WhatsApp', 'Discuter sur WhatsApp')} className="fixed bottom-5 right-4 z-30 grid place-items-center rounded-full bg-[#25D366] text-white shadow-lg" style={{width: '3.25rem', height: '3.25rem'}}><WhatsAppIcon className="h-6 w-6" /></a>
-      <ProductSheet p={sheet} onClose={closeSheet} cart={cart} onAdded={(n) => show(tr(`${n} added to your bag`, `${n} ajouté au panier`))} />
+      <a href={studioLink()} target="_blank" rel="noopener" aria-label={tr('Chat on WhatsApp', 'Discuter sur WhatsApp')} className="fixed bottom-4 right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg sm:bottom-5 sm:h-[3.25rem] sm:w-[3.25rem]"><WhatsAppIcon className="h-6 w-6" /></a>
       <Bag open={bag} onClose={closeBag} cart={cart} />
       <Packages open={packs} onClose={() => setPacks(false)} />
       <Toast msg={toast} />

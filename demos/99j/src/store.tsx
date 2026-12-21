@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {Icon, WhatsAppIcon} from './icons'
 import {BRAND, PRODUCTS, type Product} from './content'
-import {catName, money, optLabel, optValue, pName, pNote, tr} from './i18n'
+import {catName, getLang, money, optLabel, optValue, pName, pNote, tr} from './i18n'
 
 /* Shared storefront parts: cart, product sheet, bag, demo checkout and toast.
    Each store's own layout lives in App.tsx; products and prices in content.ts. */
@@ -19,7 +19,7 @@ export const studioLink = () =>
 
 export type Line = {key: string; id: string; option?: string; qty: number}
 
-const priceOf = (p: Product, option?: string) => p.options?.find((o) => o.label === option)?.price ?? p.price
+export const priceOf = (p: Product, option?: string) => p.options?.find((o) => o.label === option)?.price ?? p.price
 
 export function useCart() {
   const storeKey = `demo-cart-${BRAND.slug}`
@@ -158,7 +158,7 @@ export function ProductSheet({p, onClose, cart, onAdded}: {p: Product | null; on
   )
 }
 
-function Stepper({qty, setQty, label}: {qty: number; setQty: (n: number) => void; label: string}) {
+export function Stepper({qty, setQty, label}: {qty: number; setQty: (n: number) => void; label: string}) {
   return (
     <div className="flex h-12 items-center rounded-full border border-line">
       <button type="button" onClick={() => setQty(qty - 1)} className="grid h-12 w-11 place-items-center" aria-label={`${tr('One less', 'Un de moins')} ${label}`}>
@@ -180,7 +180,16 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
   useEffect(() => {
     if (!open) setCheckout(false)
   }, [open])
-  const delivery = cart.total >= BRAND.freeDeliveryFrom || cart.total === 0 ? 0 : BRAND.deliveryFee
+  /* The customer picks where it's going. Only Lagos gets free delivery over the threshold. */
+  const ZONES = [
+    {id: 'lagos', label: tr('Lagos · same day', 'Lagos · le jour même'), fee: BRAND.deliveryFee, free: true},
+    {id: 'nigeria', label: tr('Rest of Nigeria · 2 to 4 days', 'Reste du Nigeria · 2 à 4 jours'), fee: 7000, free: false},
+    {id: 'benin', label: tr('Cotonou and Benin · 3 to 5 days', 'Cotonou et Bénin · 3 à 5 jours'), fee: 12000, free: false},
+    {id: 'pickup', label: tr('Pick up in Lekki · free', 'Retrait à Lekki · gratuit'), fee: 0, free: false},
+  ]
+  const [zone, setZone] = useState(() => (getLang() === 'fr' ? 'benin' : 'lagos'))
+  const z = ZONES.find((x) => x.id === zone) ?? ZONES[0]
+  const delivery = cart.total === 0 || (z.free && cart.total >= BRAND.freeDeliveryFrom) ? 0 : z.fee
   return (
     <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
       <button type="button" tabIndex={-1} aria-label={tr('Close bag', 'Fermer le panier')} onClick={onClose} className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
@@ -244,16 +253,20 @@ export function Bag({open, onClose, cart}: {open: boolean; onClose: () => void; 
               })}
             </ul>
             <div className="border-t border-line px-5 pb-6 pt-4">
-              {BRAND.freeDeliveryFrom > 0 && (
+              <label className="mb-3 block text-[0.8rem] font-semibold" htmlFor="zone">{tr('Deliver to', 'Livrer à')}</label>
+              <select id="zone" value={zone} onChange={(e) => setZone(e.target.value)} className="mb-3 h-11 w-full rounded-lg border border-line bg-white px-3 text-sm">
+                {ZONES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+              </select>
+              {z.free && (
                 <p className="mb-3 rounded-lg bg-soft px-3 py-2 text-[0.82rem]">
                   {delivery === 0
-                    ? tr('You get free delivery in Lagos.', 'La livraison est offerte.')
-                    : tr(`Add ${naira(BRAND.freeDeliveryFrom - cart.total)} more for free delivery in Lagos.`, `Encore ${naira(BRAND.freeDeliveryFrom - cart.total)} pour la livraison offerte.`)}
+                    ? tr('You get free delivery in Lagos.', 'La livraison à Lagos est offerte.')
+                    : tr(`Add ${naira(BRAND.freeDeliveryFrom - cart.total)} more for free delivery in Lagos.`, `Encore ${naira(BRAND.freeDeliveryFrom - cart.total)} pour la livraison offerte à Lagos.`)}
                 </p>
               )}
               <dl className="space-y-1.5 text-sm">
                 <div className="flex justify-between"><dt className="text-muted">{tr('Subtotal', 'Sous-total')}</dt><dd className="tabular-nums">{naira(cart.total)}</dd></div>
-                <div className="flex justify-between"><dt className="text-muted">{tr('Delivery in Lagos', 'Livraison')}</dt><dd className="tabular-nums">{delivery === 0 ? tr('Free', 'Offerte') : naira(delivery)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted">{zone === 'pickup' ? tr('Pick up', 'Retrait') : tr('Delivery', 'Livraison')}</dt><dd className="tabular-nums">{delivery === 0 ? tr('Free', 'Offert') : naira(delivery)}</dd></div>
                 <div className="flex justify-between pt-2 text-base font-semibold"><dt>{tr('Total', 'Total')}</dt><dd className="tabular-nums">{naira(cart.total + delivery)}</dd></div>
               </dl>
               <button type="button" tabIndex={open ? 0 : -1} onClick={() => setCheckout(true)} className="btn-primary mt-4 w-full">
