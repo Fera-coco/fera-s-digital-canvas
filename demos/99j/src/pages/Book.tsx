@@ -4,21 +4,23 @@ import {COLOURS, DEPOSIT, HOME_SERVICE_FEE, SERVICES, WIG_COLOUR_PRICE} from '..
 import {IMG, naira} from '../store'
 import {getLang, sName, sTime, tr} from '../i18n'
 import {isOpen, iso, nextDays, useShared} from '../demoState'
+import {Calendar} from './Calendar'
 
 const TIMES = ['9:00', '10:30', '12:00', '13:30', '15:00', '16:30']
 /* A few slots already taken, so the calendar looks like a real week. */
-const TAKEN = [[0, 3], [1], [], [4, 5], [2], [0, 1, 2]]
+/* Bookings open three months ahead. A few slots are already taken on each day, so the calendar looks real. */
+const MONTHS_AHEAD = 3
+const takenSlot = (d: Date, i: number) => (d.getDate() * 3 + d.getMonth() + i * 5) % 7 < 2
 
 type Place = 'salon' | 'home' | 'drop' | 'rider'
 
 export function BookPage() {
   const {daysOff} = useShared()
-  const days = nextDays(6)
   const [svc, setSvc] = useState(0)
   const [onWig, setOnWig] = useState(true)
   const [colour, setColour] = useState(0)
   const [place, setPlace] = useState<Place>('salon')
-  const [day, setDay] = useState(() => Math.max(0, days.findIndex((d) => !daysOff.includes(iso(d)))))
+  const [date, setDate] = useState<Date>(() => nextDays(30).find((d) => !daysOff.includes(iso(d))) ?? nextDays(1)[0])
   const [slot, setSlot] = useState<number | null>(null)
   const [done, setDone] = useState(false)
 
@@ -30,11 +32,11 @@ export function BookPage() {
   const price = isColour && onWig ? WIG_COLOUR_PRICE : s.price
   const total = price + (place === 'home' ? HOME_SERVICE_FEE : 0)
   const locale = getLang() === 'fr' ? 'fr-FR' : 'en-GB'
-  const dayOff = daysOff.includes(iso(days[day]))
-  const taken = (i: number) => dayOff || TAKEN[day].includes(i)
+  const dayOff = daysOff.includes(iso(date)) || !isOpen(date)
+  const taken = (i: number) => dayOff || takenSlot(date, i)
   const dayLabel = (d: Date) => d.toLocaleDateString(locale, {weekday: 'long', day: 'numeric', month: 'long'})
   const readyDate = (() => {
-    const r = new Date(days[day])
+    const r = new Date(date)
     let n = s.readyDays ?? 2
     while (n > 0) {
       r.setDate(r.getDate() + 1)
@@ -42,7 +44,7 @@ export function BookPage() {
     }
     return r
   })()
-  const when = dayLabel(days[day]) + (!drop && slot !== null ? `, ${TIMES[slot]}` : '')
+  const when = dayLabel(date) + (!drop && slot !== null ? `, ${TIMES[slot]}` : '')
   const ready = !dayOff && (drop || (slot !== null && !taken(slot)))
   const chip = (on: boolean) => (on ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink')
   const title = isColour ? `${tr('Colouring', 'Coloration')}, ${tr(...COLOURS[colour])} ${onWig ? tr('on a wig', 'sur perruque') : tr('on natural hair', 'sur cheveux naturels')}` : sName(s)
@@ -74,8 +76,8 @@ export function BookPage() {
         <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">
           {drop
             ? tr(
-                `${title}. ${place === 'rider' ? 'Send the wig with your rider' : 'Drop the wig at the salon'} on ${dayLabel(days[day])}, any time from 9am to 5pm. It will be ready on ${dayLabel(readyDate)} and you pay when you collect.`,
-                `${title}. ${place === 'rider' ? 'Envoyez la perruque par coursier' : 'Déposez la perruque au salon'} le ${dayLabel(days[day])}, entre 9 h et 17 h. Elle sera prête le ${dayLabel(readyDate)} et vous payez au retrait.`,
+                `${title}. ${place === 'rider' ? 'Send the wig with your rider' : 'Drop the wig at the salon'} on ${dayLabel(date)}, any time from 9am to 5pm. It will be ready on ${dayLabel(readyDate)} and you pay when you collect.`,
+                `${title}. ${place === 'rider' ? 'Envoyez la perruque par coursier' : 'Déposez la perruque au salon'} le ${dayLabel(date)}, entre 9 h et 17 h. Elle sera prête le ${dayLabel(readyDate)} et vous payez au retrait.`,
               )
             : tr(`${title}, ${when}. We've sent the details to your WhatsApp and we'll remind you the day before.`, `${title}, ${when}. Les détails sont envoyés sur votre WhatsApp, et nous vous rappelons la veille.`)}
         </p>
@@ -147,17 +149,7 @@ export function BookPage() {
 
           <fieldset className="min-w-0">
             <legend className="caps mb-4 text-muted">{step++} · {drop ? tr('Drop-off day', 'Jour de dépôt') : tr('Pick a day', 'Choisissez un jour')}</legend>
-            <div className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-              {days.map((d, i) => {
-                const off = daysOff.includes(iso(d))
-                return (
-                  <button key={iso(d)} type="button" disabled={off} aria-pressed={day === i} onClick={() => { setDay(i); setSlot(null) }} className={`flex h-[4.5rem] w-[4.6rem] shrink-0 flex-col items-center justify-center border transition ${off ? 'cursor-not-allowed border-line bg-soft text-muted line-through' : chip(day === i)}`}>
-                    <span className="text-[0.62rem] uppercase tracking-[0.16em]">{d.toLocaleDateString(locale, {weekday: 'short'})}</span>
-                    <span className="font-display text-2xl">{d.getDate()}</span>
-                  </button>
-                )
-              })}
-            </div>
+            <Calendar value={date} months={MONTHS_AHEAD} locale={locale} isClosed={(d) => !isOpen(d) || daysOff.includes(iso(d))} onPick={(d) => { setDate(d); setSlot(null) }} />
           </fieldset>
 
           {drop ? (

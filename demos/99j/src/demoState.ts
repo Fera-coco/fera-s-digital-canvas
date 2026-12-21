@@ -46,10 +46,11 @@ export function useShared() {
 export const isOpen = (d: Date) => d.getDay() !== 0 && !['12-25', '12-26', '1-1'].includes(`${d.getMonth() + 1}-${d.getDate()}`)
 
 /* The next six open days, as dates. Sundays, Christmas, Boxing Day and New Year's Day are closed. */
-export function nextDays(count = 6) {
+export function nextDays(count = 6, skip = 0) {
   const out: Date[] = []
   const d = new Date()
   d.setHours(12, 0, 0, 0)
+  d.setDate(d.getDate() + skip)
   while (out.length < count) {
     d.setDate(d.getDate() + 1)
     if (isOpen(d)) out.push(new Date(d))
