@@ -135,18 +135,23 @@ function Orders() {
 
 function Appointments() {
   const {daysOff} = useShared()
-  const days = nextDays(6)
+  const [week, setWeek] = useState(0)
+  const days = nextDays(6, week * 7)
   const [day, setDay] = useState(0)
   const [confirmed, setConfirmed] = useState<Record<string, boolean>>({a2: true, a4: true})
   const [reminded, setReminded] = useState<Record<string, boolean>>({})
   const locale = getLang() === 'fr' ? 'fr-FR' : 'en-GB'
   const key = iso(days[day])
   const off = daysOff.includes(key)
-  const list = APPTS.filter((a) => a.day === day)
-  const count = (i: number) => (daysOff.includes(iso(days[i])) ? tr('Day off', 'Fermé') : (n => tr(`${n} booking${n === 1 ? '' : 's'}`, `${n} rendez-vous`))(APPTS.filter((a) => a.day === i).length))
+  const list = week === 0 ? APPTS.filter((a) => a.day === day) : []
+  const count = (i: number) => (daysOff.includes(iso(days[i])) ? tr('Day off', 'Fermé') : (n => tr(`${n} booking${n === 1 ? '' : 's'}`, `${n} rendez-vous`))(week === 0 ? APPTS.filter((a) => a.day === i).length : 0))
   return (
     <div className="space-y-7">
-      <Head kicker={tr('This week', 'Cette semaine')} title={tr('Appointments', 'Rendez-vous')}>
+      <Head kicker={week === 0 ? tr('This week', 'Cette semaine') : `${days[0].toLocaleDateString(locale, {day: 'numeric', month: 'short'})} ${tr('to', 'au')} ${days[5].toLocaleDateString(locale, {day: 'numeric', month: 'short'})}`} title={tr('Appointments', 'Rendez-vous')}>
+        <div className="flex gap-2">
+          <button type="button" disabled={week === 0} onClick={() => { setWeek(week - 1); setDay(0) }} aria-label={tr('Previous week', 'Semaine précédente')} className="grid h-11 w-11 place-items-center border border-line hover:border-ink disabled:opacity-30"><Icon name="arrow" className="h-4 w-4 rotate-180" strokeWidth={1.5} /></button>
+          <button type="button" disabled={week >= 12} onClick={() => { setWeek(week + 1); setDay(0) }} aria-label={tr('Next week', 'Semaine suivante')} className="grid h-11 w-11 place-items-center border border-line hover:border-ink disabled:opacity-30"><Icon name="arrow" className="h-4 w-4" strokeWidth={1.5} /></button>
+        </div>
         <button type="button" onClick={() => toggleDayOff(key)} className="h-11 border border-ink px-4 text-[0.62rem] uppercase tracking-[0.14em] hover:bg-ink hover:text-white">{off ? tr('Open this day again', 'Rouvrir ce jour') : tr('Block this day off', 'Fermer ce jour')}</button>
       </Head>
       <div className="-mx-4 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
