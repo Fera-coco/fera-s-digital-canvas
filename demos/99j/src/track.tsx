@@ -1,6 +1,7 @@
 import {useEffect, useState, type FormEvent} from 'react'
 import {Icon} from './icons'
 import {studioLink} from './store'
+import {tr} from './i18n'
 
 /* Highlights the menu link for the section that is on screen. */
 export function useActiveSection(ids: string[]) {
@@ -61,20 +62,20 @@ export function TrackOrder({prefix, steps, current, rider = 'Tunde', eta = 'Toda
     <div>
       <form className="flex flex-col gap-3 sm:flex-row" onSubmit={submit}>
         <label className="flex-1">
-          <span className="sr-only">Order number</span>
-          <input value={value} onChange={(e) => setValue(e.target.value)} placeholder={`Order number, e.g. ${sample}`} className={inputClass} />
+          <span className="sr-only">{tr('Order number', 'Numéro de commande')}</span>
+          <input value={value} onChange={(e) => setValue(e.target.value)} placeholder={tr(`Order number, e.g. ${sample}`, `Numéro de commande, ex. ${sample}`)} className={inputClass} />
         </label>
-        <button className={buttonClass}>Track</button>
+        <button className={buttonClass}>{tr('Track', 'Suivre')}</button>
       </form>
       {!order && (
         <button type="button" onClick={() => { setValue(sample); setOrder(sample) }} className="mt-3 text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink">
-          No order yet? See a sample order
+          {tr('No order yet? See a sample order', 'Pas encore de commande ? Voir un exemple')}
         </button>
       )}
       {order && (
         <div className="mt-5 rounded-2xl border border-line bg-bg p-5 text-left sm:p-6" aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm text-muted">Order <b className="text-ink">{order}</b></p>
+            <p className="text-sm text-muted">{tr('Order', 'Commande')} <b className="text-ink">{order}</b></p>
             <p className="text-sm font-bold text-ink">{steps[current].title}</p>
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
@@ -91,15 +92,15 @@ export function TrackOrder({prefix, steps, current, rider = 'Tunde', eta = 'Toda
                   </span>
                   <span className={i > current ? 'text-muted' : ''}>
                     <b className="block text-sm">{s.title}</b>
-                    <span className="text-[0.8rem] text-muted">{now ? `${s.note} · Rider: ${rider} · ${eta}` : s.note}</span>
+                    <span className="text-[0.8rem] text-muted">{now ? `${s.note} · ${tr('Rider', 'Livreur')}: ${rider} · ${eta}` : s.note}</span>
                   </span>
                 </li>
               )
             })}
           </ol>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-            <p className="text-xs text-muted">Sample tracking. Real orders update here and on WhatsApp.</p>
-            <a href={studioLink()} target="_blank" rel="noopener" className="text-sm font-bold text-ink underline underline-offset-4">Ask about this order</a>
+            <p className="text-xs text-muted">{tr('Sample tracking. Real orders update here and on WhatsApp.', 'Suivi d\'exemple. Les vraies commandes se mettent à jour ici et sur WhatsApp.')}</p>
+            <a href={studioLink()} target="_blank" rel="noopener" className="text-sm font-bold text-ink underline underline-offset-4">{tr('Ask about this order', 'Poser une question')}</a>
           </div>
         </div>
       )}
