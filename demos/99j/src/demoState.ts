@@ -2,17 +2,26 @@ import {useEffect, useState} from 'react'
 
 /* Demo-only shared state between the owner dashboard and the store:
    sold out wigs and blocked days show up on the shop and booking pages straight away. */
-type Shared = {soldOut: string[]; daysOff: string[]}
+export type Lock = {on: boolean; opensAt: string; headline: string; headlineFr: string; password: string}
+type Shared = {soldOut: string[]; daysOff: string[]; lock: Lock}
+const defaultLock = (): Lock => {
+  const d = new Date(Date.now() + 2 * 24 * 3600 * 1000)
+  d.setHours(18, 0, 0, 0)
+  return {on: false, opensAt: d.toISOString(), headline: 'The biggest sale of the year', headlineFr: "Les plus grandes soldes de l'année", password: 'SALE99'}
+}
 const KEY = 'demo-owner-99j'
 
 const read = (): Shared => {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return {soldOut: [], daysOff: [], ...JSON.parse(raw)}
+    if (raw) {
+      const v = JSON.parse(raw)
+      return {soldOut: [], daysOff: [], ...v, lock: {...defaultLock(), ...(v.lock ?? {})}}
+    }
   } catch {
     /* storage unavailable */
   }
-  return {soldOut: [], daysOff: []}
+  return {soldOut: [], daysOff: [], lock: defaultLock()}
 }
 
 let state = read()
@@ -33,11 +42,24 @@ export const toggleSoldOut = (id: string) =>
 export const toggleDayOff = (day: string) =>
   save({...state, daysOff: state.daysOff.includes(day) ? state.daysOff.filter((x) => x !== day) : [...state.daysOff, day]})
 
+export const setLock = (patch: Partial<Lock>) => save({...state, lock: {...state.lock, ...patch}})
+
+/* A visitor who typed the early-access password gets in for this visit. */
+let early = false
+try { early = sessionStorage.getItem('demo-early-99j') === '1' } catch { /* storage unavailable */ }
+export const hasEarlyAccess = () => early
+export const grantEarlyAccess = () => {
+  early = true
+  try { sessionStorage.setItem('demo-early-99j', '1') } catch { /* storage unavailable */ }
+  listeners.forEach((fn) => fn(state))
+}
+
 export function useShared() {
   const [s, set] = useState(state)
   useEffect(() => {
-    listeners.add(set)
-    return () => void listeners.delete(set)
+    const on = (n: Shared) => set({...n})
+    listeners.add(on)
+    return () => void listeners.delete(on)
   }, [])
   return s
 }

@@ -22,7 +22,7 @@ export function ShopPage({kit, start}: {kit: StoreKit; start: ShopCat}) {
 
   return (
     <>
-      <Banner img="shop-banner" alt={tr('Wigs on mannequin heads and hair bundles on a wooden shelf', 'Perruques sur têtes de mannequin et mèches sur une étagère en bois')}>
+      <Banner img="shop-banner" mobileImg={cat === 'Extensions' ? 'shop-banner-ext-m' : undefined} alt={tr('Wigs on mannequin heads and hair bundles on a wooden shelf', 'Perruques sur têtes de mannequin et mèches sur une étagère en bois')}>
         <p className="caps !text-[0.6rem]">{tr('Raw hair, single donor', 'Cheveux bruts, donneuse unique')}</p>
         <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{title}</h1>
         <p className="mt-2 text-sm text-white/85">{tr(`${list.length} products`, `${list.length} produits`)}</p>
@@ -74,7 +74,7 @@ export function Tile({p, onOpen}: {p: Product; onOpen: () => void}) {
   const from = p.options && new Set(p.options.map((o) => o.price)).size > 1
   const tag = out ? tr('Sold out', 'Épuisé') : p.tag && tr(p.tag, p.tag === 'New' ? 'Nouveau' : 'Meilleure vente')
   return (
-    <button type="button" onClick={out ? undefined : onOpen} aria-disabled={out} className={`group block w-full text-left ${out ? 'cursor-not-allowed' : ''}`} data-reveal>
+    <button type="button" onClick={onOpen} className="group block w-full text-left" data-reveal>
       <div className="relative overflow-hidden bg-soft">
         <img src={IMG(p.img)} alt={p.alt} loading="lazy" className={`aspect-[4/5] w-full transition duration-700 ${out ? 'opacity-45 grayscale' : 'group-hover:scale-[1.03]'} ${p.contain ? 'bg-white object-contain p-2' : 'object-cover object-[center_20%]'}`} />
         {tag && <span className={`caps absolute left-2 top-2 px-2 py-1 !text-[0.55rem] !tracking-[0.2em] ${out ? 'bg-ink text-white' : 'bg-white'}`}>{tag}</span>}

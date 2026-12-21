@@ -21,7 +21,7 @@ export function HomePage({kit}: {kit: StoreKit}) {
           <img src={IMG('hero-brown-m')} alt={tr('Two models, one in a long jet black body wave wig and one in a honey blonde straight wig', 'Deux modèles, l\'une en perruque body wave noir de jais, l\'autre en perruque lisse blond miel')} className="zoom absolute inset-0 h-full w-full object-cover object-[center_20%] lg:object-[center_30%]" />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/70 lg:bg-gradient-to-r lg:from-transparent lg:from-45% lg:to-[#140a05]/40" />
-        <div className="rise absolute inset-x-0 bottom-10 px-4 text-center text-white sm:bottom-14 lg:inset-y-0 lg:left-auto lg:right-[3%] lg:flex lg:w-[32rem] lg:flex-col lg:items-center lg:justify-center">
+        <div className="rise absolute inset-x-0 bottom-20 px-4 text-center text-white sm:bottom-14 lg:inset-y-0 lg:left-auto lg:right-[3%] lg:flex lg:w-[32rem] lg:flex-col lg:items-center lg:justify-center">
           <p className="caps !text-[0.6rem]">{tr('Raw hair, HD lace', 'Cheveux bruts, lace HD')}</p>
           <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{tr('Luxury hair,', 'Des cheveux de luxe,')}</h1>
           <p className="script -mt-2 text-[2.8rem] leading-tight sm:text-7xl">{tr('made to be seen', 'faits pour être vus')}</p>
