@@ -71,12 +71,12 @@ export function HomePage({kit}: {kit: StoreKit}) {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:grid-cols-2 sm:px-8 sm:py-20">
         <img src={IMG('salon-wash-red')} alt={tr('Client relaxing while her hair is washed at the salon', 'Cliente détendue pendant le lavage au salon')} loading="lazy" className="aspect-[4/5] w-full object-cover sm:max-h-[34rem]" data-reveal />
         <div>
-          <p className="caps text-pink">{tr('At the salon or home service', 'Au salon ou à domicile')}</p>
-          <h2 className="disp mt-2 text-[1.7rem] sm:text-4xl">{tr('Book your install', 'Réservez votre pose')}</h2>
-          <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">{tr('Pick a service, a date and a time. A deposit holds your slot, and you pay the rest on the day.', 'Choisissez un service, une date et une heure. Un acompte confirme votre place, le reste se paie le jour même.')}</p>
+          <p className="caps text-pink">{tr('Salon, home service or drop-off', 'Salon, domicile ou dépôt')}</p>
+          <h2 className="disp mt-2 text-[1.7rem] sm:text-4xl">{tr('Book your hair', 'Réservez vos cheveux')}</h2>
+          <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">{tr('Installs and braids at the salon or at home, with a deposit to hold your slot. Drop off your wig for a revamp, a new colour or a fresh unit made from your bundles.', 'Poses et tresses au salon ou à domicile, avec un acompte pour réserver. Déposez votre perruque pour une remise à neuf, une nouvelle couleur ou une confection avec vos mèches.')}</p>
           <ul className="mt-6 divide-y divide-line border-y border-line">
-            {SERVICES.slice(0, 4).map((s) => (
-              <li key={s.id} className="flex justify-between gap-4 py-3.5 text-sm"><span>{sName(s)}</span><span className="tabular-nums text-muted">{tr('from', 'dès')} {naira(s.price)}</span></li>
+            {SERVICES.map((s) => (
+              <li key={s.id} className="flex justify-between gap-4 py-3.5 text-sm"><span>{sName(s)}{s.mode === 'dropoff' && <span className="text-muted"> · {tr('drop-off', 'dépôt')}</span>}</span><span className="tabular-nums text-muted">{tr('from', 'dès')} {naira(s.price)}</span></li>
             ))}
           </ul>
           <a href="#/book" className="btn-line mt-7 bg-ink text-white">{tr('Book an appointment', 'Prendre rendez-vous')}</a>
