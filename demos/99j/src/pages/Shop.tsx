@@ -5,6 +5,7 @@ import {IMG, naira, studioLink} from '../store'
 import {catName, pDetail, pName, texName, tr} from '../i18n'
 import {useShared} from '../demoState'
 import type {StoreKit} from '../App'
+import {Banner} from './Banner'
 
 export type ShopCat = 'All' | 'Wigs' | 'Extensions' | 'Ponytails'
 const CATS: ShopCat[] = ['All', 'Wigs', 'Extensions', 'Ponytails']
@@ -21,19 +22,11 @@ export function ShopPage({kit, start}: {kit: StoreKit; start: ShopCat}) {
 
   return (
     <>
-      <section className="relative h-[19rem] overflow-hidden bg-ink sm:h-[24rem]">
-        <div className="absolute inset-0 grid grid-cols-1 sm:grid-cols-3">
-          <img src={IMG('wig-wall')} alt="" className="h-full w-full object-cover object-[center_35%]" />
-          <img src={IMG('bundle-rack')} alt="" className="hidden h-full w-full object-cover sm:block" />
-          <img src={IMG('keratin-tips')} alt="" className="hidden h-full w-full object-cover sm:block" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60" />
-        <div className="rise absolute inset-x-0 bottom-9 px-4 text-center text-white sm:bottom-12">
-          <p className="caps !text-[0.6rem]">{tr('Raw hair, single donor', 'Cheveux bruts, donneuse unique')}</p>
-          <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{title}</h1>
-          <p className="mt-2 text-sm text-white/85">{tr(`${list.length} products`, `${list.length} produits`)}</p>
-        </div>
-      </section>
+      <Banner img="shop-banner" alt={tr('Wigs on mannequin heads and hair bundles on a wooden shelf', 'Perruques sur têtes de mannequin et mèches sur une étagère en bois')}>
+        <p className="caps !text-[0.6rem]">{tr('Raw hair, single donor', 'Cheveux bruts, donneuse unique')}</p>
+        <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{title}</h1>
+        <p className="mt-2 text-sm text-white/85">{tr(`${list.length} products`, `${list.length} produits`)}</p>
+      </Banner>
 
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-8">
         <nav aria-label={tr('Categories', 'Catégories')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">

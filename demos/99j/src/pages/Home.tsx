@@ -15,14 +15,13 @@ export function HomePage({kit}: {kit: StoreKit}) {
 
   return (
     <>
-      <section className="relative h-[36rem] overflow-hidden bg-ink sm:h-[44rem]">
-        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-3">
-          <img src={IMG('trio')} alt="" className="zoom hidden h-full w-full object-cover object-[center_15%] md:block" />
-          <img src={IMG('hero-group')} alt={tr('Four models wearing long 99J wigs', 'Quatre modèles portant de longues perruques 99J')} className="zoom h-full w-full object-cover object-[center_20%]" />
-          <img src={IMG('overhead')} alt="" className="zoom hidden h-full w-full object-cover md:block" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-black/65" />
-        <div className="rise absolute inset-x-0 bottom-10 px-4 text-center text-white sm:bottom-16">
+      <section className="relative h-[44rem] max-h-[calc(100svh-6rem)] min-h-[36rem] overflow-hidden bg-[#2a1a12] sm:h-[44rem] lg:h-[calc(100svh-6.25rem)] lg:max-h-[52rem] lg:min-h-[36rem]">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={IMG('hero-brown')} />
+          <img src={IMG('hero-brown-m')} alt={tr('Two models, one in a long jet black body wave wig and one in a honey blonde straight wig', 'Deux modèles, l\'une en perruque body wave noir de jais, l\'autre en perruque lisse blond miel')} className="zoom absolute inset-0 h-full w-full object-cover object-[center_20%] lg:object-[center_30%]" />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/70 lg:bg-gradient-to-r lg:from-transparent lg:from-45% lg:to-[#140a05]/40" />
+        <div className="rise absolute inset-x-0 bottom-10 px-4 text-center text-white sm:bottom-14 lg:inset-y-0 lg:left-auto lg:right-[3%] lg:flex lg:w-[32rem] lg:flex-col lg:items-center lg:justify-center">
           <p className="caps !text-[0.6rem]">{tr('Raw hair, HD lace', 'Cheveux bruts, lace HD')}</p>
           <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{tr('Luxury hair,', 'Des cheveux de luxe,')}</h1>
           <p className="script -mt-2 text-[2.8rem] leading-tight sm:text-7xl">{tr('made to be seen', 'faits pour être vus')}</p>

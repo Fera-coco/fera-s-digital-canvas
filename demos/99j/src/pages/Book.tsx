@@ -5,6 +5,7 @@ import {IMG, naira} from '../store'
 import {getLang, sName, sTime, tr} from '../i18n'
 import {isOpen, iso, nextDays, useShared} from '../demoState'
 import {Calendar} from './Calendar'
+import {Banner} from './Banner'
 
 const TIMES = ['9:00', '10:30', '12:00', '13:30', '15:00', '16:30']
 /* A few slots already taken, so the calendar looks like a real week. */
@@ -92,11 +93,11 @@ export function BookPage() {
   let step = 1
   return (
     <>
-      <section className="border-b border-line px-4 py-12 text-center sm:py-16">
-        <p className="caps text-pink">{tr('Salon, home service or drop-off', 'Salon, domicile ou dépôt')}</p>
-        <h1 className="disp mt-2 text-[2rem] sm:text-5xl">{tr('Book an appointment', 'Prendre rendez-vous')}</h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-muted">{tr('Installs and braids at the salon or at home. Wig revamps, wig making and wig colouring are drop-offs.', 'Poses et tresses au salon ou à domicile. Remise à neuf, confection et coloration de perruque se font par dépôt.')}</p>
-      </section>
+      <Banner img="book-banner" alt={tr('Stylist laying the edges of a client\'s lace wig in the salon', 'Coiffeuse posant la lace d\'une cliente au salon')}>
+        <p className="caps !text-[0.6rem]">{tr('Salon, home service or drop-off', 'Salon, domicile ou dépôt')}</p>
+        <h1 className="disp mt-3 text-[2.2rem] sm:text-5xl">{tr('Book an appointment', 'Prendre rendez-vous')}</h1>
+        <p className="mx-auto mt-3 max-w-sm text-sm text-white/85">{tr('Installs and braids at the salon or at home. Wig revamps, wig making and wig colouring are drop-offs.', 'Poses et tresses au salon ou à domicile. Remise à neuf, confection et coloration de perruque se font par dépôt.')}</p>
+      </Banner>
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-8 lg:grid-cols-[1fr_22rem] lg:py-14">
         <div className="min-w-0 space-y-10">
