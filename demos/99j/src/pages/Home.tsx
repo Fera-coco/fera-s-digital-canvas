@@ -4,8 +4,11 @@ import {IMG, naira, studioLink} from '../store'
 import {sName, tr} from '../i18n'
 import {Tile} from './Shop'
 import type {StoreKit} from '../App'
+import {lookText} from '../look'
+import {useShared} from '../demoState'
 
 export function HomePage({kit}: {kit: StoreKit}) {
+  useShared()
   const best = PRODUCTS.filter((p) => p.tag).slice(0, 4)
   const paths = [
     ['#/shop/wigs', 'wig-mannequin', tr('Wigs', 'Perruques'), tr('Ready to wear, on in minutes.', 'Prêtes à porter, posées en quelques minutes.'), 'object-[center_20%]'],
@@ -22,16 +25,16 @@ export function HomePage({kit}: {kit: StoreKit}) {
         </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/70 lg:bg-gradient-to-r lg:from-transparent lg:from-45% lg:to-[#140a05]/40" />
         <div className="rise absolute inset-x-0 bottom-20 px-4 text-center text-white sm:bottom-14 lg:inset-y-0 lg:left-auto lg:right-[3%] lg:flex lg:w-[32rem] lg:flex-col lg:items-center lg:justify-center">
-          <p className="caps !text-[0.6rem]">{tr('Raw hair, HD lace', 'Cheveux bruts, lace HD')}</p>
-          <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{tr('Luxury hair,', 'Des cheveux de luxe,')}</h1>
-          <p className="script -mt-2 text-[2.8rem] leading-tight sm:text-7xl">{tr('made to be seen', 'faits pour être vus')}</p>
+          <p className="caps !text-[0.6rem]">{lookText('kicker', tr('Raw hair, HD lace', 'Cheveux bruts, lace HD'))}</p>
+          <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{lookText('title', tr('Luxury hair,', 'Des cheveux de luxe,'))}</h1>
+          <p className="script -mt-2 text-[2.8rem] leading-tight sm:text-7xl">{lookText('script', tr('made to be seen', 'faits pour être vus'))}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <a href="#/shop" className="btn-line on-dark bg-white !text-ink">{tr('Shop hair', 'Voir la boutique')}</a>
             <a href="#/book" className="btn-line on-dark">{tr('Book an appointment', 'Prendre rendez-vous')}</a>
           </div>
         </div>
       </section>
-      <p className="caps border-b border-line py-3 text-center !text-[0.6rem] text-muted">{tr('100% raw hair · HD lace · Ships from Lagos', '100 % cheveux bruts · Lace HD · Expédié depuis Lagos')}</p>
+      <p className="caps border-b border-line py-3 text-center !text-[0.6rem] text-muted">{lookText('strip', tr('100% raw hair · HD lace · Ships from Lagos', '100 % cheveux bruts · Lace HD · Expédié depuis Lagos'))}</p>
 
       <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-8 sm:pt-20">
         <h2 className="disp text-center text-[1.7rem] sm:text-4xl">{tr('What are you here for?', 'Que cherchez-vous ?')}</h2>
