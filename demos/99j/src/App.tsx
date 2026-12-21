@@ -12,7 +12,8 @@ import {OwnerPage} from './pages/Owner'
 import {ProductPage} from './pages/Product'
 import {pName} from './i18n'
 import {LockedPage} from './pages/Locked'
-import {hasEarlyAccess, useShared} from './demoState'
+import {grantEarlyAccess, hasEarlyAccess, useShared} from './demoState'
+import {lookText} from './look'
 
 /* Pages live in the hash so the demo works as one static build: #/shop/wigs, #/book, #/owner. */
 type Route = {page: 'home' | 'shop' | 'book' | 'track' | 'owner' | 'product'; cat: ShopCat; id?: string}
@@ -75,13 +76,15 @@ export default function App() {
   ]
 
   const {lock} = useShared()
-  if (lock.on && route.page !== 'owner' && !hasEarlyAccess()) return <LockedPage lock={lock} />
+  const locked = lock.on && new Date(lock.opensAt).getTime() > Date.now()
+  if (locked && route.page !== 'owner' && !hasEarlyAccess()) return <LockedPage lock={lock} />
 
   if (route.page === 'owner') return <OwnerPage onPackages={() => setPacks(true)} packages={<Packages open={packs} onClose={() => setPacks(false)} />} />
 
   return (
     <>
-      <p className="caps bg-ink px-4 py-2.5 text-center !text-[0.6rem] text-white">{tr('Same-day delivery in Lagos · Order by 12pm', 'Livraison partout au Bénin · Commandez avant 12 h')}</p>
+      {locked && <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-pink px-4 py-2.5 text-center text-xs text-white">{tr('Your store is locked. Only you can see it.', 'Votre boutique est verrouillée. Vous seule la voyez.')}<a href="#/owner" onClick={() => grantEarlyAccess(false)} className="underline underline-offset-2">{tr('Back to dashboard', 'Retour au tableau de bord')}</a></p>}
+      <p className="caps bg-ink px-4 py-2.5 text-center !text-[0.6rem] text-white">{lookText('announce', tr('Same-day delivery in Lagos · Order by 12pm', 'Livraison partout au Bénin · Commandez avant 12 h'))}</p>
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8">
           <div className="flex items-center">

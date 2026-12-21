@@ -16,7 +16,8 @@ export function ShopPage({kit, start}: {kit: StoreKit; start: ShopCat}) {
   const cat = start
   const [tex, setTex] = useState<(typeof TEXTURES)[number]>('All')
   const [all, setAll] = useState(false)
-  const list = useMemo(() => PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && (tex === 'All' || p.texture === tex)), [cat, tex])
+  const {added} = useShared()
+  const list = useMemo(() => PRODUCTS.filter((p) => (cat === 'All' || p.category === cat) && (tex === 'All' || p.texture === tex)), [cat, tex, added])
   const shown = all ? list : list.slice(0, PAGE)
   const title = cat === 'All' ? tr('The shop', 'La boutique') : catName(cat)
 

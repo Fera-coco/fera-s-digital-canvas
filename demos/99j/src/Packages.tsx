@@ -16,7 +16,8 @@ const FEATURES: [string, string, boolean][] = [
   ['Order and booking notifications on your phone or WhatsApp', 'Notifications de commandes et rendez-vous sur téléphone ou WhatsApp', true],
   ['Add wigs and change prices yourself', 'Ajoutez des perruques et changez les prix vous-même', true],
   ['Sold out switch for each product', 'Bouton épuisé pour chaque produit', true],
-  ['Lock the store before a sale, with a countdown and VIP password', 'Verrouillez la boutique avant les soldes, avec compte à rebours et mot de passe VIP', true],
+  ['Lock the store before a sale, with a countdown', 'Verrouillez la boutique avant les soldes, avec compte à rebours', true],
+  ['Add new wigs and change your home page words and colour', "Ajoutez des perruques, changez les textes et la couleur de l'accueil", true],
   ['Salon bookings, home service and wig drop-offs, with a calendar', 'Réservations salon, domicile et dépôts de perruque, avec calendrier', true],
   ['Sales totals for the week and month', 'Chiffre de la semaine et du mois', true],
 ]

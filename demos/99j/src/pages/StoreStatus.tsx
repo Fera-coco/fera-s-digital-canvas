@@ -1,9 +1,9 @@
 import {useMemo} from 'react'
 import {Icon} from '../icons'
 import {getLang, tr} from '../i18n'
-import {setLock, useShared} from '../demoState'
+import {grantEarlyAccess, setLock, useShared} from '../demoState'
 
-/* Owner control: lock the store before a sale, set when it opens, and the early-access password. */
+/* Owner control: lock the store before a sale, set when it opens, and look around the store while it's locked. */
 const toLocalInput = (iso: string) => {
   const d = new Date(iso)
   const pad = (n: number) => String(n).padStart(2, '0')
@@ -24,7 +24,7 @@ export function StoreStatus() {
           <span className={`grid h-11 w-11 place-items-center rounded-full ${lock.on ? 'bg-ink text-white' : 'bg-soft'}`}><Icon name={lock.on ? 'shield' : 'globe'} className="h-5 w-5" strokeWidth={1.5} /></span>
           <div>
             <p className="font-medium">{lock.on ? tr('Your store is locked', 'Votre boutique est verrouillée') : tr('Your store is open', 'Votre boutique est ouverte')}</p>
-            <p className="text-sm text-muted">{lock.on ? tr('Customers see the countdown page. Only people with the password can shop.', "Les clientes voient le compte à rebours. Seules celles qui ont le mot de passe peuvent acheter.") : tr('Anyone can browse and buy.', "Tout le monde peut visiter et acheter.")}</p>
+            <p className="text-sm text-muted">{lock.on ? tr('Customers only see the countdown page until it opens. You can still look around.', "Les clientes ne voient que le compte à rebours jusqu'à l'ouverture. Vous pouvez toujours visiter.") : tr('Anyone can browse and buy.', "Tout le monde peut visiter et acheter.")}</p>
           </div>
         </div>
         <button type="button" role="switch" aria-checked={lock.on} onClick={() => setLock({on: !lock.on})} className={`h-11 px-5 text-[0.62rem] uppercase tracking-[0.16em] ${lock.on ? 'bg-ink text-white' : 'border border-ink hover:bg-ink hover:text-white'}`}>
@@ -39,13 +39,13 @@ export function StoreStatus() {
         <label className="block text-sm">{tr('Store opens on', 'Ouverture le')}
           <input type="datetime-local" className={field} value={local} onChange={(e) => e.target.value && setLock({opensAt: new Date(e.target.value).toISOString()})} />
         </label>
-        <label className="block text-sm">{tr('Early-access password', "Mot de passe d'accès anticipé")}
-          <input className={field} value={lock.password} onChange={(e) => setLock({password: e.target.value})} />
-          <span className="mt-1.5 block text-xs text-muted">{tr('Send it to your VIP customers on WhatsApp so they can shop before everyone else.', 'Envoyez-le à vos meilleures clientes sur WhatsApp pour qu\'elles achètent avant tout le monde.')}</span>
-        </label>
       </div>
 
-      <a href="#/" className="inline-flex h-11 items-center border border-ink px-5 text-[0.62rem] uppercase tracking-[0.16em] hover:bg-ink hover:text-white">{tr('See what customers see', 'Voir ce que voient les clientes')}</a>
+      <div className="flex flex-wrap gap-3">
+        <a href="#/" onClick={() => grantEarlyAccess(false)} className="inline-flex h-11 items-center border border-ink px-5 text-[0.62rem] uppercase tracking-[0.16em] hover:bg-ink hover:text-white">{tr('See what customers see', 'Voir ce que voient les clientes')}</a>
+        {lock.on && <a href="#/" onClick={() => grantEarlyAccess(true)} className="inline-flex h-11 items-center bg-ink px-5 text-[0.62rem] uppercase tracking-[0.16em] text-white">{tr('Look around the store', 'Visiter la boutique')}</a>}
+      </div>
+      <p className="text-xs text-muted">{tr('When the time comes, the store opens by itself.', "À l'heure prévue, la boutique s'ouvre toute seule.")}</p>
     </div>
   )
 }

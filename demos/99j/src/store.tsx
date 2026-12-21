@@ -6,7 +6,7 @@ import {catName, getLang, money, optLabel, optValue, pName, pNote, tr} from './i
 /* Shared storefront parts: cart, product sheet, bag, demo checkout and toast.
    Each store's own layout lives in App.tsx; products and prices in content.ts. */
 
-export const IMG = (n: string) => `${import.meta.env.BASE_URL}img/${n}.webp`
+export const IMG = (n: string) => (n.startsWith('data:') ? n : `${import.meta.env.BASE_URL}img/${n}.webp`)
 export const naira = money
 
 const STUDIO_WA = '2348100350910'
