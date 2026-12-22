@@ -57,7 +57,6 @@ export const priceGroups: PriceGroup[] = [
         includes: "Up to 5 pages. Customers see your services and prices, then book you or request a quote. Every booking comes to your email.",
         ngn: 300000,
         xof: 120000,
-        free: "Google Business Profile setup",
         sale: { ngn: 225000, xof: 90000 },
       },
       {
@@ -65,7 +64,6 @@ export const priceGroups: PriceGroup[] = [
         includes: "Customers add to cart and pay on the site. Every order comes to your email, and we add your new products.",
         ngn: 450000,
         xof: 180000,
-        free: "Your .com.ng name for the first year",
         sale: { ngn: 337500, xof: 135000 },
       },
       {
@@ -73,7 +71,6 @@ export const priceGroups: PriceGroup[] = [
         includes: "Everything in the Online store, plus your own admin panel (add products, mark sold out, see orders) and order tracking for your customers.",
         ngn: 650000,
         xof: 260000,
-        free: "A domain of your choice for the first year, plus Google Business Profile setup",
         sale: { ngn: 487500, xof: 195000 },
       },
       { name: "Website redesign", includes: "A visual and structural refresh of an existing website, quoted according to its size and condition.", ngn: 120000, xof: 48000, from: true, sale: { ngn: 90000, xof: 36000 } },
