@@ -3,7 +3,7 @@ import {Icon, WhatsAppIcon} from './icons'
 import {money, tr} from './i18n'
 
 /* "See packages": what a vendor gets with each Fera's Studio package. Prices are the studio's, not the store's. */
-const STUDIO_WA = '2348100350910'
+const STUDIO_WA = '2290161067468'
 const FEATURES: [string, string, boolean][] = [
   ['Your full wig and bundle shop, in your colours', 'Votre boutique complète, à vos couleurs', false],
   ['Length, lace and colour options on every product', 'Options de longueur, lace et couleur sur chaque produit', false],

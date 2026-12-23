@@ -9,7 +9,7 @@ import {catName, getLang, money, optLabel, optValue, pName, pNote, tr} from './i
 export const IMG = (n: string) => (n.startsWith('data:') ? n : `${import.meta.env.BASE_URL}img/${n}.webp`)
 export const naira = money
 
-const STUDIO_WA = '2348100350910'
+const STUDIO_WA = '2290161067468'
 export const studioLink = () =>
   `https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(
     `Hi Fera, I saw the ${BRAND.name} store you built. I'd like an online store like this for my business.`,
