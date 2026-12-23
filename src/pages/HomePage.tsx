@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/use-exhibition";
 import { useCurrency } from "@/hooks/use-currency";
 import { PAGES } from "@/content/seo";
-import { site } from "@/content/site";
+import { isLiveSoon, site } from "@/content/site";
 import { money, whatsapp } from "@/content/pricing";
 import { buildTypes, HOME_FAQ, homeWork, type BuildType } from "@/content/home";
 import { t } from "@/lib/i18n";
@@ -89,6 +89,7 @@ const HomePage = () => {
   const [filter, setFilter] = useState<"all" | "client" | "concept">("all");
   const [needs, setNeeds] = useState<string[]>(["Online store"]);
   const rail = useRef<HTMLDivElement>(null);
+  const [soon, setSoon] = useState(false);
 
   const from = (b: BuildType) => (b.ngn && b.xof ? money(currency === "NGN" ? b.ngn : b.xof, currency) : null);
 
@@ -243,13 +244,27 @@ const HomePage = () => {
           </div>
         </div>
         <div className="hp-rail" ref={rail} data-reveal>
-          {homeWork.filter((w) => filter === "all" || w.type === filter).map((w) => (
-            <a key={w.name} className="hp-wc" href={w.href} target="_blank" rel="noopener noreferrer">
-              <div className="shot"><img src={w.image} alt={`${w.name}, ${t(w.kind)}`} loading="lazy" /></div>
-              <b>{w.name}</b>
-              <div className="meta">{t(w.kind)}<span className={w.type === "concept" ? "tag cn" : "tag"}>{t(w.label)}</span></div>
-            </a>
-          ))}
+          {homeWork.filter((w) => filter === "all" || w.type === filter).map((w) => {
+            const body = (soonNow: boolean) => (
+              <>
+                <div className="shot">
+                  <img src={w.image} alt={`${w.name}, ${t(w.kind)}`} loading="lazy" />
+                  {isLiveSoon(w.href) && <span className={soonNow ? "soon on" : "soon"}>{t("Live soon")}</span>}
+                </div>
+                <b>{w.name}</b>
+                <div className="meta">{t(w.kind)}<span className={w.type === "concept" ? "tag cn" : "tag"}>{t(isLiveSoon(w.href) ? "Live soon" : w.label)}</span></div>
+              </>
+            );
+            return isLiveSoon(w.href) ? (
+              <button key={w.name} type="button" className="hp-wc" onClick={() => { setSoon(true); window.setTimeout(() => setSoon(false), 2600); }} aria-label={`${w.name}: ${t("Live soon")}`}>
+                {body(soon)}
+              </button>
+            ) : (
+              <a key={w.name} className="hp-wc" href={w.href} target="_blank" rel="noopener noreferrer">
+                {body(false)}
+              </a>
+            );
+          })}
         </div>
         <div className="hp-nums">
           <div data-reveal><Count n={5} /><span>{t("websites built through Open Call 2026")}</span></div>

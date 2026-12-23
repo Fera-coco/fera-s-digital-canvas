@@ -137,6 +137,10 @@
 .hp-wc img { width: 100%; display: block; transition: transform 1.2s var(--ease); }
 .hp-wc:hover img { transform: scale(1.03); }
 .hp-wc b { font-size: 17px; }
+button.hp-wc { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.hp-wc .shot { position: relative; }
+.hp-wc .soon { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; background: rgba(20, 20, 20, 0.88); color: #fff; border-radius: 999px; padding: 10px 12px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s; }
+.hp-wc:hover .soon, .hp-wc:focus-visible .soon, .hp-wc .soon.on { opacity: 1; transform: none; }
 .hp-wc .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #bdb3b7; }
 .hp-wc .tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--pink); color: var(--ink); }
 .hp-wc .tag.cn { background: transparent; border: 1px solid #57515a; color: #e8dde2; }

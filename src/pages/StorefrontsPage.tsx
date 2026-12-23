@@ -4,7 +4,7 @@ import NextRoom from "@/components/exhibition/NextRoom";
 import { usePageMeta } from "@/hooks/use-exhibition";
 import { PAGES } from "@/content/seo";
 import { storefronts, type Storefront } from "@/content/storefronts";
-import { WHATSAPP_NUMBER } from "@/content/site";
+import { isLiveSoon, WHATSAPP_NUMBER } from "@/content/site";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -17,12 +17,16 @@ import { cn } from "@/lib/utils";
 const waLink = () =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("Hi Fera, I saw the websites you built. I'd like a website for my business."))}`;
 
-const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => (
+const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => {
+  const soon = isLiveSoon(s.href);
+  return (
   <li className="shrink-0" aria-hidden={copy || undefined}>
     <a
-      href={s.href}
-      target={s.external ? "_blank" : undefined}
-      rel={s.external ? "noopener" : undefined}
+      href={soon ? undefined : s.href}
+      role={soon ? "link" : undefined}
+      aria-disabled={soon || undefined}
+      target={s.external && !soon ? "_blank" : undefined}
+      rel={s.external && !soon ? "noopener" : undefined}
       tabIndex={copy ? -1 : undefined}
       className="group block w-[11.5rem] sm:w-[14.5rem] lg:w-[16rem]"
     >
@@ -36,7 +40,7 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => (
           className="block aspect-[540/1169] w-full object-cover object-top"
         />
         <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-full bg-cream/95 py-1.5 pl-3 pr-1.5 text-[0.72rem] font-medium text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-sm:opacity-100">
-          {t("Open the site")}
+          {soon ? t("Live soon") : t("Open the site")}
           <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-coral text-xs">
             →
           </span>
@@ -46,7 +50,8 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => (
       <span className="block px-1 text-sm text-stone">{t(s.kind)}</span>
     </a>
   </li>
-);
+  );
+};
 
 /* Each row is a real horizontal scroller holding the list twice. It drifts on its own and wraps
    back to the start when it reaches the copy, so swiping or scrolling never runs into empty space. */
