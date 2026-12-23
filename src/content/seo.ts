@@ -169,6 +169,19 @@ export const PAGES = {
     ],
     faq: OPEN_CALL_FAQ_FR,
   },
+  terms: {
+    path: "/terms",
+    title: "Terms & refund policy | Fera's Studio",
+    description:
+      "The Fera's Studio client agreement and refund policy in plain English: 50% deposit and 50% before launch, 2 rounds of changes, domain in your name, 30 days of free fixes and when deposits are refunded.",
+    heading: "Terms & refund policy",
+    crumb: "Terms & refund policy",
+    body: [
+      "Website projects are paid in two parts: a 50% deposit before work starts and the 50% balance before the website goes live. The website belongs to the client once it is paid in full.",
+      "Each package includes 2 rounds of changes and 30 days of free fixes for the studio's own mistakes. The domain is registered in the client's name, and third-party costs such as domain renewal, hosting and payment gateways are paid by the client.",
+      "The deposit is refundable only before work starts. A project closes after 30 days without a reply from the client.",
+    ],
+  },
   openCallApply: {
     path: "/apply",
     title: "Apply for a free website (Nigeria & Benin): The Open Call | Fera's Studio",
