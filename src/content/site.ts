@@ -13,12 +13,13 @@ export const site = {
   country: "BJ",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/peace-segun-babs-961bbb365" },
-    { label: "TikTok", href: "https://www.tiktok.com/@feras.studio" },
+    { label: "TikTok", href: "https://www.tiktok.com/@feras.studiowebdesign" },
   ],
   /** The studio's own profiles (used in search data so Google and AI assistants connect them to the site). */
   studioProfiles: [
-    "https://www.tiktok.com/@feras.studio",
+    "https://www.tiktok.com/@feras.studiowebdesign",
     "https://www.linkedin.com/company/146996330/",
+    "https://www.instagram.com/ferasstudiohq",
   ],
 } as const;
 
