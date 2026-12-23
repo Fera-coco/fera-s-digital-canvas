@@ -1272,6 +1272,7 @@ export const fr: Record<string, string> = {
   "Yesterday": "Hier",
   "Good morning! It's ₦85,000, and we deliver anywhere in Lagos": "Bonjour ! C'est 50 000 FCFA, et nous livrons partout à Cotonou",
   "Are you still interested?": "Vous êtes toujours intéressée ?",
+  "Seen": "Vu",
 };
 
 /* Text built from parts (labels with numbers and names). */

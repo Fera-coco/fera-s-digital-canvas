@@ -177,6 +177,7 @@ const HomePage = () => {
               <span className="when">{t("Today")} 9:15 AM</span>
               <span className="bub r">{t("Good morning! It's ₦85,000, and we deliver anywhere in Lagos")}</span>
               <span className="bub r">{t("Are you still interested?")}</span>
+              <span className="status">{t("Seen")} 9:16 AM</span>
             </div>
           </div>
           <div className="hp-bcard after" data-reveal style={d(120)}>
