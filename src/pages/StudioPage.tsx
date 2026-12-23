@@ -2,6 +2,7 @@ import Studio from "@/components/exhibition/Studio";
 import PriceList from "@/components/exhibition/PriceList";
 import NextRoom from "@/components/exhibition/NextRoom";
 import ChristmasSale from "@/components/exhibition/ChristmasSale";
+import StudioFaq from "@/components/exhibition/StudioFaq";
 import { useSaleOn } from "@/hooks/use-sale";
 import { usePageMeta } from "@/hooks/use-exhibition";
 import { PAGES } from "@/content/seo";
@@ -20,11 +21,13 @@ const StudioPage = () => {
           <ChristmasSale />
           <PriceList />
           <Studio afterSale />
+          <StudioFaq />
         </>
       ) : (
         <>
           <Studio />
           <PriceList />
+          <StudioFaq />
         </>
       )}
       <NextRoom from="studio" />

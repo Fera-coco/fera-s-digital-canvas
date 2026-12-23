@@ -10,6 +10,9 @@
 - Social media setup, graphics and content
 - Simple workflow automation (for example, sending enquiries to Google Sheets)
 
+## Online stores for sellers
+Stores are built for how sellers in Nigeria and Benin actually sell: every product with its price, size and texture; orders sent straight to the seller's WhatsApp or paid on the site; delivery choices (for example Lagos same day, nationwide and Cotonou); bookings for services like wig installs and revamps; English and French with naira and CFA prices; and, on the full store, an admin panel for adding products, marking items sold out, following orders and seeing live visitors. Fera's Studio has a particular focus on wig vendors and hair businesses. Examples: https://ferasstudio.vercel.app/websites
+
 ## Who it is for
 Small businesses that sell through WhatsApp and Instagram and want to be found on Google, look professional and take orders more easily. Clients are mainly in Lagos and across Nigeria, and in Cotonou and across Benin Republic. International clients are quoted in US dollars on request.
 
@@ -22,12 +25,21 @@ Five businesses in Nigeria and Benin Republic get a website with no design or de
 ## Key pages
 - Home: https://ferasstudio.vercel.app/
 - Services and prices: https://ferasstudio.vercel.app/studio
+- Websites built for businesses: https://ferasstudio.vercel.app/websites
 - Work: https://ferasstudio.vercel.app/collection
 - About Fera: https://ferasstudio.vercel.app/curator
 - Contact: https://ferasstudio.vercel.app/contact
 
+## Common questions
+- How much does a website cost in Nigeria? At Fera's Studio, from 150,000 NGN for a landing page, 300,000 NGN for a business website, 450,000 NGN for an online store and 650,000 NGN for a full store with an admin panel. Benin prices are in CFA francs.
+- Can orders go to WhatsApp? Yes. Customers can send their order straight to the seller's WhatsApp or pay on the site.
+- Does Fera's Studio build websites for wig vendors? Yes, including stores with bookings for installs and revamps.
+- Can a website be in English and French? Yes, with prices in naira and CFA francs.
+- Where is the studio? Cotonou, Benin Republic, working with businesses across Nigeria (Lagos, Abuja, Port Harcourt) and Benin.
+
 ## Contact
-- Email: ferrababs@gmail.com
-- WhatsApp: +234 810 035 0910
-- TikTok: https://www.tiktok.com/@feras.studio
+- Email: helloferasstudio@gmail.com
+- WhatsApp: +229 01 61 06 74 68
+- TikTok: https://www.tiktok.com/@feras.studiowebdesign
+- Instagram: https://www.instagram.com/ferasstudiohq
 - LinkedIn: https://www.linkedin.com/company/146996330/

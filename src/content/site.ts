@@ -1,5 +1,5 @@
 /** WhatsApp number in international format without +, used for wa.me links. */
-export const WHATSAPP_NUMBER = "2348100350910";
+export const WHATSAPP_NUMBER = "2290161067468";
 
 export const site = {
   studio: "Fera's Studio",
@@ -7,18 +7,19 @@ export const site = {
   shortName: "Fera",
   role: "UX/UI designer & front-end developer",
   url: "https://ferasstudio.vercel.app",
-  email: "ferrababs@gmail.com",
-  phone: "+2348100350910",
+  email: "helloferasstudio@gmail.com",
+  phone: "+2290161067468",
   city: "Cotonou",
   country: "BJ",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/peace-segun-babs-961bbb365" },
-    { label: "TikTok", href: "https://www.tiktok.com/@feras.studio" },
+    { label: "TikTok", href: "https://www.tiktok.com/@feras.studiowebdesign" },
   ],
   /** The studio's own profiles (used in search data so Google and AI assistants connect them to the site). */
   studioProfiles: [
-    "https://www.tiktok.com/@feras.studio",
+    "https://www.tiktok.com/@feras.studiowebdesign",
     "https://www.linkedin.com/company/146996330/",
+    "https://www.instagram.com/ferasstudiohq",
   ],
 } as const;
 
