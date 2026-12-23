@@ -10,6 +10,13 @@
     <!--seo:end-->
     <meta name="author" content="Peace Oluwaferanmi Segun-Babs" />
     <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      try {
+        var t = localStorage.getItem("feras-studio-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!-- The exhibition is designed in light colours only: stop browsers (Samsung Internet, Chrome on Android, etc.) from auto-darkening it -->
     <meta name="color-scheme" content="light only" />
     <meta name="supported-color-schemes" content="light" />

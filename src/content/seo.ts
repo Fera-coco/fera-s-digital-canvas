@@ -75,8 +75,8 @@ const OPEN_CALL_FAQ_FR = [
   },
 ];
 
-export const DEFAULT_IMAGE = "/og.png";
-const DEFAULT_IMAGE_ALT = "Fera's Studio: a digital exhibition of design and development work by Fera.";
+export const DEFAULT_IMAGE = "/og-studio-2027.png";
+const DEFAULT_IMAGE_ALT = "Fera's Studio: a website for everything you want to build. The FS logo beside two websites on phones.";
 
 export const PAGES = {
   home: {
