@@ -25,6 +25,7 @@ import { usePageMeta } from "@/hooks/use-exhibition";
 import { PAGES } from "@/content/seo";
 import { cn, SWIPE } from "@/lib/utils";
 import { t, tf } from "@/lib/i18n";
+import { isLiveSoon } from "@/content/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -1115,7 +1116,9 @@ const ProjectCard = ({ s, i }: { s: Spot; i: number }) => {
       ) : (
         <span aria-hidden />
       )}
-      {show && s.url ? (
+      {show && s.url && isLiveSoon(s.url) ? (
+        <span className="mt-3 inline-block justify-self-start text-sm font-medium">{t("Live soon")}</span>
+      ) : show && s.url ? (
         <a
           href={s.url}
           target="_blank"

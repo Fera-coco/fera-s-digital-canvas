@@ -9,6 +9,7 @@ import { usePageMeta } from "@/hooks/use-exhibition";
 import { exhibitMeta, type PageMeta } from "@/content/seo";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { isLiveSoon } from "@/content/site";
 
 const CaseStudy = () => {
   const { slug } = useParams();
@@ -150,7 +151,12 @@ const CaseStudy = () => {
                   <dt className="label text-stone">{ex.links.length ? t("See it for yourself") : t("Launch")}</dt>
                   <dd className="mt-3 flex flex-col items-start gap-3">
                     {ex.linkNote && <span className="block text-[0.95rem] leading-relaxed">{t(ex.linkNote)}</span>}
-                    {ex.links.map((l) => (
+                    {ex.links.map((l) =>
+                      isLiveSoon(l.href) ? (
+                        <span key={l.href} className={cn("inline-flex items-center gap-2 rounded-full py-2 pl-5 pr-5 font-medium text-ink", tone.bg)}>
+                          {t("Live soon")}
+                        </span>
+                      ) : (
                       <a
                         key={l.href}
                         href={l.href}
@@ -167,7 +173,8 @@ const CaseStudy = () => {
                         </span>
                         <span className="sr-only"> {t("(opens in a new tab)")}</span>
                       </a>
-                    ))}
+                      ),
+                    )}
                   </dd>
                 </div>
               )}
