@@ -11,6 +11,15 @@ import { applyLang, getLang, t, tf } from "@/lib/i18n";
   A quiet bar that tells you which room you're in, plus a "Floor plan" button
   that opens a full-screen map of every room in giant type.
 */
+const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/collection", label: "Work" },
+  { to: "/#build", label: "What we build" },
+  { to: "/studio", label: "Prices" },
+  { to: "/gallery", label: "The Gallery" },
+  { to: "/contact", label: "Contact" },
+];
+
 const Header = () => {
   const { pathname } = useLocation();
   const current = roomFor(pathname);
@@ -58,55 +67,38 @@ const Header = () => {
         )}
       >
         <SaleBar />
-        <div className="gallery-x grid h-[calc(var(--header-h)-var(--bar-h))] grid-cols-[1fr_auto] items-center gap-3 max-sm:px-4 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="flex items-baseline gap-2 justify-self-start" aria-label={tf("{studio}, back to the entrance", { studio: site.studio })}>
-            <span className="display text-[1.4rem] leading-none sm:text-[1.65rem]">{t("Fera's Studio")}</span>
+        <div className="gallery-x grid h-[calc(var(--header-h)-var(--bar-h))] grid-cols-[1fr_auto] items-center gap-3 max-sm:px-4 sm:gap-6 lg:grid-cols-[1fr_auto_1fr]">
+          <Link to="/" className="flex items-baseline gap-2 justify-self-start" aria-label={tf("{studio}, home", { studio: site.studio })}>
+            <span className="display text-[1.4rem] leading-none sm:text-[1.65rem]">Fera's <i className="text-coral">Studio</i></span>
           </Link>
 
-          {/* Where you are */}
-          <p className={cn("label hidden items-center gap-2 md:flex", dark ? "text-cream/60" : "text-stone")} aria-live="polite">
-            <span
-              className="inline-block h-2 w-2 rounded-full"
-              style={{
-                background: pathname === WALK.path ? WALK.tone : pathname === OPEN_CALL_PATH ? "#F28B79" : (current?.tone ?? "#282624"),
-              }}
-              aria-hidden
-            />
-            {pathname === WALK.path ? (
-              <span className={dark ? "text-cream" : "text-ink"}>{t(WALK.label)}</span>
-            ) : pathname === OPEN_CALL_PATH ? (
-              <span className={dark ? "text-cream" : "text-ink"}>{t("Special exhibition · The Open Call")}</span>
-            ) : current ? (
-              <>
-                {t("Room")} {t(current.no)} <span aria-hidden>·</span>{" "}
-                <span className={dark ? "text-cream" : "text-ink"}>{t(current.label)}</span>
-              </>
-            ) : (
-              t("Off the floor plan")
-            )}
-          </p>
+          {/* Main navigation */}
+          <nav aria-label={t("Main")} className="hidden items-center gap-6 text-[15px] lg:flex xl:gap-7">
+            {NAV.map((l) => {
+              const here = l.to === pathname || (l.to === "/gallery" && (pathname === "/visit" || pathname === "/gallery"));
+              return (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  aria-current={here ? "page" : undefined}
+                  className={cn(
+                    "relative whitespace-nowrap transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:bg-[#F25CA2] after:transition-[width] after:duration-300 hover:after:w-full",
+                    here ? "font-semibold after:w-full" : "after:w-0",
+                    dark ? (here ? "text-cream" : "text-cream/70 hover:text-cream") : here ? "text-ink" : "text-stone hover:text-ink",
+                  )}
+                >
+                  {t(l.label)}
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className="flex items-center gap-1.5 justify-self-end sm:gap-3">
             <Link
-              to={OPEN_CALL_PATH}
-              aria-current={pathname === OPEN_CALL_PATH ? "page" : undefined}
-              className={cn(
-                "oc-nav group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border py-2 pl-2.5 pr-3 text-[13px] sm:gap-2 sm:pl-3 sm:pr-4 sm:text-sm transition-transform duration-300 ease-gallery hover:-translate-y-0.5",
-                pathname === OPEN_CALL_PATH
-                  ? "border-ink bg-blush font-medium text-ink"
-                  : dark
-                    ? "border-cream/60 text-cream"
-                    : "border-ink/70 text-ink",
-              )}
+              to="/#quote"
+              className={cn("hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-transform duration-300 ease-gallery hover:-translate-y-0.5 sm:inline-flex", dark ? "bg-coral text-ink" : "bg-ink text-cream")}
             >
-              {t("Open Call")}
-              <span className="sr-only">{t(": closed, all five spots filled")}</span>
-            </Link>
-            <Link
-              to="/contact"
-              className="hidden whitespace-nowrap rounded-full bg-coral px-4 py-2 text-sm font-medium text-ink transition-transform duration-300 ease-gallery hover:-translate-y-0.5 xl:inline-flex"
-            >
-              {t("Start a project")}
+              {t("Get a quote")}
             </Link>
             <LangSwitch dark={dark} />
             <button

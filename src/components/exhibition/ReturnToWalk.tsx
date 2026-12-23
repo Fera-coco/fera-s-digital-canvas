@@ -31,7 +31,7 @@ const ReturnToWalk = () => {
     return () => window.clearTimeout(tm);
   }, [ticked]);
 
-  const hidden = pathname === "/visit" || pathname === "/" || pathname.startsWith("/open-call/admin");
+  const hidden = pathname === "/visit" || pathname === "/" || pathname === "/gallery" || pathname.startsWith("/open-call/admin");
   if (hidden || loadWalkSpot() === null) return null;
 
   const done = loadProgress(visitor.id).filter((id) => journey.route.includes(id)).length;

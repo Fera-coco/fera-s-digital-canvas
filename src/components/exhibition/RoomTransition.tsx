@@ -25,12 +25,12 @@ const RoomTransition = () => {
 
     let no = "";
     let label = "";
-    let color = "#282624";
+    let color = "#141414";
     const ex = pathname.startsWith("/work/") ? getExhibit(pathname.split("/")[2]) : undefined;
     if (pathname === `${OPEN_CALL_PATH}/admin`) {
       no = "Staff only";
       label = "The back office";
-      color = "#EFEADD";
+      color = "#FFF0F6";
     } else if (pathname === OPEN_CALL_PATH) {
       no = "Special exhibition";
       label = "The Open Call";
@@ -47,7 +47,7 @@ const RoomTransition = () => {
       const room = roomFor(pathname);
       no = room ? tf("Room {no}", { no: room.no }) : "";
       label = room ? room.label : "Not found";
-      color = room?.tone ?? "#EFEADD";
+      color = room?.tone ?? "#FFF0F6";
     }
     setRun({ key: Date.now(), no, label, color });
     const t = window.setTimeout(() => setRun(null), 1150);
@@ -55,7 +55,7 @@ const RoomTransition = () => {
   }, [pathname]);
 
   if (!run) return null;
-  const dark = run.color === "#282624";
+  const dark = run.color === "#141414";
 
   return (
     <div

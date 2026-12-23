@@ -1072,7 +1072,7 @@ export const inStudio: { title: string; medium: string; status: string; tone: To
 
 export const toneStyles: Record<Tone, { bg: string; soft: string; ink: string; hex: string }> = {
   lavender: { bg: "bg-lavender", soft: "bg-lavender-soft", ink: "text-lavender-ink", hex: "#C5B8F1" },
-  coral: { bg: "bg-coral", soft: "bg-coral-soft", ink: "text-coral-ink", hex: "#F28B79" },
+  coral: { bg: "bg-coral", soft: "bg-coral-soft", ink: "text-coral-ink", hex: "#F25CA2" },
   mint: { bg: "bg-mint", soft: "bg-mint-soft", ink: "text-mint-ink", hex: "#B9E2D1" },
   butter: { bg: "bg-butter", soft: "bg-butter-soft", ink: "text-butter-ink", hex: "#F5ECA7" },
   blush: { bg: "bg-blush", soft: "bg-blush-soft", ink: "text-blush-ink", hex: "#F2C3D2" },

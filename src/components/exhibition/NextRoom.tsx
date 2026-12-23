@@ -20,7 +20,7 @@ const NextRoom = ({ from }: { from: RoomId }) => {
             <span
               aria-hidden
               className="mb-4 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-2xl transition-transform duration-500 ease-gallery group-hover:-rotate-45 md:h-24 md:w-24 md:text-3xl"
-              style={{ background: next.tone, color: next.id === "entrance" ? "#F7F4EC" : "#282624" }}
+              style={{ background: next.tone, color: next.id === "entrance" ? "#FFFFFF" : "#141414" }}
             >
               →
             </span>
