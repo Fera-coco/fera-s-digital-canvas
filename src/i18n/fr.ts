@@ -1148,7 +1148,6 @@ export const fr: Record<string, string> = {
   "Customers find you on Instagram, then wait in your DMs for prices, photos and your account number. Some buy elsewhere before the reply comes.": "Vos clients vous trouvent sur Instagram, puis attendent vos prix, vos photos et votre numéro de compte en message privé. Certains achètent ailleurs avant la réponse.",
   "Price please?": "C'est combien ?",
   "Do you deliver to Ikeja?": "Vous livrez à Calavi ?",
-  "Seen": "Vu",
   "They see, pick and pay on their own": "Ils voient, choisissent et paient tout seuls",
   "One link with every product, every price and a checkout. Orders come in at 11pm while you sleep, and you just confirm and deliver.": "Un lien avec chaque produit, chaque prix et un paiement. Les commandes arrivent à 23 h pendant que vous dormez, et vous n'avez qu'à confirmer et livrer.",
   "Paid": "Payé",
@@ -1268,8 +1267,11 @@ export const fr: Record<string, string> = {
   "Switch to dark mode": "Passer en mode sombre",
   "A customer's chat": "La conversation d'un client",
   "Today": "Aujourd'hui",
-  "Hi, I saw the bone straight on your page": "Bonjour, j'ai vu la perruque lisse sur votre page",
   "₦ Naira": "₦ Naira",
+  "Hi, I saw the bone straight on your page. Price please?": "Bonjour, j'ai vu la perruque lisse sur votre page. C'est combien ?",
+  "Yesterday": "Hier",
+  "Good morning! It's ₦85,000, and we deliver anywhere in Lagos": "Bonjour ! C'est 50 000 FCFA, et nous livrons partout à Cotonou",
+  "Are you still interested?": "Vous êtes toujours intéressée ?",
 };
 
 /* Text built from parts (labels with numbers and names). */

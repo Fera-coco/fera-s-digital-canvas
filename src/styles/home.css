@@ -81,9 +81,10 @@
 .hp-bcard.bridge .hp-btn { margin-top: auto; align-self: flex-start; }
 .hp-bcard .msgs { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 .hp-bcard .when { align-self: center; font-size: 11px; color: #8a8186; margin-bottom: 4px; }
-/* The customer's own messages: right-aligned, like their phone shows them */
-.hp-bcard .bub { align-self: flex-end; max-width: 85%; background: var(--pink); color: #141414; padding: 9px 13px; border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 1.35; }
-.hp-bcard .status { align-self: flex-end; font-size: 11px; color: #8a8186; margin-top: -2px; padding-right: 4px; }
+/* Customer on the left, the seller's late replies on the right */
+.hp-bcard .bub { align-self: flex-start; max-width: 85%; background: #f1eef0; color: #141414; padding: 9px 13px; border-radius: 18px 18px 18px 6px; font-size: 14px; line-height: 1.35; }
+.hp-bcard .bub.r { align-self: flex-end; background: var(--pink); border-radius: 18px 18px 6px 18px; }
+.hp-bcard .when + .bub, .hp-bcard .bub + .when { margin-top: 6px; }
 .hp-bcard .order { margin-top: auto; background: #1f1c1d; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
 .hp-bcard .order b { color: var(--pink); }
 
@@ -287,7 +288,8 @@ html[data-theme="dark"] .hp-bcard { background: #1f1c1d; border-color: #2e2a2c; 
 html[data-theme="dark"] .hp-bcard.bridge { background: var(--pink); border-color: var(--pink); }
 html[data-theme="dark"] .hp-bcard.bridge p, html[data-theme="dark"] .hp-bcard.bridge .lab, html[data-theme="dark"] .hp-bcard.bridge h3 { color: #141414; }
 html[data-theme="dark"] .hp-bcard.bridge .hp-btn.dark { background: #141414; color: #fff; }
-html[data-theme="dark"] .hp-bcard .when, html[data-theme="dark"] .hp-bcard .status { color: #8f8589; }
+html[data-theme="dark"] .hp-bcard .when { color: #8f8589; }
+html[data-theme="dark"] .hp-bcard .bub:not(.r) { background: #2a2628; color: #f3eef0; }
 html[data-theme="dark"] .hp-card { background: #1c1a1b; border-color: #2e2a2c; }
 html[data-theme="dark"] .hp-card .ic { background: #2a2427; color: var(--pink); }
 html[data-theme="dark"] .hp-card .ask { color: var(--pink); border-color: rgba(242, 92, 162, 0.4); }

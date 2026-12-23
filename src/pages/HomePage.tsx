@@ -172,11 +172,11 @@ const HomePage = () => {
             <h3>{t("Every sale starts with \"price please?\"")}</h3>
             <p>{t("Customers find you on Instagram, then wait in your DMs for prices, photos and your account number. Some buy elsewhere before the reply comes.")}</p>
             <div className="msgs" aria-label={t("A customer's chat")}>
-              <span className="when">{t("Today")} 11:42 PM</span>
-              <span className="bub">{t("Hi, I saw the bone straight on your page")}</span>
-              <span className="bub">{t("Price please?")}</span>
-              <span className="bub">{t("Do you deliver to Ikeja?")}</span>
-              <span className="status">{t("Seen")}</span>
+              <span className="when">{t("Yesterday")} 11:42 PM</span>
+              <span className="bub">{t("Hi, I saw the bone straight on your page. Price please?")}</span>
+              <span className="when">{t("Today")} 9:15 AM</span>
+              <span className="bub r">{t("Good morning! It's ₦85,000, and we deliver anywhere in Lagos")}</span>
+              <span className="bub r">{t("Are you still interested?")}</span>
             </div>
           </div>
           <div className="hp-bcard after" data-reveal style={d(120)}>
