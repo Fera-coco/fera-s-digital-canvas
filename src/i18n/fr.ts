@@ -1264,6 +1264,8 @@ export const fr: Record<string, string> = {
   "Appointments and deposits for salons, lash techs, studios and clinics, with every booking in one place.": "Rendez-vous et acomptes pour salons, techniciennes de cils, studios et cliniques, avec toutes les réservations au même endroit.",
   "For businesses, creators and events that need a website, anywhere in the world. Every price is a starting point: you get an exact quote for what you need. Outside Nigeria and Benin, we quote in US dollars.": "Pour les entreprises, créateurs et événements qui ont besoin d'un site, partout dans le monde. Chaque prix est un point de départ : vous recevez un devis exact selon vos besoins. Hors du Bénin et du Nigeria, nous faisons nos devis en dollars américains.",
   "Live soon": "Bientôt en ligne",
+  "Switch to light mode": "Passer en mode clair",
+  "Switch to dark mode": "Passer en mode sombre",
 };
 
 /* Text built from parts (labels with numbers and names). */

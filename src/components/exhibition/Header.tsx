@@ -5,6 +5,8 @@ import { OPEN_CALL_PATH } from "@/content/openCall";
 import { cn } from "@/lib/utils";
 import SaleBar from "@/components/exhibition/SaleBar";
 import { applyLang, getLang, t, tf } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
+import LogoMark from "@/components/LogoMark";
 
 /*
   The gallery's signage.
@@ -49,7 +51,9 @@ const Header = () => {
   }, [open]);
 
   const accent = rooms.find((r) => r.id === hovered)?.tone;
-  const dark = pathname === "/contact" && !open;
+  const [theme, chooseTheme] = useTheme();
+  const onHome = pathname === "/";
+  const dark = (pathname === "/contact" || (onHome && theme === "dark")) && !open;
 
   return (
     <>
@@ -68,7 +72,8 @@ const Header = () => {
       >
         <SaleBar />
         <div className="gallery-x grid h-[calc(var(--header-h)-var(--bar-h))] grid-cols-[1fr_auto] items-center gap-3 max-sm:px-4 sm:gap-6 lg:grid-cols-[1fr_auto_1fr]">
-          <Link to="/" className="flex items-baseline gap-2 justify-self-start" aria-label={tf("{studio}, home", { studio: site.studio })}>
+          <Link to="/" className="flex items-center gap-2 justify-self-start" aria-label={tf("{studio}, home", { studio: site.studio })}>
+            <LogoMark className="h-8 w-7 sm:h-9 sm:w-8 [&>svg]:h-full [&>svg]:w-full" bg={dark ? "#141414" : "#FFFFFF"} f={dark ? "#FFFFFF" : "#141414"} />
             <span className="display text-[1.4rem] leading-none sm:text-[1.65rem]">Fera's <i className="text-coral">Studio</i></span>
           </Link>
 
@@ -100,6 +105,20 @@ const Header = () => {
             >
               {t("Get a quote")}
             </Link>
+            {onHome && (
+              <button
+                type="button"
+                onClick={() => chooseTheme(theme === "dark" ? "light" : "dark")}
+                aria-label={theme === "dark" ? t("Switch to light mode") : t("Switch to dark mode")}
+                className={cn("grid h-9 w-9 place-items-center rounded-full border transition-colors", dark ? "border-cream/60 text-cream" : "border-ink/70 text-ink")}
+              >
+                {theme === "dark" ? (
+                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+                )}
+              </button>
+            )}
             <LangSwitch dark={dark} />
             <button
               ref={toggleRef}
