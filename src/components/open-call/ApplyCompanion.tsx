@@ -54,8 +54,8 @@ const ApplyCompanion = ({ guide, progress }: { guide: VisitorType; progress: For
               viewBox="0 0 80 52"
               className={cn("oc-card w-20", posted && "is-posted", ready && !posted && "drop-shadow-[0_4px_0_rgba(242,139,121,0.6)]")}
             >
-              <rect x="2" y="2" width="76" height="48" rx="4" fill="#FFFDF8" stroke="#282624" strokeWidth="2.5" />
-              <rect x="10" y="10" width="30" height="5" rx="2" fill="#282624" />
+              <rect x="2" y="2" width="76" height="48" rx="4" fill="#FFF8FB" stroke="#141414" strokeWidth="2.5" />
+              <rect x="10" y="10" width="30" height="5" rx="2" fill="#141414" />
               {Array.from({ length: 4 }).map((_, i) => (
                 <rect
                   key={i}
@@ -68,26 +68,26 @@ const ApplyCompanion = ({ guide, progress }: { guide: VisitorType; progress: For
                   style={{ transition: "width 0.4s" }}
                 />
               ))}
-              <circle cx="64" cy="13" r="5" fill={ready ? "#F28B79" : "#E8E2D4"} style={{ transition: "fill 0.3s" }} />
+              <circle cx="64" cy="13" r="5" fill={ready ? "#F25CA2" : "#E8E2D4"} style={{ transition: "fill 0.3s" }} />
             </svg>
           </div>
 
           <svg viewBox="0 0 120 150" className={cn("oc-box relative w-32", posted && "is-posted")}>
-            <rect x="8" y="10" width="104" height="112" rx="10" fill="#F28B79" stroke="#282624" strokeWidth="3" />
-            <path d="M8 34 h104" stroke="#282624" strokeWidth="3" />
-            <rect x="28" y="20" width="64" height="7" rx="3.5" fill="#282624" />
-            <rect x="22" y="48" width="76" height="30" rx="3" fill="#FFFDF8" stroke="#282624" strokeWidth="2.5" />
-            <text x="60" y="60" textAnchor="middle" fontFamily="Space Mono, monospace" fontSize="7.5" letterSpacing="0.6" fill="#282624">
+            <rect x="8" y="10" width="104" height="112" rx="10" fill="#F25CA2" stroke="#141414" strokeWidth="3" />
+            <path d="M8 34 h104" stroke="#141414" strokeWidth="3" />
+            <rect x="28" y="20" width="64" height="7" rx="3.5" fill="#141414" />
+            <rect x="22" y="48" width="76" height="30" rx="3" fill="#FFF8FB" stroke="#141414" strokeWidth="2.5" />
+            <text x="60" y="60" textAnchor="middle" fontFamily="Space Mono, monospace" fontSize="7.5" letterSpacing="0.6" fill="#141414">
               {t("APPLICATIONS")}
             </text>
-            <text x="60" y="72" textAnchor="middle" fontFamily="Space Mono, monospace" fontSize="6.5" letterSpacing="0.6" fill="#8E3324">
+            <text x="60" y="72" textAnchor="middle" fontFamily="Space Mono, monospace" fontSize="6.5" letterSpacing="0.6" fill="#C42A74">
               {t("THE OPEN CALL")}
             </text>
-            <circle cx="60" cy="98" r="9" fill="#F5ECA7" stroke="#282624" strokeWidth="2.5" />
-            <path d="M60 93 v10 M55 98 h10" stroke="#282624" strokeWidth="2" strokeLinecap="round" />
-            <rect x="30" y="122" width="10" height="24" fill="#282624" />
-            <rect x="80" y="122" width="10" height="24" fill="#282624" />
-            <rect x="20" y="144" width="80" height="5" rx="2.5" fill="#282624" opacity="0.15" />
+            <circle cx="60" cy="98" r="9" fill="#F5ECA7" stroke="#141414" strokeWidth="2.5" />
+            <path d="M60 93 v10 M55 98 h10" stroke="#141414" strokeWidth="2" strokeLinecap="round" />
+            <rect x="30" y="122" width="10" height="24" fill="#141414" />
+            <rect x="80" y="122" width="10" height="24" fill="#141414" />
+            <rect x="20" y="144" width="80" height="5" rx="2.5" fill="#141414" opacity="0.15" />
           </svg>
 
           {posted && (

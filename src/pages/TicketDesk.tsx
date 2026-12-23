@@ -16,7 +16,7 @@ import { t, tf } from "@/lib/i18n";
   Clients in a hurry can skip straight to the work.
 */
 const TicketDesk = () => {
-  usePageMeta(PAGES.home);
+  usePageMeta(PAGES.gallery);
   const navigate = useNavigate();
   const [picked, setPicked] = useState<VisitorId>(() => loadVisitor() ?? "client");
   const [stamped, setStamped] = useState(false);

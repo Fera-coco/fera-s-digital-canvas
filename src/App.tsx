@@ -7,6 +7,8 @@ import RoomTransition from "@/components/exhibition/RoomTransition";
 import ReturnToWalk from "@/components/exhibition/ReturnToWalk";
 import { useReveal, useScrollManager } from "@/hooks/use-exhibition";
 import TicketDesk from "./pages/TicketDesk";
+import HomePage from "./pages/HomePage";
+import SiteFooter from "@/components/SiteFooter";
 import GalleryWalk from "./pages/GalleryWalk";
 import CollectionPage from "./pages/CollectionPage";
 import CuratorPage from "./pages/CuratorPage";
@@ -31,6 +33,7 @@ const Rooms = () => {
       <RoomTransition />
       <Outlet />
       <ReturnToWalk />
+      {pathname !== "/visit" && !pathname.startsWith("/open-call/admin") && <SiteFooter />}
     </>
   );
 };
@@ -50,7 +53,8 @@ const App = () => (
   <BrowserRouter>
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<TicketDesk />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/gallery" element={<TicketDesk />} />
         <Route path="/visit" element={<GalleryWalk />} />
         <Route path="/collection" element={<CollectionPage />} />
         <Route path="/work/:slug" element={<CaseStudy />} />

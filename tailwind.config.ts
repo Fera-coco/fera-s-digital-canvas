@@ -18,12 +18,12 @@ export default {
       },
       colors: {
         /* Exhibition palette */
-        cream: "#F7F4EC",
-        paper: "#FFFDF8",
-        wall: "#EFEADD",
-        ink: "#282624",
-        stone: "#625C55",
-        coral: { DEFAULT: "#F28B79", ink: "#8E3324", soft: "#F9C9BF" },
+        cream: "#FFFFFF",
+        paper: "#FFF8FB",
+        wall: "#FFF0F6",
+        ink: "#141414",
+        stone: "#625A5E",
+        coral: { DEFAULT: "#F25CA2", ink: "#C42A74", soft: "#FBD3E6" },
         lavender: { DEFAULT: "#C5B8F1", ink: "#45378A", soft: "#E4DDFA" },
         mint: { DEFAULT: "#B9E2D1", ink: "#1E5A46", soft: "#DDF1E8" },
         butter: { DEFAULT: "#F5ECA7", ink: "#6B5A10", soft: "#FAF5D2" },

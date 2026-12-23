@@ -1141,8 +1141,8 @@ const Envelope = () => (
     <path
       className="flap-open"
       d="M6 30 L60 -2 L114 30 Z"
-      fill="#EFEADD"
-      stroke="#282624"
+      fill="#FFF0F6"
+      stroke="#141414"
       strokeWidth="3"
       strokeLinejoin="round"
     />
@@ -1153,8 +1153,8 @@ const Envelope = () => (
         width="84"
         height="56"
         rx="3"
-        fill="#FFFDF8"
-        stroke="#282624"
+        fill="#FFF8FB"
+        stroke="#141414"
         strokeWidth="3"
       />
       <path
@@ -1166,16 +1166,16 @@ const Envelope = () => (
     </g>
     <path
       d="M6 30 L60 64 L114 30 V84 H6 Z"
-      fill="#F7F4EC"
-      stroke="#282624"
+      fill="#FFFFFF"
+      stroke="#141414"
       strokeWidth="3"
       strokeLinejoin="round"
     />
     <path
       className="flap"
       d="M6 30 L60 64 L114 30 Z"
-      fill="#EFEADD"
-      stroke="#282624"
+      fill="#FFF0F6"
+      stroke="#141414"
       strokeWidth="3"
       strokeLinejoin="round"
     />
@@ -1184,8 +1184,8 @@ const Envelope = () => (
       cx="60"
       cy="62"
       r="7"
-      fill="#F28B79"
-      stroke="#282624"
+      fill="#F25CA2"
+      stroke="#141414"
       strokeWidth="2.5"
     />
   </svg>

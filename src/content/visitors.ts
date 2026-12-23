@@ -24,7 +24,7 @@ export const visitors: VisitorType[] = [
     hair: "#3B2416",
     top: "#F5ECA7",
     bottom: "#625C55",
-    accent: "#282624",
+    accent: "#141414",
   },
   {
     id: "builder",
@@ -35,7 +35,7 @@ export const visitors: VisitorType[] = [
     hair: "#2B1D14",
     top: "#B9E2D1",
     bottom: "#1E5A46",
-    accent: "#F28B79",
+    accent: "#F25CA2",
   },
   {
     id: "sketcher",
@@ -46,7 +46,7 @@ export const visitors: VisitorType[] = [
     hair: "#1E1A18",
     top: "#C5B8F1",
     bottom: "#45378A",
-    accent: "#282624",
+    accent: "#141414",
   },
   {
     id: "dreamer",
@@ -55,8 +55,8 @@ export const visitors: VisitorType[] = [
     greeting: "Take your time in here.",
     skin: "#5C3A21",
     hair: "#7A2E1F",
-    top: "#F28B79",
-    bottom: "#282624",
+    top: "#F25CA2",
+    bottom: "#141414",
     accent: "#F5ECA7",
   },
 ];

@@ -40,11 +40,11 @@ const ROOMS: HallRoom[] = (() => {
   const d = c + 1780; // four commission posters + the price board
   const e = d + 1000;
   return [
-    { id: "lobby", no: "00", label: "Entrance hall", from: 0, to: a, tone: "#282624", wash: "#EFEADD" },
+    { id: "lobby", no: "00", label: "Entrance hall", from: 0, to: a, tone: "#141414", wash: "#FFF0F6" },
     { id: "collection", no: "01", label: "The Collection", from: a, to: b, tone: "#C5B8F1", wash: "#ECE8F6" },
     { id: "curator", no: "02", label: "The Curator", from: b, to: c, tone: "#B9E2D1", wash: "#E6F1EA" },
     { id: "studio", no: "03", label: "The Studio", from: c, to: d, tone: "#F5ECA7", wash: "#F6F1D6" },
-    { id: "exit", no: "04", label: "The Exit", from: d, to: e, tone: "#F28B79", wash: "#F6E3DC" },
+    { id: "exit", no: "04", label: "The Exit", from: d, to: e, tone: "#F25CA2", wash: "#F6E3DC" },
   ];
 })();
 const WORLD_W = ROOMS[ROOMS.length - 1].to;
@@ -500,7 +500,7 @@ const GalleryWalk = () => {
             >
               {t("Floor guide")}
             </button>
-            <Link to="/" className="hidden rounded-full bg-paper/90 px-4 py-2 text-sm shadow-sm backdrop-blur sm:inline-flex">
+            <Link to="/gallery" className="hidden rounded-full bg-paper/90 px-4 py-2 text-sm shadow-sm backdrop-blur sm:inline-flex">
               {t("Change visitor")}
             </Link>
           </div>
@@ -623,7 +623,7 @@ const Hall = () => (
       <div key={r.id} className="absolute top-0" style={{ left: r.from, width: r.to - r.from, height: FLOOR, background: r.wash }} />
     ))}
     {/* picture rail, skirting, floor boards */}
-    <div className="absolute inset-x-0" style={{ top: 64, height: 3, background: "#282624", opacity: 0.12 }} />
+    <div className="absolute inset-x-0" style={{ top: 64, height: 3, background: "#141414", opacity: 0.12 }} />
     <div className="absolute inset-x-0" style={{ top: FLOOR - 18, height: 18, background: "#D9D1BF" }} />
     <div
       className="absolute inset-x-0 bottom-0"
@@ -718,7 +718,7 @@ const Hall = () => (
 
     {/* ---- The Studio ---- */}
     {commissions.map((c, i) => {
-      const tones = ["#F28B79", "#C5B8F1", "#B9E2D1", "#F5ECA7"];
+      const tones = ["#F25CA2", "#C5B8F1", "#B9E2D1", "#F5ECA7"];
       return (
         <div
           key={c.no}
@@ -770,7 +770,7 @@ const Arch = ({ x, no, label, tone }: { x: number; no: string; label: string; to
   <div className="absolute" style={{ left: x - 110, top: 120, width: 220 }}>
     <div
       className="mx-auto mb-3 w-fit rounded-full px-4 py-1.5 font-mono text-[13px] uppercase tracking-[0.16em]"
-      style={{ background: tone, color: tone === "#282624" ? "#F7F4EC" : "#282624" }}
+      style={{ background: tone, color: tone === "#141414" ? "#FFFFFF" : "#141414" }}
     >
       {t("Room")} {t(no)}
     </div>
@@ -795,7 +795,7 @@ const Plant = ({ x }: { x: number }) => (
     <path d="M50 120 C20 90 10 50 30 20 C40 60 48 80 50 120Z" fill="#7FB59A" />
     <path d="M50 120 C80 90 92 46 70 14 C62 56 54 84 50 120Z" fill="#6AA388" />
     <path d="M50 120 C34 100 6 92 2 70 C24 78 40 92 50 120Z" fill="#8FC4A9" />
-    <path d="M24 120 h52 l-8 66 h-36z" fill="#F28B79" />
+    <path d="M24 120 h52 l-8 66 h-36z" fill="#F25CA2" />
   </svg>
 );
 
@@ -1005,7 +1005,7 @@ const SpotDialog = ({
 
   if (spot.kind === "guestbook") {
     return (
-      <Dialog label={t(spot.label)} onClose={onClose} tone="#F28B79">
+      <Dialog label={t(spot.label)} onClose={onClose} tone="#F25CA2">
         <p className="label text-stone">{t("Room 04 · The visitors' book")}</p>
         <h2 className="display mt-2 pr-28 text-[clamp(2.4rem,5vw,3.6rem)]">{t("Sign before you go")}</h2>
         <p className="mt-3 leading-relaxed text-ink/85">
@@ -1028,7 +1028,7 @@ const SpotDialog = ({
   if (spot.kind === "exitdoor") {
     const f = journey.finale;
     return (
-      <Dialog label={t(spot.label)} onClose={onClose} tone="#282624">
+      <Dialog label={t(spot.label)} onClose={onClose} tone="#141414">
         <p className="label text-stone">
           {t("The exit ·")} {t(journey.routeTitle)}
         </p>
@@ -1057,7 +1057,7 @@ const SpotDialog = ({
 
   // welcome sign
   return (
-    <Dialog label={t(spot.label)} onClose={onClose} tone="#282624">
+    <Dialog label={t(spot.label)} onClose={onClose} tone="#141414">
       <p className="label text-stone">{t("Room 00 · Entrance hall")}</p>
       <h2 className="display mt-2 pr-28 text-4xl">{t("Welcome to Fera's Studio.")}</h2>
       <p className="mt-3 leading-relaxed text-ink/85">

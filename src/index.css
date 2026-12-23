@@ -8,8 +8,8 @@
 }
 html,
 body {
-  background-color: #F7F4EC;
-  color: #282624;
+  background-color: #FFFFFF;
+  color: #141414;
 }
 
 
@@ -22,25 +22,25 @@ body {
 @layer base {
   :root {
     /* shadcn tokens mapped onto the exhibition palette */
-    --background: 44 41% 95%; /* cream #F7F4EC */
-    --foreground: 30 6% 15%; /* ink #282624 */
+    --background: 0 0% 100%; /* white */
+    --foreground: 0 0% 8%; /* ink #141414 */
     --card: 40 100% 99%;
     --card-foreground: 30 6% 15%;
     --popover: 40 100% 99%;
     --popover-foreground: 30 6% 15%;
-    --primary: 30 6% 15%;
+    --primary: 0 0% 8%;
     --primary-foreground: 44 41% 95%;
     --secondary: 43 33% 90%;
     --secondary-foreground: 30 6% 15%;
     --muted: 43 33% 90%;
     --muted-foreground: 30 7% 36%;
-    --accent: 8 82% 71%;
+    --accent: 331 85% 66%;
     --accent-foreground: 30 6% 15%;
     --destructive: 6 60% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 38 20% 82%;
     --input: 38 20% 82%;
-    --ring: 254 40% 38%;
+    --ring: 331 65% 47%;
     --radius: 0.25rem;
 
     /* the Christmas sale bar sits on top of the header while the sale is on */
@@ -76,7 +76,7 @@ body {
 
   ::selection {
     background: #c5b8f1;
-    color: #282624;
+    color: #141414;
   }
 
   :focus-visible {
@@ -141,7 +141,7 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-[transform,background-color,color,box-shadow] duration-300 ease-gallery;
   }
   .btn-ink {
-    @apply btn bg-ink text-cream hover:-translate-y-0.5 hover:bg-[#3a3734];
+    @apply btn bg-ink text-cream hover:-translate-y-0.5 hover:bg-[#2A2628];
   }
   .btn-line {
     @apply btn border border-ink/80 text-ink hover:bg-ink hover:text-cream;
@@ -375,7 +375,7 @@ body {
 .oc-bob { animation: oc-bob 3.4s ease-in-out infinite; animation-delay: var(--bob-delay, 0s); }
 .oc-sway { animation: oc-sway 4s ease-in-out infinite; transform-origin: 50% 0; animation-delay: var(--bob-delay, 0s); }
 .oc-twinkle { animation: oc-twinkle 2.4s ease-in-out infinite; animation-delay: var(--bob-delay, 0s); }
-.oc-nav-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #f28b79; animation: oc-ping 1.8s ease-out infinite; }
+.oc-nav-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #F25CA2; animation: oc-ping 1.8s ease-out infinite; }
 .oc-nav:hover .oc-nav-dot { transform: scale(1.3); transition: transform 0.3s; }
 
 /* envelope + chat bubble on the apply cards */
@@ -394,8 +394,8 @@ body {
 .oc-walk-line { transition: width 1.4s cubic-bezier(0.45, 0, 0.25, 1); }
 @keyframes oc-timer { from { width: 0%; } to { width: 100%; } }
 .oc-step-timer { animation: oc-timer linear forwards; }
-.journey-btn { display: inline-flex; height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1.5px solid #282624; background: #fffdf8; font-size: 0.95rem; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
-.journey-btn:hover:not(:disabled) { background: #282624; color: #f7f4ec; }
+.journey-btn { display: inline-flex; height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1.5px solid #141414; background: #fffdf8; font-size: 0.95rem; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+.journey-btn:hover:not(:disabled) { background: #141414; color: #FFFFFF; }
 .journey-btn:active:not(:disabled) { transform: scale(0.96); }
 .journey-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 

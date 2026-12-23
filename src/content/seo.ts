@@ -6,6 +6,7 @@
   Relative imports only: vite.config.ts imports this file.
 */
 import { STUDIO_FAQ } from "./studioFaq";
+import { HOME_FAQ } from "./home";
 import { exhibits, type Exhibit } from "./exhibits";
 import { site } from "./site";
 import { priceGroups } from "./pricing";
@@ -80,10 +81,18 @@ const DEFAULT_IMAGE_ALT = "Fera's Studio: a digital exhibition of design and dev
 export const PAGES = {
   home: {
     path: "/",
-    title: "Fera's Studio: website design for small businesses in Nigeria & Benin",
+    title: "Fera's Studio | Website design in Nigeria, Benin and beyond",
     description:
-      "Fera's Studio designs and builds websites, online shops and SEO for small businesses in Nigeria and Benin Republic (Lagos, Cotonou and beyond), in English and French, with prices in naira and CFA.",
+      "Fera's Studio designs and builds online stores, booking websites, real estate sites, startup pages and portfolios for businesses in Nigeria, Benin and worldwide. English and French, prices in naira, CFA or US dollars.",
+    heading: "A website for everything you want to build",
+    faq: HOME_FAQ,
+  },
+  gallery: {
+    path: "/gallery",
+    title: "The Gallery | Fera's Studio",
+    description: "Walk through every website Fera's Studio has made, as an interactive exhibition: pick a visitor and wander the rooms.",
     heading: "Fera's Studio: a digital exhibition of design and development work",
+    crumb: "The Gallery",
   },
   visit: {
     path: "/visit",
