@@ -1266,6 +1266,10 @@ export const fr: Record<string, string> = {
   "Live soon": "Bientôt en ligne",
   "Switch to light mode": "Passer en mode clair",
   "Switch to dark mode": "Passer en mode sombre",
+  "A customer's chat": "La conversation d'un client",
+  "Today": "Aujourd'hui",
+  "Hi, I saw the bone straight on your page": "Bonjour, j'ai vu la perruque lisse sur votre page",
+  "₦ Naira": "₦ Naira",
 };
 
 /* Text built from parts (labels with numbers and names). */

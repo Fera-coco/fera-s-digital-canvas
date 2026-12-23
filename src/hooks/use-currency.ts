@@ -1,24 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Currency } from "@/content/pricing";
+import { getLang } from "@/lib/i18n";
 
 const STORE = "feras-studio-currency";
 const EVENT = "feras-studio-currency";
 
-/* Visitors in Benin (or reading in French) see CFA first; everyone else sees naira. The choice is remembered and shared across the site. */
+/* Prices follow the language: English shows naira, French shows CFA. A visitor can still
+   pick the other currency; that choice is remembered for the language it was made in. */
 const initial = (): Currency => {
+  const lang = getLang();
   try {
     const saved = localStorage.getItem(STORE);
-    if (saved === "NGN" || saved === "XOF") return saved;
+    const [savedLang, savedCur] = (saved ?? "").split(":");
+    if (savedLang === lang && (savedCur === "NGN" || savedCur === "XOF")) return savedCur;
   } catch {
     /* storage unavailable */
   }
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz === "Africa/Porto-Novo" || navigator.language.toLowerCase().startsWith("fr")) return "XOF";
-  } catch {
-    /* ignore */
-  }
-  return "NGN";
+  return lang === "fr" ? "XOF" : "NGN";
 };
 
 export function useCurrency() {
@@ -31,7 +29,7 @@ export function useCurrency() {
   }, []);
   const choose = useCallback((c: Currency) => {
     try {
-      localStorage.setItem(STORE, c);
+      localStorage.setItem(STORE, `${getLang()}:${c}`);
     } catch {
       /* storage unavailable */
     }

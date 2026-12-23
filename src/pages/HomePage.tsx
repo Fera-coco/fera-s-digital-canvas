@@ -85,7 +85,7 @@ const Count = ({ n, suffix = "" }: { n: number; suffix?: string }) => {
 
 const HomePage = () => {
   usePageMeta(PAGES.home);
-  const [currency] = useCurrency();
+  const [currency, chooseCurrency] = useCurrency();
   const [filter, setFilter] = useState<"all" | "client" | "concept">("all");
   const [needs, setNeeds] = useState<string[]>(["Online store"]);
   const rail = useRef<HTMLDivElement>(null);
@@ -171,7 +171,13 @@ const HomePage = () => {
             <span className="lab">{t("Before")}</span>
             <h3>{t("Every sale starts with \"price please?\"")}</h3>
             <p>{t("Customers find you on Instagram, then wait in your DMs for prices, photos and your account number. Some buy elsewhere before the reply comes.")}</p>
-            <div className="msgs"><span className="bub">{t("Price please?")}</span><span className="bub">{t("Do you deliver to Ikeja?")}</span><span className="bub r">{t("Seen")}</span></div>
+            <div className="msgs" aria-label={t("A customer's chat")}>
+              <span className="when">{t("Today")} 11:42 PM</span>
+              <span className="bub">{t("Hi, I saw the bone straight on your page")}</span>
+              <span className="bub">{t("Price please?")}</span>
+              <span className="bub">{t("Do you deliver to Ikeja?")}</span>
+              <span className="status">{t("Seen")}</span>
+            </div>
           </div>
           <div className="hp-bcard after" data-reveal style={d(120)}>
             <span className="lab">{t("After")}</span>
@@ -193,6 +199,18 @@ const HomePage = () => {
         <div className="hp-head" data-reveal>
           <h2>{t("What we")} <i>{t("build")}</i></h2>
           <p>{t("Every website is different, so every price starts somewhere and grows with what you need. Pick the closest one and ask us about it.")}</p>
+        </div>
+        <div className="hp-cur" role="group" aria-label={t("Show prices in")}>
+          {(
+            [
+              ["NGN", "₦ Naira"],
+              ["XOF", "CFA franc"],
+            ] as const
+          ).map(([c, label]) => (
+            <button key={c} type="button" aria-pressed={currency === c} className={currency === c ? "on" : ""} onClick={() => chooseCurrency(c)}>
+              {t(label)}
+            </button>
+          ))}
         </div>
         <div className="hp-grid">
           {buildTypes.map((b, i) => (
