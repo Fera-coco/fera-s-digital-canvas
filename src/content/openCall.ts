@@ -183,10 +183,10 @@ export const summarise = (d: OpenCallData) => {
 
 /* ---------- Applying ---------- */
 
-export const APPLY_EMAIL = "ferrababs@gmail.com";
+export const APPLY_EMAIL = "helloferasstudio@gmail.com";
 export { WHATSAPP_NUMBER } from "./site";
 import { WHATSAPP_NUMBER } from "./site";
-export const WHATSAPP_DISPLAY = "+234 810 035 0910";
+export const WHATSAPP_DISPLAY = "+229 01 61 06 74 68";
 
 const emailSubject = "Application for The Open Call – Five Free Websites";
 const emailBody = `Hello Fera's Studio,

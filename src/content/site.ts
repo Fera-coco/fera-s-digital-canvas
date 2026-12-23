@@ -1,5 +1,5 @@
 /** WhatsApp number in international format without +, used for wa.me links. */
-export const WHATSAPP_NUMBER = "2348100350910";
+export const WHATSAPP_NUMBER = "2290161067468";
 
 export const site = {
   studio: "Fera's Studio",
@@ -7,8 +7,8 @@ export const site = {
   shortName: "Fera",
   role: "UX/UI designer & front-end developer",
   url: "https://ferasstudio.vercel.app",
-  email: "ferrababs@gmail.com",
-  phone: "+2348100350910",
+  email: "helloferasstudio@gmail.com",
+  phone: "+2290161067468",
   city: "Cotonou",
   country: "BJ",
   socials: [

@@ -5,6 +5,7 @@
   previews see the right title, description and image without running JavaScript).
   Relative imports only: vite.config.ts imports this file.
 */
+import { STUDIO_FAQ } from "./studioFaq";
 import { exhibits, type Exhibit } from "./exhibits";
 import { site } from "./site";
 import { priceGroups } from "./pricing";
@@ -114,6 +115,7 @@ export const PAGES = {
       "Fera's Studio services and prices in naira and CFA francs: websites, e-commerce, website audits and SEO, workflow automation, social media and Google Business for businesses in Nigeria and Benin.",
     heading: "The Studio: services and prices",
     crumb: "The Studio",
+    faq: STUDIO_FAQ,
   },
   contact: {
     path: "/contact",
@@ -221,7 +223,7 @@ const studioNode = () => ({
   priceRange: "₦20,000 – ₦650,000+",
   founder: { "@id": PERSON_ID },
   sameAs: site.studioProfiles,
-  knowsAbout: ["Website design", "Web development", "E-commerce websites", "SEO", "Google Business Profile", "UX/UI design", "Social media design"],
+  knowsAbout: ["Website design", "Web development", "E-commerce websites", "Online stores for wig and hair vendors", "WhatsApp ordering", "Booking websites", "Bilingual English and French websites", "SEO", "Google Business Profile", "UX/UI design", "Social media design"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Fera's Studio services and prices",
