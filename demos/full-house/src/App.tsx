@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
-import {EVENTS, GALLERY, GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo, type Slim} from './content'
+import {CREW, EVENTS, GALLERY, GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo, type Slim} from './content'
 import {getLang, longDate, money, monthName, otherMoney, setLang, shortDate, t2, tinyDate, tr, useLang, weekday} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
 import {calm, useActive, useHash, useKeys, useReveal} from './motion'
@@ -271,14 +271,16 @@ function Team() {
     <section className="team" id="team">
       <div className="top">
         <h2 data-reveal>{tr('Calm is part of the service.', 'Le calme fait partie du service.')}</h2>
-        <p>{tr('We look after your event, so you can enjoy it.', "On s'occupe de votre événement pour que vous puissiez en profiter.")}</p>
+        <p>{tr('It takes a whole team to plan an event. This is ours.', "Il faut toute une équipe pour organiser un événement. Voici la nôtre.")}</p>
+      </div>
+      <div className="crew" data-reveal>
+        <Pic photo={CREW} alt={tr('The Full House Events team laughing together in matching black shirts', "L'équipe de Full House Events qui rit, en tenue noire")} sizes="94vw" />
       </div>
       <ul>
         {TEAM.map((p) => (
-          <li key={p.name} data-reveal>
-            <Pic photo={p.photo} alt={t2(p.alt)} sizes="(max-width: 899px) 32vw, 31vw" />
-            <h3>{p.name}</h3>
-            <p>{t2(p.job)}</p>
+          <li key={p.photo.src} data-reveal>
+            <Pic photo={p.photo} alt={t2(p.alt)} sizes="(max-width: 899px) 60vw, 34vw" />
+            <h3>{t2(p.name)}</h3>
           </li>
         ))}
       </ul>

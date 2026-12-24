@@ -35,31 +35,32 @@ export const ticketsFor = (e: EventId): Ticket[] => [SMALL, e === 'other' ? PART
 /* Each kind of event opens into its own set of sample photos. "tall" photos are upright. */
 export type Sample = {src: string; tall?: boolean}
 export type Slim = {name: Two; note: Two; photo: Photo; event: EventId; wide?: boolean; samples: Sample[]}
+/* These show the work itself: the halls, tables and stages, with the odd photo of people enjoying them. */
 export const GALLERY: Slim[] = [
   {
     name: ['Traditional', 'Dots et traditions'], note: ['Introductions and engagements', 'Présentations et fiançailles'], event: 'wedding',
-    photo: {src: '1692135842396-308698676718', pos: '50% 60%'},
-    samples: [{src: '1665944017732-278d6811da07'}, {src: '1632948056627-41482f69c38c', tall: true}, {src: '1624361830379-2947c5c0f411'}, {src: '1665943806822-f359e8ac31d6', tall: true}, {src: '1661332306744-70f9ed1a7f40'}, {src: '1692135842396-308698676718', tall: true}],
+    photo: {src: '1616431629879-af0e95bf9f88', pos: '40% 50%'},
+    samples: [{src: '1616431629879-af0e95bf9f88'}, {src: '1718915878766-54fbc2a6ca16'}, {src: '1617813437449-c4f8f233dcd6'}, {src: '1753966597985-369b3c63babf'}, {src: '1689699790217-158e44c7ceec'}, {src: '1624361830379-2947c5c0f411'}],
   },
   {
     name: ['Decor', 'Décoration'], note: ['Flowers, lights and mirror balls', 'Fleurs, lumières et boules à facettes'], event: 'other', wide: true,
     photo: {src: '1708601421010-2f082baf3327'},
-    samples: [{src: '1755704282977-340323fa52df', tall: true}, {src: '1763553113332-800519753e40'}, {src: '1755493872657-258e83e22279', tall: true}, {src: '1653821355736-0c2598d0a63e'}, {src: '1708601421010-2f082baf3327', tall: true}, {src: '1755704282718-1afe3790082b', tall: true}],
+    samples: [{src: '1755704282977-340323fa52df', tall: true}, {src: '1595436805731-10652dcd9de8'}, {src: '1755493872657-258e83e22279', tall: true}, {src: '1653821355736-0c2598d0a63e'}, {src: '1708601421010-2f082baf3327', tall: true}, {src: '1636089650514-b56753b6709e'}],
   },
   {
     name: ['Weddings', 'Mariages'], note: ['46 weddings this year', '46 mariages cette année'], event: 'wedding',
-    photo: {src: '1689152496387-7c91e1ad129e', pos: '55% 45%'},
-    samples: [{src: '1767964894160-5441e3fc554c'}, {src: '1665944141453-e501168a9891'}, {src: '1689152496387-7c91e1ad129e'}, {src: '1784202387839-05ad29074027'}, {src: '1784202388427-5c92c7a165a6'}, {src: '1784202387939-6ee3ab2da447'}],
+    photo: {src: '1745573673043-43a4f3b91466', pos: '50% 50%'},
+    samples: [{src: '1745573673043-43a4f3b91466'}, {src: '1605553426886-c0a99033fda0'}, {src: '1770140304066-6db58fe18543'}, {src: '1591203281954-23fa2ff8ef18'}, {src: '1768508947591-b650dacc70a4'}, {src: '1689152496387-7c91e1ad129e'}],
   },
   {
     name: ['Work events', "Soirées d'entreprise"], note: ['Launches, talks and dinners', 'Lancements, conférences et dîners'], event: 'corporate', wide: true,
-    photo: {src: '1756136837212-0defbbffb0dd', pos: '55% 50%'},
-    samples: [{src: '1754373695753-1069438691f8'}, {src: '1731476027156-bc1f19652412'}, {src: '1756136837212-0defbbffb0dd'}, {src: '1773828755374-0ee802d9f44b'}, {src: '1644174547761-de211415598e'}, {src: '1778876088510-84d7d8defaaa'}],
+    photo: {src: '1754373695753-1069438691f8', pos: '62% 50%'},
+    samples: [{src: '1754373695753-1069438691f8'}, {src: '1731476027156-bc1f19652412'}, {src: '1773828755374-0ee802d9f44b'}, {src: '1644174547761-de211415598e'}, {src: '1756136837212-0defbbffb0dd'}, {src: '1778876088510-84d7d8defaaa'}],
   },
   {
     name: ['Birthdays', 'Anniversaires'], note: ['30, 50 or 70, we show up', '30, 50 ou 70 ans, on est là'], event: 'birthday',
-    photo: {src: '1660528682209-cf7d403c2613', pos: '55% 40%'},
-    samples: [{src: '1660528682201-6bc3b7173654'}, {src: '1774290687117-eb1769c33df3', tall: true}, {src: '1660528682209-cf7d403c2613'}, {src: '1777332546888-8d188d8cd21d', tall: true}, {src: '1704253801435-7850190f88f7'}, {src: '1711743658461-38c875d37c8e'}],
+    photo: {src: '1741969494307-55394e3e4071', pos: '48% 50%'},
+    samples: [{src: '1741969494307-55394e3e4071'}, {src: '1774290687117-eb1769c33df3', tall: true}, {src: '1758870041148-31d28fdf34d9'}, {src: '1777332546888-8d188d8cd21d', tall: true}, {src: '1754539461230-23f1739a1c82'}, {src: '1660528682209-cf7d403c2613'}],
   },
 ]
 
@@ -70,8 +71,10 @@ export const SERVICES: Service[] = [
   {name: ['Work events', "Soirées d'entreprise"], text: ['Launches, award dinners and end of year parties that start on time.', "Des lancements et des dîners qui commencent à l'heure."], photo: {src: '1739300293390-da9b6b474ed9', pos: '66% 50%'}, event: 'corporate'},
 ]
 
-export const TEAM: {name: string; job: Two; photo: Photo; alt: Two}[] = [
-  {name: 'Zainab', job: ['Leads weddings', 'Mariages'], photo: {src: '1611432579402-7037e3e2c1e4', pos: '50% 28%'}, alt: ['Zainab in a yellow blazer, holding a tablet', 'Zainab en blazer jaune, une tablette à la main']},
-  {name: 'Amaka', job: ['Leads birthdays', 'Anniversaires'], photo: {src: '1686628332798-757c624c4b08', pos: '50% 8%'}, alt: ['Amaka in a black suit and glasses', 'Amaka en tailleur noir et lunettes']},
-  {name: 'Tolu', job: ['Leads work events', 'Entreprises'], photo: {src: '1682616443619-455923c3cae1', pos: '50% 62%'}, alt: ['Tolu in a wine blazer at her desk', 'Tolu en blazer bordeaux à son bureau']},
+/* The whole crew first, then people at work. */
+export const CREW: Photo = {src: '1755705152670-0cfe7829fd0e', pos: '50% 62%', phonePos: '56% 60%'}
+export const TEAM: {name: Two; photo: Photo; alt: Two}[] = [
+  {name: ['Planning', 'Organisation'], photo: {src: '1739298061740-5ed03045b280', pos: '50% 50%'}, alt: ['The planners in a meeting around a long table', "Les organisateurs en réunion autour d'une grande table"]},
+  {name: ['Food', 'Repas'], photo: {src: '1674762734613-071186dae644', pos: '46% 50%'}, alt: ['A team member setting out plates of food', "Une membre de l'équipe qui dresse les plats"]},
+  {name: ['Service', 'Service'], photo: {src: '1716187677911-298b8e551456', pos: '68% 50%'}, alt: ['The service team getting the hall ready', "L'équipe de service qui prépare la salle"]},
 ]
