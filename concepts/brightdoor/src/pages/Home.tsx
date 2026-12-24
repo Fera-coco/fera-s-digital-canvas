@@ -86,26 +86,76 @@ function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: 
 
 /* ---------------- heroes ---------------- */
 
-function HeroPhoto({ example }: { example: Listing }) {
+function SearchBar() {
+  const nav = useNavigate();
+  const [deal, setDeal] = useState<"rent" | "sale">("rent");
+  const [area, setArea] = useState("");
+  const [max, setMax] = useState("");
+  const [beds, setBeds] = useState("");
+  const go = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = new URLSearchParams({ deal });
+    if (area) q.set("area", area);
+    if (max) q.set("max", max);
+    if (beds) q.set("beds", beds);
+    nav(`/homes?${q}`);
+  };
+  const field = "block flex-1 px-4 py-2 md:border-r md:border-ink/10";
+  const sel = "mt-0.5 w-full bg-transparent text-[15px] font-medium outline-none";
+  return (
+    <form onSubmit={go} aria-label="Search homes" className="w-full max-w-[1000px] rounded-[26px] bg-white p-2 shadow-[0_24px_50px_rgba(20,20,20,.22)] md:flex md:items-center md:rounded-full">
+      <div className="flex gap-1 rounded-full bg-[#f2f2f2] p-1 md:mr-2" role="tablist">
+        {(["rent", "sale"] as const).map((x) => (
+          <button key={x} type="button" role="tab" aria-selected={deal === x} onClick={() => { setDeal(x); setMax(""); }}
+            className={cx("flex-1 rounded-full px-5 py-2 text-sm font-bold transition", deal === x ? "bg-ink text-white" : "text-ink/60 hover:text-ink")}>
+            {x === "rent" ? "Rent" : "Buy"}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 md:flex md:flex-1">
+        <label className={cx(field, "col-span-2 border-b border-ink/10 md:border-b-0")}>
+          <span className="text-[12px] font-semibold text-stone">Area</span>
+          <select className={sel} value={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="">All of Lagos</option>
+            {AREAS.map((a) => <option key={a}>{a}</option>)}
+          </select>
+        </label>
+        <label className={cx(field, "border-r border-ink/10")}>
+          <span className="text-[12px] font-semibold text-stone">Budget</span>
+          <select className={sel} value={max} onChange={(e) => setMax(e.target.value)}>
+            <option value="">Any budget</option>
+            {(deal === "rent" ? RENT_BUDGETS : SALE_BUDGETS).map((b) => <option key={b} value={b}>Up to {short(b)}{deal === "rent" ? " / yr" : ""}</option>)}
+          </select>
+        </label>
+        <label className={cx(field, "md:border-r-0")}>
+          <span className="text-[12px] font-semibold text-stone">Bedrooms</span>
+          <select className={sel} value={beds} onChange={(e) => setBeds(e.target.value)}>
+            <option value="">Any</option>
+            {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+ beds</option>)}
+          </select>
+        </label>
+      </div>
+      <button className="mt-2 w-full rounded-full bg-clay px-8 py-4 text-[15px] font-bold text-white transition hover:bg-clay-ink md:mt-0 md:w-auto">Search</button>
+    </form>
+  );
+}
+
+function HeroPhoto() {
   const base = import.meta.env.BASE_URL;
   return (
     <section className="relative">
       <div className="relative">
         <picture>
           <source media="(max-width: 767px)" srcSet={`${base}hero-phone.jpg`} />
-          <img src={`${base}hero.jpg`} alt="A modern white family house with a grey roof and palm trees, with the word Brightdoor behind the roof" className="block h-auto w-full md:h-[min(900px,58vw)] md:object-cover md:object-top" fetchPriority="high" />
+          <img src={`${base}hero.jpg`} alt="A modern white family house with a grey roof and palm trees, with the word Brightdoor behind the roof" className="block h-auto w-full md:h-[min(900px,60vw)] md:object-cover md:object-top" fetchPriority="high" />
         </picture>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-white/0 via-white/80 to-white md:h-72" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-black/0 to-black/55" />
+        <h1 className="rise absolute inset-x-4 bottom-6 text-center font-display text-[30px] leading-[1.05] text-white [text-shadow:0_2px_20px_rgba(0,0,0,.35)] md:bottom-36 md:text-[48px]">
+          Lagos homes with the <mark className="bg-gold px-1.5 text-ink [text-shadow:none]">whole bill</mark> upfront.
+        </h1>
       </div>
-      <div className="relative z-10 -mt-24 px-4 md:absolute md:bottom-8 md:left-8 md:mt-0 md:w-[640px] md:px-0">
-        <div className="rise rounded-[22px] bg-white p-6 shadow-[0_24px_50px_rgba(20,20,20,.18)] md:p-8">
-          <h1 className="font-display text-[34px] leading-[1.02] md:text-[46px]">Lagos homes with the <mark className="bg-gold px-1.5 text-ink">whole bill</mark> upfront.</h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-stone">Rent, service charge, agency, legal and caution on every listing, before you inspect.</p>
-          <div className="mt-5"><SearchBox /></div>
-        </div>
-      </div>
-      <div className="relative z-10 mx-4 mt-6 md:absolute md:-bottom-24 md:right-8 md:mx-0 md:mt-0 md:w-[330px]">
-        <Receipt l={example} print={700} style={{ ...d(400), "--r": "3deg" } as React.CSSProperties} className="pop shadow-[0_24px_50px_rgba(20,20,20,.22)]" />
+      <div className="relative z-10 mt-4 flex justify-center px-4 md:absolute md:inset-x-0 md:bottom-10 md:mt-0 md:px-10">
+        <SearchBar />
       </div>
     </section>
   );
@@ -115,7 +165,7 @@ function RentBuy() {
   const pick = ["4-bed-terrace-ajah", "3-bed-flat-ikoyi", "5-bed-detached-ikeja-gra-sale"].map((s) => listings.find((l) => l.slug === s)!).filter(Boolean);
   const pos = ["left-0 top-24 -rotate-[8deg]", "left-[22%] top-0 -rotate-1 z-10", "left-[46%] top-28 rotate-[7deg] z-20"];
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-20 md:px-6 md:pt-40 lg:grid-cols-[1fr_1.1fr]">
+    <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-16 md:px-6 md:pt-28 lg:grid-cols-[1fr_1.1fr]">
       <div data-reveal>
         <h2 className="font-display text-[64px] leading-[0.9] tracking-[-0.035em] md:text-[118px]">Rent.<br />Buy.<br />Inspect.<br /><span className="text-clay">Move in.</span></h2>
         <p className="mt-6 max-w-md text-[18px] leading-relaxed text-stone">Every home shows the full move-in total, the title papers we've checked, and a slot to inspect it this week.</p>
@@ -328,7 +378,7 @@ export default function Home() {
 
   return (
     <main>
-      {signs ? <HeroSigns example={example} /> : <><HeroPhoto example={example} /><RentBuy /></>}
+      {signs ? <HeroSigns example={example} /> : <><HeroPhoto /><RentBuy /></>}
 
       <Ticker />
 
