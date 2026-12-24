@@ -165,13 +165,13 @@ function RentBuy() {
   const pick = ["4-bed-terrace-ajah", "3-bed-flat-ikoyi", "5-bed-detached-ikeja-gra-sale"].map((s) => listings.find((l) => l.slug === s)!).filter(Boolean);
   const pos = ["left-0 top-24 -rotate-[8deg]", "left-[22%] top-0 -rotate-1 z-10", "left-[46%] top-28 rotate-[7deg] z-20"];
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-16 md:px-6 md:pt-28 lg:grid-cols-[1fr_1.1fr]">
+    <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-4 pt-12 md:px-6 md:pb-10 md:pt-28 lg:grid-cols-[1fr_1.1fr]">
       <div data-reveal>
-        <h2 className="font-display text-[64px] leading-[0.9] tracking-[-0.035em] md:text-[118px]">Rent.<br />Buy.<br />Inspect.<br /><span className="text-clay">Move in.</span></h2>
+        <h2 className="font-display text-[52px] leading-[0.9] tracking-[-0.035em] md:text-[118px]">Rent.<br />Buy.<br />Inspect.<br /><span className="text-clay">Move in.</span></h2>
         <p className="mt-6 max-w-md text-[18px] leading-relaxed text-stone">Every home shows the full move-in total, the title papers we've checked, and a slot to inspect it this week.</p>
         <Link to="/homes" className="mt-7 inline-flex rounded-full bg-ink px-6 py-3.5 font-bold text-white transition hover:bg-clay">See all {listings.length} homes →</Link>
       </div>
-      <div className="relative h-[430px] md:h-[560px]" data-reveal>
+      <div className="relative hidden h-[560px] md:block" data-reveal>
         {pick.map((l, i) => {
           const m = l.deal === "rent" ? movingIn(l) : null;
           return (
@@ -320,11 +320,12 @@ const RULES: { fee: string; rule: string; src: Src[] }[] = [
 ];
 
 function FeeGuide() {
+  const wide = typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
   return (
     <div className="mx-auto mt-16 grid max-w-7xl items-start gap-6 px-4 md:px-6 lg:grid-cols-2">
-      <div data-reveal className="border-[1.5px] border-ink bg-paper p-6 md:p-8">
-        <p className="label">How the calculator works</p>
-        <p className="mt-4 text-[16px] leading-relaxed text-stone">
+      <details data-reveal open={wide} className="group border-[1.5px] border-ink bg-paper p-6 md:p-8">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[20px] font-extrabold [&::-webkit-details-marker]:hidden">How the calculator works<span aria-hidden className="text-2xl transition group-open:rotate-45">+</span></summary>
+        <p className="mt-4 font-sans text-[16px] leading-relaxed text-stone">
           It adds up everything you pay before you get the keys. Fees shown as % are worked out from one year's rent, so a 10% agency fee on ₦3,000,000 rent is ₦300,000.
         </p>
         <dl className="mt-6 divide-y divide-dashed divide-ink/40 border-y-[1.5px] border-dashed border-ink font-mono text-[14px]">
@@ -338,10 +339,10 @@ function FeeGuide() {
         <p className="mt-5 text-[15px] leading-relaxed">
           <b>Total</b> is all of these added together. <b>“On top of the rent”</b> is the total minus the rent, so you can see what the extras cost you. The coloured bar shows each fee's share, with the refundable deposit striped.
         </p>
-      </div>
+      </details>
 
-      <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="bg-ink p-6 text-paper md:p-8">
-        <p className="font-mono text-[13px] tracking-[0.1em] text-gold">WHAT LAGOS RULES SAY</p>
+      <details data-reveal open={wide} style={{ "--d": "120ms" } as React.CSSProperties} className="group bg-ink p-6 text-paper md:p-8">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[20px] font-extrabold text-gold [&::-webkit-details-marker]:hidden">What Lagos rules say<span aria-hidden className="text-2xl transition group-open:rotate-45">+</span></summary>
         <ul className="mt-5 space-y-5">
           {RULES.map((r) => (
             <li key={r.fee} className="border-b border-dashed border-paper/25 pb-5 last:border-0 last:pb-0">
@@ -359,7 +360,7 @@ function FeeGuide() {
         <p className="mt-6 border-t-[1.5px] border-paper/30 pt-4 text-[13px] text-paper/60">
           Last checked December 2026. This is a summary, not legal advice. To report an agent or landlord, contact LASRERA, the Lagos State Real Estate Regulatory Authority.
         </p>
-      </div>
+      </details>
     </div>
   );
 }
@@ -394,9 +395,9 @@ export default function Home() {
           </div>
           <Link to="/homes" className={cx("text-sm font-bold uppercase tracking-wide underline decoration-2 underline-offset-4", signs ? "decoration-clay" : "font-mono decoration-gold")}>See all {listings.length} homes →</Link>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           {[...listings].sort((a, b) => a.listedDaysAgo - b.listedDaysAgo).slice(0, 3).map((l, i) => (
-            <div key={l.slug} data-reveal style={d(i * 120)}><ListingCard l={l} /></div>
+            <div key={l.slug} data-reveal style={d(i * 120)} className="w-[82%] shrink-0 snap-start sm:w-auto"><ListingCard l={l} /></div>
           ))}
         </div>
       </section>
