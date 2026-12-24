@@ -1,0 +1,46 @@
+import {useEffect, useState} from 'react'
+
+export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* Adds data-in to anything marked data-reveal the first time it comes on screen. */
+export function useReveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-in', ''); io.unobserve(e.target) } }),
+      {rootMargin: '0px 0px -12% 0px'},
+    )
+    const scan = () => document.querySelectorAll('[data-reveal]:not([data-seen])').forEach((el) => { el.setAttribute('data-seen', ''); io.observe(el) })
+    scan()
+    const mo = new MutationObserver(scan)
+    mo.observe(document.body, {childList: true, subtree: true})
+    return () => { io.disconnect(); mo.disconnect() }
+  }, [])
+}
+
+/* Lets a shared link like /#tickets open at that section, once the page has drawn. */
+export function useHash() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({behavior: 'instant'}))
+  }, [])
+}
+
+/* Which section is on screen, for the menu. */
+export function useActive(ids: string[]) {
+  const [id, set] = useState(ids[0])
+  const key = ids.join()
+  useEffect(() => {
+    const on = () => {
+      let now = key.split(',')[0]
+      for (const x of key.split(',')) {
+        const el = document.getElementById(x)
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) now = x
+      }
+      set(now)
+    }
+    on()
+    window.addEventListener('scroll', on, {passive: true})
+    return () => window.removeEventListener('scroll', on)
+  }, [key])
+  return id
+}
