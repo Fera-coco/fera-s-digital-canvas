@@ -63,8 +63,7 @@ export function HomePage({kit}: {kit: StoreKit}) {
           <img src={IMG('burgundy-bob')} alt={tr('Burgundy layered bob wig on a mannequin', 'Carré dégradé bordeaux sur une tête')} loading="lazy" className="aspect-[4/5] w-full object-cover" />
           <img src={IMG('ginger-bw')} alt={tr('Model in a ginger body wave wig', 'Modèle avec une perruque body wave cuivrée')} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
         </div>
-        <h2 className="disp text-[1.6rem] sm:text-4xl">{tr('Your colour,', 'Votre couleur,')}</h2>
-        <p className="script -mt-1 text-[2.3rem] leading-tight text-pink sm:text-6xl">{tr('your length', 'votre longueur')}</p>
+        <h2 className="disp text-[1.6rem] sm:text-4xl">{tr('Your colour, your length', 'Votre couleur, votre longueur')}</h2>
         <p className="mx-auto mt-3 max-w-sm text-[0.9rem] leading-relaxed text-muted">{tr('99J, honey, copper or ginger. Built to order and fitted with you on a video call. Ready in 5 working days.', '99J, miel, cuivre ou roux. Faite sur commande et ajustée avec vous en appel vidéo. Prête en 5 jours ouvrés.')}</p>
         <a href={studioLink()} target="_blank" rel="noopener" className="btn-line mt-6">{tr('Start a custom unit', 'Commander sur mesure')}</a>
       </section>
