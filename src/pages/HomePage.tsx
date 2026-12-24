@@ -115,7 +115,7 @@ const HomePage = () => {
         <div>
           <h1 className="hp-h1">
             <span className="hp-w" style={d(100)}>{t("A website")}</span> <span className="hp-w" style={d(200)}>{t("for")}</span>{" "}
-            <span className="hp-w" style={d(300)}><i>{t("everything")}</i></span> <span className="hp-w" style={d(400)}>{t("you want")}</span>{" "}
+            <span className="hp-w" style={d(300)}><span className="hl">{t("everything")}</span></span> <span className="hp-w" style={d(400)}>{t("you want")}</span>{" "}
             <span className="hp-w" style={d(500)}>{t("to build.")}</span>
           </h1>
           <p className="hp-lead hp-fade" style={d(650)}>
@@ -322,10 +322,13 @@ const HomePage = () => {
         </div>
         <div className="hp-qa">
           {HOME_FAQ.map((f) => (
-            <div key={f.q} className="hp-q" data-reveal>
-              <h3>{t(f.q)}<Icon name="plus" /></h3>
+            <details key={f.q} className="hp-q" data-reveal>
+              <summary>
+                <h3>{t(f.q)}</h3>
+                <Icon name="plus" />
+              </summary>
               <p>{t(f.a)}</p>
-            </div>
+            </details>
           ))}
         </div>
       </section>
