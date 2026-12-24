@@ -13,7 +13,7 @@ export const studioLink = () =>
     "Bonjour Fera, j'ai vu le site du photographe Zino Martins que vous avez créé. J'aimerais un site comme celui-ci pour mon activité.",
   ))
 
-export const hello = () => wa(tr('Hi Zino, I have a question about a shoot.', "Bonjour Zino, j'ai une question sur une séance."))
+export const hello = () => wa(tr("Hi, I'm on the Zino Martins demo website by Fera's Studio and I have a question.", "Bonjour, je suis sur le site de démonstration Zino Martins de Fera's Studio et j'ai une question."))
 
 /* ---------- days ---------- */
 
