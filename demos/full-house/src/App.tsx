@@ -271,7 +271,7 @@ function Team() {
     <section className="team" id="team">
       <div className="top">
         <h2 data-reveal>{tr('Calm is part of the service.', 'Le calme fait partie du service.')}</h2>
-        <p>{tr('It takes a whole team to plan an event. This is ours.', "Il faut toute une équipe pour organiser un événement. Voici la nôtre.")}</p>
+        <p>{tr('Meet the team that plans your event.', "Voici l'équipe qui organise votre événement.")}</p>
       </div>
       <div className="crew" data-reveal>
         <Pic photo={CREW} alt={tr('The Full House Events team laughing together in matching black shirts', "L'équipe de Full House Events qui rit, en tenue noire")} sizes="94vw" />
