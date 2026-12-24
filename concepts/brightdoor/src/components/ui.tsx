@@ -33,16 +33,17 @@ export function Header() {
   const loc = useLocation();
   const signs = THEME === "signs";
   const dealNow = loc.pathname === "/homes" ? new URLSearchParams(loc.search).get("deal") : null;
+  const home = loc.pathname === "/";
   const base = signs ? "px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-wide transition" : "rounded-full px-2.5 py-2 text-sm font-semibold sm:px-3 transition";
-  const on = signs ? "bg-gold text-ink" : "bg-forest-soft text-ink";
+  const on = signs ? "bg-gold text-ink" : "bg-ink text-white";
   const off = signs ? "text-gold/85 hover:text-gold" : "text-ink/75 hover:text-ink";
   const pill = (active: boolean) => cx(base, active ? on : off);
   const link = ({ isActive }: { isActive: boolean }) => pill(isActive);
   return (
-    <header className={cx("sticky top-0 z-40", signs ? "bg-ink" : "border-b-[1.5px] border-dashed border-ink/60 bg-cream/95 backdrop-blur")}>
+    <header className={cx(home && !signs ? "relative z-40 -mb-16" : "sticky top-0 z-40", signs ? "bg-ink" : home ? "" : "border-b border-ink/10 bg-white/95 backdrop-blur")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
-        <Logo />
-        <nav className="flex items-center gap-1" aria-label="Main">
+        <div className={cx(home && !signs && "rounded-full bg-white py-1.5 pl-2.5 pr-4 shadow-[0_8px_24px_rgba(20,20,20,.12)]")}><Logo /></div>
+        <nav className={cx("flex items-center gap-1", home && !signs && "rounded-full bg-white p-1 shadow-[0_8px_24px_rgba(20,20,20,.12)]")} aria-label="Main">
           <NavLink to="/" end className={link}>Home</NavLink>
           <Link to="/homes?deal=rent" className={pill(dealNow === "rent")}>Rent</Link>
           <Link to="/homes?deal=sale" className={cx(pill(dealNow === "sale"), "hidden sm:inline-flex")}>Buy</Link>
@@ -66,7 +67,7 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-sm">Lagos homes with the full price upfront. Every fee listed before you inspect.</p>
         </div>
         <div className="text-sm">
-          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">Explore</p>
+          <p className="text-[14px] font-semibold text-paper/60">Explore</p>
           <ul className="mt-3 space-y-2">
             <li><Link to="/homes?deal=rent" className="hover:text-paper">Homes to rent</Link></li>
             <li><Link to="/homes?deal=sale" className="hover:text-paper">Homes for sale</Link></li>
@@ -74,7 +75,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="text-sm">
-          <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-paper/50">About this site</p>
+          <p className="text-[14px] font-semibold text-paper/60">About this site</p>
           <p className="mt-3">
             A concept by <a href="https://ferasstudio.vercel.app/websites" className="font-semibold text-gold hover:underline">Fera's Studio</a>, built to show what a Lagos estate agency website can do. Photos from Unsplash.
           </p>
@@ -151,7 +152,7 @@ export function ListingCard({ l, active, onHover }: { l: Listing; active?: boole
       <div className="relative aspect-[4/3] overflow-hidden bg-sand">
         <img src={img(l.images[0], 800)} alt={`${l.title} in ${l.area}`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-paper/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">{l.deal === "rent" ? "To rent" : "For sale"}</span>
+          <span className="rounded-full bg-paper/95 px-2.5 py-1 text-[12px] font-bold">{l.deal === "rent" ? "To rent" : "For sale"}</span>
           {l.verified && (
             <span className="inline-flex -rotate-3 items-center gap-1 rounded border-2 border-clay bg-paper/95 px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-clay">
               <Check /> Verified

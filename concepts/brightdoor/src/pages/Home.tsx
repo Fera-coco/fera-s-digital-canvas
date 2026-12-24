@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { img, listings, movingIn, naira, short, AREAS, type Listing } from "../data/listings";
 import { FeeBar, ListingCard, cx } from "../components/ui";
 import { THEME } from "../theme";
-import { AreaCheck, CountUp, Estimator, Pill, Ticker } from "../components/tools";
+import { AreaCheck, CountUp, Estimator, Ticker } from "../components/tools";
 
 const RENT_BUDGETS = [1_000_000, 2_000_000, 3_000_000, 6_000_000, 12_000_000, 35_000_000];
 const SALE_BUDGETS = [50_000_000, 150_000_000, 300_000_000, 500_000_000];
@@ -26,26 +26,26 @@ function SearchBox() {
     if (beds) q.set("beds", beds);
     nav(`/homes?${q}`);
   };
-  const sel = cx("w-full bg-paper px-3.5 py-3 text-[14px] outline-none", signs ? "font-bold uppercase" : "font-mono");
+  const sel = cx("w-full bg-white px-3.5 py-3.5 text-[15px] outline-none", signs ? "font-bold uppercase" : "font-medium");
   return (
-    <form onSubmit={go} aria-label="Search homes" className={cx("max-w-2xl bg-paper", signs ? "border-4 border-ink" : "border-[1.5px] border-ink")}>
-      <div className={cx("flex", signs ? "border-b-4 border-ink" : "border-b-[1.5px] border-dashed border-ink")} role="tablist">
+    <form onSubmit={go} aria-label="Search homes" className={cx("max-w-2xl bg-white", signs ? "border-4 border-ink" : "overflow-hidden rounded-2xl border-[1.5px] border-ink")}>
+      <div className={cx("flex", signs ? "border-b-4 border-ink" : "border-b border-ink/15 p-1.5 gap-1")} role="tablist">
         {(["rent", "sale"] as const).map((x) => (
           <button key={x} type="button" role="tab" aria-selected={deal === x} onClick={() => { setDeal(x); setMax(""); }}
-            className={cx("flex-1 py-2.5 text-sm font-bold uppercase tracking-wide transition sm:flex-none sm:px-8", deal === x ? (signs ? "bg-gold text-ink" : "bg-ink text-paper") : "text-ink/60 hover:text-ink", signs ? "font-extrabold" : "font-mono")}>
+            className={cx("flex-1 py-2 text-sm font-bold transition sm:flex-none sm:px-7", deal === x ? (signs ? "bg-gold text-ink" : "rounded-full bg-ink text-white") : "text-ink/60 hover:text-ink", signs ? "font-extrabold uppercase" : "rounded-full")}>
             {x === "rent" ? "Rent" : "Buy"}
           </button>
         ))}
       </div>
       <div className="grid sm:grid-cols-[1.3fr_1fr_0.8fr_auto]">
-        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-dashed border-ink/50 sm:border-b-0 sm:border-r")}>
+        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-ink/15 sm:border-b-0 sm:border-r")}>
           <span className="sr-only">Area</span>
           <select className={sel} value={area} onChange={(e) => setArea(e.target.value)}>
             <option value="">All of Lagos</option>
             {AREAS.map((a) => <option key={a}>{a}</option>)}
           </select>
         </label>
-        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-dashed border-ink/50 sm:border-b-0 sm:border-r")}>
+        <label className={cx("block", signs ? "border-b-2 border-ink sm:border-b-0 sm:border-r-2" : "border-b border-ink/15 sm:border-b-0 sm:border-r")}>
           <span className="sr-only">Budget</span>
           <select className={sel} value={max} onChange={(e) => setMax(e.target.value)}>
             <option value="">Any budget</option>
@@ -59,7 +59,7 @@ function SearchBox() {
             {[1, 2, 3, 4].map((b) => <option key={b} value={b}>{b}+ beds</option>)}
           </select>
         </label>
-        <button className={cx("px-6 py-3.5 text-[14px] font-bold uppercase tracking-wide transition", signs ? "bg-ink text-gold hover:bg-clay hover:text-paper" : "bg-clay font-mono text-paper hover:bg-clay-ink")}>Search →</button>
+        <button className={cx("px-7 py-3.5 text-[15px] font-bold transition", signs ? "bg-ink text-gold hover:bg-clay hover:text-paper" : "bg-clay text-white hover:bg-clay-ink")}>Search</button>
       </div>
     </form>
   );
@@ -86,38 +86,61 @@ function Receipt({ l, title = "MOVE-IN RECEIPT", className, style, print = 0 }: 
 
 /* ---------------- heroes ---------------- */
 
-function HeroReceipt({ example }: { example: Listing }) {
+function HeroPhoto({ example }: { example: Listing }) {
+  const base = import.meta.env.BASE_URL;
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 md:px-6 md:pt-16 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="rise font-mono text-[13px] tracking-[0.1em]">LAGOS HOMES / RENT + BUY / NO HIDDEN FEES</p>
-          <h1 style={d(100)} className="rise mt-5 font-display text-[clamp(2.6rem,12.8vw,3.125rem)] leading-[0.98] md:text-[88px]">
-            The <mark className="hl-sweep px-1 text-ink">whole bill,</mark>
-            <span className="whitespace-nowrap"> before you</span>{" "}
-            <span className="whitespace-nowrap">inspect.<Pill src={img("palmHouse", 400)} alt="" d={950} /><Pill src={img("lagosKitchen", 400)} alt="" d={1150} className="hidden sm:inline-block" /></span>
-          </h1>
-          <p style={d(220)} className="rise mt-6 max-w-xl text-[18px] leading-relaxed text-stone">
-            Every rental shows the total package: rent, service charge, agency, legal and caution. Every sale shows which title documents we've actually seen.
-          </p>
-          <div style={d(340)} className="rise mt-8"><SearchBox /></div>
-          <div style={d(460)} className="rise mt-5 flex flex-wrap gap-2 font-mono text-[12px]" aria-label="Quick searches">
-            {[["UNDER ₦1M / YR", "/homes?deal=rent&max=1000000"], ["UNDER ₦2M", "/homes?deal=rent&max=2000000"], ["3+ BEDS", "/homes?beds=3"], ["VERIFIED ONLY", "/homes?verified=1"]].map(([t, to]) => (
-              <Link key={t} to={to} className="border border-ink px-3 py-1.5 hover:bg-gold">{t}</Link>
-            ))}
-          </div>
+    <section className="relative">
+      <div className="relative">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={`${base}hero-phone.jpg`} />
+          <img src={`${base}hero.jpg`} alt="A modern white family house with a grey roof and palm trees, with the word Brightdoor behind the roof" className="block h-auto w-full md:h-[min(900px,58vw)] md:object-cover md:object-top" fetchPriority="high" />
+        </picture>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-white/0 via-white/80 to-white md:h-72" />
+      </div>
+      <div className="relative z-10 -mt-24 px-4 md:absolute md:bottom-8 md:left-8 md:mt-0 md:w-[640px] md:px-0">
+        <div className="rise rounded-[22px] bg-white p-6 shadow-[0_24px_50px_rgba(20,20,20,.18)] md:p-8">
+          <h1 className="font-display text-[34px] leading-[1.02] md:text-[46px]">Lagos homes with the <mark className="bg-gold px-1.5 text-ink">whole bill</mark> upfront.</h1>
+          <p className="mt-3 text-[16px] leading-relaxed text-stone">Rent, service charge, agency, legal and caution on every listing, before you inspect.</p>
+          <div className="mt-5"><SearchBox /></div>
         </div>
-        <div className="relative mx-auto h-[540px] w-full max-w-[520px]">
-          <div style={{ ...d(150), "--r": "3deg" } as React.CSSProperties} className="pop absolute right-0 top-0 w-[68%] border-[10px] border-paper bg-sand shadow-card">
-            <img src={img("lagosAerial", 900)} alt="Aerial view of Lagos rooftops" className="aspect-[4/5] w-full object-cover" />
-          </div>
-          <Receipt l={example} print={900} style={{ ...d(450), "--r": "-3deg" } as React.CSSProperties} className="pop absolute left-1 top-24 w-[300px] sm:w-[340px] shadow-[0_30px_50px_-25px_rgba(0,0,0,.45)]" />
-          <span style={{ ...d(2300), "--r": "-12deg" } as React.CSSProperties} className="stamp-slam stamp absolute bottom-4 right-6 bg-paper/70 !text-xl">Papers verified</span>
-        </div>
+      </div>
+      <div className="relative z-10 mx-4 mt-6 md:absolute md:-bottom-24 md:right-8 md:mx-0 md:mt-0 md:w-[330px]">
+        <Receipt l={example} print={700} style={{ ...d(400), "--r": "3deg" } as React.CSSProperties} className="pop shadow-[0_24px_50px_rgba(20,20,20,.22)]" />
       </div>
     </section>
   );
 }
+
+function RentBuy() {
+  const pick = ["4-bed-terrace-ajah", "3-bed-flat-ikoyi", "5-bed-detached-ikeja-gra-sale"].map((s) => listings.find((l) => l.slug === s)!).filter(Boolean);
+  const pos = ["left-0 top-24 -rotate-[8deg]", "left-[22%] top-0 -rotate-1 z-10", "left-[46%] top-28 rotate-[7deg] z-20"];
+  return (
+    <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-20 md:px-6 md:pt-40 lg:grid-cols-[1fr_1.1fr]">
+      <div data-reveal>
+        <h2 className="font-display text-[64px] leading-[0.9] tracking-[-0.035em] md:text-[118px]">Rent.<br />Buy.<br />Inspect.<br /><span className="text-clay">Move in.</span></h2>
+        <p className="mt-6 max-w-md text-[18px] leading-relaxed text-stone">Every home shows the full move-in total, the title papers we've checked, and a slot to inspect it this week.</p>
+        <Link to="/homes" className="mt-7 inline-flex rounded-full bg-ink px-6 py-3.5 font-bold text-white transition hover:bg-clay">See all {listings.length} homes →</Link>
+      </div>
+      <div className="relative h-[430px] md:h-[560px]" data-reveal>
+        {pick.map((l, i) => {
+          const m = l.deal === "rent" ? movingIn(l) : null;
+          return (
+            <Link key={l.slug} to={`/homes/${l.slug}`} className={cx("absolute w-[58%] max-w-[330px] overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_24px_50px_rgba(20,20,20,.18)] transition hover:-translate-y-1", pos[i])}>
+              <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[12px] font-bold">{l.deal === "rent" ? "To rent" : "For sale"}</span>
+              <img src={img(l.images[0], 700)} alt={`${l.title} in ${l.area}`} loading="lazy" className="h-36 w-full object-cover md:h-52" />
+              <div className="p-4 md:p-5">
+                <p className="font-display text-[20px] font-extrabold md:text-[26px]">{short(l.price)}{l.deal === "rent" && <span className="font-sans text-[13px] font-semibold text-stone"> / year</span>}</p>
+                <p className="mt-2 inline-block bg-gold px-2 py-0.5 font-mono text-[11px] font-bold md:text-[12px]">{m ? `Move-in total ${short(m.total)}` : `Papers checked: ${(l.titleDocs ?? []).find((t) => t.status === "seen")?.name ?? "title"}`}</p>
+                <p className="mt-2 text-[13px] text-stone md:text-[14px]">{l.title} · {l.area}</p>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 
 function HeroSigns({ example }: { example: Listing }) {
   return (
@@ -188,8 +211,7 @@ function Calculator() {
     <section className={cx("py-20 md:py-28", signs ? "bg-ink text-paper" : "")}>
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-2">
         <div data-reveal>
-          <p className={cx("label", signs && "!bg-gold !text-ink")}>Move-in calculator</p>
-          <h2 className="mt-4 font-display text-[42px] leading-[0.95] md:text-[64px]">{signs ? "₦3m rent is never ₦3m." : "Got a quote already? Check it."}</h2>
+          <h2 className="font-display text-[42px] leading-[0.95] md:text-[64px]">{signs ? "₦3m rent is never ₦3m." : "Got a quote already? Check it."}</h2>
           <p className={cx("mt-4 max-w-md text-[17px]", signs ? "text-paper/75" : "text-stone")}>Rent is never just the rent. Type in what an agent quoted you, and we'll add up what you'll really pay to move in.</p>
           <div className={cx("mt-8 grid max-w-lg grid-cols-2 gap-4", signs && "[&_input]:text-ink [&_span]:text-inherit")}>
             <div className="col-span-2">{num(rent, setRent, "Rent per year")}</div>
@@ -207,7 +229,7 @@ function Calculator() {
           </p>
           <div className={cx("mt-3", signs && "bg-paper p-1")}><FeeBar l={l} /></div>
           {(agency > 10 || legal > 10) && (
-            <p className="mt-4 border-l-4 border-clay bg-paper px-4 py-3 text-[14px] text-ink">
+            <p className="mt-4 rounded-md border-[1.5px] border-clay bg-paper px-4 py-3 text-[14px] text-ink">
               {agency > 10 && legal > 10 ? "Agency and legal fees are" : agency > 10 ? "The agency fee is" : "The legal fee is"} above 10% of the rent. Lagos State says agents and landlords shouldn't charge more than 10% for each, and you can report it to LASRERA.
             </p>
           )}
@@ -306,7 +328,7 @@ export default function Home() {
 
   return (
     <main>
-      {signs ? <HeroSigns example={example} /> : <HeroReceipt example={example} />}
+      {signs ? <HeroSigns example={example} /> : <><HeroPhoto example={example} /><RentBuy /></>}
 
       <Ticker />
 
@@ -318,8 +340,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pt-20 md:px-6">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="label">New this week</p>
-            <h2 className="mt-3 font-display text-[40px] leading-none md:text-[56px]">Fresh listings</h2>
+            <h2 className="font-display text-[40px] leading-none md:text-[56px]">Fresh listings</h2>
           </div>
           <Link to="/homes" className={cx("text-sm font-bold uppercase tracking-wide underline decoration-2 underline-offset-4", signs ? "decoration-clay" : "font-mono decoration-gold")}>See all {listings.length} homes →</Link>
         </div>
@@ -336,8 +357,7 @@ export default function Home() {
       <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
         <div data-reveal className={cx("grid gap-0 overflow-hidden lg:grid-cols-2", signs ? "border-4 border-ink bg-ink text-paper" : "border-[1.5px] border-ink bg-paper")}>
           <div className="p-8 md:p-12">
-            <p className={cx("label", signs && "!bg-gold !text-ink")}>Buying in Lagos?</p>
-            <h2 className="mt-4 font-display text-[36px] leading-[0.95] md:text-[50px]">We show you the papers, not just the pictures.</h2>
+            <h2 className="font-display text-[36px] leading-[0.95] md:text-[50px]">We show you the papers, not just the pictures.</h2>
             <p className={cx("mt-4", signs ? "text-paper/75" : "text-stone")}>
               Every home for sale lists its title documents and their status: seen and searched, in progress, or not provided. So you know what your lawyer needs to check before you pay a kobo.
             </p>
@@ -358,23 +378,19 @@ export default function Home() {
       {/* How it works */}
       <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
         <div data-reveal>
-          <p className="label">How it works</p>
-          <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">From scrolling to keys, without the runaround.</h2>
+          <h2 className="font-display text-[40px] leading-none md:text-[52px]">From scrolling to keys, without the runaround.</h2>
         </div>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
+        <ol className="mt-12 grid md:grid-cols-3">
           {[
             ["Pick a slot", "Choose a day and time for an inspection straight from the listing."],
             ["Meet the agent", "You get a WhatsApp confirmation with the agent's name and the exact address the day before."],
             ["Pay the right people", "We share the landlord's account details in writing and never ask for cash on site."],
           ].map(([t, desc], i) => (
-            <li key={t} data-reveal style={d(i * 130)} className={cx("relative p-7", signs ? "border-4 border-ink bg-paper shadow-pop" : "receipt-edge bg-paper pb-10")}>
-              {signs ? (
-                <span className="arrow-sign inline-block bg-gold py-1 pl-3 pr-8 font-display text-2xl font-extrabold uppercase [font-stretch:78%]">Step {i + 1}</span>
-              ) : (
-                <span className="font-mono text-[13px] tracking-[0.12em] text-stone">NO. 00{i + 1}</span>
-              )}
-              <h3 className={cx("mt-4 font-display text-2xl font-extrabold tracking-tight", signs && "uppercase [font-stretch:80%]")}>{t}</h3>
-              <p className="mt-2 text-stone">{desc}</p>
+            <li key={t} data-reveal style={d(i * 130)} className="relative border-l-[1.5px] border-ink pb-10 pl-8 md:border-l-0 md:border-t-[1.5px] md:pb-0 md:pl-0 md:pr-10 md:pt-8">
+              <span aria-hidden="true" className="absolute -left-[9px] top-0 grid h-4 w-4 place-items-center rounded-full bg-gold ring-[1.5px] ring-ink md:-top-[9px] md:left-0" />
+              <span className="font-mono text-[13px] text-stone">Step {i + 1}</span>
+              <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight">{t}</h3>
+              <p className="mt-2 max-w-xs text-stone">{desc}</p>
             </li>
           ))}
         </ol>

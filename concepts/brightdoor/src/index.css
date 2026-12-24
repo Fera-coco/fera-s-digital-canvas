@@ -9,11 +9,11 @@
 @layer base {
   /* THEME 1: the honest receipt */
   :root, [data-theme="receipt"] {
-    --cream: 237 235 230; --paper: 255 255 255; --sand: 222 218 209; --ink: 20 20 20; --stone: 88 88 88;
+    --cream: 255 255 255; --paper: 255 255 255; --sand: 236 236 236; --ink: 20 20 20; --stone: 88 88 88;
     --forest: 20 20 20; --forest-deep: 0 0 0; --forest-soft: 255 227 77;
-    --clay: 215 38 46; --clay-soft: 250 221 222; --clay-ink: 176 24 32;
+    --clay: 30 90 67; --clay-soft: 220 236 228; --clay-ink: 20 66 48;
     --gold: 255 227 77; --gold-soft: 255 244 186; --mint: 46 139 87; --mint-soft: 220 240 228; --lagoon: 190 216 236;
-    --land: #DEDAD1; --sea: #BED8EC;
+    --land: #ECECEC; --sea: #BED8EC;
   }
   /* THEME 2: Lagos street signs */
   [data-theme="signs"] {
@@ -30,7 +30,7 @@
   :focus-visible { outline: 2px solid rgb(var(--clay)); outline-offset: 2px; }
 }
 @layer components {
-  .label { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-stone; }
+  .label { @apply text-[13px] font-semibold text-stone; }
   [data-theme="receipt"] .label { @apply font-mono text-[12px] font-normal tracking-[0.08em] text-ink; }
   [data-theme="signs"] .label { @apply inline-block -rotate-2 bg-ink px-2.5 py-1 text-[12px] font-extrabold tracking-[0.08em] text-gold; }
   .receipt-edge { -webkit-mask: radial-gradient(9px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat; mask: radial-gradient(9px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x, linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat; }
