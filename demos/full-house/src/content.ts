@@ -75,6 +75,9 @@ export const SERVICES: Service[] = [
 export const CREW: Photo = {src: '1755705152670-0cfe7829fd0e', pos: '50% 56%', phonePos: '50% 40%'}
 export const TEAM: {name: Two; photo: Photo; alt: Two}[] = [
   {name: ['Planning', 'Planning'], photo: {src: '1739298061740-5ed03045b280', pos: '50% 50%'}, alt: ['The planners in a meeting around a long table', "Les organisateurs en réunion autour d'une grande table"]},
+  {name: ['Flowers', 'Fleurs'], photo: {src: '1792724648580-4f6958e5ec33', pos: '50% 22%'}, alt: ['A team member with a big basket of bright flowers', "Une membre de l'équipe avec une grande corbeille de fleurs"]},
   {name: ['Food', 'Repas'], photo: {src: '1674762734613-071186dae644', pos: '46% 50%'}, alt: ['A team member setting out plates of food', "Une membre de l'équipe qui dresse les plats"]},
+  {name: ['Drinks', 'Boissons'], photo: {src: '1681412327205-af22c0849ee5', pos: '52% 50%'}, alt: ['The bartender shaking a cocktail', 'La barmaid qui prépare un cocktail']},
+  {name: ['Music', 'Musique'], photo: {src: '1496337589254-7e19d01cec44', pos: '46% 50%'}, alt: ['The DJ playing to a full dance floor', 'Le DJ devant une piste de danse pleine']},
   {name: ['Service', 'Service'], photo: {src: '1716187677911-298b8e551456', pos: '68% 50%'}, alt: ['The service team getting the hall ready', "L'équipe de service qui prépare la salle"]},
 ]
