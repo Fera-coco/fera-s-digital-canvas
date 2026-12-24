@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
 /* The whole crew first, then people at work. */
 export const CREW: Photo = {src: '1755705152670-0cfe7829fd0e', pos: '50% 56%', phonePos: '50% 40%'}
 export const TEAM: {name: Two; photo: Photo; alt: Two}[] = [
-  {name: ['Planning', 'Organisation'], photo: {src: '1739298061740-5ed03045b280', pos: '50% 50%'}, alt: ['The planners in a meeting around a long table', "Les organisateurs en réunion autour d'une grande table"]},
+  {name: ['Planning', 'Planning'], photo: {src: '1739298061740-5ed03045b280', pos: '50% 50%'}, alt: ['The planners in a meeting around a long table', "Les organisateurs en réunion autour d'une grande table"]},
   {name: ['Food', 'Repas'], photo: {src: '1674762734613-071186dae644', pos: '46% 50%'}, alt: ['A team member setting out plates of food', "Une membre de l'équipe qui dresse les plats"]},
   {name: ['Service', 'Service'], photo: {src: '1716187677911-298b8e551456', pos: '68% 50%'}, alt: ['The service team getting the hall ready', "L'équipe de service qui prépare la salle"]},
 ]
