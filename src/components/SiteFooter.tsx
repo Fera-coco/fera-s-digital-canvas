@@ -55,7 +55,7 @@ const SiteFooter = () => (
         </div>
       </div>
       <nav aria-label={t("Explore")}>
-        <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F25CA2]">{t("Explore")}</h2>
+        <h2 className="mb-4 text-[15px] font-semibold text-[#F25CA2]">{t("Explore")}</h2>
         <ul className="space-y-2 text-[15px] text-[#CFC6CA]">
           {explore.map((l) => (
             <li key={l.to}>
@@ -65,7 +65,7 @@ const SiteFooter = () => (
         </ul>
       </nav>
       <div>
-        <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F25CA2]">{t("Follow")}</h2>
+        <h2 className="mb-4 text-[15px] font-semibold text-[#F25CA2]">{t("Follow")}</h2>
         <ul className="space-y-2 text-[15px] text-[#CFC6CA]">
           {site.footerSocials.map((s) => (
             <li key={s.id}>
@@ -77,7 +77,7 @@ const SiteFooter = () => (
         </ul>
       </div>
       <div className="col-span-2 sm:col-span-1">
-        <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#F25CA2]">{t("Contact")}</h2>
+        <h2 className="mb-4 text-[15px] font-semibold text-[#F25CA2]">{t("Contact")}</h2>
         <ul className="space-y-2 text-[15px] text-[#CFC6CA]">
           <li><a href={whatsapp("Hi Fera, I'd like a quote for a website.")} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp {site.phoneDisplay}</a></li>
           <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>

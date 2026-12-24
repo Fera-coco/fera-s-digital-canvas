@@ -158,13 +158,13 @@ button.hp-wc { font: inherit; color: inherit; text-align: left; background: none
 .hp-nums span { display: block; margin-top: 10px; color: #cfc6ca; font-size: 15px; line-height: 1.45; }
 
 /* Steps */
-.hp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.hp-step { border-radius: 24px; padding: 30px; border: 1px solid var(--line); background: #fff; position: relative; overflow: hidden; }
-.hp-step .n { font-family: "Instrument Serif", Georgia, serif; font-size: 60px; line-height: 1; color: var(--pink); }
-.hp-step h4 { font-size: 19px; font-weight: 600; margin: 16px 0 8px; }
-.hp-step p { font-size: 15px; color: var(--grey); line-height: 1.55; }
-.hp-step::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--pink); transition: width 0.8s var(--ease); }
-.hp-step:hover::after { width: 100%; }
+/* How it works: one line with four stops, no boxes */
+.hp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.hp-step { position: relative; padding: 34px 32px 0 0; border-top: 2px solid var(--ink); }
+.hp-step .n { display: flex; align-items: center; gap: 12px; font-family: "Instrument Serif", Georgia, serif; font-size: 44px; line-height: 1; color: var(--pink); }
+.hp-step .n .dot { position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 5px #fff; }
+.hp-step h4 { font-size: 19px; font-weight: 600; margin: 14px 0 8px; }
+.hp-step p { font-size: 15px; color: var(--grey); line-height: 1.55; max-width: 260px; }
 
 /* FAQ */
 .hp-qa { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -241,6 +241,10 @@ button.hp-wc { font: inherit; color: inherit; text-align: left; background: none
   .hp-head { display: block; margin-bottom: 30px; }
   .hp-head p { margin-top: 14px; font-size: 16px; }
   .hp-bab, .hp-grid, .hp-steps, .hp-qa { grid-template-columns: 1fr; }
+  .hp-steps { row-gap: 0; }
+  .hp-step { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 34px 28px; }
+  .hp-step:last-child { padding-bottom: 0; }
+  .hp-step .n .dot { top: 0; left: -9px; }
   .hp-bcard, .hp-card { min-height: 0; }
   .hp-help { display: block; }
   .hp-help .hp-btn { margin-top: 16px; width: 100%; justify-content: center; }
@@ -259,7 +263,7 @@ button.hp-wc { font: inherit; color: inherit; text-align: left; background: none
   .hp-hero { grid-template-columns: 1fr; }
   .hp-phones { max-width: 760px; }
   .hp-grid, .hp-bab { grid-template-columns: 1fr 1fr; }
-  .hp-steps { grid-template-columns: 1fr 1fr; }
+  .hp-steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
 }
 
 /* Light mode on phones: a bold clean headline with one serif word. */
@@ -302,10 +306,13 @@ html[data-theme="dark"] .hp-card.pink p, html[data-theme="dark"] .hp-card.pink .
 html[data-theme="dark"] .hp-card.pink .ic { background: rgba(255, 255, 255, 0.55); color: #141414; }
 html[data-theme="dark"] .hp-card.pink .ask { color: #141414; border-color: rgba(20, 20, 20, 0.35); }
 html[data-theme="dark"] .hp-help { border-color: #3a3537; }
-html[data-theme="dark"] .hp-step, html[data-theme="dark"] .hp-q, html[data-theme="dark"] .hp-form { background: #1c1a1b; border-color: #2e2a2c; box-shadow: none; }
+html[data-theme="dark"] .hp-q, html[data-theme="dark"] .hp-form { background: #1c1a1b; border-color: #2e2a2c; box-shadow: none; }
 html[data-theme="dark"] .hp-teaser { background: #1f1c1d; }
 html[data-theme="dark"] .hp-direct .ic { background: #1f1c1d; color: var(--pink); }
 html[data-theme="dark"] .hp-form input, html[data-theme="dark"] .hp-form select, html[data-theme="dark"] .hp-form textarea { background: #141414; border-color: #3a3537; color: #fff; }
 html[data-theme="dark"] .hp-form .chips button { background: #141414; border-color: #3a3537; color: #b9afb3; }
 html[data-theme="dark"] .hp-form .chips button.on { background: var(--pink); border-color: var(--pink); color: #141414; }
 html[data-theme="dark"] .hp-q h3 svg { color: var(--pink); }
+
+html[data-theme="dark"] .hp-step { border-color: #f3eef0; }
+html[data-theme="dark"] .hp-step .n .dot { box-shadow: 0 0 0 5px #141414; }

@@ -1273,6 +1273,10 @@ export const fr: Record<string, string> = {
   "Good morning! It's ₦85,000, and we deliver anywhere in Lagos": "Bonjour ! C'est 50 000 FCFA, et nous livrons partout à Cotonou",
   "Are you still interested?": "Vous êtes toujours intéressée ?",
   "Seen": "Vu",
+  "From your DMs to one link": "De vos messages privés à un seul lien",
+  "Work we're proud of": "Des réalisations dont nous sommes fiers",
+  "Prefer to wander?": "Envie de flâner ?",
+  "Tell us what you're building.": "Dites-nous ce que vous créez.",
 };
 
 /* Text built from parts (labels with numbers and names). */
