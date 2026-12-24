@@ -52,6 +52,7 @@ export const otherMoney = (n: number) => (current === 'fr' ? naira(n) : cfa(n))
 const locale = () => (current === 'fr' ? 'fr-FR' : 'en-GB')
 export const longDate = (d: Date) => d.toLocaleDateString(locale(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})
 export const shortDate = (d: Date) => d.toLocaleDateString(locale(), {day: 'numeric', month: 'long'})
+export const tinyDate = (d: Date) => d.toLocaleDateString(locale(), {day: 'numeric', month: 'short'})
 export const weekday = (d: Date) => d.toLocaleDateString(locale(), {weekday: 'long'})
 export const monthName = (d: Date) => {
   const s = d.toLocaleDateString(locale(), {month: 'long', year: 'numeric'})

@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
 import {EVENTS, GALLERY, GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo, type Slim} from './content'
-import {getLang, longDate, money, monthName, otherMoney, setLang, shortDate, t2, tr, useLang, weekday} from './i18n'
+import {getLang, longDate, money, monthName, otherMoney, setLang, shortDate, t2, tinyDate, tr, useLang, weekday} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
 import {calm, useActive, useHash, useKeys, useReveal} from './motion'
 import {dayKey, firstDay, guestText, hello, isFree, studioLink, useBooking, type Booking} from './store'
@@ -152,7 +152,7 @@ function Hero({b, openCal}: {b: Booking; openCal: () => void}) {
         </label>
         <button type="button" className="cell" onClick={openCal} aria-haspopup="dialog">
           <small>{tr('On', 'Le')}</small>
-          <b>{shortDate(b.day)}<span className="year"> {b.day.getFullYear()}</span></b>
+          <b><span className="year">{shortDate(b.day)} {b.day.getFullYear()}</span><span className="tiny">{tinyDate(b.day)}</span></b>
           <Icon name="calendar" />
         </button>
         <label className="cell guests">
