@@ -16,7 +16,7 @@ export type EventId = 'wedding' | 'birthday' | 'corporate' | 'other'
 export const EVENTS: {id: EventId; name: Two; we: Two; hero: Photo}[] = [
   {id: 'wedding', name: ['Wedding', 'Mariage'], we: ['A wedding', 'Un mariage'], hero: {src: '1784202388318-a2caaeffe4b7', pos: '50% 60%', phonePos: '49% 50%'}},
   {id: 'birthday', name: ['Birthday', 'Anniversaire'], we: ['A birthday', 'Un anniversaire'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
-  {id: 'corporate', name: ['Corporate', 'Entreprise'], we: ['A work event', 'Une soirée pro'], hero: {src: '1739298061709-cfc57e6b620e', pos: '60% 10%', phonePos: '51% 50%', dim: 0.7}},
+  {id: 'corporate', name: ['Work event', 'Entreprise'], we: ['A work event', 'Une soirée pro'], hero: {src: '1739298061709-cfc57e6b620e', pos: '60% 10%', phonePos: '51% 50%', dim: 0.7}},
   {id: 'other', name: ['Something else', 'Autre chose'], we: ['Something else', 'Autre chose'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
 ]
 
@@ -46,11 +46,11 @@ export const SERVICES: Service[] = [
   {name: ['The whole wedding', 'Tout le mariage'], text: ['Every vendor, from the first call to the last guest.', 'Tous les prestataires, du premier appel au dernier invité.'], photo: {src: '1763553113332-800519753e40', pos: '68% 50%'}, go: {event: 'wedding'}},
   {name: ['Birthdays and parties', 'Anniversaires et fêtes'], text: ['Big birthdays, proposals, bridal showers and dinners at home.', 'Grands âges, demandes en mariage et dîners à la maison.'], photo: {src: '1777332546888-8d188d8cd21d'}, go: {event: 'birthday'}},
   {name: ['Work events', "Soirées d'entreprise"], text: ['Launches, award dinners and end of year parties that start on time.', "Des lancements et des dîners qui commencent à l'heure."], photo: {src: '1739300293390-da9b6b474ed9', pos: '66% 50%'}, go: {event: 'corporate'}},
-  {name: ['Help on the day', 'Aide le jour J'], text: ["Planned it all yourself? Four of us will come and run the day, so you can enjoy it.", 'Vous avez tout organisé ? Quatre personnes de l'équipe gèrent la journée, et vous en profitez.'], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
+  {name: ['Help on the day', 'Aide le jour J'], text: ["Planned it all yourself? Four of us will come and run the day, so you can enjoy it.", "Vous avez tout organisé ? Quatre personnes de l'équipe gèrent la journée, et vous en profitez."], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
 ]
 
 export const TEAM: {name: string; job: Two; photo: Photo; alt: Two}[] = [
   {name: 'Zainab', job: ['Leads weddings', 'Mariages'], photo: {src: '1611432579402-7037e3e2c1e4', pos: '50% 28%'}, alt: ['Zainab in a yellow blazer, holding a tablet', 'Zainab en blazer jaune, une tablette à la main']},
   {name: 'Amaka', job: ['Runs the day', 'Jour J'], photo: {src: '1686628332798-757c624c4b08', pos: '50% 8%'}, alt: ['Amaka in a black suit and glasses', 'Amaka en tailleur noir et lunettes']},
-  {name: 'Tolu', job: ['Leads corporate', 'Entreprises'], photo: {src: '1682616443619-455923c3cae1', pos: '50% 62%'}, alt: ['Tolu in a wine blazer at her desk', 'Tolu en blazer bordeaux à son bureau']},
+  {name: 'Tolu', job: ['Work events', 'Entreprises'], photo: {src: '1682616443619-455923c3cae1', pos: '50% 62%'}, alt: ['Tolu in a wine blazer at her desk', 'Tolu en blazer bordeaux à son bureau']},
 ]

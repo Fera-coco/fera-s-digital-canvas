@@ -310,6 +310,13 @@ function Book({b, openCal}: {b: Booking; openCal: () => void}) {
               ))}
             </div>
           </fieldset>
+          <fieldset>
+            <legend>{tr('What do you need from us?', 'De quoi avez-vous besoin ?')}</legend>
+            <div className="chips">
+              <label><input type="radio" name="need" checked={!b.justDay} onChange={() => b.setJustDay(false)} /><span>{tr('Plan everything', 'Tout organiser')}</span></label>
+              <label><input type="radio" name="need" checked={b.justDay} onChange={() => b.setJustDay(true)} /><span>{tr('Help on the day only', 'Juste une aide le jour J')}</span></label>
+            </div>
+          </fieldset>
           <div>
             <label className="q" htmlFor="guests"><span>{tr('How many guests?', "Combien d'invités ?")}</span><output htmlFor="guests">{guestText(b.guests)}</output></label>
             <input id="guests" type="range" min={MIN_GUESTS} max={MAX_GUESTS} step={10} value={b.guests} aria-valuetext={guestText(b.guests)} style={{'--fill': `${fill}%`} as CSSProperties} onChange={(e) => b.setGuests(Number(e.target.value))} />
@@ -318,7 +325,6 @@ function Book({b, openCal}: {b: Booking; openCal: () => void}) {
             <p className="q" id="which">{tr('Which day?', 'Quel jour ?')}</p>
             <button type="button" className="date" aria-haspopup="dialog" aria-describedby="which" onClick={openCal}><span>{longDate(b.day)}</span> <Icon name="calendar" /></button>
           </div>
-          <label className="tick"><input type="checkbox" checked={b.justDay} onChange={(e) => b.setJustDay(e.target.checked)} /><span className="box"><Icon name="check" /></span>{tr("I've planned it already, I just need help on the day", "J'ai tout organisé, il me faut juste de l'aide le jour J")}</label>
         </div>
 
         <div className="ticket plum mine">
