@@ -59,7 +59,7 @@ export function Notifications() {
 
   return (
     <div className="max-w-2xl space-y-8">
-      <div><p className="caps !text-[0.6rem] text-pink">{tr('Settings', 'Réglages')}</p><h1 className="disp mt-1.5 text-[1.9rem] sm:text-[2.6rem]">{tr('Notifications', 'Notifications')}</h1></div>
+      <div><h1 className="disp text-[1.9rem] sm:text-[2.6rem]">{tr('Notifications', 'Notifications')}</h1></div>
 
       <section>
         <h2 className="text-sm font-semibold">{tr('Tell me about', 'Me prévenir pour')}</h2>

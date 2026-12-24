@@ -41,7 +41,7 @@ export function ProductPage({id, kit}: {id: string; kit: StoreKit}) {
       <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 pt-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div className="relative overflow-hidden bg-soft">
           <img src={IMG(p.img)} alt={p.alt} className={`aspect-[4/5] w-full ${p.contain ? 'bg-white object-contain p-4' : 'object-cover object-top'} ${out ? 'opacity-50 grayscale' : ''}`} />
-          {(out || p.tag) && <span className={`caps absolute left-3 top-3 px-2.5 py-1.5 !text-[0.58rem] ${out ? 'bg-ink text-white' : 'bg-white'}`}>{out ? tr('Sold out', 'Épuisé') : tr(p.tag!, p.tag === 'New' ? 'Nouveau' : 'Meilleure vente')}</span>}
+          {(out || p.tag) && <span className={`caps absolute left-3 top-3 px-2.5 py-1.5 ${out ? 'bg-ink text-white' : 'bg-white'}`}>{out ? tr('Sold out', 'Épuisé') : tr(p.tag!, p.tag === 'New' ? 'Nouveau' : 'Meilleure vente')}</span>}
         </div>
 
         <div className="lg:sticky lg:top-24 lg:h-fit">

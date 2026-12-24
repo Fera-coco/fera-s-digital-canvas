@@ -24,7 +24,7 @@ export function ShopPage({kit, start}: {kit: StoreKit; start: ShopCat}) {
   return (
     <>
       <Banner img="shop-banner" mobileImg={cat === 'Extensions' ? 'shop-banner-ext-m' : undefined} alt={tr('Wigs on mannequin heads and hair bundles on a wooden shelf', 'Perruques sur têtes de mannequin et mèches sur une étagère en bois')}>
-        <p className="caps !text-[0.6rem]">{tr('Raw hair, single donor', 'Cheveux bruts, donneuse unique')}</p>
+        <p className="caps">{tr('Raw hair, single donor', 'Cheveux bruts, donneuse unique')}</p>
         <h1 className="disp mt-3 text-[2.4rem] sm:text-6xl">{title}</h1>
         <p className="mt-2 text-sm text-white/85">{tr(`${list.length} products`, `${list.length} produits`)}</p>
       </Banner>
@@ -32,7 +32,7 @@ export function ShopPage({kit, start}: {kit: StoreKit; start: ShopCat}) {
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-8">
         <nav aria-label={tr('Categories', 'Catégories')} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
           {CATS.map((c) => (
-            <a key={c} href={HREF[c]} aria-current={cat === c ? 'page' : undefined} className={`caps flex h-11 shrink-0 items-center rounded-full border px-5 !text-[0.6rem] transition ${cat === c ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}>{catName(c)}</a>
+            <a key={c} href={HREF[c]} aria-current={cat === c ? 'page' : undefined} className={`caps flex h-11 shrink-0 items-center rounded-full border px-5 transition ${cat === c ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}>{catName(c)}</a>
           ))}
         </nav>
         <div role="group" aria-label={tr('Texture', 'Texture')} className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1">
@@ -78,10 +78,10 @@ export function Tile({p, onOpen}: {p: Product; onOpen: () => void}) {
     <button type="button" onClick={onOpen} className="group block w-full text-left" data-reveal>
       <div className="relative overflow-hidden bg-soft">
         <img src={IMG(p.img)} alt={p.alt} loading="lazy" className={`aspect-[4/5] w-full transition duration-700 ${out ? 'opacity-45 grayscale' : 'group-hover:scale-[1.03]'} ${p.contain ? 'bg-white object-contain p-2' : 'object-cover object-[center_20%]'}`} />
-        {tag && <span className={`caps absolute left-2 top-2 px-2 py-1 !text-[0.55rem] !tracking-[0.2em] ${out ? 'bg-ink text-white' : 'bg-white'}`}>{tag}</span>}
+        {tag && <span className={`caps absolute left-2 top-2 px-2 py-1 !tracking-[0.2em] ${out ? 'bg-ink text-white' : 'bg-white'}`}>{tag}</span>}
         {!out && <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 grid h-10 w-10 place-items-center rounded-full bg-white shadow-md transition group-hover:bg-ink group-hover:text-white"><Icon name="plus" className="h-4 w-4" strokeWidth={1.6} /></span>}
       </div>
-      <p className="caps mt-3 !text-[0.62rem] !tracking-[0.16em] leading-relaxed">{pName(p)}</p>
+      <p className="caps mt-3 leading-relaxed">{pName(p)}</p>
       <p className="mt-0.5 text-[0.78rem] text-muted">{pDetail(p)}</p>
       <p className="mt-0.5 font-display text-[1.1rem] tabular-nums">{from && tr('from ', 'dès ')}{naira(p.options ? Math.min(...p.options.map((o) => o.price)) : p.price)}</p>
     </button>
