@@ -271,7 +271,7 @@ function Team() {
     <section className="team" id="team">
       <div className="top">
         <h2 data-reveal>{tr('Calm is part of the service.', 'Le calme fait partie du service.')}</h2>
-        <p>{tr('One planner looks after your whole event, so you only have one person to call.', "Une seule personne suit tout votre événement, donc vous n'avez qu'un numéro à appeler.")}</p>
+        <p>{tr('We look after your event, so you can enjoy it.', "On s'occupe de votre événement pour que vous puissiez en profiter.")}</p>
       </div>
       <ul>
         {TEAM.map((p) => (
