@@ -161,8 +161,10 @@ h1, h2, h3, .logo, .mon p { font-family: Dela, Impact, sans-serif; font-weight: 
 .on .fold { grid-template-rows: 1fr; opacity: 1; }
 .fold > div { overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .fold p { font-size: 20px; max-width: 26em; padding-bottom: 28px; } .fold .btn { margin-bottom: 28px; flex: none; }
-.amina { position: absolute; right: -4.5vw; bottom: 0; width: min(47vw, 820px); height: auto; max-width: none; transition-duration: .9s, 1.2s; }
-.amina[data-reveal]:not(.in) { transform: translateY(22%); }
+/* Her headwrap runs off the top edge, so she is always as tall as the section. */
+.model { position: absolute; left: 56%; top: 0; height: 100%; width: auto; max-width: none; }
+.model[data-reveal] { transition-duration: .8s, 1.2s; }
+.model[data-reveal]:not(.in) { transform: translateX(16%); }
 
 /* full-width photo */
 .wide { position: relative; height: clamp(520px, 57vw, 1000px); overflow: hidden; background: #160505; }
@@ -250,7 +252,7 @@ footer { background: var(--red); padding: clamp(56px, 6vw, 100px) var(--pad) 28p
   .prices h3 button { grid-template-columns: 1fr 24px; gap: 4px 12px; padding: 20px 0; }
   .prices .n { grid-area: 1 / 1; } .prices .p { grid-area: 2 / 1; text-align: left; } .chev { grid-area: 1 / 2 / 3 / 3; }
   .fold > div { flex-direction: column; align-items: stretch; gap: 0; } .fold p { font-size: 18px; padding-bottom: 18px; }
-  .amina { position: relative; right: auto; width: calc(100% + 2 * var(--pad)); margin: 28px calc(var(--pad) * -1) 0; }
+  .model { position: relative; left: auto; height: auto; width: calc(100% + 2 * var(--pad)); margin: 0 calc(var(--pad) * -1); }
 
   .wide { height: 150vw; max-height: 86svh; min-height: 520px; } .zoom img { object-position: 62% 30%; }
   .wide::after { background: linear-gradient(180deg, #0009, transparent 45%); }
@@ -268,6 +270,6 @@ footer { background: var(--red); padding: clamp(56px, 6vw, 100px) var(--pad) 28p
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-reveal], .amina[data-reveal]:not(.in) { opacity: 1; transform: none; }
+  [data-reveal], .model[data-reveal]:not(.in) { opacity: 1; transform: none; }
   .letters .l > span { transform: none; }
 }

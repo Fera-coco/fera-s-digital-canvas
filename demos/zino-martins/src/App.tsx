@@ -323,7 +323,7 @@ function Prices({book}: {book: (id: string) => void}) {
           )
         })}
       </ul>
-      <img className="amina" data-reveal src={IMG('amina')} width={1000} height={1192} loading="lazy" alt={tr('Woman in a yellow off-shoulder dress and big gold hoops', 'Femme en robe jaune aux épaules nues, avec de grandes créoles dorées')} />
+      <img className="model" data-reveal src={IMG('model')} width={838} height={1344} loading="lazy" alt={tr('Woman in a tall cream headwrap and big gold hoops', 'Femme avec un grand turban crème et de grandes créoles dorées')} />
     </section>
   )
 }
@@ -336,7 +336,7 @@ function Wide() {
   return (
     <section className="wide" ref={ref}>
       <div className="zoom"><Pic src={WIDE} alt={tr('Close-up of a man in clear-framed sunglasses against red', 'Gros plan sur un homme avec des lunettes de soleil, sur fond rouge')} sizes="100vw" /></div>
-      <h2 data-reveal>{tr('Come as you are.', 'Venez comme vous êtes.')}<br />{tr('Leave with this.', 'Repartez avec ça.')}</h2>
+      <h2 data-reveal>{tr('Come as you are.', 'Venez comme vous êtes.')}<br />{tr("I'll do the rest.", "Je m'occupe du reste.")}</h2>
       <a href="#book" className="btn">{tr('Book a shoot', 'Réserver une séance')} <Icon name="arrow" /></a>
     </section>
   )
