@@ -72,6 +72,6 @@ export const SERVICES: Service[] = [
 
 export const TEAM: {name: string; job: Two; photo: Photo; alt: Two}[] = [
   {name: 'Zainab', job: ['Leads weddings', 'Mariages'], photo: {src: '1611432579402-7037e3e2c1e4', pos: '50% 28%'}, alt: ['Zainab in a yellow blazer, holding a tablet', 'Zainab en blazer jaune, une tablette à la main']},
-  {name: 'Amaka', job: ['Runs the day', 'Jour J'], photo: {src: '1686628332798-757c624c4b08', pos: '50% 8%'}, alt: ['Amaka in a black suit and glasses', 'Amaka en tailleur noir et lunettes']},
-  {name: 'Tolu', job: ['Work events', 'Entreprises'], photo: {src: '1682616443619-455923c3cae1', pos: '50% 62%'}, alt: ['Tolu in a wine blazer at her desk', 'Tolu en blazer bordeaux à son bureau']},
+  {name: 'Amaka', job: ['Leads birthdays', 'Anniversaires'], photo: {src: '1686628332798-757c624c4b08', pos: '50% 8%'}, alt: ['Amaka in a black suit and glasses', 'Amaka en tailleur noir et lunettes']},
+  {name: 'Tolu', job: ['Leads work events', 'Entreprises'], photo: {src: '1682616443619-455923c3cae1', pos: '50% 62%'}, alt: ['Tolu in a wine blazer at her desk', 'Tolu en blazer bordeaux à son bureau']},
 ]
