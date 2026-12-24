@@ -128,6 +128,14 @@ export function useWide(q = '(min-width: 900px)') {
   return on
 }
 
+/* Lets a shared link like /#prices open at that section, once the page has drawn. */
+export function useHash() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({behavior: 'instant'}))
+  }, [])
+}
+
 /* Which section is on screen, for the menu. */
 export function useActive(ids: string[]) {
   const [id, set] = useState(ids[0])

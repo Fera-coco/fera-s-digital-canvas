@@ -122,6 +122,14 @@
       "destination": "/demos/zino-martins/"
     },
     {
+      "source": "/demos/full-house",
+      "destination": "/demos/full-house/"
+    },
+    {
+      "source": "/demos/full-house/:path*",
+      "destination": "/demos/full-house/"
+    },
+    {
       "source": "/((?!api/)(?!concepts/)(?!demos/)(?!.*\\.).*)",
       "destination": "/"
     }
