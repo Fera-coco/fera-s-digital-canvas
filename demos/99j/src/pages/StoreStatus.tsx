@@ -17,7 +17,7 @@ export function StoreStatus() {
   const fr = getLang() === 'fr'
   return (
     <div className="max-w-2xl space-y-7">
-      <div><p className="caps !text-[0.6rem] text-pink">{tr('Your shop', 'Votre boutique')}</p><h1 className="disp mt-1.5 text-[1.9rem] sm:text-[2.6rem]">{tr('Store status', 'Statut de la boutique')}</h1></div>
+      <div><h1 className="disp text-[1.9rem] sm:text-[2.6rem]">{tr('Store status', 'Statut de la boutique')}</h1></div>
 
       <div className={`flex flex-wrap items-center justify-between gap-4 border p-5 ${lock.on ? 'border-pink bg-blush' : 'border-line'}`}>
         <div className="flex items-center gap-3">

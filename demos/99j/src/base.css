@@ -7,10 +7,10 @@
 }
 
 @layer components {
-  .eyebrow { @apply text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-accent-deep; }
+  .eyebrow { @apply text-[0.82rem] font-medium text-accent-deep; }
   .btn-primary { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[0.95rem] font-semibold text-bg transition hover:bg-accent-deep; }
   .btn-ghost { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-current px-6 text-[0.95rem] font-semibold transition; }
-  .tag { @apply rounded-full bg-bg px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-ink; }
+  .tag { @apply rounded-full bg-bg px-2.5 py-1 text-[0.75rem] font-semibold text-ink; }
   .nav-link { position: relative; }
   .nav-link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1.5px; background: currentColor; transition: right .35s ease; }
   .nav-link:hover::after { right: 0; }

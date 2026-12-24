@@ -46,7 +46,7 @@ export function Packages({open, onClose}: {open: boolean; onClose: () => void}) 
       <aside ref={ref} role="dialog" aria-modal="true" aria-label={tr('Website packages', 'Formules site web')} className={`absolute right-0 top-0 flex h-full w-full max-w-[30rem] flex-col overflow-y-auto bg-white px-6 py-7 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:px-9 ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="caps !text-[0.58rem] text-pink">{tr("Website by Fera's Studio", "Site par Fera's Studio")}</p>
+            <p className="caps text-pink">{tr("Website by Fera's Studio", "Site par Fera's Studio")}</p>
             <h2 className="mt-2 font-display text-[2rem] leading-tight">{tr('What you get with each package', 'Ce que comprend chaque formule')}</h2>
           </div>
           <button type="button" data-autofocus tabIndex={open ? 0 : -1} onClick={onClose} aria-label={tr('Close packages', 'Fermer les formules')} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-soft"><Icon name="close" className="h-4 w-4" /></button>

@@ -30,14 +30,14 @@ export function LockedPage({lock}: {lock: Lock}) {
         <LangSwitch dark />
       </header>
       <main className="relative flex flex-1 flex-col items-center justify-center px-6 pb-10 text-center">
-        <p className="caps !text-[0.6rem] text-[#f3a9c9]">{tr('The store is closed for now', 'La boutique est fermée pour le moment')}</p>
+        <p className="caps text-[#f3a9c9]">{tr('The store is closed for now', 'La boutique est fermée pour le moment')}</p>
         <h1 className="disp mt-4 max-w-3xl text-[2.3rem] leading-tight sm:text-6xl">{tr(lock.headline, lock.headlineFr)}</h1>
         <p className="mt-3 text-sm text-white/80">{left > 0 ? tr(`Opens ${opens}`, `Ouverture ${opens}`) : tr('Opening any minute now', 'Ouverture dans un instant')}</p>
         <ul className="mt-8 flex gap-3 sm:gap-5" aria-label={tr('Time left', 'Temps restant')}>
           {parts.map(([n, en, fr]) => (
             <li key={en} className="flex w-[4.4rem] flex-col items-center border border-white/30 bg-white/5 py-3 backdrop-blur-sm sm:w-24 sm:py-4">
               <span className="font-display text-3xl tabular-nums sm:text-5xl">{String(n).padStart(2, '0')}</span>
-              <span className="mt-1 text-[0.58rem] uppercase tracking-[0.18em] text-white/75">{tr(en, fr)}</span>
+              <span className="mt-1 text-xs tracking-[0.18em] text-white/75">{tr(en, fr)}</span>
             </li>
           ))}
         </ul>

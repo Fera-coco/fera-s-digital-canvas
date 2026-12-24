@@ -94,7 +94,7 @@ export function BookPage() {
   return (
     <>
       <Banner img="book-banner" alt={tr('Stylist laying the edges of a client\'s lace wig in the salon', 'Coiffeuse posant la lace d\'une cliente au salon')}>
-        <p className="caps !text-[0.6rem]">{tr('Salon, home service or drop-off', 'Salon, domicile ou dépôt')}</p>
+        <p className="caps">{tr('Salon, home service or drop-off', 'Salon, domicile ou dépôt')}</p>
         <h1 className="disp mt-3 text-[2.2rem] sm:text-5xl">{tr('Book an appointment', 'Prendre rendez-vous')}</h1>
         <p className="mx-auto mt-3 max-w-sm text-sm text-white/85">{tr('Installs and braids at the salon or at home. Wig revamps, wig making and wig colouring are drop-offs.', 'Poses et tresses au salon ou à domicile. Remise à neuf, confection et coloration de perruque se font par dépôt.')}</p>
       </Banner>

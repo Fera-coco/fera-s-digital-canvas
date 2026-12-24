@@ -84,7 +84,7 @@ export default function App() {
   return (
     <>
       {locked && <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-pink px-4 py-2.5 text-center text-xs text-white">{tr('Your store is locked. Only you can see it.', 'Votre boutique est verrouillée. Vous seule la voyez.')}<a href="#/owner" onClick={() => grantEarlyAccess(false)} className="underline underline-offset-2">{tr('Back to dashboard', 'Retour au tableau de bord')}</a></p>}
-      <p className="caps bg-ink px-4 py-2.5 text-center !text-[0.6rem] text-white">{lookText('announce', tr('Same-day delivery in Lagos · Order by 12pm', 'Livraison partout au Bénin · Commandez avant 12 h'))}</p>
+      <p className="caps bg-ink px-4 py-2.5 text-center text-white">{lookText('announce', tr('Same-day delivery in Lagos · Order by 12pm', 'Livraison partout au Bénin · Commandez avant 12 h'))}</p>
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8">
           <div className="flex items-center">
@@ -93,13 +93,13 @@ export default function App() {
             </button>
             <nav className="hidden gap-5 xl:flex" aria-label={tr('Main', 'Principal')}>
               {NAV.slice(0, 5).map(([k, l, h]) => (
-                <a key={k} href={h} aria-current={active === k ? 'page' : undefined} className={`caps nav-link !text-[0.62rem] ${active === k ? 'border-b border-ink pb-0.5 text-ink' : ''}`}>{l}</a>
+                <a key={k} href={h} aria-current={active === k ? 'page' : undefined} className={`caps nav-link ${active === k ? 'border-b border-ink pb-0.5 text-ink' : ''}`}>{l}</a>
               ))}
             </nav>
           </div>
           <a href="#/" className="disp pl-[0.3em] text-[1.6rem] tracking-[0.3em]">99J</a>
           <div className="flex items-center justify-end gap-1">
-            <a href="#/track" aria-current={active === 'track' ? 'page' : undefined} className={`caps nav-link mr-4 hidden !text-[0.62rem] xl:inline ${active === 'track' ? 'border-b border-ink pb-0.5' : ''}`}>{NAV[5][1]}</a>
+            <a href="#/track" aria-current={active === 'track' ? 'page' : undefined} className={`caps nav-link mr-4 hidden xl:inline ${active === 'track' ? 'border-b border-ink pb-0.5' : ''}`}>{NAV[5][1]}</a>
             <LangSwitch />
             <button type="button" onClick={() => setBag(true)} className="relative -mr-2 grid h-11 w-11 place-items-center" aria-label={tr(`Open bag, ${cart.count} items`, `Ouvrir le panier, ${cart.count} articles`)}>
               <Icon name="bag" className="h-5 w-5" strokeWidth={1.4} />
@@ -126,7 +126,7 @@ export default function App() {
 
       <footer className="border-t border-line px-4 py-12 text-center">
         <p className="disp pl-[0.3em] text-3xl tracking-[0.3em]">99J</p>
-        <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">{NAV.map(([k, l, h]) => <li key={k}><a href={h} className="caps !text-[0.6rem] text-muted hover:text-ink">{l}</a></li>)}</ul>
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2">{NAV.map(([k, l, h]) => <li key={k}><a href={h} className="caps text-muted hover:text-ink">{l}</a></li>)}</ul>
         <p className="mt-5"><a href="#/owner" className="text-xs text-muted underline underline-offset-2 hover:text-ink">{tr('Owner login (demo)', 'Espace gérante (démo)')}</a></p>
         <p className="mx-auto mt-4 max-w-sm text-xs leading-relaxed text-muted">{tr('Photos are for display only. We do not own these pictures.', 'Photos à titre d\'illustration. Ces images ne nous appartiennent pas.')}</p>
         <p className="mt-2 text-xs text-muted">{tr('Card, transfer and USSD', 'Carte, virement et Mobile Money')} · {tr('Website by', 'Site par')} <a href="https://ferasstudio.vercel.app/websites" className="underline underline-offset-2">Fera's Studio</a></p>

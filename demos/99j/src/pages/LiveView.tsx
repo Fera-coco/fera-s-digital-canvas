@@ -36,14 +36,14 @@ export function LiveView() {
   const top = ['ruby-body-wave', 'chocolate-body-wave', 'wrap-ponytail', 'deep-wave-bundle'].map((id) => PRODUCTS.find((p) => p.id === id)!)
 
   const card = 'border border-line p-4 sm:p-5'
-  const label = 'text-[0.66rem] uppercase tracking-[0.14em] text-muted'
+  const label = 'text-xs text-muted'
   const big = 'mt-2 font-display text-[1.9rem] tabular-nums sm:text-[2.3rem]'
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.14em] text-pink">
+          <p className="flex items-center gap-2 text-xs tracking-[0.14em] text-pink">
             <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pink opacity-60 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pink" /></span>
             {tr('Live · just now', 'En direct · à l\'instant')}
           </p>

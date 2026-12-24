@@ -16,7 +16,7 @@ export function Appearance() {
   const field = 'mt-2 h-12 w-full border border-line px-4 text-sm outline-none focus:border-ink'
   return (
     <div className="max-w-2xl space-y-8">
-      <div><p className="caps !text-[0.6rem] text-pink">{tr('Your shop', 'Votre boutique')}</p><h1 className="disp mt-1.5 text-[1.9rem] sm:text-[2.6rem]">{tr('Appearance', 'Apparence')}</h1></div>
+      <div><h1 className="disp text-[1.9rem] sm:text-[2.6rem]">{tr('Appearance', 'Apparence')}</h1></div>
 
       <section>
         <h2 className="text-sm font-semibold">{tr('Home page text', "Textes de la page d'accueil")}</h2>

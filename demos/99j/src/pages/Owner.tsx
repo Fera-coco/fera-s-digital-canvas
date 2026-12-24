@@ -50,7 +50,7 @@ export function OwnerPage({onPackages, packages}: {onPackages: () => void; packa
   ]
   return (
     <div className="min-h-svh bg-white">
-      <p className="caps bg-ink px-4 py-2.5 text-center !text-[0.58rem] text-white">{tr('Owner view · demo · these orders and bookings are not real', 'Espace gérante · démo · ces commandes et réservations sont fictives')}</p>
+      <p className="caps bg-ink px-4 py-2.5 text-center text-white">{tr('Owner view · demo · these orders and bookings are not real', 'Espace gérante · démo · ces commandes et réservations sont fictives')}</p>
       {lock.on && <button type="button" onClick={() => setTab('status')} className="block w-full bg-pink px-4 py-2.5 text-center text-xs text-white">{tr('Your store is locked. Customers see the countdown page. Manage', 'Votre boutique est verrouillée. Les clientes voient le compte à rebours. Gérer')} →</button>}
       <div className="flex flex-col lg:flex-row">
         <aside className="border-b border-line lg:min-h-[calc(100svh-2.25rem)] lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
@@ -102,7 +102,7 @@ const NEXT: [string, string][] = [['Confirm order', 'Confirmer'], ['Mark sent ou
 function Head({kicker, title, children}: {kicker: string; title: string; children?: ReactNode}) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><p className="caps !text-[0.6rem] text-pink">{kicker}</p><h1 className="disp mt-1.5 text-[1.9rem] sm:text-[2.6rem]">{title}</h1></div>
+      <div><h1 className="disp text-[1.9rem] sm:text-[2.6rem]">{title}</h1><p className="mt-1 text-sm text-muted">{kicker}</p></div>
       {children}
     </div>
   )
@@ -125,7 +125,7 @@ function Orders() {
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map(([l, v, hi]) => (
           <li key={l} className={`border p-4 sm:p-5 ${hi ? 'border-[#f0c4d8] bg-blush' : 'border-line'}`}>
-            <p className="text-[0.66rem] uppercase tracking-[0.14em] text-muted">{l}</p>
+            <p className="text-xs tracking-[0.14em] text-muted">{l}</p>
             <p className="mt-2 font-display text-[1.7rem] tabular-nums sm:text-3xl">{v}</p>
           </li>
         ))}
@@ -194,7 +194,7 @@ function Appointments() {
       <div className="-mx-4 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
         {days.map((d, i) => (
           <button key={iso(d)} type="button" aria-pressed={day === i} onClick={() => setDay(i)} className={`flex h-[4.6rem] min-w-[7rem] shrink-0 flex-col items-start justify-center border px-4 text-left transition ${day === i ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}>
-            <span className="text-[0.66rem] uppercase tracking-[0.12em]">{d.toLocaleDateString(locale, {weekday: 'short', day: 'numeric'})}</span>
+            <span className="text-xs tracking-[0.12em]">{d.toLocaleDateString(locale, {weekday: 'short', day: 'numeric'})}</span>
             <span className="mt-1 text-sm">{count(i)}</span>
           </button>
         ))}
@@ -209,7 +209,7 @@ function Appointments() {
             const c = confirmed[a.id]
             return (
               <li key={a.id} className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4">
-                <p className={`w-16 tabular-nums ${a.time === 'Drop-off' ? 'text-[0.66rem] uppercase tracking-[0.12em] text-pink' : 'font-display text-2xl'}`}>{a.time === 'Drop-off' ? tr('Drop-off', 'Dépôt') : a.time}</p>
+                <p className={`w-16 tabular-nums ${a.time === 'Drop-off' ? 'text-xs font-medium text-pink' : 'font-display text-2xl'}`}>{a.time === 'Drop-off' ? tr('Drop-off', 'Dépôt') : a.time}</p>
                 <div className="min-w-[9rem] flex-1"><p className="text-sm font-medium">{a.name}</p><p className="text-[0.8rem] text-muted">{a.phone}</p></div>
                 <p className="w-40 text-sm">{tr(...a.service)}</p>
                 <p className="hidden w-32 text-[0.8rem] text-muted md:block">{tr(...a.where)}</p>

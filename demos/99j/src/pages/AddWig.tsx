@@ -67,7 +67,7 @@ export function AddWig({done}: {done: () => void}) {
 
   return (
     <form onSubmit={submit} className="max-w-3xl space-y-7" noValidate>
-      <div><p className="caps !text-[0.6rem] text-pink">{tr('Your shop', 'Votre boutique')}</p><h1 className="disp mt-1.5 text-[1.9rem] sm:text-[2.6rem]">{tr('Add a wig', 'Ajouter une perruque')}</h1></div>
+      <div><h1 className="disp text-[1.9rem] sm:text-[2.6rem]">{tr('Add a wig', 'Ajouter une perruque')}</h1></div>
       <div className="grid gap-7 sm:grid-cols-[14rem_1fr]">
         <label className="group relative flex aspect-[4/5] cursor-pointer flex-col items-center justify-center overflow-hidden border border-dashed border-ink/40 bg-soft text-center hover:border-ink">
           {photo ? <img src={photo} alt="" className="absolute inset-0 h-full w-full object-cover" /> : (
