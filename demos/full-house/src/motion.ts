@@ -17,6 +17,18 @@ export function useReveal() {
   }, [])
 }
 
+/* Browsers outline a dropdown even after a mouse click. This marks real keyboard use, so only that gets the outline. */
+export function useKeys() {
+  useEffect(() => {
+    const el = document.documentElement
+    const key = (e: KeyboardEvent) => e.key === 'Tab' && el.setAttribute('data-keys', '')
+    const point = () => el.removeAttribute('data-keys')
+    window.addEventListener('keydown', key)
+    window.addEventListener('pointerdown', point)
+    return () => { window.removeEventListener('keydown', key); window.removeEventListener('pointerdown', point) }
+  }, [])
+}
+
 /* Lets a shared link like /#tickets open at that section, once the page has drawn. */
 export function useHash() {
   useEffect(() => {

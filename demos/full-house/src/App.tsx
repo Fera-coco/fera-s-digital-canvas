@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'r
 import {EVENTS, GALLERY, MAX_GUESTS, MIN_GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo} from './content'
 import {getLang, longDate, money, monthName, otherMoney, setLang, shortDate, t2, tr, useLang, weekday} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
-import {calm, useActive, useHash, useReveal} from './motion'
+import {calm, useActive, useHash, useKeys, useReveal} from './motion'
 import {dayKey, firstDay, guestText, hello, isFree, studioLink, useBooking, type Booking} from './store'
 
 const url = (src: string, w: number) => `https://images.unsplash.com/photo-${src}?auto=format&fit=max&q=75&w=${w}`
@@ -18,7 +18,7 @@ function Pic({photo, alt, sizes, eager, className}: {photo: Photo; alt: string; 
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
-      style={{'--pos': photo.pos ?? '50% 50%', '--phone': photo.phonePos ?? photo.pos ?? '50% 50%', '--lift': photo.lift} as CSSProperties}
+      style={{'--pos': photo.pos ?? '50% 50%', '--phone': photo.phonePos ?? photo.pos ?? '50% 50%', '--dim': photo.dim} as CSSProperties}
     />
   )
 }
@@ -29,6 +29,7 @@ export default function App() {
   useLang()
   useReveal()
   useHash()
+  useKeys()
   const b = useBooking()
   const [cal, setCal] = useState(false)
   return (
@@ -174,7 +175,7 @@ function Events() {
   const [on, setOn] = useState(2)
   return (
     <section className="events" id="events">
-      <h2 data-reveal>{tr('Your guests should remember the night. You should too.', 'Vos invités se souviendront de la soirée. Vous aussi.')}</h2>
+      <h2 data-reveal>{tr("Some of the parties we've planned", 'Quelques fêtes que nous avons organisées')}</h2>
       <div className="slims">
         {GALLERY.map((g, i) => (
           <button key={g.photo.src} type="button" className={`${i === on ? 'on' : ''} ${g.wide ? 'only-wide' : ''}`} aria-pressed={i === on} aria-label={t2(g.name)} onClick={() => setOn(i)}>

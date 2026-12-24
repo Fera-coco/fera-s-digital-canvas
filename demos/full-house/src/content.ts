@@ -9,13 +9,14 @@ export const MAX_GUESTS = 600
 /* Shortest notice, in days. */
 export const NOTICE = 14
 
-export type Photo = {src: string; pos?: string; phonePos?: string; lift?: string}
+/* dim darkens bright photos so the headline stays easy to read. */
+export type Photo = {src: string; pos?: string; phonePos?: string; dim?: number}
 
 export type EventId = 'wedding' | 'birthday' | 'corporate' | 'other'
 export const EVENTS: {id: EventId; name: Two; we: Two; hero: Photo}[] = [
   {id: 'wedding', name: ['Wedding', 'Mariage'], we: ['A wedding', 'Un mariage'], hero: {src: '1784202388318-a2caaeffe4b7', pos: '50% 60%', phonePos: '49% 50%'}},
   {id: 'birthday', name: ['Birthday', 'Anniversaire'], we: ['A birthday', 'Un anniversaire'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
-  {id: 'corporate', name: ['Corporate', 'Entreprise'], we: ['A work event', 'Une soirée pro'], hero: {src: '1790563379817-b2b188ac7d87', pos: '50% 34%', phonePos: '86% 50%', lift: '-13%'}},
+  {id: 'corporate', name: ['Corporate', 'Entreprise'], we: ['A work event', 'Une soirée pro'], hero: {src: '1739298061709-cfc57e6b620e', pos: '60% 10%', phonePos: '51% 50%', dim: 0.7}},
   {id: 'other', name: ['Something else', 'Autre chose'], we: ['Something else', 'Autre chose'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
 ]
 
@@ -26,7 +27,7 @@ const PARTY: Ticket = {...BIG, name: ['The big party', 'La grande fête']}
 const WEDDING: Ticket = {id: 'full', name: ['The full wedding', 'Le grand mariage'], text: ['Traditional and white wedding, with a crew of ten.', 'Dot et mariage, avec une équipe de dix personnes.'], price: 1500000, from: true}
 const COMPANY: Ticket = {id: 'full', name: ['The company night', "La soirée d'entreprise"], text: ['Launches, award dinners and end of year parties, with stage and sound.', 'Lancements, remises de prix et fêtes de fin d’année, scène et son compris.'], price: 900000, from: true}
 const OWAMBE: Ticket = {id: 'full', name: ['The full owambe', 'La très grande fête'], text: ['150 guests and above. Every vendor, with a crew of eight.', 'Plus de 150 invités. Tous les prestataires, avec une équipe de huit personnes.'], price: 900000, from: true}
-export const DAY: Ticket = {id: 'day', name: ['Just the day', 'Juste le jour J'], text: ['', ''], price: 350000}
+export const DAY: Ticket = {id: 'day', name: ['Help on the day', 'Aide le jour J'], text: ['', ''], price: 350000}
 
 /* The three tickets on show depend on the kind of event. */
 export const ticketsFor = (e: EventId): Ticket[] => [SMALL, e === 'other' ? PARTY : BIG, e === 'corporate' ? COMPANY : e === 'birthday' || e === 'other' ? OWAMBE : WEDDING]
@@ -43,9 +44,9 @@ export const GALLERY: Slim[] = [
 export type Service = {name: Two; text: Two; photo: Photo; go: {event?: EventId; day?: boolean}}
 export const SERVICES: Service[] = [
   {name: ['The whole wedding', 'Tout le mariage'], text: ['Every vendor, from the first call to the last guest.', 'Tous les prestataires, du premier appel au dernier invité.'], photo: {src: '1763553113332-800519753e40', pos: '68% 50%'}, go: {event: 'wedding'}},
-  {name: ['Birthdays and private', 'Anniversaires et fêtes privées'], text: ['Milestones, proposals, showers and dinners at home.', 'Grands âges, demandes en mariage et dîners à la maison.'], photo: {src: '1777332546888-8d188d8cd21d'}, go: {event: 'birthday'}},
-  {name: ['Corporate nights', "Soirées d'entreprise"], text: ['Launches and award dinners that start on time.', "Des lancements et des dîners qui commencent à l'heure."], photo: {src: '1790563379817-b2b188ac7d87', pos: '86% 50%'}, go: {event: 'corporate'}},
-  {name: ['Just the day', 'Juste le jour J'], text: ["You've planned it. We take over two weeks before, with a crew of four.", 'Vous avez tout prévu. On prend le relais deux semaines avant, à quatre.'], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
+  {name: ['Birthdays and parties', 'Anniversaires et fêtes'], text: ['Big birthdays, proposals, bridal showers and dinners at home.', 'Grands âges, demandes en mariage et dîners à la maison.'], photo: {src: '1777332546888-8d188d8cd21d'}, go: {event: 'birthday'}},
+  {name: ['Work events', "Soirées d'entreprise"], text: ['Launches, award dinners and end of year parties that start on time.', "Des lancements et des dîners qui commencent à l'heure."], photo: {src: '1739300293390-da9b6b474ed9', pos: '66% 50%'}, go: {event: 'corporate'}},
+  {name: ['Help on the day', 'Aide le jour J'], text: ["You've planned it. We take over two weeks before, with a crew of four.", 'Vous avez tout prévu. On prend le relais deux semaines avant, à quatre.'], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
 ]
 
 export const TEAM: {name: string; job: Two; photo: Photo; alt: Two}[] = [

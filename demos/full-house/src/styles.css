@@ -66,7 +66,7 @@ h2 { font-size: clamp(42px, 6.4vw, 112px); text-wrap: balance; }
 /* hero */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1200px; background: var(--plum); color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 4.2vh, 46px); padding: 100px var(--pad) clamp(22px, 4.8vh, 48px); }
 .shots { position: absolute; inset: 0; }
-.shots img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 1.8s var(--out); }
+.shots img { position: absolute; inset: 0; opacity: 0; filter: brightness(var(--dim, 1)); transform: scale(1.06); transition: opacity .8s ease, transform 1.8s var(--out); }
 .shots img.on { opacity: 1; transform: none; }
 .shots::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #3b0b2ccc, transparent 24%), linear-gradient(0deg, #3b0b2cf5 6%, #3b0b2c99 34%, transparent 66%); }
 .hero h1 { position: relative; font-size: min(9.8vw, 17vh, 196px); line-height: .98; }
@@ -210,7 +210,9 @@ footer { background: var(--plum); color: var(--white); padding: 26px var(--pad);
 footer a { font-weight: 600; } footer p a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 9px 0; }
 .chat { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 footer :focus-visible, .hero :focus-visible, .team :focus-visible { outline-color: #fff; }
-.quick :focus-visible { outline-color: var(--coral); }
+.quick .cell:focus-visible, .quick select:focus-visible { outline: 0; }
+[data-keys] .quick .cell:focus-visible, [data-keys] .quick select:focus-visible { box-shadow: inset 0 0 0 2.500px var(--plum); border-radius: 12px; }
+.quick .btn:focus-visible { outline-color: var(--plum); }
 
 @media (max-width: 1160px) and (min-width: 900px) {
   .links { gap: 14px; } .nav .bar { gap: 14px; } body { font-size: 17px; }
@@ -237,7 +239,7 @@ footer :focus-visible, .hero :focus-visible, .team :focus-visible { outline-colo
   .tickets ul::-webkit-scrollbar { display: none; }
   .tickets .ticket { flex: 0 0 min(292px, 78vw); scroll-snap-align: center; min-height: 346px; } .tickets .ticket:not([data-in]) { transform: none; }
   .ticket { --stub: 152px; padding: 26px 24px 16px; } .ticket h3 { font-size: 33px; margin-bottom: 10px; } .ticket > p { font-size: 17px; } .ticket::before { left: 24px; right: 24px; }
-  .ticket > :nth-last-child(2) { margin-bottom: 34px; } .shots img { translate: 0 var(--lift, 0); }
+  .ticket > :nth-last-child(2) { margin-bottom: 34px; }
   .stub { height: calc(var(--stub) - 34px); } .stub strong { font-size: 28px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .chips { gap: 7px; } .chips span { padding: 9px 14px; font-size: 16px; } .date { min-height: 50px; }
