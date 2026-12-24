@@ -69,7 +69,7 @@ h2 { font-size: clamp(42px, 6.4vw, 112px); text-wrap: balance; }
 .shots img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 1.8s var(--out); }
 .shots img.on { opacity: 1; transform: none; }
 .shots::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #3b0b2ccc, transparent 24%), linear-gradient(0deg, #3b0b2cf5 6%, #3b0b2c99 34%, transparent 66%); }
-.hero h1 { position: relative; font-size: min(9.8vw, 19vh, 196px); line-height: .98; }
+.hero h1 { position: relative; font-size: min(9.8vw, 17vh, 196px); line-height: .98; }
 .hero h1 > span { display: block; width: fit-content; }
 .dance { white-space: nowrap; }
 .dance i { font-style: normal; display: inline-block; animation: hop .9s var(--out) calc(var(--i) * 70ms + 250ms) backwards, sway 2.4s ease-in-out calc(var(--i) * -.37s) infinite; }
@@ -89,7 +89,7 @@ h2 { font-size: clamp(42px, 6.4vw, 112px); text-wrap: balance; }
 /* events */
 .events { padding: var(--gap) var(--pad) 0; }
 .events h2 { max-width: 12em; font-size: clamp(42px, 7.2vw, 128px); margin-bottom: clamp(28px, 6.2vw, 100px); }
-.slims { display: flex; gap: clamp(9px, 1.1vw, 18px); height: clamp(340px, 47vw, 820px); }
+.slims { display: flex; gap: clamp(9px, 1.1vw, 18px); height: clamp(340px, min(47vw, 78vh), 820px); }
 .slims button { position: relative; flex: 1 1 0; min-width: 0; border-radius: clamp(28px, 6.2vw, 100px); overflow: hidden; transition: flex-grow .8s var(--out); transform: translateZ(0); }
 .slims button.on { flex-grow: 6; cursor: default; }
 .slims img { position: absolute; inset: 0; transition: scale .8s var(--out); }
