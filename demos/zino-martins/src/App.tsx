@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type CSSProperties} from 'react'
 import {CLOSED, EXTRAS, HERO_SMALL, PHOTOS, SHOOTS, SLOTS, STRIP, WIDE, photo, type Cat, type Photo} from './content'
 import {getLang, longDate, money, monthName, otherMoney, setLang, t2, timeName, tr, useLang} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
-import {useActive, useHash, useReveal, useRing, useScrollVar, useWide} from './motion'
+import {useActive, useOpenAtTop, useReveal, useRing, useScrollVar, useWide} from './motion'
 import {dayKey, hello, isFree, slotFree, studioLink, useBooking, type Booking} from './store'
 
 const IMG = (n: string) => `${import.meta.env.BASE_URL}img/${n}.webp`
@@ -35,7 +35,7 @@ function Letters({word, className}: {word: string; className: string}) {
 export default function App() {
   useLang()
   useReveal()
-  useHash()
+  useOpenAtTop()
   const booking = useBooking()
   const [open, setOpen] = useState<{list: Photo[]; at: number} | null>(null)
   const book = (id: string) => {

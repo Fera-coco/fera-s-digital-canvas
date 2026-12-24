@@ -128,11 +128,12 @@ export function useWide(q = '(min-width: 900px)') {
   return on
 }
 
-/* Lets a shared link like /#prices open at that section, once the page has drawn. */
-export function useHash() {
+/* A shared link always opens at the top, even if it was copied with a section on the end (like #prices). */
+export function useOpenAtTop() {
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({behavior: 'instant'}))
+    if (!window.location.hash) return
+    history.replaceState(null, '', window.location.pathname + window.location.search)
+    window.scrollTo({top: 0, behavior: 'instant'})
   }, [])
 }
 
