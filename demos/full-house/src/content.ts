@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
   {name: ['The whole wedding', 'Tout le mariage'], text: ['Every vendor, from the first call to the last guest.', 'Tous les prestataires, du premier appel au dernier invité.'], photo: {src: '1763553113332-800519753e40', pos: '68% 50%'}, go: {event: 'wedding'}},
   {name: ['Birthdays and parties', 'Anniversaires et fêtes'], text: ['Big birthdays, proposals, bridal showers and dinners at home.', 'Grands âges, demandes en mariage et dîners à la maison.'], photo: {src: '1777332546888-8d188d8cd21d'}, go: {event: 'birthday'}},
   {name: ['Work events', "Soirées d'entreprise"], text: ['Launches, award dinners and end of year parties that start on time.', "Des lancements et des dîners qui commencent à l'heure."], photo: {src: '1739300293390-da9b6b474ed9', pos: '66% 50%'}, go: {event: 'corporate'}},
-  {name: ['Help on the day', 'Aide le jour J'], text: ["You've planned it. We take over two weeks before, with a crew of four.", 'Vous avez tout prévu. On prend le relais deux semaines avant, à quatre.'], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
+  {name: ['Help on the day', 'Aide le jour J'], text: ["Planned it all yourself? Four of us will come and run the day, so you can enjoy it.", 'Vous avez tout organisé ? Quatre personnes de l'équipe gèrent la journée, et vous en profitez.'], photo: {src: '1617201460038-6e5555a8a1f5'}, go: {day: true}},
 ]
 
 export const TEAM: {name: string; job: Two; photo: Photo; alt: Two}[] = [

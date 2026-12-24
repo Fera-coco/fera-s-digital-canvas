@@ -318,7 +318,7 @@ function Book({b, openCal}: {b: Booking; openCal: () => void}) {
             <p className="q" id="which">{tr('Which day?', 'Quel jour ?')}</p>
             <button type="button" className="date" aria-haspopup="dialog" aria-describedby="which" onClick={openCal}><span>{longDate(b.day)}</span> <Icon name="calendar" /></button>
           </div>
-          <label className="tick"><input type="checkbox" checked={b.justDay} onChange={(e) => b.setJustDay(e.target.checked)} /><span className="box"><Icon name="check" /></span>{tr("I've planned it already, just run the day", "J'ai tout prévu, gérez juste le jour J")}</label>
+          <label className="tick"><input type="checkbox" checked={b.justDay} onChange={(e) => b.setJustDay(e.target.checked)} /><span className="box"><Icon name="check" /></span>{tr("I've planned it already, I just need help on the day", "J'ai tout organisé, il me faut juste de l'aide le jour J")}</label>
         </div>
 
         <div className="ticket plum mine">
