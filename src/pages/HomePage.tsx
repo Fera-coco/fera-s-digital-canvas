@@ -113,13 +113,9 @@ const HomePage = () => {
       {/* Hero */}
       <header className="hp-hero hp-x">
         <div>
-          <span className="hp-eyebrow hp-fade" style={d(50)}>
-            <span className="hp-dot" />
-            {t("Web design studio · Cotonou to everywhere")}
-          </span>
           <h1 className="hp-h1">
             <span className="hp-w" style={d(100)}>{t("A website")}</span> <span className="hp-w" style={d(200)}>{t("for")}</span>{" "}
-            <span className="hp-w" style={d(300)}><i>{t("everything")}</i></span> <span className="hp-w" style={d(400)}>{t("you want")}</span>{" "}
+            <span className="hp-w" style={d(300)}><span className="hl">{t("everything")}</span></span> <span className="hp-w" style={d(400)}>{t("you want")}</span>{" "}
             <span className="hp-w" style={d(500)}>{t("to build.")}</span>
           </h1>
           <p className="hp-lead hp-fade" style={d(650)}>
@@ -163,7 +159,7 @@ const HomePage = () => {
       {/* Before / after / bridge */}
       <section className="hp-sec hp-mist hp-x">
         <div className="hp-head" data-reveal>
-          <h2>{t("From your DMs to")} <i>{t("one link")}</i></h2>
+          <h2>{t("From your DMs to one link")}</h2>
           <p>{t("Most businesses sell through Instagram and WhatsApp. A website doesn't replace them. It does the explaining, so every chat starts closer to a sale.")}</p>
         </div>
         <div className="hp-bab">
@@ -198,7 +194,7 @@ const HomePage = () => {
       {/* What we build */}
       <section className="hp-sec hp-x" id="build">
         <div className="hp-head" data-reveal>
-          <h2>{t("What we")} <i>{t("build")}</i></h2>
+          <h2>{t("What we build")}</h2>
           <p>{t("Every website is different, so every price starts somewhere and grows with what you need. Pick the closest one and ask us about it.")}</p>
         </div>
         <div className="hp-cur" role="group" aria-label={t("Show prices in")}>
@@ -246,7 +242,7 @@ const HomePage = () => {
       {/* Work */}
       <section className="hp-sec hp-work hp-x" id="work">
         <div className="hp-head" data-reveal>
-          <h2>{t("Work we're")} <i>{t("proud of")}</i></h2>
+          <h2>{t("Work we're proud of")}</h2>
           <p>{t("Live websites for real businesses, plus concept stores we design to show what's possible for your industry.")}</p>
         </div>
         <div className="hp-railbar" data-reveal>
@@ -296,7 +292,7 @@ const HomePage = () => {
       {/* How it works */}
       <section className="hp-sec hp-x">
         <div className="hp-head" data-reveal>
-          <h2>{t("How it")} <i>{t("works")}</i></h2>
+          <h2>{t("How it works")}</h2>
           <p>{t("No long forms and no tech talk. It starts with a WhatsApp message.")}</p>
         </div>
         <div className="hp-steps">
@@ -307,7 +303,10 @@ const HomePage = () => {
             ["Launch", "Pay the balance, we launch on your own domain, and fix any of our mistakes free for 30 days."],
           ].map(([h, p], i) => (
             <div key={h} className="hp-step" data-reveal style={d(i * 100)}>
-              <div className="n">0{i + 1}</div>
+              <div className="n" aria-hidden="true">
+                <span className="dot" />
+                0{i + 1}
+              </div>
               <h4>{t(h)}</h4>
               <p>{t(p)}</p>
             </div>
@@ -318,15 +317,18 @@ const HomePage = () => {
       {/* FAQ */}
       <section className="hp-sec hp-mist hp-x">
         <div className="hp-head" data-reveal>
-          <h2>{t("Before you")} <i>{t("ask")}</i></h2>
+          <h2>{t("Before you ask")}</h2>
           <p>{t("The questions business owners send us most.")}</p>
         </div>
         <div className="hp-qa">
           {HOME_FAQ.map((f) => (
-            <div key={f.q} className="hp-q" data-reveal>
-              <h3>{t(f.q)}<Icon name="plus" /></h3>
+            <details key={f.q} className="hp-q" data-reveal>
+              <summary>
+                <h3>{t(f.q)}</h3>
+                <Icon name="plus" />
+              </summary>
               <p>{t(f.a)}</p>
-            </div>
+            </details>
           ))}
         </div>
       </section>
@@ -334,7 +336,7 @@ const HomePage = () => {
       {/* Gallery teaser */}
       <div className="hp-teaser" data-reveal>
         <div>
-          <h2>{t("Prefer to")} <i>{t("wander?")}</i></h2>
+          <h2>{t("Prefer to wander?")}</h2>
           <p>{t("The Gallery is where the fun lives. Walk through every website we've made as an exhibition, one room at a time.")}</p>
           <Link className="hp-btn pink" to="/gallery">{t("Enter the Gallery")}</Link>
         </div>
@@ -349,8 +351,7 @@ const HomePage = () => {
       <section className="hp-sec hp-x" id="quote">
         <div className="hp-contact">
           <div data-reveal>
-            <span className="hp-eyebrow"><span className="hp-dot" />{t("Quotes within 24 hours")}</span>
-            <h2>{t("Tell us what you're")} <i>{t("building.")}</i></h2>
+            <h2>{t("Tell us what you're building.")}</h2>
             <p className="sub">{t("Fill this in, or message us on WhatsApp. We'll reply with an exact price and what's included, in English or French.")}</p>
             <a className="hp-btn dark" href={whatsapp("Hi Fera, I'd like a quote for a website.")} target="_blank" rel="noopener noreferrer">
               <Icon name="chat" />WhatsApp {site.phoneDisplay}
