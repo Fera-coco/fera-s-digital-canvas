@@ -62,7 +62,7 @@ const read = (): Saved => {
   }
 }
 
-export const guestText = (n: number) => (n >= MAX_GUESTS ? tr(`${MAX_GUESTS} or more`, `${MAX_GUESTS} ou plus`) : String(n))
+export const guestText = (n: number) => (n >= MAX_GUESTS ? `${MAX_GUESTS}+` : String(n))
 
 export function useBooking() {
   const [s, set] = useState(read)

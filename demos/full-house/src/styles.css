@@ -243,9 +243,9 @@ footer :focus-visible, .hero :focus-visible, .team :focus-visible { outline-colo
   .burger { display: grid; } .nav .bar { height: 68px; gap: 8px; } .nav.solid .bar { height: 62px; }
   .hero { height: 90svh; min-height: 560px; max-height: 860px; gap: 22px; padding: 80px var(--pad) 18px; }
   .hero h1 { font-size: min(16.6vw, 11svh, 116px); }
-  .quick { grid-template-columns: 1.16fr 1fr; padding: 10px 14px 14px; gap: 10px 0; border-radius: 20px; }
+  .quick { grid-template-columns: 1.3fr 1fr; padding: 10px 14px 14px; gap: 10px 0; border-radius: 20px; }
   .cell { height: 60px; padding: 0 12px; } .cell small { font-size: 14px; }
-  .cell b { line-height: 30px; height: 30px; } .cell select { padding: 24px 34px 6px 12px; line-height: 30px; } .cell svg { right: 9px; bottom: 11px; font-size: 17px; }
+  .cell b, .cell select { font-size: 19px; } .cell b { line-height: 30px; height: 30px; } .cell select { padding: 24px 28px 6px 12px; line-height: 30px; } .cell svg { right: 9px; bottom: 11px; font-size: 17px; }
   .cell.guests { display: none; } .quick .btn { grid-column: 1 / -1; min-height: 56px; margin: 0; font-size: 18px; }
   .slims button.on { flex-grow: 5.400; } .cap { display: grid; justify-items: start; gap: 12px; padding: 90px 18px 18px; } .what > span { display: none; } .see { min-height: 44px; padding: 0 17px; font-size: 16px; }
   .services { display: block; }
