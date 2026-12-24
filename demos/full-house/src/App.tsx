@@ -144,7 +144,7 @@ function Hero({b, openCal}: {b: Booking; openCal: () => void}) {
       </h1>
       <form className="quick" onSubmit={(e) => { e.preventDefault(); go('tickets') }}>
         <label className="cell">
-          <small>{tr("We're celebrating", 'On fête')}</small>
+          <small>{tr("We're celebrating", 'Événement')}</small>
           <select value={b.event} onChange={(e) => b.setEvent(e.target.value as EventId)}>
             {EVENTS.map((e) => <option key={e.id} value={e.id}>{t2(e.we)}</option>)}
           </select>

@@ -15,10 +15,10 @@ export type Photo = {src: string; pos?: string; phonePos?: string; dim?: number}
 
 export type EventId = 'wedding' | 'birthday' | 'corporate' | 'other'
 export const EVENTS: {id: EventId; name: Two; we: Two; hero: Photo}[] = [
-  {id: 'wedding', name: ['Wedding', 'Mariage'], we: ['A wedding', 'Un mariage'], hero: {src: '1784202388318-a2caaeffe4b7', pos: '50% 60%', phonePos: '49% 50%'}},
-  {id: 'birthday', name: ['Birthday', 'Anniversaire'], we: ['A birthday', 'Un anniversaire'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
-  {id: 'corporate', name: ['Work event', 'Entreprise'], we: ['A work event', 'Une soirée pro'], hero: {src: '1739298061709-cfc57e6b620e', pos: '60% 10%', phonePos: '51% 50%', dim: 0.7}},
-  {id: 'other', name: ['Party', 'Fête'], we: ['A party', 'Une fête'], hero: {src: '1551381891-678fe677d619', pos: '50% 16%', phonePos: '47% 50%'}},
+  {id: 'wedding', name: ['Wedding', 'Mariage'], we: ['A wedding', 'Mariage'], hero: {src: '1784202388318-a2caaeffe4b7', pos: '50% 60%', phonePos: '49% 50%'}},
+  {id: 'birthday', name: ['Birthday', 'Anniversaire'], we: ['A birthday', 'Anniversaire'], hero: {src: '1773040835778-53b8ed84f0cb', pos: '50% 12%', phonePos: '51% 50%'}},
+  {id: 'corporate', name: ['Work event', 'Entreprise'], we: ['A work event', 'Soirée pro'], hero: {src: '1739298061709-cfc57e6b620e', pos: '60% 10%', phonePos: '51% 50%', dim: 0.7}},
+  {id: 'other', name: ['Party', 'Fête'], we: ['A party', 'Fête'], hero: {src: '1551381891-678fe677d619', pos: '50% 16%', phonePos: '47% 50%'}},
 ]
 
 export type Ticket = {id: string; name: Two; text: Two; price: number; from?: boolean}
