@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {DAY, DEPOSIT, EVENTS, MAX_GUESTS, MIN_GUESTS, NOTICE, ticketsFor, type EventId, type Ticket} from './content'
+import {DEPOSIT, EVENTS, GUESTS, MAX_GUESTS, NOTICE, ticketsFor, type EventId, type Ticket} from './content'
 import {longDate, money, t2, tr} from './i18n'
 
 /* The booking: event, guests and date. The right ticket follows from those. */
@@ -38,8 +38,7 @@ const startDay = () => {
 
 /* ---------- which ticket ---------- */
 
-export const fits = (event: EventId, guests: number, justDay: boolean): Ticket => {
-  if (justDay) return DAY
+export const fits = (event: EventId, guests: number): Ticket => {
   const [small, big, full] = ticketsFor(event)
   if (guests <= 50) return small
   if (guests <= 150 && (event === 'birthday' || event === 'other')) return big
@@ -49,15 +48,14 @@ export const fits = (event: EventId, guests: number, justDay: boolean): Ticket =
 /* ---------- booking ---------- */
 
 const KEY = 'demo-booking-full-house'
-type Saved = {event: EventId; guests: number; justDay: boolean}
+type Saved = {event: EventId; guests: number}
 const read = (): Saved => {
-  const base: Saved = {event: 'wedding', guests: 300, justDay: false}
+  const base: Saved = {event: 'wedding', guests: 300}
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Saved>
     return {
       event: EVENTS.some((e) => e.id === s.event) ? s.event! : base.event,
-      guests: typeof s.guests === 'number' && s.guests >= MIN_GUESTS && s.guests <= MAX_GUESTS ? s.guests : base.guests,
-      justDay: s.justDay === true,
+      guests: GUESTS.includes(s.guests!) ? s.guests! : base.guests,
     }
   } catch {
     return base
@@ -77,14 +75,14 @@ export function useBooking() {
     }
   }, [s])
 
-  const ticket = fits(s.event, s.guests, s.justDay)
+  const ticket = fits(s.event, s.guests)
   const deposit = ticket.price * DEPOSIT
 
   /* Tapping a ticket moves the event and guests to match it. */
   const pick = (t: Ticket) => set((x) => {
-    if (t.id === 'small') return {...x, justDay: false, guests: Math.min(50, x.guests)}
-    if (t.id === 'big') return {event: x.event === 'other' ? 'other' : 'birthday', justDay: false, guests: x.guests > 50 && x.guests <= 150 ? x.guests : 150}
-    return {...x, justDay: false, guests: x.guests > 150 ? x.guests : 300}
+    if (t.id === 'small') return {...x, guests: Math.min(50, x.guests)}
+    if (t.id === 'big') return {event: x.event === 'other' ? 'other' : 'birthday', guests: x.guests > 50 && x.guests <= 150 ? x.guests : 150}
+    return {...x, guests: x.guests > 150 ? x.guests : 300}
   })
 
   const event = EVENTS.find((e) => e.id === s.event)!
@@ -107,7 +105,6 @@ export function useBooking() {
     ...s, day, setDay, ticket, deposit, link, pick,
     setEvent: (event: EventId) => set((x) => ({...x, event})),
     setGuests: (guests: number) => set((x) => ({...x, guests})),
-    setJustDay: (justDay: boolean) => set((x) => ({...x, justDay})),
   }
 }
 export type Booking = ReturnType<typeof useBooking>

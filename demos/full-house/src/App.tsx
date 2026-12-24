@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
-import {EVENTS, GALLERY, MAX_GUESTS, MIN_GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo} from './content'
+import {EVENTS, GALLERY, GUESTS, SERVICES, TEAM, ticketsFor, type EventId, type Photo, type Slim} from './content'
 import {getLang, longDate, money, monthName, otherMoney, setLang, shortDate, t2, tr, useLang, weekday} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
 import {calm, useActive, useHash, useKeys, useReveal} from './motion'
@@ -38,7 +38,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero b={b} openCal={() => setCal(true)} />
-        <Events />
+        <Events b={b} />
         <Services b={b} />
         <Team />
         <Tickets b={b} />
@@ -90,8 +90,8 @@ function Nav() {
   const links = [
     ['home', tr('Home', 'Accueil')],
     ['events', tr('Events', 'Événements')],
-    ['tickets', tr('Packages', 'Formules')],
     ['team', tr('The team', "L'équipe")],
+    ['tickets', tr('Packages', 'Formules')],
     ['contact', tr('Contact', 'Contact')],
   ]
   return (
@@ -132,7 +132,6 @@ function Hero({b, openCal}: {b: Booking; openCal: () => void}) {
   /* Other photos only load once someone picks that kind of event. */
   const [shown, setShown] = useState([src])
   if (!shown.includes(src)) setShown([...shown, src])
-  const steps = [...new Set([30, 50, 100, 150, 200, 300, 400, 500, MAX_GUESTS, b.guests])].sort((x, y) => x - y)
   return (
     <section className="hero" id="home">
       <div className="shots" aria-hidden="true">
@@ -159,7 +158,7 @@ function Hero({b, openCal}: {b: Booking; openCal: () => void}) {
         <label className="cell guests">
           <small>{tr('With', 'Avec')}</small>
           <select value={b.guests} onChange={(e) => b.setGuests(Number(e.target.value))}>
-            {steps.map((n) => <option key={n} value={n}>{guestText(n)} {tr('guests', 'invités')}</option>)}
+            {GUESTS.map((n) => <option key={n} value={n}>{guestText(n)} {tr('guests', 'invités')}</option>)}
           </select>
           <Icon name="down" />
         </label>
@@ -171,20 +170,59 @@ function Hero({b, openCal}: {b: Booking; openCal: () => void}) {
 
 /* ---------- events: slim photos that open wide ---------- */
 
-function Events() {
+function Events({b}: {b: Booking}) {
   const [on, setOn] = useState(2)
+  const [open, setOpen] = useState<Slim | null>(null)
   return (
     <section className="events" id="events">
-      <h2 data-reveal>{tr("Some of the parties we've planned", 'Quelques fêtes que nous avons organisées')}</h2>
+      <h2 data-reveal>{tr("Some of the events we've planned", 'Quelques événements que nous avons organisés')}</h2>
       <div className="slims">
         {GALLERY.map((g, i) => (
-          <button key={g.photo.src} type="button" className={`${i === on ? 'on' : ''} ${g.wide ? 'only-wide' : ''}`} aria-pressed={i === on} aria-label={t2(g.name)} onClick={() => setOn(i)}>
+          <button key={g.photo.src} type="button" className={`${i === on ? 'on' : ''} ${g.wide ? 'only-wide' : ''}`} aria-label={i === on ? `${t2(g.name)}, ${tr(`see ${g.samples.length} photos`, `voir ${g.samples.length} photos`)}` : t2(g.name)} aria-haspopup={i === on ? 'dialog' : undefined} onClick={() => (i === on ? setOpen(g) : setOn(i))}>
             <Pic photo={g.photo} alt="" sizes="(max-width: 899px) 90vw, 60vw" />
-            <span className="cap"><strong>{t2(g.name)}</strong><span>{t2(g.note)}</span></span>
+            <span className="cap"><span className="what"><strong>{t2(g.name)}</strong><span>{t2(g.note)}</span></span><span className="see">{tr(`See ${g.samples.length} photos`, `Voir ${g.samples.length} photos`)} <Icon name="arrow" /></span></span>
           </button>
         ))}
       </div>
+      <Samples set={open} close={() => setOpen(null)} check={(e) => { b.setEvent(e); setOpen(null); requestAnimationFrame(() => go('book')) }} />
     </section>
+  )
+}
+
+/* The sample photos for one kind of event. */
+function Samples({set, close, check}: {set: Slim | null; close: () => void; check: (e: EventId) => void}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current!
+    if (set && !d.open) {
+      d.showModal()
+      d.scrollTop = 0
+      document.body.style.overflow = 'hidden'
+    } else if (!set && d.open) d.close()
+    return () => { document.body.style.overflow = '' }
+  }, [set])
+  return (
+    <dialog ref={ref} className="samples" aria-label={set ? t2(set.name) : undefined} onClose={close}>
+      {set && (
+        <>
+          <div className="head">
+            <h2>{t2(set.name)}</h2>
+            <button type="button" onClick={close} aria-label={tr('Close', 'Fermer')}><Icon name="close" /></button>
+          </div>
+          <div className="wall">
+            {set.samples.map((p, i) => (
+              <div key={p.src} className={p.tall ? 'tall' : ''} style={{'--i': i} as CSSProperties}>
+                <Pic photo={{src: p.src}} alt={`${t2(set.name)}, photo ${i + 1}`} sizes="(max-width: 699px) 94vw, (max-width: 1199px) 47vw, 32vw" />
+              </div>
+            ))}
+          </div>
+          <div className="foot">
+            <p>{tr('Like what you see?', 'Ça vous plaît ?')}</p>
+            <button type="button" className="btn coral" onClick={() => check(set.event)}>{tr('Check a date', 'Vérifier une date')} <Icon name="arrow" /></button>
+          </div>
+        </>
+      )}
+    </dialog>
   )
 }
 
@@ -211,7 +249,7 @@ function Services({b}: {b: Booking}) {
             <div className="fold" id={`s${i}`} inert={on !== i}>
               <div>
                 <p>{t2(s.text)}</p>
-                <button type="button" className="text" onClick={() => { if (s.go.event) b.setEvent(s.go.event); b.setJustDay(!!s.go.day); go('book') }}>
+                <button type="button" className="text" onClick={() => { b.setEvent(s.event); go('book') }}>
                   {tr('Check a date', 'Vérifier une date')} <Icon name="arrow" />
                 </button>
               </div>
@@ -233,7 +271,7 @@ function Team() {
     <section className="team" id="team">
       <div className="top">
         <h2 data-reveal>{tr('Calm is part of the service.', 'Le calme fait partie du service.')}</h2>
-        <p>{tr("There are fourteen of us. You won't see us on the dance floor. We'll be by the kitchen door, making sure the jollof comes out hot.", "Nous sommes quatorze. Vous ne nous verrez pas sur la piste. On sera près de la cuisine, à vérifier que le jollof sort bien chaud.")}</p>
+        <p>{tr('One planner looks after your whole event, so you only have one person to call.', "Une seule personne suit tout votre événement, donc vous n'avez qu'un numéro à appeler.")}</p>
       </div>
       <ul>
         {TEAM.map((p) => (
@@ -296,7 +334,8 @@ function Book({b, openCal}: {b: Booking; openCal: () => void}) {
   const [sent, setSent] = useState(false)
   const done = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (sent) done.current?.focus() }, [sent])
-  const fill = ((b.guests - MIN_GUESTS) / (MAX_GUESTS - MIN_GUESTS)) * 100
+  const at = GUESTS.indexOf(b.guests)
+  const last = GUESTS.length - 1
   return (
     <section className="book" id="book">
       <h2 data-reveal>{tr('Is your date free?', 'Votre date est libre ?')}</h2>
@@ -310,16 +349,9 @@ function Book({b, openCal}: {b: Booking; openCal: () => void}) {
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend>{tr('What do you need from us?', 'De quoi avez-vous besoin ?')}</legend>
-            <div className="chips">
-              <label><input type="radio" name="need" checked={!b.justDay} onChange={() => b.setJustDay(false)} /><span>{tr('Plan everything', 'Tout organiser')}</span></label>
-              <label><input type="radio" name="need" checked={b.justDay} onChange={() => b.setJustDay(true)} /><span>{tr('Help on the day only', 'Juste une aide le jour J')}</span></label>
-            </div>
-          </fieldset>
           <div>
             <label className="q" htmlFor="guests"><span>{tr('How many guests?', "Combien d'invités ?")}</span><output htmlFor="guests">{guestText(b.guests)}</output></label>
-            <input id="guests" type="range" min={MIN_GUESTS} max={MAX_GUESTS} step={10} value={b.guests} aria-valuetext={guestText(b.guests)} style={{'--fill': `${fill}%`} as CSSProperties} onChange={(e) => b.setGuests(Number(e.target.value))} />
+            <input id="guests" type="range" min={0} max={last} step={1} value={at} aria-valuetext={guestText(b.guests)} style={{'--fill': `${(at / last) * 100}%`} as CSSProperties} onChange={(e) => b.setGuests(GUESTS[Number(e.target.value)])} />
           </div>
           <div>
             <p className="q" id="which">{tr('Which day?', 'Quel jour ?')}</p>
