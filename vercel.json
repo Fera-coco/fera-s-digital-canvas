@@ -122,6 +122,14 @@
       "destination": "/demos/zino-martins/"
     },
     {
+      "source": "/demos/teak-and-thread",
+      "destination": "/demos/teak-and-thread/"
+    },
+    {
+      "source": "/demos/teak-and-thread/:path*",
+      "destination": "/demos/teak-and-thread/"
+    },
+    {
       "source": "/demos/roomful",
       "destination": "/demos/roomful/"
     },
