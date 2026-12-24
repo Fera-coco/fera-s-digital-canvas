@@ -89,8 +89,7 @@ export function Estimator() {
     <section className="border-y-[1.5px] border-ink bg-paper py-20 md:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 md:px-6 lg:grid-cols-[1fr_1fr]">
         <div data-reveal>
-          <p className="label">Quick estimate</p>
-          <h2 className="mt-4 font-display text-[42px] leading-[0.95] md:text-[64px]">What will moving in cost? <span className="text-stone">Three taps.</span></h2>
+          <h2 className="font-display text-[42px] leading-[0.95] md:text-[64px]">What will moving in cost? <span className="text-stone">Three taps.</span></h2>
 
           <div className="mt-9 space-y-6">
             <div>
@@ -181,8 +180,7 @@ export function AreaCheck() {
     <section className="mx-auto mt-24 max-w-7xl px-4 md:px-6">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <div data-reveal>
-          <p className="label">Area check</p>
-          <h2 className="mt-3 font-display text-[40px] leading-none md:text-[52px]">Type your area. Get the numbers.</h2>
+          <h2 className="font-display text-[40px] leading-none md:text-[52px]">Type your area. Get the numbers.</h2>
           <label className="mt-7 flex border-[1.5px] border-ink bg-paper">
             <span className="sr-only">Area</span>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Surulere" className="w-full bg-transparent px-4 py-3.5 font-mono text-[15px] outline-none" />
