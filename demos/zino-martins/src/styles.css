@@ -248,12 +248,14 @@ footer { background: var(--red); padding: clamp(56px, 6vw, 100px) var(--pad) 28p
   .after { width: calc(100% - 2 * var(--pad)); }
 
   .prices { padding-top: 0; }
-  .prices h2 { position: relative; z-index: 2; height: 104vw; max-height: 620px; display: flex; align-items: flex-end; padding-bottom: 16px; margin: 0; }
+  .prices h2 { position: relative; z-index: 2; height: calc(min(98vw, 620px) + 50px); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; margin: 0; }
   .prices ul { width: 100%; }
   .prices h3 button { grid-template-columns: 1fr 24px; gap: 4px 12px; padding: 20px 0; }
   .prices .n { grid-area: 1 / 1; } .prices .p { grid-area: 2 / 1; text-align: left; } .chev { grid-area: 1 / 2 / 3 / 3; }
   .fold > div { flex-direction: column; align-items: stretch; gap: 0; } .fold p { font-size: 18px; padding-bottom: 18px; }
-  .model { left: auto; right: 0; height: min(104vw, 620px); }
+  /* centred on her face, which sits a little right of the middle of the picture */
+  .model { left: calc(50% - min(98vw, 620px) * .355); height: min(98vw, 620px); -webkit-mask: linear-gradient(#000 84%, #0000); mask: linear-gradient(#000 84%, #0000); }
+  .model[data-reveal]:not(.in) { transform: translateY(8%); }
 
   .wide { height: 96vw; min-height: 350px; max-height: 560px; justify-content: space-between; align-items: stretch; padding-block: 32px 20px; }
   .zoom { left: 0; } .zoom img { object-position: 50% 15%; }
