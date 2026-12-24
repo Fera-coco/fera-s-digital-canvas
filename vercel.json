@@ -114,6 +114,14 @@
       "destination": "/demos/hnl/"
     },
     {
+      "source": "/demos/zino-martins",
+      "destination": "/demos/zino-martins/"
+    },
+    {
+      "source": "/demos/zino-martins/:path*",
+      "destination": "/demos/zino-martins/"
+    },
+    {
       "source": "/((?!api/)(?!concepts/)(?!demos/)(?!.*\\.).*)",
       "destination": "/"
     }
