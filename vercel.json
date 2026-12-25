@@ -130,6 +130,14 @@
       "destination": "/demos/fullbar/"
     },
     {
+      "source": "/demos/broad-street",
+      "destination": "/demos/broad-street/"
+    },
+    {
+      "source": "/demos/broad-street/:path*",
+      "destination": "/demos/broad-street/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
