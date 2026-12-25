@@ -122,6 +122,22 @@
       "destination": "/demos/zino-martins/"
     },
     {
+      "source": "/demos/volt",
+      "destination": "/demos/volt/"
+    },
+    {
+      "source": "/demos/volt/:path*",
+      "destination": "/demos/volt/"
+    },
+    {
+      "source": "/demos/regal",
+      "destination": "/demos/regal/"
+    },
+    {
+      "source": "/demos/regal/:path*",
+      "destination": "/demos/regal/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
