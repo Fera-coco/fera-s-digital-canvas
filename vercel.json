@@ -138,6 +138,14 @@
       "destination": "/demos/regal/"
     },
     {
+      "source": "/demos/savour",
+      "destination": "/demos/savour/"
+    },
+    {
+      "source": "/demos/savour/:path*",
+      "destination": "/demos/savour/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
