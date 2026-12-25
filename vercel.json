@@ -146,6 +146,14 @@
       "destination": "/demos/second-helping/"
     },
     {
+      "source": "/demos/good-side",
+      "destination": "/demos/good-side/"
+    },
+    {
+      "source": "/demos/good-side/:path*",
+      "destination": "/demos/good-side/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },

@@ -18,6 +18,7 @@ export const storefronts: Storefront[] = [
   { slug: "fullbar", name: "Fullbar", kind: "Power banks and gadgets", href: "/demos/fullbar/", image: "/storefronts/fullbar.webp" },
   { slug: "broad-street", name: "Broad Street", kind: "Men's native wear", href: "/demos/broad-street/", image: "/storefronts/broad-street.webp" },
   { slug: "second-helping", name: "Second Helping", kind: "Restaurant", href: "/demos/second-helping/", image: "/storefronts/second-helping.webp" },
+  { slug: "good-side", name: "Good Side", kind: "Barbershop", href: "/demos/good-side/", image: "/storefronts/good-side.webp" },
   { slug: "mina-cole", name: "Mina Cole", kind: "Women's shoes", href: "/demos/mina-cole/", image: "/storefronts/mina-cole.webp" },
   { slug: "teak-and-thread", name: "Teak & Thread", kind: "Furniture made in Lagos", href: "/demos/teak-and-thread/", image: "/storefronts/teak-and-thread.webp" },
   { slug: "roomful", name: "Roomful", kind: "Furniture and home decor", href: "/demos/roomful/", image: "/storefronts/roomful.webp" },
