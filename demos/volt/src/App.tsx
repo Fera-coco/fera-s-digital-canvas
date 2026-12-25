@@ -72,7 +72,7 @@ function Shop({q, setQ, kind, setKind, onAdd, onOpen}: {q: string; setQ: (s: str
     return PIECES.filter((p) => (kind === 'all' || p.kind === kind) && words.every((w) => [...p.name, ...p.line, ...KINDS.find((k) => k.id === p.kind)!.name].join(' ').toLowerCase().includes(w)))
   }, [q, kind])
   const plain = kind === 'all' && !q
-  const seen = plain && !all ? list.slice(0, 8) : list
+  const seen = plain && !all ? list.slice(0, 12) : list
   return (
     <section className="shop" id="shop">
       <div className="top"><h2 aria-live="polite">{q ? tr(`${list.length} found for “${q}”`, `${list.length} résultat${list.length > 1 ? 's' : ''} pour « ${q} »`) : kind === 'all' ? tr('What people are buying', 'Ce que les gens achètent') : t2(KINDS.find((k) => k.id === kind)!.name)}</h2>
