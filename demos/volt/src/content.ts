@@ -3,70 +3,43 @@ import type {Two} from './i18n'
 /* CFA per naira, for the French prices. */
 export const CFA_PER_NAIRA = 0.4
 
-/* Free Unsplash photos. crop picks the part of the photo to show. */
-export const photo = (id: string, w: number, crop = '') => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=75&w=${w}${crop}`
-export const HERO = '1611703372231-02ffff8abee6'
-export const HOME = '1714646184340-14977f192c6e'
-
-export type Option = {name: Two; hex?: string; image: string; price?: number}
-export type Kind = 'power' | 'air' | 'sound' | 'small'
-export type Piece = {id: string; name: Two; line: Two; price: number; kind: Kind; heavy?: boolean; crop?: string; options: Option[]}
+export type Option = {name: Two; image: string; price?: number}
+export type Kind = 'phone' | 'laptop' | 'sound' | 'watch' | 'game' | 'camera'
+/* was is the old price, shown crossed out. facts are the lines on the product page. */
+export type Piece = {id: string; name: Two; line: Two; price: number; was?: number; kind: Kind; heavy?: boolean; what?: Two; options: Option[]; facts: Two[]}
 const one = (image: string): Option[] => [{name: ['', ''], image}]
 
+/* image is a file in public/img, a real product photo with the background cut out. */
 export const PIECES: Piece[] = [
-  {id: 'bank10', name: ['10,000mAh power bank', 'Batterie 10 000 mAh'], line: ['Small enough for a pocket', 'Tient dans la poche'], price: 18500, kind: 'power', options: one('1706275399494-fb26bbc5da63')},
-  {id: 'bank20', name: ['20,000mAh power bank', 'Batterie 20 000 mAh'], line: ['22.5W fast charging', 'Charge rapide 22,5 W'], price: 28000, kind: 'power', options: one('1585995603413-eb35b5f4a50b')},
-  {id: 'bank30', name: ['30,000mAh power bank', 'Batterie 30 000 mAh'], line: ['Charges three phones at once', 'Charge trois téléphones à la fois'], price: 39500, kind: 'power', options: one('1760708825913-65a50b3dc39b')},
-  {id: 'station', name: ['1000W power station', 'Station électrique 1000 W'], line: ['For lights, Wi-Fi, fan and laptop', 'Pour lampes, Wi-Fi, ventilateur, ordinateur'], price: 850000, kind: 'power', heavy: true, crop: '&crop=focalpoint&fp-x=0.8&fp-y=0.83&fp-z=2.1', options: one('1678776292498-b0697d51eadf')},
-  {id: 'station15', name: ['Jackery 1500 power station', 'Station Jackery 1500'], line: ['Adds a TV and a small fridge', 'Ajoute une TV et un petit frigo'], price: 1650000, kind: 'power', heavy: true, crop: '&crop=focalpoint&fp-x=0.62&fp-y=0.6&fp-z=1.35', options: one('1650785652040-5a2fc88ce902')},
-  {id: 'fan', name: ['Rechargeable table fan', 'Ventilateur rechargeable'], line: ['8 hours on one charge', '8 heures par charge'], price: 42000, kind: 'air', options: one('1665298455913-dd43714f5ad1')},
-  {id: 'fan2', name: ['Small USB desk fan', 'Petit ventilateur USB'], line: ['Plugs into any power bank', 'Se branche sur une batterie'], price: 19500, kind: 'air', options: one('1564510182791-29645da7fac4')},
-  {id: 'lamp', name: ['Bedside lamp', 'Lampe de chevet'], line: ['Comes with an LED bulb', "Livrée avec une ampoule LED"], price: 24000, kind: 'air', options: one('1617363020293-62faac14783d')},
-  {id: 'heads', name: ['Sony wireless headphones', 'Casque sans fil Sony'], line: ['35 hours of music', '35 heures de musique'], price: 145000, kind: 'sound', options: one('1612858249816-5a91a9fb9886')},
-  {id: 'buds', name: ['Wireless earbuds', 'Écouteurs sans fil'], line: ['24 hours with the case', '24 heures avec le boîtier'], price: 26500, kind: 'sound', options: [{name: ['Black', 'Noir'], hex: '#23262a', image: '1655560378428-7605bda51749'}, {name: ['Lilac', 'Lilas'], hex: '#d9d2ec', image: '1755182529034-189a6051faae'}]},
-  {id: 'speaker', name: ['Bluetooth speaker', 'Enceinte Bluetooth'], line: ['Splash proof, 12 hours', 'Résiste aux éclaboussures, 12 heures'], price: 38000, kind: 'sound', options: one('1637175429892-22a433e8c04f')},
-  {id: 'watch', name: ['Fitness watch', 'Montre de sport'], line: ['Steps, sleep and heart rate', 'Pas, sommeil et rythme cardiaque'], price: 45000, kind: 'sound', options: one('1660844817855-3ecc7ef21f12')},
-  {id: 'watch2', name: ['Apple Watch', 'Apple Watch'], line: ['Black, 44mm', 'Noir, 44 mm'], price: 420000, kind: 'sound', options: one('1546868871-7041f2a55e12')},
-  {id: 'speaker2', name: ['Small travel speaker', 'Petite enceinte de voyage'], line: ['With a strap to hang it', 'Avec une sangle pour la suspendre'], price: 22000, kind: 'sound', options: one('1547052178-7f2c5a20c332')},
-  {id: 'stand', name: ['Wireless charging stand', 'Support de charge sans fil'], line: ['For a phone and a watch', 'Pour un téléphone et une montre'], price: 34000, kind: 'small', options: one('1778854096628-0266421cac9e')},
-  {id: 'plug', name: ['Fast charger', 'Chargeur rapide'], line: ['33W, with a UK adapter', '33 W, avec adaptateur'], price: 14000, kind: 'small', options: one('1770417999831-1c070eb628e6')},
-  {id: 'cable', name: ['2 metre charging cable', 'Câble de charge 2 mètres'], line: ['USB-C, braided', 'USB-C, tressé'], price: 6500, kind: 'small', options: one('1595756630452-736bc8ef3693')},
+  {id: 'buds', name: ['AirPods Pro', 'AirPods Pro'], line: ['Noise cancelling earbuds', 'Écouteurs à réduction de bruit'], price: 310000, was: 345000, kind: 'sound', options: one('buds'), facts: [['Up to 6 hours, 30 with the case', "Jusqu'à 6 heures, 30 avec le boîtier"], ['Works with iPhone and Android', 'Compatible iPhone et Android'], ['Three ear tip sizes in the box', 'Trois tailles d’embouts dans la boîte']]},
+  {id: 'pad', name: ['Xbox controller', 'Manette Xbox'], line: ['Wireless, for Xbox and PC', 'Sans fil, pour Xbox et PC'], price: 78000, kind: 'game', options: one('pad'), facts: [['Works with Xbox, PC and phones', 'Compatible Xbox, PC et téléphones'], ['Two AA batteries in the box', 'Deux piles AA dans la boîte'], ['Up to 40 hours of play', "Jusqu'à 40 heures de jeu"]]},
+  {id: 'speaker', name: ['Marble Bluetooth speaker', 'Enceinte Bluetooth marbrée'], line: ['No two look the same', 'Chaque pièce est unique'], price: 42000, kind: 'sound', options: one('speaker'), facts: [['10 hours on one charge', '10 heures par charge'], ['Made from recycled plastic', 'En plastique recyclé'], ['USB-C cable in the box', 'Câble USB-C dans la boîte']]},
+  {id: 'macbook', name: ['MacBook Air 13 inch', 'MacBook Air 13 pouces'], line: ['Light, quiet, all day battery', 'Léger, silencieux, autonomie d’une journée'], price: 890000, kind: 'laptop', heavy: true, what: ['Storage', 'Stockage'], options: [{name: ['256GB', '256 Go'], image: 'macbook'}, {name: ['512GB', '512 Go'], image: 'macbook', price: 1050000}], facts: [['8GB memory', '8 Go de mémoire'], ['Charger in the box', 'Chargeur dans la boîte'], ['We set it up with you for free', 'Nous l’installons avec vous, gratuitement']]},
+  {id: 'max', name: ['AirPods Max', 'AirPods Max'], line: ['Silver over-ear headphones', 'Casque argent'], price: 850000, was: 920000, kind: 'sound', options: one('max'), facts: [['20 hours of music on one charge', '20 heures de musique par charge'], ['Noise cancelling', 'Réduction de bruit'], ['Case and cable in the box', 'Étui et câble dans la boîte']]},
+  {id: 'iphone', name: ['iPhone 15 Pro Max', 'iPhone 15 Pro Max'], line: ['New, sealed in the box', 'Neuf, boîte scellée'], price: 1650000, kind: 'phone', what: ['Storage', 'Stockage'], options: [{name: ['256GB', '256 Go'], image: 'iphone'}, {name: ['512GB', '512 Go'], image: 'iphone', price: 1890000}], facts: [['Takes any Nigerian SIM', 'Accepte toutes les cartes SIM'], ['USB-C cable in the box', 'Câble USB-C dans la boîte'], ['We move your photos and chats for free', 'Transfert gratuit de vos photos et messages']]},
+  {id: 'watch', name: ['Apple Watch', 'Apple Watch'], line: ['Black case, grey loop strap', 'Boîtier noir, bracelet gris'], price: 420000, kind: 'watch', what: ['Size', 'Taille'], options: [{name: ['41mm', '41 mm'], image: 'watch'}, {name: ['45mm', '45 mm'], image: 'watch', price: 465000}], facts: [['Needs an iPhone', 'Nécessite un iPhone'], ['18 hours on one charge', '18 heures par charge'], ['Safe in the pool', 'Résiste à la piscine']]},
+  {id: 'fold', name: ['Galaxy Z Fold', 'Galaxy Z Fold'], line: ['A phone that opens into a tablet', 'Un téléphone qui s’ouvre en tablette'], price: 1450000, kind: 'phone', what: ['Storage', 'Stockage'], options: [{name: ['256GB', '256 Go'], image: 'fold'}, {name: ['512GB', '512 Go'], image: 'fold', price: 1620000}], facts: [['Takes two SIM cards', 'Double SIM'], ['Screen protector already on', 'Protection d’écran déjà posée'], ['We move your photos and chats for free', 'Transfert gratuit de vos photos et messages']]},
+  {id: 'polaroid', name: ['Polaroid camera', 'Appareil photo Polaroid'], line: ['Classic, cleaned and tested', 'Classique, nettoyé et testé'], price: 160000, kind: 'camera', options: one('polaroid'), facts: [['Prints each photo straight away', 'Imprime chaque photo aussitôt'], ['One pack of film in the box', 'Un paquet de film dans la boîte'], ['Neck strap in the box', 'Sangle dans la boîte']]},
+  {id: 'drone', name: ['Mavic Pro drone', 'Drone Mavic Pro'], line: ['4K camera, folds small', 'Caméra 4K, pliable'], price: 980000, kind: 'camera', heavy: true, options: one('drone'), facts: [['27 minutes in the air', '27 minutes de vol'], ['Two batteries in the box', 'Deux batteries dans la boîte'], ['We tell you what permit you need', 'Nous vous indiquons le permis nécessaire']]},
+  {id: 'purple', name: ['Purple earbuds', 'Écouteurs violets'], line: ['Bright sound, small case', 'Son clair, petit boîtier'], price: 48000, kind: 'sound', options: one('purple'), facts: [['24 hours with the case', '24 heures avec le boîtier'], ['Works with iPhone and Android', 'Compatible iPhone et Android'], ['USB-C cable in the box', 'Câble USB-C dans la boîte']]},
 ]
 export const piece = (id: string) => PIECES.find((p) => p.id === id)!
 
-/* ---------- which battery ---------- */
+export const KINDS: {id: Kind; name: Two; image: string}[] = [
+  {id: 'phone', name: ['Phones', 'Téléphones'], image: 'iphone'},
+  {id: 'laptop', name: ['Laptops', 'Ordinateurs'], image: 'macbook'},
+  {id: 'sound', name: ['Sound', 'Son'], image: 'max'},
+  {id: 'watch', name: ['Watches', 'Montres'], image: 'watch'},
+  {id: 'game', name: ['Gaming', 'Jeux'], image: 'pad'},
+  {id: 'camera', name: ['Cameras', 'Caméras'], image: 'polaroid'},
+]
 
-/* What each thing uses in watts. The phone is an average over the day. */
-export type DeviceId = 'phone' | 'lamp' | 'router' | 'fan' | 'laptop'
-export const DEVICES: {id: DeviceId; name: Two; icon: 'phone' | 'bulb' | 'wifi' | 'fan' | 'laptop'; watts: number}[] = [
-  {id: 'phone', name: ['Phone', 'Mobile'], icon: 'phone', watts: 4},
-  {id: 'lamp', name: ['Lamp', 'Lampe'], icon: 'bulb', watts: 7},
-  {id: 'router', name: ['Wi-Fi', 'Wi-Fi'], icon: 'wifi', watts: 10},
-  {id: 'fan', name: ['Fan', 'Ventilo'], icon: 'fan', watts: 45},
-  {id: 'laptop', name: ['Laptop', 'Ordi'], icon: 'laptop', watts: 45},
-]
-/* Usable energy in watt hours, after what the battery loses while it works. */
-export const BATTERIES = [
-  {id: 'bank10', usable: 30, phoneOnly: true, short: '10,000mAh'},
-  {id: 'bank20', usable: 59, phoneOnly: true, short: '20,000mAh'},
-  {id: 'bank30', usable: 89, phoneOnly: true, short: '30,000mAh'},
-  {id: 'station', usable: 850, phoneOnly: false, short: '1000W'},
-  {id: 'station15', usable: 1300, phoneOnly: false, short: '1500W'},
-]
-export const pick = (on: DeviceId[], hours: number) => {
-  const watts = DEVICES.filter((d) => on.includes(d.id)).reduce((n, d) => n + d.watts, 0)
-  const only = on.length === 1 && on[0] === 'phone'
-  const list = BATTERIES.filter((b) => b.phoneOnly === only)
-  const best = list.find((b) => b.usable >= watts * hours) ?? list[list.length - 1]
-  return {best, lasts: watts ? best.usable / watts : 0, enough: best.usable >= watts * hours, used: Math.min(100, Math.round((watts * hours * 100) / best.usable))}
-}
-/* One phone charge is about 21 Wh. The small set is a lamp, Wi-Fi and a phone. */
-export const charges = (usable: number) => Math.floor((usable / 21) * 2) / 2
-export const smallSet = (usable: number) => Math.floor(usable / 21)
+/* Video calls: times we call, Lagos time. */
+export const TIMES = ['10:00', '12:00', '14:00', '16:00', '18:00']
 
 export type AreaId = 'lagos' | 'state' | 'cotonou'
 export const AREAS: {id: AreaId; name: Two; fee?: number; big?: number}[] = [
-  {id: 'lagos', name: ['Lagos', 'Lagos'], fee: 3500, big: 8000},
-  {id: 'state', name: ['Other states in Nigeria', 'Autres États du Nigeria'], fee: 6000, big: 15000},
+  {id: 'lagos', name: ['Lagos', 'Lagos'], fee: 3500, big: 6000},
+  {id: 'state', name: ['Other states in Nigeria', 'Autres États du Nigeria'], fee: 6000, big: 10000},
   {id: 'cotonou', name: ['Cotonou', 'Cotonou']},
 ]

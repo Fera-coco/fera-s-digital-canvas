@@ -7,7 +7,7 @@ export const wa = (text: string) => `https://wa.me/${STUDIO_WA}?text=${encodeURI
 export const sent = () => tr("(Sent from the Volt demo by Fera's Studio)", "(Envoyé depuis la démo Volt de Fera's Studio)")
 
 export const studioLink = () => wa(tr("Hi Fera, I saw the Volt website you built. I'd like a website like this for my business.", "Bonjour Fera, j'ai vu le site Volt que vous avez créé. J'aimerais un site comme celui-ci pour mon activité."))
-export const askLink = () => wa(tr("Hi, I'm on the Volt demo website by Fera's Studio. I'd like to know which battery is right for my house.", "Bonjour, je suis sur le site de démonstration Volt de Fera's Studio. J'aimerais savoir quelle batterie convient à ma maison."))
+export const askLink = () => wa(tr("Hi, I'm on the Volt demo website by Fera's Studio. I'd like to ask about a gadget.", "Bonjour, je suis sur le site de démonstration Volt de Fera's Studio. J'ai une question sur un appareil."))
 
 /* opt is the colour or version picked. note is anything else the customer chose, in both languages. */
 export type Line = {id: string; opt: number; note?: Two; qty: number}

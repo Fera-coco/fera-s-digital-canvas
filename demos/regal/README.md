@@ -7,7 +7,7 @@ npm install
 npm run publish-demo   # builds into public/demos/regal
 ```
 
-- Outfits, colours, prices, measurements and group prices: `src/content.ts`
+- Outfits, prices, sizes, measurements and group prices: `src/content.ts`
 - Bag and WhatsApp number (`STUDIO_WA`): `src/store.tsx`
-- Every photo is a free Unsplash photo, loaded from images.unsplash.com.
-- Fonts: Libre Caslon Display and Libre Franklin (open licence), in `public/fonts`.
+- Outfit photos in `public/img` were chosen by Fera for this concept. Replace them with the client's own photos before a real launch.
+- Fonts: Anton and Host Grotesk (open licence), in `public/fonts`.
