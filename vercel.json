@@ -146,6 +146,14 @@
       "destination": "/demos/savour/"
     },
     {
+      "source": "/demos/velvet",
+      "destination": "/demos/velvet/"
+    },
+    {
+      "source": "/demos/velvet/:path*",
+      "destination": "/demos/velvet/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
