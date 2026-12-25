@@ -154,6 +154,14 @@
       "destination": "/demos/good-side/"
     },
     {
+      "source": "/demos/linger",
+      "destination": "/demos/linger/"
+    },
+    {
+      "source": "/demos/linger/:path*",
+      "destination": "/demos/linger/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
