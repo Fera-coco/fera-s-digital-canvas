@@ -23,6 +23,7 @@ export const storefronts: Storefront[] = [
   { slug: "regal", name: "Regal", kind: "Men's native wear", href: "/demos/regal/", image: "/storefronts/regal.webp" },
   { slug: "arm-candy", name: "arm candy", kind: "Handbags", href: "/demos/arm-candy/", image: "/storefronts/arm-candy-boutique.webp" },
   { slug: "brightdoor", name: "Brightdoor Homes", kind: "Real estate", href: "/concepts/brightdoor/", image: "/storefronts/brightdoor.webp" },
+  { slug: "velvet", name: "Velvet", kind: "Perfumes", href: "/demos/velvet/", image: "/storefronts/velvet.webp" },
   { slug: "zino-martins", name: "Zino Martins", kind: "Photographer", href: "/demos/zino-martins/", image: "/storefronts/zino-martins.webp" },
   { slug: "wogvintage-hub", name: "WOGVINTAGE HUB", kind: "Vintage clothing", href: "https://wogvintage-hub.pages.dev/", external: true, image: "/storefronts/wogvintage-hub-live3.webp" },
   { slug: "superb-naturals", name: "Superb Naturals", kind: "Natural hair care", href: "https://superbnaturals.com.ng", external: true, image: "/storefronts/superb-naturals.webp" },

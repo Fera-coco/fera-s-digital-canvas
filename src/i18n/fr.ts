@@ -28,6 +28,7 @@ export const fr: Record<string, string> = {
   "Restaurant": "Restaurant",
   "Furniture and home decor": "Meubles et décoration",
   "Wigs and bundles": "Perruques et mèches",
+  "Perfumes": "Parfums",
   "Gadgets": "Appareils électroniques",
   "Event planners": "Organisateurs d’événements",
   "Cakes and pastries": "Gâteaux et pâtisseries",
