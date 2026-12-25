@@ -44,7 +44,7 @@ function Logo({light = false}: {light?: boolean}) {
       <Mark />
       <span className="leading-none">
         <span className={`block font-display text-[1.45rem] ${light ? 'text-white' : 'text-ink'}`}>BizQueen</span>
-        <span className={`mt-1 block text-[0.58rem] font-bold tracking-[0.3em] ${light ? 'text-crown' : 'text-royal'}`}>CLEANING SERVICES</span>
+        <span className={`mt-1 block text-[0.58rem] font-bold ${light ? 'text-crown' : 'text-royal'}`}>CLEANING SERVICES</span>
       </span>
     </a>
   )
@@ -99,8 +99,8 @@ function Slider() {
         <span className="pointer-events-none absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-lg" style={{left: `${pos}%`}}>
           <Icon name="back" className="absolute left-1.5 h-3.5 w-3.5" strokeWidth={2.4} /><Icon name="arrow" className="absolute right-1.5 h-3.5 w-3.5" strokeWidth={2.4} />
         </span>
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white">Before</span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-crown px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-ink">After</span>
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">Before</span>
+        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-crown px-3 py-1 text-xs font-bold text-ink">After</span>
         <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Drag to compare before and after" className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
       </div>
       <div className="absolute -bottom-5 left-4 hidden rounded-2xl bg-ink px-5 py-3 text-white shadow-[0_14px_30px_rgba(11,27,63,.3)] lg:-left-6 lg:block">
@@ -123,9 +123,6 @@ function Hero() {
     <section id="home" className="bg-white">
       <div className="grid items-center gap-8 px-5 pb-12 pt-8 sm:px-8 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-12 lg:py-8 xl:px-16">
         <div>
-          <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-royal sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-crown" /> Deep and industrial cleaning
-          </p>
           <h1 className="mt-4 font-display text-[3.2rem] leading-[0.98] text-ink sm:text-7xl xl:text-[5.6rem]">
             We clean what<br />others <em className="text-royal">skip.</em>
           </h1>
@@ -199,7 +196,7 @@ function JobCard({job, i}: {job: (typeof JOBS)[number]; i: number}) {
         <img src={IMG(job.before)} alt={`${job.title} before cleaning`} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <img src={IMG(job.after)} alt={`${job.title} after cleaning`} className={`wipe absolute inset-0 h-full w-full object-cover ${clean ? 'on' : ''}`} loading="lazy" onTransitionEnd={() => setShown(clean)} />
         <span className={`blade pointer-events-none absolute inset-y-0 w-1.5 -translate-x-1/2 bg-white shadow-[0_0_18px_4px_rgba(255,255,255,.8)] ${clean ? 'on' : ''}`} />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-white transition-colors duration-300 ${shown ? 'bg-royal' : 'bg-ink/80'}`}>{shown ? 'After' : 'Before'}</span>
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold text-white transition-colors duration-300 ${shown ? 'bg-royal' : 'bg-ink/80'}`}>{shown ? 'After' : 'Before'}</span>
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-ink shadow">
           <Icon name="sparkle" className="h-3.5 w-3.5 text-royal" /> {clean ? 'See before' : 'Clean it'}
         </span>
@@ -217,9 +214,8 @@ function Work() {
     <section id="work" className="px-5 lg:px-12 xl:px-20 py-20 sm:px-8 sm:py-28">
       <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Our work</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">
-            Don't take our word for it. <em className="text-royal">Watch it get clean.</em>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-6xl">
+            Don't take our word for it. Watch it get clean.
           </h2>
         </div>
         <p className="max-w-xs text-muted">Each photo starts as we found it. Tap any of them to switch between before and after.</p>
@@ -230,23 +226,16 @@ function Work() {
         ))}
         <a href="#quote" data-reveal className="group flex flex-col justify-between gap-8 overflow-hidden rounded-[22px] bg-royal p-7 text-white sm:col-span-2 sm:p-10 lg:h-full">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Your space next</p>
             <p className="mt-3 max-w-xl font-display text-4xl leading-[1.05] sm:text-5xl">Send us your before. We'll send back the after.</p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {[
-              ['chat', 'Send photos of the space on WhatsApp'],
-              ['calendar', 'Get your quote and pick a day'],
-              ['sparkle', 'We clean it, top to bottom'],
-            ].map(([icon, text]) => (
-              <li key={text} className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-col sm:items-start">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-crown text-ink">
-                  <Icon name={icon} className="h-5 w-5" strokeWidth={2} />
-                </span>
-                <span className="text-[0.95rem] font-semibold leading-snug">{text}</span>
+          <ol className="grid gap-5 border-l border-white/30 pl-5 sm:grid-cols-3 sm:gap-6 sm:border-l-0 sm:border-t sm:pl-0 sm:pt-5">
+            {['Send photos of the space on WhatsApp', 'Get your quote and pick a day', 'We clean it, top to bottom'].map((text) => (
+              <li key={text} className="relative text-[1.05rem] font-semibold leading-snug">
+                <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full bg-crown sm:-top-[1.6rem] sm:left-0" />
+                {text}
               </li>
             ))}
-          </ul>
+          </ol>
           <span className="inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3.5 font-bold text-royal transition group-hover:bg-sky">
             Get a free quote <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" strokeWidth={2.2} />
           </span>
@@ -262,8 +251,7 @@ function Services() {
       <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Our services</p>
-            <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Five ways we <em className="text-royal">clean.</em></h2>
+            <h2 className="font-display text-4xl leading-[1.05] sm:text-6xl">Five ways we clean.</h2>
           </div>
           <p className="max-w-sm text-muted">Every space is different, so every job gets its own quote. Tap a service to ask about it.</p>
         </div>
@@ -299,8 +287,7 @@ function Gallery() {
   return (
     <section className="px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12 xl:px-20">
       <div data-reveal className="max-w-2xl">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">Finished spaces</p>
-        <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Spaces we've <em className="text-royal">finished.</em></h2>
+        <h2 className="font-display text-4xl leading-[1.05] sm:text-6xl">Spaces we've finished.</h2>
       </div>
       <div className="mt-10 grid gap-3 lg:h-[36rem] lg:grid-cols-[1.1fr_1fr_1fr] lg:grid-rows-2">
         <div data-reveal className="relative min-h-0 overflow-hidden rounded-[22px] bg-ink lg:row-span-2">
@@ -330,7 +317,6 @@ function Reviews() {
   return (
     <section id="reviews" className="bg-cream py-14 sm:py-20">
       <div className="px-5 sm:px-8 lg:px-12 xl:px-20">
-        <p data-reveal className="text-sm font-bold uppercase tracking-[0.18em] text-royal">What clients say</p>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {REVIEWS.map((r, i) => (
             <figure key={r.name} data-reveal style={{transitionDelay: `${i * 100}ms`}} className="rounded-[24px] bg-white p-7 sm:p-9">
@@ -357,8 +343,7 @@ function Checklist() {
       <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
         <div data-reveal className="flex flex-col gap-8">
           <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">The BizQueen checklist</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">No corner left behind.</h2>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">No corner left behind.</h2>
           <p className="mt-4 max-w-md text-lg text-muted">Pick a space and see exactly what a BizQueen deep clean covers. No guessing, no "we forgot that part".</p>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Spaces">
@@ -428,7 +413,7 @@ function QuoteBuilder() {
 
   const chip = (active: boolean) =>
     `rounded-2xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${active ? 'border-royal bg-royal text-white shadow-[0_8px_18px_-10px_var(--color-royal)]' : 'border-line bg-white text-ink hover:border-royal/50 hover:bg-ice'}`
-  const label = 'mb-2.5 block text-xs font-bold uppercase tracking-[0.14em] text-muted'
+  const label = 'mb-2.5 block text-sm font-semibold text-muted'
   const input = 'w-full rounded-2xl border border-line bg-white px-4 py-3 text-[0.95rem] outline-none transition placeholder:text-muted/60 focus:border-royal focus:ring-4 focus:ring-royal/10'
 
   return (
@@ -540,7 +525,7 @@ function QuoteBuilder() {
           <div className="rounded-2xl bg-[#e9f6ee] p-3">
             <div className="ml-auto max-w-[92%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-4 py-3 text-[0.88rem] leading-relaxed text-[#111b21] shadow-sm">{message}</div>
           </div>
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-muted">Send my request by</p>
+          <p className="mt-5 text-xs font-bold text-muted">Send my request by</p>
           <div className="mt-2.5 grid grid-cols-3 gap-2">
             <a href={wa(message)} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1.5 rounded-2xl bg-wa py-3.5 text-sm font-bold text-white transition hover:brightness-110"><WhatsAppIcon /> WhatsApp</a>
             <a href={mail(`Quote request from ${name.trim() || 'the website'}`, message)} className="flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-white py-3.5 text-sm font-bold text-ink transition hover:border-royal"><Icon name="mail" /> Email</a>
@@ -582,13 +567,12 @@ function Quote() {
       <div className="grid items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 xl:px-20">
         <div data-reveal className="flex flex-col gap-10">
           <div>
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-crown">Free quote</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-6xl">Get your quote without the back and forth.</h2>
           </div>
           <ol className="space-y-5">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center gap-5">
-                <span className="font-display text-5xl italic leading-none text-crown">{i + 1}</span>
+                <span className="font-display text-5xl leading-none text-crown">{i + 1}</span>
                 <span className="text-lg font-semibold">{s}</span>
               </li>
             ))}
@@ -613,8 +597,7 @@ function Areas() {
       <div className="grid items-stretch gap-12 lg:grid-cols-2">
         <div data-reveal className="flex flex-col gap-8">
           <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-royal">Where we work</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-5xl">All over Lagos, and beyond it.</h2>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">All over Lagos, and beyond it.</h2>
           <p className="mt-4 max-w-md text-lg text-muted">Type your area to check. If you're outside Lagos, we still come to you. Just tell us where.</p>
           </div>
           <div className="relative max-w-md">
@@ -659,7 +642,7 @@ function Areas() {
           </div>
         </div>
         <div data-reveal className="relative overflow-hidden rounded-[32px] bg-royal p-7 text-white sm:p-9">
-          <p className="relative text-xs font-extrabold uppercase tracking-[0.22em] text-crown">Some of the Lagos areas we cover</p>
+          <p className="relative text-sm font-bold text-crown">Some of the Lagos areas we cover</p>
           <ul className="relative mt-5 flex flex-wrap gap-2">
             {shown.map((a) => (
               <li key={a} className="rounded-full bg-white/12 px-3.5 py-1.5 text-sm font-semibold ring-1 ring-white/20">
@@ -686,8 +669,7 @@ function Faq() {
     <section id="faq" className="bg-ice py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div data-reveal className="text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-royal">FAQ</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] sm:text-6xl">Questions people ask us.</h2>
+          <h2 className="font-display text-4xl leading-[1.05] sm:text-6xl">Questions people ask us.</h2>
         </div>
         <div className="mt-12 space-y-3">
           {FAQ.map((f, i) => (
@@ -743,7 +725,7 @@ function Footer() {
           <p className="mt-5 max-w-sm text-white/65">Deep cleaning, industrial cleaning, furniture washing and rug cleaning for homes, offices, factories and new buildings, in Lagos and outside Lagos.</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-crown">Pages</p>
+          <p className="text-xs font-bold text-crown">Pages</p>
           <ul className="mt-4 space-y-2.5">
             {NAV.map(([l, h]) => (
               <li key={h}>
@@ -755,7 +737,7 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-crown">Talk to us</p>
+          <p className="text-xs font-bold text-crown">Talk to us</p>
           <a href={wa('Hello BizQueen!')} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-wa px-5 py-3 font-bold transition hover:brightness-110">
             <WhatsAppIcon /> Chat on WhatsApp
           </a>
