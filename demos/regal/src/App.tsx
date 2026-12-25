@@ -36,7 +36,7 @@ function Hero({onOpen, onAll}: {onOpen: (id: string) => void; onAll: (k: Pick) =
   const p = piece('cow')
   return (
     <section className="hero" id="home">
-      <p className="wall" aria-hidden="true">REGAL</p>
+      <svg className="wall" viewBox="0 0 1000 436" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="436" fontSize="500" textLength="1000" lengthAdjust="spacingAndGlyphs">REGAL</text></svg>
       <button type="button" className="fig" onClick={() => onOpen('cow')} aria-label={`${t2(p.name)}, ${money(p.price)}`}><img src={src('cow-cut')} alt="" fetchPriority="high" /></button>
       <div className="say"><h1>{tr('Agbada and kaftans, sewn to your size.', 'Agbada et kaftans, cousus à votre taille.')}</h1><button type="button" className="btn2" onClick={() => onAll('all')}>{tr('Shop now', 'Voir la boutique')}</button></div>
       <button type="button" className="tag" onClick={() => onOpen('cow')}>{t2(p.name)}<b>{money(p.price)}</b></button>
