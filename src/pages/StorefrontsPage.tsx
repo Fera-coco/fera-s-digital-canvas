@@ -9,7 +9,7 @@ import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /*
-  Business websites: a moving wall of phone screenshots, one per business site the studio has built.
+  Business websites: a moving wall of screens, one row of laptops and one row of phones, with every business site the studio has built.
   Each screenshot opens the live site. Two rows drift in opposite directions, pause on hover, focus or touch, and loop when scrolled;
   with reduced motion the rows sit still and scroll sideways instead.
 */
@@ -17,7 +17,37 @@ import { cn } from "@/lib/utils";
 const waLink = () =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("Hi Fera, I saw the websites you built. I'd like a website for my business."))}`;
 
-const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => {
+const OpenPill = ({ soon }: { soon: boolean }) => (
+  <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-full bg-cream/95 py-1.5 pl-3 pr-1.5 text-[0.72rem] font-medium text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+    {soon ? t("Live soon") : t("Open the site")}
+    <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-coral text-xs">
+      →
+    </span>
+  </span>
+);
+
+const Laptop = ({ s, copy }: { s: Storefront; copy: boolean }) => (
+  <span className="block transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
+    <span className="relative mx-[5.5%] block overflow-hidden rounded-t-[0.9rem] border-[7px] border-b-[9px] border-ink bg-ink sm:rounded-t-[1.1rem] sm:border-[9px] sm:border-b-[11px]">
+      <img
+        src={`/storefronts/laptop/${s.slug}.webp`}
+        alt={copy ? "" : t(`${s.name} on a laptop: ${s.kind}`)}
+        width={1120}
+        height={700}
+        loading="lazy"
+        className="block aspect-[1120/700] w-full object-cover object-top"
+      />
+      <span className="max-sm:hidden">
+        <OpenPill soon={isLiveSoon(s.href)} />
+      </span>
+    </span>
+    <span aria-hidden className="relative block h-3 rounded-b-[0.9rem] bg-gradient-to-b from-[#d9d7d4] to-[#a9a6a2] shadow-[0_22px_34px_-16px_rgba(40,38,36,.6)] sm:h-4">
+      <span className="absolute left-1/2 top-0 h-1 w-[16%] -translate-x-1/2 rounded-b-md bg-[#8f8c88] sm:h-1.5" />
+    </span>
+  </span>
+);
+
+const Shot = ({ s, copy = false, laptop = false }: { s: Storefront; copy?: boolean; laptop?: boolean }) => {
   const soon = isLiveSoon(s.href);
   return (
   <li className="shrink-0" aria-hidden={copy || undefined}>
@@ -28,8 +58,11 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => {
       target={s.external && !soon ? "_blank" : undefined}
       rel={s.external && !soon ? "noopener" : undefined}
       tabIndex={copy ? -1 : undefined}
-      className="group block w-[11.5rem] sm:w-[14.5rem] lg:w-[16rem]"
+      className={cn("group block", laptop ? "w-[19.5rem] sm:w-[30rem] lg:w-[38rem]" : "w-[11.5rem] sm:w-[14.5rem] lg:w-[16rem]")}
     >
+      {laptop ? (
+        <Laptop s={s} copy={copy} />
+      ) : (
       <span className="relative block overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink shadow-[0_18px_40px_-18px_rgba(40,38,36,.55)] transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
         <img
           src={s.image}
@@ -39,15 +72,11 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => {
           loading="lazy"
           className="block aspect-[540/1169] w-full object-cover object-top"
         />
-        <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2 rounded-full bg-cream/95 py-1.5 pl-3 pr-1.5 text-[0.72rem] font-medium text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-sm:opacity-100">
-          {soon ? t("Live soon") : t("Open the site")}
-          <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-coral text-xs">
-            →
-          </span>
-        </span>
+        <OpenPill soon={soon} />
       </span>
-      <span className="mt-3 block px-1 font-serif text-xl leading-tight">{s.name}</span>
-      <span className="block px-1 text-sm text-stone">{t(s.kind)}</span>
+      )}
+      <span className={cn("mt-3 block font-serif text-xl leading-tight", laptop ? "px-[5.5%]" : "px-1")}>{s.name}</span>
+      <span className={cn("block text-sm text-stone", laptop ? "px-[5.5%]" : "px-1")}>{t(s.kind)}</span>
     </a>
   </li>
   );
@@ -55,7 +84,7 @@ const Shot = ({ s, copy = false }: { s: Storefront; copy?: boolean }) => {
 
 /* Each row is a real horizontal scroller holding the list twice. It drifts on its own and wraps
    back to the start when it reaches the copy, so swiping or scrolling never runs into empty space. */
-const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?: boolean; label: string }) => {
+const Row = ({ items, reverse = false, laptop = false, label }: { items: Storefront[]; reverse?: boolean; laptop?: boolean; label: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -72,6 +101,7 @@ const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?:
       if (el.scrollLeft >= h) el.scrollLeft -= h;
       else if (el.scrollLeft <= 0) el.scrollLeft += h;
     };
+    // The phones start halfway along the list, so the two rows open on different sites.
     const start = () => {
       if (reverse) el.scrollLeft = half() / 2;
       pos = el.scrollLeft;
@@ -131,10 +161,10 @@ const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?:
     <div ref={ref} className="sf-row relative overflow-x-auto overflow-y-visible py-4 [scrollbar-width:none]" role="region" aria-label={label}>
       <ul className="flex w-max gap-5 pr-5 sm:gap-8 sm:pr-8">
         {items.map((s) => (
-          <Shot key={s.slug} s={s} />
+          <Shot key={s.slug} s={s} laptop={laptop} />
         ))}
         {items.map((s) => (
-          <Shot key={`${s.slug}-copy`} s={s} copy />
+          <Shot key={`${s.slug}-copy`} s={s} laptop={laptop} copy />
         ))}
       </ul>
     </div>
@@ -143,8 +173,6 @@ const Row = ({ items, reverse = false, label }: { items: Storefront[]; reverse?:
 
 const StorefrontsPage = () => {
   usePageMeta(PAGES.websites);
-  const rowA = storefronts;
-  const rowB = [...storefronts.slice(4), ...storefronts.slice(0, 4)];
   return (
     <main id="main" className="flex min-h-[100svh] flex-col pt-[var(--header-h)]">
       <section className="gallery-x pb-8 pt-12 md:pb-10 md:pt-14">
@@ -167,8 +195,8 @@ const StorefrontsPage = () => {
       </section>
 
       <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6">
-        <Row items={rowA} label={t("Websites, row one")} />
-        <Row items={rowB} reverse label={t("Websites, row two")} />
+        <Row items={storefronts} laptop label={t("Websites on a laptop")} />
+        <Row items={storefronts} reverse label={t("Websites on a phone")} />
       </section>
 
       <section className="gallery-x py-14 md:py-20">
