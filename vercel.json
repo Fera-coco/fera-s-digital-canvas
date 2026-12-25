@@ -122,6 +122,14 @@
       "destination": "/demos/zino-martins/"
     },
     {
+      "source": "/demos/mina-cole",
+      "destination": "/demos/mina-cole/"
+    },
+    {
+      "source": "/demos/mina-cole/:path*",
+      "destination": "/demos/mina-cole/"
+    },
+    {
       "source": "/demos/teak-and-thread",
       "destination": "/demos/teak-and-thread/"
     },
