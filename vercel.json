@@ -122,6 +122,14 @@
       "destination": "/demos/zino-martins/"
     },
     {
+      "source": "/demos/fullbar",
+      "destination": "/demos/fullbar/"
+    },
+    {
+      "source": "/demos/fullbar/:path*",
+      "destination": "/demos/fullbar/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
