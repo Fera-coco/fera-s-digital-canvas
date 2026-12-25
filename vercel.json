@@ -162,6 +162,14 @@
       "destination": "/demos/linger/"
     },
     {
+      "source": "/demos/ruby-dale",
+      "destination": "/demos/ruby-dale/"
+    },
+    {
+      "source": "/demos/ruby-dale/:path*",
+      "destination": "/demos/ruby-dale/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
