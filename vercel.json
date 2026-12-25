@@ -138,6 +138,14 @@
       "destination": "/demos/broad-street/"
     },
     {
+      "source": "/demos/second-helping",
+      "destination": "/demos/second-helping/"
+    },
+    {
+      "source": "/demos/second-helping/:path*",
+      "destination": "/demos/second-helping/"
+    },
+    {
       "source": "/demos/mina-cole",
       "destination": "/demos/mina-cole/"
     },
