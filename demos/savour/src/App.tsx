@@ -17,7 +17,7 @@ const Wave = ({className}: {className: string}) => <svg className={`wave ${class
 function Plate({id, onAdd, onOpen, className = 'plate'}: {id: string; onAdd: Add; onOpen: (id: string) => void; className?: string}) {
   const p = piece(id)
   const [done, flash] = useFlash()
-  const img = p.options[0].image
+  const img = className === 'plate' && p.plate ? p.plate : p.options[0].image
   return (
     <li className={className}>
       <button type="button" className="face" onClick={() => onOpen(id)}>{img && <span><img src={src(img)} alt="" loading="lazy" /></span>}<em>{t2(p.card ?? p.name)}</em>{p.line[0] && <small>{t2(p.line)}</small>}<b>{p.options.length > 1 && <u>{tr('From', 'Dès')} </u>}{money(p.price)}</b></button>
