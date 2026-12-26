@@ -9,7 +9,7 @@ import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /*
-  Business websites: a moving wall of screens, one row of laptops and one row of phones, with every business site the studio has built.
+  Business websites: a moving wall of screens, a row of phones with a row of laptop screens under it, with every business site the studio has built.
   Each screenshot opens the live site. Two rows drift in opposite directions, pause on hover, focus or touch, and loop when scrolled;
   with reduced motion the rows sit still and scroll sideways instead.
 */
@@ -26,23 +26,19 @@ const OpenPill = ({ soon }: { soon: boolean }) => (
   </span>
 );
 
+/* Just the laptop's screen: an even black edge, no keyboard or base. */
 const Laptop = ({ s, copy }: { s: Storefront; copy: boolean }) => (
-  <span className="block transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
-    <span className="relative mx-[5.5%] block overflow-hidden rounded-t-[0.9rem] border-[7px] border-b-[9px] border-ink bg-ink sm:rounded-t-[1.1rem] sm:border-[9px] sm:border-b-[11px]">
-      <img
-        src={`/storefronts/laptop/${s.slug}.webp`}
-        alt={copy ? "" : t(`${s.name} on a laptop: ${s.kind}`)}
-        width={1120}
-        height={700}
-        loading="lazy"
-        className="block aspect-[1120/700] w-full object-cover object-top"
-      />
-      <span className="max-sm:hidden">
-        <OpenPill soon={isLiveSoon(s.href)} />
-      </span>
-    </span>
-    <span aria-hidden className="relative block h-3 rounded-b-[0.9rem] bg-gradient-to-b from-[#d9d7d4] to-[#a9a6a2] shadow-[0_22px_34px_-16px_rgba(40,38,36,.6)] sm:h-4">
-      <span className="absolute left-1/2 top-0 h-1 w-[16%] -translate-x-1/2 rounded-b-md bg-[#8f8c88] sm:h-1.5" />
+  <span className="relative block overflow-hidden rounded-[0.9rem] border-[6px] border-ink bg-ink shadow-[0_18px_40px_-18px_rgba(40,38,36,.55)] transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2 sm:rounded-[1.1rem] sm:border-[8px]">
+    <img
+      src={`/storefronts/laptop/${s.slug}.webp`}
+      alt={copy ? "" : t(`${s.name} on a laptop: ${s.kind}`)}
+      width={1120}
+      height={700}
+      loading="lazy"
+      className="block aspect-[1120/700] w-full rounded-[0.45rem] object-cover object-top sm:rounded-[0.6rem]"
+    />
+    <span className="max-sm:hidden">
+      <OpenPill soon={isLiveSoon(s.href)} />
     </span>
   </span>
 );
@@ -75,8 +71,8 @@ const Shot = ({ s, copy = false, laptop = false }: { s: Storefront; copy?: boole
         <OpenPill soon={soon} />
       </span>
       )}
-      <span className={cn("mt-3 block font-serif text-xl leading-tight", laptop ? "px-[5.5%]" : "px-1")}>{s.name}</span>
-      <span className={cn("block text-sm text-stone", laptop ? "px-[5.5%]" : "px-1")}>{t(s.kind)}</span>
+      <span className={"mt-3 block px-1 font-serif text-xl leading-tight"}>{s.name}</span>
+      <span className={"block px-1 text-sm text-stone"}>{t(s.kind)}</span>
     </a>
   </li>
   );
@@ -101,7 +97,7 @@ const Row = ({ items, reverse = false, laptop = false, label }: { items: Storefr
       if (el.scrollLeft >= h) el.scrollLeft -= h;
       else if (el.scrollLeft <= 0) el.scrollLeft += h;
     };
-    // The phones start halfway along the list, so the two rows open on different sites.
+    // The laptop row starts halfway along the list, so the two rows open on different sites.
     const start = () => {
       if (reverse) el.scrollLeft = half() / 2;
       pos = el.scrollLeft;
@@ -195,8 +191,8 @@ const StorefrontsPage = () => {
       </section>
 
       <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6">
-        <Row items={storefronts} laptop label={t("Websites on a laptop")} />
-        <Row items={storefronts} reverse label={t("Websites on a phone")} />
+        <Row items={storefronts} label={t("Websites on a phone")} />
+        <Row reverse items={storefronts} laptop label={t("Websites on a laptop")} />
       </section>
 
       <section className="gallery-x py-14 md:py-20">
