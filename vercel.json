@@ -189,22 +189,22 @@
   "redirects": [
     {
       "source": "/demos/superb-naturals",
-      "destination": "/websites",
+      "destination": "https://superbnaturals.com.ng",
       "permanent": false
     },
     {
       "source": "/demos/superb-naturals/((?!og\\.jpg).*)",
-      "destination": "/websites",
+      "destination": "https://superbnaturals.com.ng",
       "permanent": false
     },
     {
       "source": "/demos/superb-naturals-classic",
-      "destination": "/websites",
+      "destination": "https://superbnaturals.com.ng",
       "permanent": false
     },
     {
       "source": "/demos/superb-naturals-classic/((?!og\\.jpg).*)",
-      "destination": "/websites",
+      "destination": "https://superbnaturals.com.ng",
       "permanent": false
     },
     {

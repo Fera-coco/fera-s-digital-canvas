@@ -1,12 +1,8 @@
 /** WhatsApp number in international format without +, used for wa.me links. */
 export const WHATSAPP_NUMBER = "2290161067468";
 
-/*
-  Superb Naturals is announcing its own launch (around 25 December 2026). Until then the
-  studio site still shows the store, but its live link is switched off: tapping it says
-  "Live soon". Set this to true once it has launched.
-*/
-export const SUPERB_NATURALS_LIVE = false;
+/* Superb Naturals launched publicly in December 2026. Set to false to hide its live link again. */
+export const SUPERB_NATURALS_LIVE = true;
 /** True for a link to a client site whose launch is still a secret. */
 export const isLiveSoon = (href?: string) => !SUPERB_NATURALS_LIVE && !!href && /superbnaturals\.com\.ng/i.test(href);
 
