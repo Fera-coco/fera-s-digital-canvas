@@ -2,28 +2,12 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/demos/alert-ng-concept",
-      "destination": "/demos/alert-ng-concept/"
-    },
-    {
-      "source": "/demos/alert-ng-concept/:path*",
-      "destination": "/demos/alert-ng-concept/"
-    },
-    {
       "source": "/demos/bizqueen-cleaning",
       "destination": "/demos/bizqueen-cleaning/"
     },
     {
       "source": "/demos/bizqueen-cleaning/:path*",
       "destination": "/demos/bizqueen-cleaning/"
-    },
-    {
-      "source": "/demos/alert-ng",
-      "destination": "/demos/alert-ng/"
-    },
-    {
-      "source": "/demos/alert-ng/:path*",
-      "destination": "/demos/alert-ng/"
     },
     {
       "source": "/demos/99j",
@@ -64,38 +48,6 @@
     {
       "source": "/concepts/brightdoor/:path*",
       "destination": "/concepts/brightdoor/"
-    },
-    {
-      "source": "/demos/superb-naturals",
-      "destination": "/demos/superb-naturals/"
-    },
-    {
-      "source": "/demos/superb-naturals/:path*",
-      "destination": "/demos/superb-naturals/"
-    },
-    {
-      "source": "/demos/superb-naturals-classic",
-      "destination": "/demos/superb-naturals-classic/"
-    },
-    {
-      "source": "/demos/superb-naturals-classic/:path*",
-      "destination": "/demos/superb-naturals-classic/"
-    },
-    {
-      "source": "/demos/wogvintage-hub",
-      "destination": "/demos/wogvintage-hub/"
-    },
-    {
-      "source": "/demos/wogvintage-hub/:path*",
-      "destination": "/demos/wogvintage-hub/"
-    },
-    {
-      "source": "/demos/wogvintage-hub-blue",
-      "destination": "/demos/wogvintage-hub-blue/"
-    },
-    {
-      "source": "/demos/wogvintage-hub-blue/:path*",
-      "destination": "/demos/wogvintage-hub-blue/"
     },
     {
       "source": "/demos/osy-fashion-home",
@@ -232,6 +184,68 @@
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/demos/superb-naturals",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
+      "source": "/demos/superb-naturals/((?!og\\.jpg).*)",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
+      "source": "/demos/superb-naturals-classic",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
+      "source": "/demos/superb-naturals-classic/((?!og\\.jpg).*)",
+      "destination": "/websites",
+      "permanent": false
+    },
+    {
+      "source": "/demos/alert-ng",
+      "destination": "https://stayalert.ng",
+      "permanent": false
+    },
+    {
+      "source": "/demos/alert-ng/((?!og\\.jpg).*)",
+      "destination": "https://stayalert.ng",
+      "permanent": false
+    },
+    {
+      "source": "/demos/alert-ng-concept",
+      "destination": "https://stayalert.ng",
+      "permanent": false
+    },
+    {
+      "source": "/demos/alert-ng-concept/((?!og\\.jpg).*)",
+      "destination": "https://stayalert.ng",
+      "permanent": false
+    },
+    {
+      "source": "/demos/wogvintage-hub",
+      "destination": "https://wogvintage-hub.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/demos/wogvintage-hub/((?!og\\.jpg).*)",
+      "destination": "https://wogvintage-hub.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/demos/wogvintage-hub-blue",
+      "destination": "https://wogvintage-hub.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/demos/wogvintage-hub-blue/((?!og\\.jpg).*)",
+      "destination": "https://wogvintage-hub.pages.dev",
+      "permanent": false
     }
   ]
 }
