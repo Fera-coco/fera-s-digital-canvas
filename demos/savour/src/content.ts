@@ -38,13 +38,6 @@ export const GROUPS: [Kind, Two][] = [['swallow', ['Swallow', 'Pâtes et soupes'
 
 export const SWALLOWS: Two[] = [['pounded yam', 'igname pilée'], ['amala', 'amala'], ['eba', 'eba'], ['semo', 'semo'], ['fufu', 'fufu']]
 export const PEPPERS: Two[] = [['a little pepper', 'peu de piment'], ['normal pepper', 'piment normal'], ['plenty pepper', 'beaucoup de piment']]
-/* The soups in the soup and swallow picker. */
-export const SOUPS: {id: string; name: Two; image: string}[] = [
-  {id: 'egusi', name: ['Egusi', 'Egusi'], image: 'egusi'},
-  {id: 'vegetable', name: ['Vegetable', 'Légumes'], image: 'vegetable'},
-  {id: 'peppersoup', name: ['Pepper soup', 'Pepper soup'], image: 'peppersoup'},
-]
-
 /* Party trays. Each one feeds ten people. */
 export const TRAYS: {id: string; name: Two; price: number}[] = [
   {id: 'jollof', name: ['Jollof rice', 'Riz jollof'], price: 45000},

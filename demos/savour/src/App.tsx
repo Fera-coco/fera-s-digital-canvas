@@ -1,5 +1,5 @@
 import {useEffect, useState, type ReactNode} from 'react'
-import {AREAS, GROUPS, HOME, PEPPERS, PIECES, SOUPS, SWALLOWS, TABLES, TIMES, TRAYS, piece} from './content'
+import {AREAS, GROUPS, HOME, PEPPERS, PIECES, SWALLOWS, TABLES, TIMES, TRAYS, piece} from './content'
 import {getLang, money, t2, tr, useLang, type Two} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
 import {useActive, useKeys, useOpenAtTop} from './motion'
@@ -66,7 +66,7 @@ function Top({bag, onBag, onMenu, onTable}: {bag: Bag; onBag: () => void; onMenu
 const Hero = ({onMenu}: {onMenu: () => void}) => (
   <section className="hero" id="home">
     <img src={src('hands')} alt={tr('Two hands holding a full bowl of egusi with assorted meat', 'Deux mains tenant un grand bol d’egusi aux viandes')} fetchPriority="high" />
-    <div><h1>{tr('Come hungry', 'Venez affamé')}</h1><p>{tr('Egusi, jollof, amala and pepper soup, cooked fresh in Lekki every day.', 'Egusi, jollof, amala et pepper soup, cuisinés chaque jour à Lekki.')}</p><button type="button" className="btn2" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button><a className="btn2 white" href={askLink()} target="_blank" rel="noreferrer">{tr('Order on WhatsApp', 'Commander sur WhatsApp')}</a></div>
+    <div><h1>{tr('Come hungry', 'Venez affamé')}</h1><p>{tr('Egusi, jollof, amala and pepper soup, cooked fresh in Lekki every day.', 'Egusi, jollof, amala et pepper soup, cuisinés chaque jour à Lekki.')}</p><a className="btn2" href="#eat">{tr('Order now', 'Commander')}</a><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
     <Wave className="w-cream" />
   </section>
 )
@@ -86,7 +86,6 @@ function Everywhere({onMenu}: {onMenu: (table?: number) => void}) {
   const [table, setTable] = useState(6)
   return (
     <section className="every" id="everywhere">
-      <Wave className="w-gold" />
       <div className="say"><h2>{tr('One menu, everywhere', 'Un menu, partout')}</h2><p>{tr('Order from your house, scan the code on your table, or take the printed copy. When a price changes, the code stays the same.', 'Commandez de chez vous, scannez le code sur votre table ou prenez la version imprimée. Si un prix change, le code reste le même.')}</p><button type="button" className="btn2 red" onClick={() => onMenu()}>{tr('Open the menu', 'Ouvrir le menu')}</button><button type="button" className="btn2 white" onClick={() => printing('menu')}>{tr('Print it', 'L’imprimer')}</button></div>
       <div className="three">
         <button type="button" className="phone" onClick={() => onMenu(table)} aria-label={tr(`Open the menu as table ${table}`, `Ouvrir le menu de la table ${table}`)}><span><span className="ph"><b className="logo">Savour</b>{tr('Table', 'Table')} {table}</span>{['egusi', 'amala', 'jollof', 'peppersoup'].map((id) => <span className="pr" key={id}><img src={src(piece(id).options[0].image)} alt="" loading="lazy" /><span>{t2(piece(id).name)}<b>{money(piece(id).price)}</b></span></span>)}<span className="sendp">{tr('Send to the kitchen', 'Envoyer en cuisine')}</span></span></button>
@@ -98,27 +97,11 @@ function Everywhere({onMenu}: {onMenu: (table?: number) => void}) {
   )
 }
 
-function Swallow({onAdd}: {onAdd: Add}) {
-  const [soup, setSoup] = useState('egusi')
-  const [sw, setSw] = useState<Two>(SWALLOWS[0])
-  const [done, flash] = useFlash()
-  const s = SOUPS.find((x) => x.id === soup)!
-  return (
-    <section className="swallow">
-      <div><h2>{tr('Pick your soup, pick your swallow', 'Votre soupe, votre pâte')}</h2>
-        <div className="soups" role="group" aria-label={tr('Soup', 'Soupe')}>{SOUPS.map((x) => <button key={x.id} type="button" aria-pressed={x.id === soup} onClick={() => setSoup(x.id)}><img src={src(x.image)} alt="" loading="lazy" />{t2(x.name)}</button>)}</div>
-        <div className="chips" role="group" aria-label={tr('Swallow', 'Pâte')}>{SWALLOWS.map((x) => <button key={x[0]} type="button" aria-pressed={x === sw} onClick={() => setSw(x)}>{cap(t2(x))}</button>)}</div>
-        <button type="button" className="btn2 red" onClick={() => { onAdd({id: soup, opt: 0, note: sw}); flash() }}>{done ? tr('Added to your order', 'Ajouté à la commande') : `${tr(`Add ${t2(s.name).toLowerCase()} and ${sw[0]}`, `Ajouter ${t2(s.name).toLowerCase()} et ${sw[1]}`)}, ${money(piece(soup).price)}`}</button>
-      </div>
-      <img src={src('efo')} alt={tr('A bowl of vegetable soup beside a ball of pounded yam', 'Un bol de soupe de légumes et une boule d’igname pilée')} loading="lazy" />
-    </section>
-  )
-}
-
 function Chops({onAdd, onOpen}: {onAdd: Add; onOpen: (id: string) => void}) {
   const [done, flash] = useFlash()
   return (
     <section className="chops" id="chops">
+      <Wave className="w-red" />
       <div className="lead"><div><h2>Small chops</h2><p>{tr('Fried when you order, packed hot. One tray is 60 pieces and feeds fifteen people.', 'Frits à la commande, emballés chauds. Un plateau de 60 pièces pour quinze personnes.')}</p><button type="button" className="btn2" onClick={() => { onAdd({id: 'chopstray', opt: 0}); flash() }}>{done ? tr('Added to your order', 'Ajouté à la commande') : `${tr('Add a tray', 'Ajouter un plateau')}, ${money(piece('chopstray').price)}`}</button></div><img src={src('chops')} alt={tr('A foil tray full of samosa, spring rolls and puff puff', 'Un plateau rempli de samoussas, nems et puff puff')} loading="lazy" /></div>
       <ul>{['puffpuff', 'samosa', 'rolls', 'pepperchicken'].map((id) => <Plate key={id} id={id} className="chop" onAdd={onAdd} onOpen={onOpen} />)}</ul>
     </section>
@@ -219,11 +202,10 @@ export default function App() {
       <Top bag={bag} onBag={() => setSlip(true)} onMenu={() => menu()} onTable={() => setBook(true)} />
       <main>
         <Hero onMenu={() => menu()} />
-        <section className="today"><h2>{tr('What will you eat today?', 'Que mangez-vous aujourd’hui ?')}</h2><ul>{HOME.map((id) => <Plate key={id} id={id} onAdd={bag.add} onOpen={setOpen} />)}</ul><button type="button" className="more" onClick={() => menu()}>{tr('See the full menu', 'Voir tout le menu')}</button></section>
-        <Everywhere onMenu={menu} />
-        <Swallow onAdd={bag.add} />
+        <section className="today" id="eat"><h2>{tr('What will you eat today?', 'Que mangez-vous aujourd’hui ?')}</h2><ul>{HOME.map((id) => <Plate key={id} id={id} onAdd={bag.add} onOpen={setOpen} />)}</ul><button type="button" className="more" onClick={() => menu()}>{tr('See the full menu', 'Voir tout le menu')}</button></section>
         <Chops onAdd={bag.add} onOpen={setOpen} />
         <Party />
+        <Everywhere onMenu={menu} />
         <section className="already"><h2>{tr('Hungry already?', 'Déjà faim ?')}</h2><button type="button" className="btn2 red" onClick={() => (bag.count ? setSlip(true) : menu())}>{bag.count ? tr('Finish your order', 'Terminer la commande') : tr('Order now', 'Commander')}</button><img src={src('handbowl')} alt={tr('A hand holding a bowl of jollof rice and chicken', 'Une main tenant un bol de riz jollof au poulet')} loading="lazy" /></section>
       </main>
       <footer>
