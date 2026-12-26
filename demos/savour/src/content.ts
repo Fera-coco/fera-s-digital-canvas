@@ -4,11 +4,12 @@ import type {Two} from './i18n'
 export const CFA_PER_NAIRA = 0.4
 
 export type Option = {name: Two; image: string; price?: number}
-export type Kind = 'swallow' | 'rice' | 'more' | 'chops' | 'drink'
+export type Kind = 'swallow' | 'rice' | 'more' | 'bowl' | 'chops' | 'drink'
 /* ask is the question we put to the customer. image '' means the menu shows words only. */
 /* card is the name on the plate, with the swallow in the photo. usual is that swallow, picked first. */
 export type Piece = {id: string; name: Two; card?: Two; usual?: number; line: Two; price: number; kind: Kind; ask?: 'swallow' | 'pepper'; heavy?: boolean; options: Option[]}
 const one = (image: string): Option[] => [{name: ['', ''], image}]
+const sizes = (image: string, two: number, four: number): Option[] => [{name: ['2 litres', '2 litres'], image, price: two}, {name: ['4 litres', '4 litres'], image, price: four}]
 
 export const PIECES: Piece[] = [
   {id: 'egusi', name: ['Egusi and assorted meat', 'Egusi et viandes assorties'], card: ['Egusi and assorted meat with poundo', 'Egusi, viandes assorties et poundo'], line: ['Choose your swallow', 'Choisissez votre pâte'], price: 9500, kind: 'swallow', ask: 'swallow', options: one('poundo')},
@@ -22,6 +23,10 @@ export const PIECES: Piece[] = [
   {id: 'peppersoup', name: ['Goat meat pepper soup', 'Pepper soup de chèvre'], line: ['A full bowl', 'Un grand bol'], price: 6500, kind: 'more', ask: 'pepper', options: one('peppersoup')},
   {id: 'beans', name: ['Beans, dodo and ata dindin', 'Haricots, dodo et ata dindin'], line: ['No meat', 'Sans viande'], price: 5000, kind: 'more', options: one('beans')},
   {id: 'yam', name: ['Boiled yam, plantain and chicken', 'Igname, plantain et poulet'], line: ['With pepper sauce', 'Avec sauce piment'], price: 7000, kind: 'more', ask: 'pepper', options: one('yam')},
+  {id: 'egusibowl', name: ['Egusi soup bowl', 'Bol de soupe egusi'], line: ['With assorted meat, no swallow', 'Avec viandes assorties, sans pâte'], price: 24000, kind: 'bowl', options: sizes('egusi', 24000, 44000)},
+  {id: 'vegetablebowl', name: ['Vegetable soup bowl', 'Bol de soupe de légumes'], line: ['With ponmo and fish, no swallow', 'Avec ponmo et poisson, sans pâte'], price: 20000, kind: 'bowl', options: sizes('vegetable', 20000, 36000)},
+  {id: 'ayamasebowl', name: ['Ayamase bowl', 'Bol d’ayamase'], line: ['With assorted meat and eggs', 'Avec viandes assorties et œufs'], price: 26000, kind: 'bowl', options: sizes('ayamase', 26000, 48000)},
+  {id: 'peppersoupbowl', name: ['Goat meat pepper soup bowl', 'Bol de pepper soup de chèvre'], line: ['Enough for a small family', 'Pour une petite famille'], price: 26000, kind: 'bowl', options: sizes('peppersoup', 26000, 48000)},
   {id: 'puffpuff', name: ['Puff puff', 'Puff puff'], line: ['Ten pieces', 'Dix pièces'], price: 2000, kind: 'chops', options: one('puffpuff')},
   {id: 'samosa', name: ['Samosa', 'Samoussas'], line: ['Six pieces', 'Six pièces'], price: 3000, kind: 'chops', options: one('samosa')},
   {id: 'rolls', name: ['Spring rolls', 'Nems'], line: ['Six pieces', 'Six pièces'], price: 3000, kind: 'chops', options: one('rolls')},
@@ -35,9 +40,17 @@ export const PIECES: Piece[] = [
 ]
 export const piece = (id: string) => PIECES.find((p) => p.id === id)!
 export const HOME = ['egusi', 'jollof', 'amala', 'ofada', 'vegetable', 'ricebeans', 'peppersoup', 'beans']
-export const GROUPS: [Kind, Two][] = [['swallow', ['Swallow', 'Pâtes et soupes']], ['rice', ['Rice', 'Riz']], ['more', ['Pepper soup and more', 'Pepper soup et plus']], ['chops', ['Small chops', 'Small chops']], ['drink', ['Drinks', 'Boissons']]]
+export const GROUPS: [Kind, Two][] = [['swallow', ['Swallow', 'Pâtes et soupes']], ['rice', ['Rice', 'Riz']], ['more', ['Pepper soup and more', 'Pepper soup et plus']], ['bowl', ['Soup bowls for the house', 'Bols de soupe pour la maison']], ['chops', ['Small chops', 'Small chops']], ['drink', ['Drinks', 'Boissons']]]
 
 export const SWALLOWS: Two[] = [['poundo', 'poundo'], ['amala', 'amala'], ['eba', 'eba'], ['semo', 'semo'], ['fufu', 'fufu']]
+/* Extra meat, offered with every meal that comes with swallow or rice. */
+export const EXTRAS: {id: string; name: Two; price: number}[] = [
+  {id: 'goat', name: ['Goat meat', 'Chèvre'], price: 3500},
+  {id: 'turkey', name: ['Turkey', 'Dinde'], price: 4000},
+  {id: 'fish', name: ['Fried fish', 'Poisson frit'], price: 3500},
+  {id: 'ponmo', name: ['Ponmo', 'Ponmo'], price: 1500},
+]
+export const DRINKS = ['zobo', 'chapman', 'malt', 'water']
 export const PEPPERS: Two[] = [['a little pepper', 'peu de piment'], ['normal pepper', 'piment normal'], ['plenty pepper', 'beaucoup de piment']]
 /* Party trays. Each one feeds ten people. */
 export const TRAYS: {id: string; name: Two; price: number}[] = [

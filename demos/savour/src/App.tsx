@@ -1,5 +1,5 @@
 import {useEffect, useState, type ReactNode} from 'react'
-import {AREAS, GROUPS, HOME, PEPPERS, PIECES, SWALLOWS, TABLES, TIMES, TRAYS, piece} from './content'
+import {AREAS, DRINKS, EXTRAS, GROUPS, HOME, PEPPERS, PIECES, SWALLOWS, TABLES, TIMES, TRAYS, piece} from './content'
 import {getLang, money, t2, tr, useLang, type Two} from './i18n'
 import {Icon, WhatsAppIcon} from './icons'
 import {useActive, useKeys, useOpenAtTop} from './motion'
@@ -20,8 +20,8 @@ function Plate({id, onAdd, onOpen, className = 'plate'}: {id: string; onAdd: Add
   const img = p.options[0].image
   return (
     <li className={className}>
-      <button type="button" className="face" onClick={() => onOpen(id)}>{img && <span><img src={src(img)} alt="" loading="lazy" /></span>}<em>{t2(p.card ?? p.name)}</em>{p.line[0] && <small>{t2(p.line)}</small>}<b>{money(p.price)}</b></button>
-      <button type="button" className="plus" data-done={done || undefined} aria-label={`${tr('Add', 'Ajouter')} ${t2(p.name)}`} onClick={() => { if (p.ask === 'swallow') onOpen(id); else { onAdd({id, opt: 0, note: first(id)}); flash() } }}><Icon name={done ? 'check' : 'plus'} /></button>
+      <button type="button" className="face" onClick={() => onOpen(id)}>{img && <span><img src={src(img)} alt="" loading="lazy" /></span>}<em>{t2(p.card ?? p.name)}</em>{p.line[0] && <small>{t2(p.line)}</small>}<b>{p.options.length > 1 && <u>{tr('From', 'Dès')} </u>}{money(p.price)}</b></button>
+      <button type="button" className="plus" data-done={done || undefined} aria-label={`${tr('Add', 'Ajouter')} ${t2(p.name)}`} onClick={() => { if (p.ask === 'swallow' || p.options.length > 1) onOpen(id); else { onAdd({id, opt: 0, note: first(id)}); flash() } }}><Icon name={done ? 'check' : 'plus'} /></button>
     </li>
   )
 }
@@ -30,13 +30,18 @@ function Dish({id, onAdd, onClose}: {id: string; onAdd: Add; onClose: () => void
   const p = piece(id)
   const c = choices(id)
   const [note, setNote] = useState(first(id))
+  const [opt, setOpt] = useState(0)
+  const [extra, setExtra] = useState<string[]>([])
+  const meat = p.kind === 'swallow' || p.kind === 'rice'
   return (
-    <div className="dish">
+    <div className={meat ? 'dish slim' : 'dish'}>
       <button type="button" className="shut" onClick={onClose} aria-label={tr('Close', 'Fermer')}><Icon name="close" /></button>
       {p.options[0].image && <img src={src(p.options[0].image)} alt="" />}
       <h2>{t2(p.name)}</h2>{p.line[0] && <p>{t2(p.line)}</p>}
       {c && <div className="chips" role="group" aria-label={p.ask === 'swallow' ? tr('Swallow', 'Pâte') : tr('Pepper', 'Piment')}>{c.map((x) => <button key={x[0]} type="button" aria-pressed={note === x} onClick={() => setNote(x)}>{cap(t2(x))}</button>)}</div>}
-      <button type="button" className="btn2 red" onClick={() => { onAdd({id, opt: 0, note}); onClose() }}>{tr('Add to my order', 'Ajouter à la commande')}, {money(p.price)}</button>
+      {p.options.length > 1 && <div className="chips" role="group" aria-label={tr('Size', 'Taille')}>{p.options.map((o, k) => <button key={o.name[0]} type="button" aria-pressed={opt === k} onClick={() => setOpt(k)}>{t2(o.name)}, {money(o.price!)}</button>)}</div>}
+      {meat && <div className="extra"><h3>{tr('Want extra meat?', 'Plus de viande ?')}</h3><div>{EXTRAS.map((x) => { const on = extra.includes(x.id); return <button key={x.id} type="button" aria-pressed={on} onClick={() => setExtra(on ? extra.filter((y) => y !== x.id) : EXTRAS.map((e) => e.id).filter((y) => y === x.id || extra.includes(y)))}><i><Icon name={on ? 'check' : 'plus'} /></i><span>{t2(x.name)}<b>+{money(x.price)}</b></span></button> })}</div></div>}
+      <button type="button" className="btn2 red" onClick={() => { onAdd({id, opt, note, extra: extra.length ? extra : undefined}); onClose() }}>{tr('Add to my order', 'Ajouter à la commande')}, {money(show({id, opt, extra}).price)}</button>
     </div>
   )
 }
@@ -131,7 +136,7 @@ function Order({bag, table, onClose}: {bag: Bag; table: number; onClose: () => v
       <div className="h"><h2>{table ? `${tr('Table', 'Table')} ${table}` : tr('Your order', 'Votre commande')}</h2><button type="button" className="shut" onClick={onClose} aria-label={tr('Close', 'Fermer')}><Icon name="close" /></button></div>
       {!bag.lines.length ? <><p>{tr('Nothing here yet.', 'Rien pour le moment.')}</p><button type="button" className="btn2 red" onClick={onClose}>{tr('Pick some food', 'Choisir un plat')}</button></> : <>
         <ul>{bag.lines.map((l) => { const s = show(l); return <li key={keyOf(l)}><div><b>{s.name}</b>{s.detail && <span>{cap(s.detail)}</span>}<strong>{money(s.price * l.qty)}</strong></div><Qty bag={bag} line={l} /></li> })}</ul>
-        {table ? <a className="btn2 red" href={kitchen} target="_blank" rel="noreferrer">{tr('Send to the kitchen', 'Envoyer en cuisine')}, {money(bag.goods)}</a> : <><Fields bag={bag} /><Sums bag={bag} goods={tr('Food', 'Plats')} /><Send bag={bag} /><p className="tiny">{tr('Pay by bank transfer when we confirm. It reaches you hot in about 60 minutes.', 'Virement ou Mobile Money à la confirmation. Livré chaud en 60 minutes environ.')}</p></>}
+        {table ? <a className="btn2 red" href={kitchen} target="_blank" rel="noreferrer">{tr('Send to the kitchen', 'Envoyer en cuisine')}, {money(bag.goods)}</a> : <>{!bag.lines.some((l) => piece(l.id).kind === 'drink') && <div className="drinks"><h3>{tr('Add a drink?', 'Une boisson ?')}</h3><div>{DRINKS.map((d) => <button key={d} type="button" onClick={() => bag.add({id: d, opt: 0})}><Icon name="plus" />{t2(piece(d).name)}<b>{money(piece(d).price)}</b></button>)}</div></div>}<Fields bag={bag} /><Sums bag={bag} goods={tr('Food', 'Plats')} /><Send bag={bag} /><p className="tiny">{tr('Pay by bank transfer when we confirm. It reaches you hot in about 60 minutes.', 'Virement ou Mobile Money à la confirmation. Livré chaud en 60 minutes environ.')}</p></>}
       </>}
     </div>
   )

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {AREAS, PIECES, piece, type AreaId} from './content'
+import {AREAS, EXTRAS, PIECES, piece, type AreaId} from './content'
 import {money, t2, tr, type Two} from './i18n'
 
 const STUDIO_WA = '2290161067468'
@@ -10,13 +10,14 @@ export const studioLink = () => wa(tr("Hi Fera, I saw the Savour website you bui
 export const askLink = () => wa(tr("Hi, I'm on the Savour demo website by Fera's Studio. I'd like to ask about the menu.", "Bonjour, je suis sur le site de démonstration Savour de Fera's Studio. J'ai une question sur le menu."))
 
 /* opt is the colour or version picked. note is anything else the customer chose, in both languages. */
-export type Line = {id: string; opt: number; note?: Two; qty: number}
+export type Line = {id: string; opt: number; note?: Two; extra?: string[]; qty: number}
 export type NewLine = Omit<Line, 'qty'>
-export const keyOf = (l: NewLine) => `${l.id}-${l.opt}-${l.note?.[0] ?? ''}`
+export const keyOf = (l: NewLine) => `${l.id}-${l.opt}-${l.note?.[0] ?? ''}-${(l.extra ?? []).join('+')}`
 export const show = (l: NewLine) => {
   const p = piece(l.id)
   const o = p.options[l.opt]
-  return {name: t2(p.name), image: o.image, price: o.price ?? p.price, detail: [p.options.length > 1 ? t2(o.name) : '', l.note ? t2(l.note) : ''].filter(Boolean).join(', ')}
+  const more = EXTRAS.filter((x) => l.extra?.includes(x.id))
+  return {name: t2(p.name), image: o.image, price: (o.price ?? p.price) + more.reduce((n, x) => n + x.price, 0), detail: [p.options.length > 1 ? t2(o.name) : '', l.note ? t2(l.note) : '', ...more.map((x) => `${tr('extra ', 'supplément ')}${t2(x.name).toLowerCase()}`)].filter(Boolean).join(', ')}
 }
 const KEY = 'demo-bag-savour'
 const read = (): Line[] => {
@@ -34,6 +35,7 @@ export function useBag(extra: string[] = []) {
   const [area, setArea] = useState<AreaId>(AREAS[0].id)
   const [name, setName] = useState('')
   const [address, setAddress] = useState('')
+  const [when, setWhen] = useState('')
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(lines))
@@ -59,6 +61,7 @@ export function useBag(extra: string[] = []) {
       '',
       `${tr('Delivery', 'Livraison')}${is}${t2(place.name)}, ${delivery === null ? tr('please tell me the fee', 'merci de me dire le prix') : delivery === 0 ? tr('no fee', 'sans frais') : money(delivery)}`,
       `Total${is}${money(total)}`,
+      ...(when ? [`${tr('Bring it', 'Livrer')}${is}${when}`] : []),
       ...(name.trim() ? [`${tr('Name', 'Nom')}${is}${name.trim()}`] : []),
       ...(address.trim() ? [`${tr('Address', 'Adresse')}${is}${address.trim()}`] : []),
       ...(extra.length ? ['', ...extra] : []),
@@ -66,6 +69,6 @@ export function useBag(extra: string[] = []) {
       sent(),
     ].join('\n'),
   )
-  return {lines, add, change, count: lines.reduce((n, l) => n + l.qty, 0), goods, area, setArea, delivery, total, name, setName, address, setAddress, link}
+  return {lines, add, change, count: lines.reduce((n, l) => n + l.qty, 0), goods, area, setArea, delivery, total, name, setName, address, setAddress, when, setWhen, link}
 }
 export type Bag = ReturnType<typeof useBag>

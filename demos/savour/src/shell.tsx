@@ -38,10 +38,26 @@ export function Qty({bag, line}: {bag: Bag; line: Line}) {
   )
 }
 
+/* Now, or a day in the next week and an hour we are open. */
+function When({bag}: {bag: Bag}) {
+  const [day, setDay] = useState(-1)
+  const [time, setTime] = useState(tr('1pm', '13 h'))
+  const loc = getLang() === 'fr' ? 'fr-FR' : 'en-GB'
+  const days = Array.from({length: 7}, (_, k) => { const d = new Date(); d.setDate(d.getDate() + k + 1); const s = d.toLocaleDateString(loc, {weekday: 'long', day: 'numeric', month: 'long'}); return s[0].toUpperCase() + s.slice(1) })
+  const put = (d: number, t: string) => { setDay(d); setTime(t); bag.setWhen(d < 0 ? '' : `${days[d]}, ${t}`) }
+  return (
+    <div className={day < 0 ? '' : 'two'}>
+      <label>{tr('When do you want it?', 'Quand le voulez-vous ?')}<select value={day} onChange={(e) => put(+e.target.value, time)}><option value={-1}>{tr('Now, in about 60 minutes', 'Maintenant, en 60 minutes environ')}</option>{days.map((d, k) => <option key={d} value={k}>{d}</option>)}</select></label>
+      {day >= 0 && <label>{tr('Time', 'Heure')}<select value={time} onChange={(e) => put(day, e.target.value)}>{Array.from({length: 11}, (_, k) => tr(k + 11 === 12 ? '12 noon' : k + 11 < 12 ? '11am' : `${k - 1}pm`, `${k + 11} h`)).map((t) => <option key={t}>{t}</option>)}</select></label>}
+    </div>
+  )
+}
+
 export function Fields({bag}: {bag: Bag}) {
   return (
     <div className="fields2">
       <label>{tr('Deliver to', 'Livrer à')}<select value={bag.area} onChange={(e) => bag.setArea(e.target.value as AreaId)}>{AREAS.map((a) => <option key={a.id} value={a.id}>{t2(a.name)}</option>)}</select></label>
+      <When bag={bag} />
       <label>{tr('Your name', 'Votre nom')}<input value={bag.name} maxLength={50} onChange={(e) => bag.setName(e.target.value)} autoComplete="name" /></label>
       <label>{tr('Address', 'Adresse')}<input value={bag.address} maxLength={120} onChange={(e) => bag.setAddress(e.target.value)} autoComplete="street-address" /></label>
     </div>
