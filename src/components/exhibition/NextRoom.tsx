@@ -2,17 +2,19 @@ import { Link } from "react-router-dom";
 import { nextRoom, site, type RoomId } from "@/content/site";
 import { t } from "@/lib/i18n";
 
-/* The doorway at the end of every room, plus a small colophon. */
-const NextRoom = ({ from }: { from: RoomId }) => {
+/* The doorway at the end of every room, plus a small colophon. "plain" drops the room number line, for pages outside the Gallery. */
+const NextRoom = ({ from, plain = false }: { from: RoomId; plain?: boolean }) => {
   const next = nextRoom(from);
   return (
     <footer className="mt-auto">
       <div className="gallery-x">
         <Link to={next.path} className="group block border-t border-ink/15 py-14 md:py-20">
+          {!plain && (
           <p className="label flex items-center gap-3 text-stone">
             <span className="inline-block h-2 w-2 rounded-full" style={{ background: next.tone }} aria-hidden />
             {t("Next room ·")} {t(next.no)}
           </p>
+          )}
           <div className="mt-4 flex items-end justify-between gap-6">
             <p className="display text-[clamp(3.2rem,11vw,9.5rem)] transition-transform duration-700 ease-gallery group-hover:translate-x-3">
               {t(next.label)}

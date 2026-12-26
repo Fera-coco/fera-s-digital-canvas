@@ -171,23 +171,17 @@ const StorefrontsPage = () => {
   usePageMeta(PAGES.websites);
   return (
     <main id="main" className="flex min-h-[100svh] flex-col pt-[var(--header-h)]">
-      <section className="gallery-x pb-8 pt-12 md:pb-10 md:pt-14">
-        <p className="label flex items-center gap-2 text-stone" data-reveal>
-          <span className="inline-block h-2 w-2 rounded-full bg-coral" aria-hidden />
-          {t("For business owners")}
+      {/* The headline is sized to run from edge to edge on one line on laptops. French is longer, so it gets its own size. */}
+      <section className="gallery-x pb-5 pt-8 md:pb-6 md:pt-10">
+        <h1
+          className="display text-[clamp(3.2rem,15vw,5.5rem)] md:whitespace-nowrap md:text-[min(9vw,8.1rem)] md:[html[lang=fr]_&]:text-[min(5.8vw,5.25rem)]"
+          data-reveal
+        >
+          {t("Websites that bring in orders")}
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-stone md:mt-6 md:text-[clamp(1.05rem,1.42vw,1.4rem)]" data-reveal>
+          {t("Online stores and business websites for Nigerian customers, with prices in naira. Tap any screen to try the real site.")}
         </p>
-        <div className="mt-5 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
-          <h1 className="display text-[clamp(3.2rem,9vw,6.75rem)]" data-reveal>
-            {t("Websites that")} <em className="text-coral-ink">{t("bring in orders.")}</em>
-          </h1>
-          <div data-reveal>
-            <p className="max-w-md text-lg leading-relaxed text-stone">
-              {t(
-                "Online stores and business websites built for Nigerian customers: phone first, prices in naira, WhatsApp ready. Tap any screen to open the live site and try it.",
-              )}
-            </p>
-          </div>
-        </div>
       </section>
 
       <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6">
@@ -198,10 +192,7 @@ const StorefrontsPage = () => {
       <section className="gallery-x py-14 md:py-20">
         <div className="grid gap-8 rounded-[2rem] bg-ink p-7 text-cream md:grid-cols-[1.3fr_1fr] md:items-center md:p-12">
           <div>
-            <p className="label text-cream/60">{t("Your store next")}</p>
-            <p className="display mt-3 text-[clamp(2.4rem,6vw,4.5rem)]">
-              {t("Want one like these")} <em className="text-coral">{t("for your business?")}</em>
-            </p>
+            <p className="display text-[clamp(2.4rem,6vw,4.5rem)]">{t("Want one like these for your business?")}</p>
             <p className="mt-4 max-w-lg text-cream/75">
               {t(
                 "Send your products, prices and photos on WhatsApp. Your site is designed around your business and ready to share with customers.",
@@ -227,7 +218,7 @@ const StorefrontsPage = () => {
         </div>
       </section>
 
-      <NextRoom from="collection" />
+      <NextRoom from="collection" plain />
     </main>
   );
 };
