@@ -12,13 +12,6 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const choices = (id: string): Two[] | undefined => { const a = piece(id).ask; return a === 'swallow' ? SWALLOWS : a === 'pepper' ? PEPPERS : undefined }
 const first = (id: string) => { const c = choices(id); return c?.[c === PEPPERS ? 1 : piece(id).usual ?? 0] }
 const Wave = ({className}: {className: string}) => <svg className={`wave ${className}`} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C160 120 330 118 520 74 720 28 880 4 1080 34c150 22 250 52 360 40v46H0z" /></svg>
-const printing = (what: 'menu') => {
-  document.documentElement.dataset.print = what
-  const done = () => { delete document.documentElement.dataset.print; window.removeEventListener('afterprint', done) }
-  window.addEventListener('afterprint', done)
-  setTimeout(() => window.print(), 60)
-}
-
 /* ---------- a plate: tap plus, or tap the plate to choose the swallow or the pepper ---------- */
 
 function Plate({id, onAdd, onOpen, className = 'plate'}: {id: string; onAdd: Add; onOpen: (id: string) => void; className?: string}) {
@@ -71,24 +64,11 @@ const Hero = ({onMenu}: {onMenu: () => void}) => (
   </section>
 )
 
-function Paper() {
-  return (
-    <div className="paper">
-      <p className="logo">Savour</p>
-      {GROUPS.map(([k, name]) => <section key={k}><h3>{t2(name)}</h3><ul>{PIECES.filter((p) => p.kind === k).map((p) => <li key={p.id}><span>{t2(p.name)}{p.line[0] && <small>{t2(p.line)}</small>}</span><b>{money(p.price)}</b></li>)}</ul></section>)}
-      <div className="scan"><img src={`${BASE}qr/0.svg`} alt="" /><p>{tr('Scan to order from home', 'Scannez pour commander de chez vous')}<br />Lekki, Lagos<br />{tr('Every day, 11am to 11pm', 'Tous les jours, 11 h à 23 h')}</p></div>
-    </div>
-  )
-}
-const Tent = ({table}: {table: number}) => <div className="tent"><p className="logo">Savour</p><i><img src={`${BASE}qr/${table}.svg`} alt={tr(`QR code that opens the menu for table ${table}`, `QR code qui ouvre le menu de la table ${table}`)} /></i><b>{tr('Scan to see the menu', 'Scannez pour voir le menu')}</b><span>{tr('Table', 'Table')} {table}</span></div>
-
 function Visit({onMenu, onTable}: {onMenu: () => void; onTable: () => void}) {
   return (
     <section className="every visit" id="visit">
-      <div className="say"><h2>{tr('Or come and eat with us', 'Ou venez manger chez nous')}</h2><p>{tr("We're in Lekki, open every day from 11am to 11pm. Scan the code on your table to see the menu and order from your phone.", 'Nous sommes à Lekki, ouverts tous les jours de 11 h à 23 h. Scannez le code sur votre table pour voir le menu et commander avec votre téléphone.')}</p><button type="button" className="btn2 red" onClick={onTable}>{tr('Book a table', 'Réserver une table')}</button><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
-      <Tent table={6} />
+      <div className="say"><h2>{tr('Or come and eat with us', 'Ou venez manger chez nous')}</h2><p>{tr("We're in Lekki, open every day from 11am to 11pm. Tell us the day, the time and your number of people, and we'll keep a table for you.", 'Nous sommes à Lekki, ouverts tous les jours de 11 h à 23 h. Dites-nous le jour, l’heure et le nombre de personnes, et nous vous gardons une table.')}</p><button type="button" className="btn2 red" onClick={onTable}>{tr('Book a table', 'Réserver une table')}</button><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
       <img className="bowl" src={src('handbowl')} alt={tr('A hand holding a bowl of jollof rice and chicken', 'Une main tenant un bol de riz jollof au poulet')} loading="lazy" />
-      <div className="printed" aria-hidden="true"><Paper /></div>
     </section>
   )
 }
@@ -163,16 +143,15 @@ function Menu({table, bag, onAdd, onOpen, onBag, onHome}: {table: number; bag: B
   const now = useActive(GROUPS.map((g) => g[0]))
   return (
     <div className="menu">
-      <header><button type="button" className="logo" onClick={onHome} aria-label={tr('Savour home page', 'Accueil Savour')}>Savour</button>{table > 0 && <b>{tr('Table', 'Table')} {table}</b>}<button type="button" className="home" onClick={onHome}>{tr('Home', 'Accueil')}</button><button type="button" className="pt" onClick={() => printing('menu')}>{tr('Print', 'Imprimer')}</button><Lang /></header>
+      <header><button type="button" className="logo" onClick={onHome} aria-label={tr('Savour home page', 'Accueil Savour')}>Savour</button>{table > 0 && <b>{tr('Table', 'Table')} {table}</b>}<button type="button" className="home" onClick={onHome}>{tr('Home', 'Accueil')}</button><Lang /></header>
       <nav aria-label={tr('Menu sections', 'Parties du menu')}>{GROUPS.map(([k, name]) => <a key={k} href={`#${k}`} aria-current={now === k || undefined} onClick={(e) => { e.preventDefault(); document.getElementById(k)?.scrollIntoView() }}>{t2(name)}</a>)}</nav>
       <main>{GROUPS.map(([k, name]) => <section key={k} id={k}><h2>{t2(name)}</h2><ul className={k === 'drink' ? 'words' : ''}>{PIECES.filter((p) => p.kind === k).map((p) => <Plate key={p.id} id={p.id} className="item" onAdd={onAdd} onOpen={onOpen} />)}</ul></section>)}</main>
       {bag.count > 0 && <button type="button" className="orderbar" onClick={onBag}><i>{bag.count}</i>{table ? tr('Send to the kitchen', 'Envoyer en cuisine') : tr('See your order', 'Voir la commande')}<b>{money(bag.goods)}</b></button>}
-      <div className="printed" aria-hidden="true"><Paper /></div>
     </div>
   )
 }
 
-/* The QR code opens /menu?table=6. */
+/* /menu?table=6 takes an order for a table, for a code the restaurant prints for its own tables. */
 const place = () => {
   const on = /\/menu\/?$/.test(window.location.pathname)
   const t = Math.floor(Number(new URLSearchParams(window.location.search).get('table')))
