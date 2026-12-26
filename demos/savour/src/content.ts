@@ -6,13 +6,14 @@ export const CFA_PER_NAIRA = 0.4
 export type Option = {name: Two; image: string; price?: number}
 export type Kind = 'swallow' | 'rice' | 'more' | 'chops' | 'drink'
 /* ask is the question we put to the customer. image '' means the menu shows words only. */
-export type Piece = {id: string; name: Two; line: Two; price: number; kind: Kind; ask?: 'swallow' | 'pepper'; heavy?: boolean; options: Option[]}
+/* card is the name on the plate, with the swallow in the photo. usual is that swallow, picked first. */
+export type Piece = {id: string; name: Two; card?: Two; usual?: number; line: Two; price: number; kind: Kind; ask?: 'swallow' | 'pepper'; heavy?: boolean; options: Option[]}
 const one = (image: string): Option[] => [{name: ['', ''], image}]
 
 export const PIECES: Piece[] = [
-  {id: 'egusi', name: ['Egusi and assorted meat', 'Egusi et viandes assorties'], line: ['With the swallow you like', 'Avec la pâte de votre choix'], price: 9500, kind: 'swallow', ask: 'swallow', options: one('poundo')},
+  {id: 'egusi', name: ['Egusi and assorted meat', 'Egusi et viandes assorties'], card: ['Egusi and assorted meat with poundo', 'Egusi, viandes assorties et poundo'], line: ['Choose your swallow', 'Choisissez votre pâte'], price: 9500, kind: 'swallow', ask: 'swallow', options: one('poundo')},
   {id: 'amala', name: ['Amala, ewedu and goat meat', 'Amala, ewedu et chèvre'], line: ['Gbegiri on request', 'Gbegiri sur demande'], price: 8000, kind: 'swallow', options: one('amala')},
-  {id: 'vegetable', name: ['Vegetable soup', 'Soupe de légumes'], line: ['With the swallow you like', 'Avec la pâte de votre choix'], price: 7000, kind: 'swallow', ask: 'swallow', options: one('semo')},
+  {id: 'vegetable', name: ['Vegetable soup', 'Soupe de légumes'], card: ['Vegetable soup with semo', 'Soupe de légumes et semo'], usual: 3, line: ['Choose your swallow', 'Choisissez votre pâte'], price: 7000, kind: 'swallow', ask: 'swallow', options: one('semo')},
   {id: 'jollof', name: ['Party jollof, dodo and chicken', 'Riz jollof, dodo et poulet'], line: ['With coleslaw', 'Avec salade coleslaw'], price: 8500, kind: 'rice', options: one('jollof')},
   {id: 'ofada', name: ['Ofada rice and ayamase', 'Riz ofada et ayamase'], line: ['With assorted meat and an egg', 'Avec viandes assorties et un œuf'], price: 8500, kind: 'rice', ask: 'pepper', options: one('ofada')},
   {id: 'ricebeans', name: ['Rice and beans, stew and dodo', 'Riz et haricots, sauce et dodo'], line: ['With one piece of chicken', 'Avec un morceau de poulet'], price: 7000, kind: 'rice', options: one('riceandbeans')},
@@ -36,7 +37,7 @@ export const piece = (id: string) => PIECES.find((p) => p.id === id)!
 export const HOME = ['egusi', 'jollof', 'amala', 'ofada', 'vegetable', 'ricebeans', 'peppersoup', 'beans']
 export const GROUPS: [Kind, Two][] = [['swallow', ['Swallow', 'Pâtes et soupes']], ['rice', ['Rice', 'Riz']], ['more', ['Pepper soup and more', 'Pepper soup et plus']], ['chops', ['Small chops', 'Small chops']], ['drink', ['Drinks', 'Boissons']]]
 
-export const SWALLOWS: Two[] = [['pounded yam', 'igname pilée'], ['amala', 'amala'], ['eba', 'eba'], ['semo', 'semo'], ['fufu', 'fufu']]
+export const SWALLOWS: Two[] = [['poundo', 'poundo'], ['amala', 'amala'], ['eba', 'eba'], ['semo', 'semo'], ['fufu', 'fufu']]
 export const PEPPERS: Two[] = [['a little pepper', 'peu de piment'], ['normal pepper', 'piment normal'], ['plenty pepper', 'beaucoup de piment']]
 /* Party trays. Each one feeds ten people. */
 export const TRAYS: {id: string; name: Two; price: number}[] = [

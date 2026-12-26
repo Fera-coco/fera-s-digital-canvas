@@ -10,9 +10,9 @@ type Add = (l: NewLine) => void
 const src = (id: string) => `${BASE}img/${id}.webp`
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const choices = (id: string): Two[] | undefined => { const a = piece(id).ask; return a === 'swallow' ? SWALLOWS : a === 'pepper' ? PEPPERS : undefined }
-const first = (id: string) => { const c = choices(id); return c?.[c === PEPPERS ? 1 : 0] }
+const first = (id: string) => { const c = choices(id); return c?.[c === PEPPERS ? 1 : piece(id).usual ?? 0] }
 const Wave = ({className}: {className: string}) => <svg className={`wave ${className}`} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C160 120 330 118 520 74 720 28 880 4 1080 34c150 22 250 52 360 40v46H0z" /></svg>
-const printing = (what: 'menu' | 'card') => {
+const printing = (what: 'menu') => {
   document.documentElement.dataset.print = what
   const done = () => { delete document.documentElement.dataset.print; window.removeEventListener('afterprint', done) }
   window.addEventListener('afterprint', done)
@@ -27,7 +27,7 @@ function Plate({id, onAdd, onOpen, className = 'plate'}: {id: string; onAdd: Add
   const img = p.options[0].image
   return (
     <li className={className}>
-      <button type="button" className="face" onClick={() => onOpen(id)}>{img && <span><img src={src(img)} alt="" loading="lazy" /></span>}<em>{t2(p.name)}</em>{p.line[0] && <small>{t2(p.line)}</small>}<b>{money(p.price)}</b></button>
+      <button type="button" className="face" onClick={() => onOpen(id)}>{img && <span><img src={src(img)} alt="" loading="lazy" /></span>}<em>{t2(p.card ?? p.name)}</em>{p.line[0] && <small>{t2(p.line)}</small>}<b>{money(p.price)}</b></button>
       <button type="button" className="plus" data-done={done || undefined} aria-label={`${tr('Add', 'Ajouter')} ${t2(p.name)}`} onClick={() => { if (p.ask === 'swallow') onOpen(id); else { onAdd({id, opt: 0, note: first(id)}); flash() } }}><Icon name={done ? 'check' : 'plus'} /></button>
     </li>
   )
@@ -66,7 +66,7 @@ function Top({bag, onBag, onMenu, onTable}: {bag: Bag; onBag: () => void; onMenu
 const Hero = ({onMenu}: {onMenu: () => void}) => (
   <section className="hero" id="home">
     <img src={src('hands')} alt={tr('Two hands holding a full bowl of egusi with assorted meat', 'Deux mains tenant un grand bol d’egusi aux viandes')} fetchPriority="high" />
-    <div><h1>{tr('Come hungry', 'Venez affamé')}</h1><p>{tr('Egusi, jollof, amala and pepper soup, cooked fresh in Lekki every day.', 'Egusi, jollof, amala et pepper soup, cuisinés chaque jour à Lekki.')}</p><a className="btn2" href="#eat">{tr('Order now', 'Commander')}</a><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
+    <div><h1>{tr('Come hungry', 'Venez affamé')}</h1><p>{tr('Fresh Nigerian food from Lekki to your door.', 'Bonne cuisine nigériane, de Lekki à chez vous.')}</p><a className="btn2" href="#eat">{tr('Order now', 'Commander')}</a><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
     <Wave className="w-cream" />
   </section>
 )
@@ -82,17 +82,13 @@ function Paper() {
 }
 const Tent = ({table}: {table: number}) => <div className="tent"><p className="logo">Savour</p><i><img src={`${BASE}qr/${table}.svg`} alt={tr(`QR code that opens the menu for table ${table}`, `QR code qui ouvre le menu de la table ${table}`)} /></i><b>{tr('Scan to see the menu', 'Scannez pour voir le menu')}</b><span>{tr('Table', 'Table')} {table}</span></div>
 
-function Everywhere({onMenu}: {onMenu: (table?: number) => void}) {
-  const [table, setTable] = useState(6)
+function Visit({onMenu, onTable}: {onMenu: () => void; onTable: () => void}) {
   return (
-    <section className="every" id="everywhere">
-      <div className="say"><h2>{tr('One menu, everywhere', 'Un menu, partout')}</h2><p>{tr('Order from your house, scan the code on your table, or take the printed copy. When a price changes, the code stays the same.', 'Commandez de chez vous, scannez le code sur votre table ou prenez la version imprimée. Si un prix change, le code reste le même.')}</p><button type="button" className="btn2 red" onClick={() => onMenu()}>{tr('Open the menu', 'Ouvrir le menu')}</button><button type="button" className="btn2 white" onClick={() => printing('menu')}>{tr('Print it', 'L’imprimer')}</button></div>
-      <div className="three">
-        <button type="button" className="phone" onClick={() => onMenu(table)} aria-label={tr(`Open the menu as table ${table}`, `Ouvrir le menu de la table ${table}`)}><span><span className="ph"><b className="logo">Savour</b>{tr('Table', 'Table')} {table}</span>{['egusi', 'amala', 'jollof', 'peppersoup'].map((id) => <span className="pr" key={id}><img src={src(piece(id).options[0].image)} alt="" loading="lazy" /><span>{t2(piece(id).name)}<b>{money(piece(id).price)}</b></span></span>)}<span className="sendp">{tr('Send to the kitchen', 'Envoyer en cuisine')}</span></span></button>
-        <div className="stand"><Tent table={table} /><div className="pick"><button type="button" aria-label={tr('Table before', 'Table précédente')} disabled={table < 2} onClick={() => setTable(table - 1)}><Icon name="minus" /></button><button type="button" className="pt" onClick={() => printing('card')}>{tr('Print this card', 'Imprimer la carte')}</button><button type="button" aria-label={tr('Next table', 'Table suivante')} disabled={table >= TABLES} onClick={() => setTable(table + 1)}><Icon name="plus" /></button></div></div>
-        <div className="mini" aria-hidden="true"><Paper /></div>
-      </div>
-      <div className="printed" aria-hidden="true"><Paper /><Tent table={table} /></div>
+    <section className="every visit" id="visit">
+      <div className="say"><h2>{tr('Or come and eat with us', 'Ou venez manger chez nous')}</h2><p>{tr("We're in Lekki, open every day from 11am to 11pm. Scan the code on your table to see the menu and order from your phone.", 'Nous sommes à Lekki, ouverts tous les jours de 11 h à 23 h. Scannez le code sur votre table pour voir le menu et commander avec votre téléphone.')}</p><button type="button" className="btn2 red" onClick={onTable}>{tr('Book a table', 'Réserver une table')}</button><button type="button" className="btn2 white" onClick={onMenu}>{tr('See the menu', 'Voir le menu')}</button></div>
+      <Tent table={6} />
+      <img className="bowl" src={src('handbowl')} alt={tr('A hand holding a bowl of jollof rice and chicken', 'Une main tenant un bol de riz jollof au poulet')} loading="lazy" />
+      <div className="printed" aria-hidden="true"><Paper /></div>
     </section>
   )
 }
@@ -205,13 +201,12 @@ export default function App() {
         <section className="today" id="eat"><h2>{tr('What will you eat today?', 'Que mangez-vous aujourd’hui ?')}</h2><ul>{HOME.map((id) => <Plate key={id} id={id} onAdd={bag.add} onOpen={setOpen} />)}</ul><button type="button" className="more" onClick={() => menu()}>{tr('See the full menu', 'Voir tout le menu')}</button></section>
         <Chops onAdd={bag.add} onOpen={setOpen} />
         <Party />
-        <Everywhere onMenu={menu} />
-        <section className="already"><h2>{tr('Hungry already?', 'Déjà faim ?')}</h2><button type="button" className="btn2 red" onClick={() => (bag.count ? setSlip(true) : menu())}>{bag.count ? tr('Finish your order', 'Terminer la commande') : tr('Order now', 'Commander')}</button><img src={src('handbowl')} alt={tr('A hand holding a bowl of jollof rice and chicken', 'Une main tenant un bol de riz jollof au poulet')} loading="lazy" /></section>
+        <Visit onMenu={() => menu()} onTable={() => setBook(true)} />
       </main>
       <footer>
         <div className="cols">
           <div><p className="logo">Savour</p><a className="btn2" href={askLink()} target="_blank" rel="noreferrer">{tr('Order on WhatsApp', 'Commander sur WhatsApp')}</a></div>
-          <div><b>{tr('Eat', 'Manger')}</b><button type="button" onClick={() => menu()}>Menu</button><a href="#chops">Small chops</a><a href="#party">{tr('Party trays', 'Plateaux de fête')}</a><button type="button" onClick={() => printing('menu')}>{tr('Print the menu', 'Imprimer le menu')}</button></div>
+          <div><b>{tr('Eat', 'Manger')}</b><button type="button" onClick={() => menu()}>Menu</button><a href="#chops">Small chops</a><a href="#party">{tr('Party trays', 'Plateaux de fête')}</a></div>
           <div><b>{tr('Delivery', 'Livraison')}</b>{AREAS.slice(0, 3).map((a) => <p key={a.id}>{t2(a.name)}, {money(a.fee!)}</p>)}</div>
           <div><b>{tr('Come in', 'Venir')}</b><p>Lekki, Lagos</p><p>{tr('Every day, 11am to 11pm', 'Tous les jours, 11 h à 23 h')}</p><button type="button" onClick={() => setBook(true)}>{tr('Book a table', 'Réserver une table')}</button><a href={studioLink()} target="_blank" rel="noreferrer">+229 01 61 06 74 68</a></div>
         </div>
