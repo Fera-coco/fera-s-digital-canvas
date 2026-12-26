@@ -34,14 +34,16 @@ function Dish({id, onAdd, onClose}: {id: string; onAdd: Add; onClose: () => void
   const [extra, setExtra] = useState<string[]>([])
   const meat = p.kind === 'swallow' || p.kind === 'rice'
   return (
-    <div className={meat ? 'dish slim' : 'dish'}>
-      <button type="button" className="shut" onClick={onClose} aria-label={tr('Close', 'Fermer')}><Icon name="close" /></button>
-      {p.options[0].image && <img src={src(p.options[0].image)} alt="" />}
-      <h2>{t2(p.name)}</h2>{p.line[0] && <p>{t2(p.line)}</p>}
+    <div className="dish" data-kind={p.kind}>
+      <header><button type="button" onClick={onClose}><Icon name="left" />{tr('Back', 'Retour')}</button><b className="logo">Savour</b></header>
+      {p.options[0].image && <figure><img src={src(p.options[0].image)} alt="" /></figure>}
+      <div className="what">
+      <h2>{t2(p.name)}</h2><strong>{money(show({id, opt}).price)}</strong>{p.line[0] && <p>{t2(p.line)}</p>}
       {c && <div className="chips" role="group" aria-label={p.ask === 'swallow' ? tr('Swallow', 'Pâte') : tr('Pepper', 'Piment')}>{c.map((x) => <button key={x[0]} type="button" aria-pressed={note === x} onClick={() => setNote(x)}>{cap(t2(x))}</button>)}</div>}
       {p.options.length > 1 && <div className="chips" role="group" aria-label={tr('Size', 'Taille')}>{p.options.map((o, k) => <button key={o.name[0]} type="button" aria-pressed={opt === k} onClick={() => setOpt(k)}>{t2(o.name)}, {money(o.price!)}</button>)}</div>}
       {meat && <div className="extra"><h3>{tr('Want extra meat?', 'Plus de viande ?')}</h3><div>{EXTRAS.map((x) => { const on = extra.includes(x.id); return <button key={x.id} type="button" aria-pressed={on} onClick={() => setExtra(on ? extra.filter((y) => y !== x.id) : EXTRAS.map((e) => e.id).filter((y) => y === x.id || extra.includes(y)))}><i><Icon name={on ? 'check' : 'plus'} /></i><span>{t2(x.name)}<b>+{money(x.price)}</b></span></button> })}</div></div>}
       <button type="button" className="btn2 red" onClick={() => { onAdd({id, opt, note, extra: extra.length ? extra : undefined}); onClose() }}>{tr('Add to my order', 'Ajouter à la commande')}, {money(show({id, opt, extra}).price)}</button>
+      </div>
     </div>
   )
 }
@@ -169,10 +171,13 @@ export default function App() {
   useOpenAtTop()
   const bag = useBag()
   const [at, setAt] = useState(place)
-  const [open, setOpen] = useState<string | null>(null)
+  const [open, setDish] = useState<string | null>(null)
   const [slip, setSlip] = useState(false)
   const [book, setBook] = useState(false)
-  useEffect(() => { const f = () => { setAt(place()); window.scrollTo(0, 0) }; window.addEventListener('popstate', f); return () => window.removeEventListener('popstate', f) }, [])
+  /* A dish is a page of its own, so the phone's back button brings people back to where they were. */
+  const setOpen = (id: string) => { history.pushState({dish: id}, ''); setDish(id) }
+  const shut = () => { if (history.state?.dish) history.back(); else setDish(null) }
+  useEffect(() => { let was = window.location.pathname; const f = () => { const now = window.location.pathname; setDish(null); setAt(place()); if (now !== was) window.scrollTo(0, 0); was = now }; window.addEventListener('popstate', f); return () => window.removeEventListener('popstate', f) }, [])
   const to = (path: string) => { history.pushState(null, '', BASE + path); setAt(place()); window.scrollTo({top: 0, behavior: 'instant'}) }
   const menu = (table?: number) => to(table ? `menu?table=${table}` : 'menu')
   let page: ReactNode
@@ -202,7 +207,7 @@ export default function App() {
   return (
     <>
       {page}
-      <Layer open={!!open} onClose={() => setOpen(null)} className="box" label={open ? t2(piece(open).name) : ''}>{open && <Dish key={open + getLang()} id={open} onAdd={bag.add} onClose={() => setOpen(null)} />}</Layer>
+      <Layer open={!!open} onClose={shut} className="page" label={open ? t2(piece(open).name) : ''}>{open && <Dish key={open + getLang()} id={open} onAdd={bag.add} onClose={shut} />}</Layer>
       <Layer open={slip} onClose={() => setSlip(false)} className="side" label={tr('Your order', 'Votre commande')}><Order bag={bag} table={at.table} onClose={() => setSlip(false)} /></Layer>
       <Layer open={book} onClose={() => setBook(false)} className="box" label={tr('Book a table', 'Réserver une table')}><button type="button" className="shut" onClick={() => setBook(false)} aria-label={tr('Close', 'Fermer')}><Icon name="close" /></button><Table /></Layer>
     </>
