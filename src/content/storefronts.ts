@@ -27,7 +27,7 @@ export const storefronts: Storefront[] = [
   { slug: "zino-martins", name: "Zino Martins", kind: "Photographer", href: "/demos/zino-martins/", image: "/storefronts/zino-martins.webp" },
   { slug: "wogvintage-hub", name: "WOGVINTAGE HUB", kind: "Vintage clothing", href: "https://wogvintage-hub.pages.dev/", external: true, image: "/storefronts/wogvintage-hub-live3.webp" },
   { slug: "superb-naturals", name: "Superb Naturals", kind: "Natural hair care", href: "https://superbnaturals.com.ng", external: true, image: "/storefronts/superb-naturals.webp" },
-  { slug: "alert-ng", name: "ALERT NG", kind: "Safety app waitlist", href: "/demos/alert-ng-concept/", image: "/storefronts/alert-ng-concept.webp" },
+  { slug: "alert-ng", name: "ALERT NG", kind: "Safety app waitlist", href: "https://stayalert.ng", external: true, image: "/storefronts/alert-ng-concept.webp" },
   { slug: "mina-cole", name: "Mina Cole", kind: "Women's shoes", href: "/demos/mina-cole/", image: "/storefronts/mina-cole.webp" },
   { slug: "bizqueen-cleaning", name: "BizQueen Cleaning", kind: "Cleaning services", href: "/demos/bizqueen-cleaning/", image: "/storefronts/bizqueen-clean.webp" },
   { slug: "teak-and-thread", name: "Teak & Thread", kind: "Furniture made in Lagos", href: "/demos/teak-and-thread/", image: "/storefronts/teak-and-thread.webp" },
