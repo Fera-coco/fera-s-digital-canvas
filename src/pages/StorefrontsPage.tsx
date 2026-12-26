@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import NextRoom from "@/components/exhibition/NextRoom";
 import { usePageMeta } from "@/hooks/use-exhibition";
@@ -9,9 +9,8 @@ import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /*
-  Business websites: a moving wall of screens, a row of phones with a row of laptop screens under it, with every business site the studio has built.
-  Each screenshot opens the live site. Two rows drift in opposite directions, pause on hover, focus or touch, and loop when scrolled;
-  with reduced motion the rows sit still and scroll sideways instead.
+  Business websites: one wall of moving phones beside the headline, then a plain list of names, then the WhatsApp box.
+  Only the hero shows screens. Rows of phones and laptops used to follow it and made the page feel crowded.
 */
 
 const waLink = () =>
@@ -26,147 +25,6 @@ const OpenPill = ({ soon }: { soon: boolean }) => (
   </span>
 );
 
-/* Just the laptop's screen: an even black edge, no keyboard or base. */
-const Laptop = ({ s, copy }: { s: Storefront; copy: boolean }) => (
-  <span className="relative block overflow-hidden rounded-[0.9rem] border-[6px] border-ink bg-ink shadow-[0_18px_40px_-18px_rgba(40,38,36,.55)] transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2 sm:rounded-[1.1rem] sm:border-[8px]">
-    <img
-      src={`/storefronts/laptop/${s.slug}.webp`}
-      alt={copy ? "" : t(`${s.name} on a laptop: ${s.kind}`)}
-      width={1120}
-      height={700}
-      loading="lazy"
-      className="block aspect-[1120/700] w-full rounded-[0.45rem] object-cover object-top sm:rounded-[0.6rem]"
-    />
-    <span className="max-sm:hidden">
-      <OpenPill soon={isLiveSoon(s.href)} />
-    </span>
-  </span>
-);
-
-const Shot = ({ s, copy = false, laptop = false }: { s: Storefront; copy?: boolean; laptop?: boolean }) => {
-  const soon = isLiveSoon(s.href);
-  return (
-  <li className="shrink-0" aria-hidden={copy || undefined}>
-    <a
-      href={soon ? undefined : s.href}
-      role={soon ? "link" : undefined}
-      aria-disabled={soon || undefined}
-      target={s.external && !soon ? "_blank" : undefined}
-      rel={s.external && !soon ? "noopener" : undefined}
-      tabIndex={copy ? -1 : undefined}
-      className={cn("group block", laptop ? "w-[19.5rem] sm:w-[30rem] lg:w-[38rem]" : "w-[11.5rem] sm:w-[14.5rem] lg:w-[16rem]")}
-    >
-      {laptop ? (
-        <Laptop s={s} copy={copy} />
-      ) : (
-      <span className="relative block overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink shadow-[0_18px_40px_-18px_rgba(40,38,36,.55)] transition-transform duration-500 ease-gallery group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
-        <img
-          src={s.image}
-          alt={copy ? "" : t(`${s.name} on a phone: ${s.kind}`)}
-          width={540}
-          height={1169}
-          loading="lazy"
-          className="block aspect-[540/1169] w-full object-cover object-top"
-        />
-        <OpenPill soon={soon} />
-      </span>
-      )}
-      <span className={"mt-3 block px-1 font-serif text-xl leading-tight"}>{s.name}</span>
-      <span className={"block px-1 text-sm text-stone"}>{t(s.kind)}</span>
-    </a>
-  </li>
-  );
-};
-
-/* Each row is a real horizontal scroller holding the list twice. It drifts on its own and wraps
-   back to the start when it reaches the copy, so swiping or scrolling never runs into empty space. */
-const Row = ({ items, reverse = false, laptop = false, label }: { items: Storefront[]; reverse?: boolean; laptop?: boolean; label: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let paused = false;
-    let raf = 0;
-    let last = performance.now();
-    let pos = 0;
-    const half = () => el.scrollWidth / 2;
-    const wrap = () => {
-      const h = half();
-      if (!h) return;
-      if (el.scrollLeft >= h) el.scrollLeft -= h;
-      else if (el.scrollLeft <= 0) el.scrollLeft += h;
-    };
-    // The laptop row starts halfway along the list, so the two rows open on different sites.
-    const start = () => {
-      if (reverse) el.scrollLeft = half() / 2;
-      pos = el.scrollLeft;
-    };
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64);
-      last = now;
-      if (!paused && !still) {
-        pos += (reverse ? -1 : 1) * dt * 0.035;
-        const h = half();
-        if (h) {
-          if (pos >= h) pos -= h;
-          if (pos <= 0) pos += h;
-        }
-        el.scrollLeft = pos;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    const pause = () => (paused = true);
-    const resume = () => {
-      paused = false;
-      pos = el.scrollLeft;
-      last = performance.now();
-    };
-    const onScroll = () => {
-      wrap();
-      if (paused) pos = el.scrollLeft;
-    };
-    let touchTimer = 0;
-    const onTouch = () => {
-      pause();
-      window.clearTimeout(touchTimer);
-      touchTimer = window.setTimeout(resume, 2500);
-    };
-    start();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("mouseenter", pause);
-    el.addEventListener("mouseleave", resume);
-    el.addEventListener("focusin", pause);
-    el.addEventListener("focusout", resume);
-    el.addEventListener("touchstart", onTouch, { passive: true });
-    el.addEventListener("wheel", onTouch, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(touchTimer);
-      el.removeEventListener("scroll", onScroll);
-      el.removeEventListener("mouseenter", pause);
-      el.removeEventListener("mouseleave", resume);
-      el.removeEventListener("focusin", pause);
-      el.removeEventListener("focusout", resume);
-      el.removeEventListener("touchstart", onTouch);
-      el.removeEventListener("wheel", onTouch);
-    };
-  }, [reverse]);
-  return (
-    <div ref={ref} className="sf-row relative overflow-x-auto overflow-y-visible py-4 [scrollbar-width:none]" role="region" aria-label={label}>
-      <ul className="flex w-max gap-5 pr-5 sm:gap-8 sm:pr-8">
-        {items.map((s) => (
-          <Shot key={s.slug} s={s} laptop={laptop} />
-        ))}
-        {items.map((s) => (
-          <Shot key={`${s.slug}-copy`} s={s} laptop={laptop} copy />
-        ))}
-      </ul>
-    </div>
-  );
-};
-
 /* The hero's columns. Every site shows once, and neighbours never share a colour. */
 const HERO_COLUMNS = [
   { time: "78s", down: false, slugs: ["roomful", "savour", "regal", "arm-candy", "mina-cole", "brightdoor"] },
@@ -174,11 +32,11 @@ const HERO_COLUMNS = [
   { time: "84s", down: false, slugs: ["volt", "zino-martins", "superb-naturals", "full-house", "main-character", "alert-ng"] },
 ].map((c) => ({ ...c, items: c.slugs.map((slug) => storefronts.find((s) => s.slug === slug)!).filter(Boolean) }));
 
-/* Decoration for the eye and the mouse: the same sites are listed properly in the rows underneath, so screen readers and the keyboard skip this. */
+/* Decoration for the eye and the mouse: the same sites are listed by name underneath, so screen readers and the keyboard skip this. */
 const PhoneWall = () => (
   <div
     aria-hidden
-    className="sf-wall-hero relative -mx-3 mt-9 flex h-[27rem] gap-3 overflow-hidden sm:h-[34rem] sm:gap-5 lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:pr-5"
+    className="sf-wall-hero relative -mx-3 mt-9 flex h-[34rem] gap-3 overflow-hidden sm:h-[40rem] sm:gap-5 lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:pr-5"
   >
     {HERO_COLUMNS.map((c) => (
       <div key={c.time} className="min-w-0 flex-1">
@@ -248,9 +106,28 @@ const StorefrontsPage = () => {
         <PhoneWall />
       </section>
 
-      <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6 pt-10 md:pt-16">
-        <Row items={storefronts} label={t("Websites on a phone")} />
-        <Row reverse items={storefronts} laptop label={t("Websites on a laptop")} />
+      <section aria-label={t("Business websites")} className="gallery-x pt-14 md:pt-20">
+        <h2 className="display text-[clamp(2.2rem,5vw,3.5rem)]">{t("Find one like your business")}</h2>
+        <ul className="mt-6 grid grid-cols-2 gap-x-5 md:mt-9 md:grid-cols-3 md:gap-x-10">
+          {storefronts.map((s) => {
+            const soon = isLiveSoon(s.href);
+            return (
+              <li key={s.slug} className="border-t border-ink/15">
+                <a
+                  href={soon ? undefined : s.href}
+                  role={soon ? "link" : undefined}
+                  aria-disabled={soon || undefined}
+                  target={s.external && !soon ? "_blank" : undefined}
+                  rel={s.external && !soon ? "noopener" : undefined}
+                  className="group block h-full py-3.5 md:py-4"
+                >
+                  <span className="block font-medium leading-snug underline-offset-4 group-hover:underline md:text-lg">{t(s.kind)}</span>
+                  <span className="mt-0.5 block text-sm text-stone">{soon ? t("Live soon") : s.name}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="gallery-x py-14 md:py-20">

@@ -19,6 +19,7 @@ export const fr: Record<string, string> = {
   "What do I need to get started?": "De quoi ai-je besoin pour commencer ?",
   "Your products or services, prices, photos, logo, contact details and opening hours. Send them on WhatsApp, and your website is designed around your business.": "Vos produits ou services, vos prix, vos photos, votre logo, vos coordonnées et vos horaires. Envoyez-les sur WhatsApp, et votre site est conçu autour de votre entreprise.",
   "For business owners": "Pour les entreprises",
+  "Find one like your business": "Trouvez un site comme le vôtre",
   "Websites that bring in orders": "Des sites web qui rapportent des commandes",
   "Online stores and business websites for Nigerian customers. Prices in naira, orders on WhatsApp.": "Boutiques en ligne et sites d'entreprise pour les clients nigérians. Prix en naira, commandes sur WhatsApp.",
   "Get a website like these": "Je veux le mien",
