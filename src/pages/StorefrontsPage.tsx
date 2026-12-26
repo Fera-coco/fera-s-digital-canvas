@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import NextRoom from "@/components/exhibition/NextRoom";
 import { usePageMeta } from "@/hooks/use-exhibition";
@@ -167,24 +167,88 @@ const Row = ({ items, reverse = false, laptop = false, label }: { items: Storefr
   );
 };
 
+/* The hero's columns. Every site shows once, and neighbours never share a colour. */
+const HERO_COLUMNS = [
+  { time: "78s", down: false, slugs: ["roomful", "savour", "regal", "arm-candy", "mina-cole", "brightdoor"] },
+  { time: "92s", down: true, slugs: ["99j", "velvet", "wogvintage-hub", "sugarcoat", "teak-and-thread", "bizqueen-cleaning"] },
+  { time: "84s", down: false, slugs: ["volt", "zino-martins", "superb-naturals", "full-house", "main-character", "alert-ng"] },
+].map((c) => ({ ...c, items: c.slugs.map((slug) => storefronts.find((s) => s.slug === slug)!).filter(Boolean) }));
+
+/* Decoration for the eye and the mouse: the same sites are listed properly in the rows underneath, so screen readers and the keyboard skip this. */
+const PhoneWall = () => (
+  <div
+    aria-hidden
+    className="sf-wall-hero relative -mx-3 mt-9 flex h-[27rem] gap-3 overflow-hidden sm:h-[34rem] sm:gap-5 lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:pr-5"
+  >
+    {HERO_COLUMNS.map((c) => (
+      <div key={c.time} className="min-w-0 flex-1">
+        <ul className={cn("sf-col", c.down && "sf-col-down")} style={{ "--sf-time": c.time } as CSSProperties}>
+          {[...c.items, ...c.items].map((s, i) => {
+            const soon = isLiveSoon(s.href);
+            return (
+              <li key={`${s.slug}-${i}`} className="pb-3 sm:pb-5">
+                <a
+                  href={soon ? undefined : s.href}
+                  target={s.external && !soon ? "_blank" : undefined}
+                  rel={s.external && !soon ? "noopener" : undefined}
+                  tabIndex={-1}
+                  className="group relative block overflow-hidden rounded-[1.15rem] border-[4px] border-ink bg-ink sm:rounded-[1.7rem] sm:border-[6px]"
+                >
+                  <img
+                    src={s.image}
+                    alt=""
+                    width={540}
+                    height={1169}
+                    className="block aspect-[540/1169] w-full rounded-[0.9rem] object-cover object-top sm:rounded-[1.3rem]"
+                  />
+                  <span className="max-lg:hidden">
+                    <OpenPill soon={soon} />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+);
+
 const StorefrontsPage = () => {
   usePageMeta(PAGES.websites);
   return (
     <main id="main" className="flex min-h-[100svh] flex-col pt-[var(--header-h)]">
-      {/* The headline is sized to run from edge to edge on one line on laptops. French is longer, so it gets its own size. */}
-      <section className="gallery-x pb-5 pt-8 md:pb-6 md:pt-10">
-        <h1
-          className="display text-[clamp(3.2rem,15vw,5.5rem)] md:whitespace-nowrap md:text-[min(9vw,8.1rem)] md:[html[lang=fr]_&]:text-[min(5.8vw,5.25rem)]"
-          data-reveal
-        >
-          {t("Websites that bring in orders")}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-stone md:mt-6 md:text-[clamp(1.05rem,1.42vw,1.4rem)]" data-reveal>
-          {t("Online stores and business websites for Nigerian customers, with prices in naira. Tap any screen to try the real site.")}
-        </p>
+      <section className="relative overflow-hidden lg:flex lg:h-[calc(100svh-var(--header-h))] lg:max-h-[64rem] lg:min-h-[36rem] lg:items-center">
+        <div className="gallery-x pt-8 lg:pt-0">
+          <div className="lg:w-[calc(50%-1.5rem)]">
+            <h1 className="display text-[clamp(3.2rem,16.5vw,5.5rem)] lg:max-w-[4.3em] lg:text-[min(8.6vw,15svh,8.2rem)] lg:[html[lang=fr]_&]:max-w-none lg:[html[lang=fr]_&]:text-[min(6.6vw,13svh,6.4rem)]" data-reveal>
+              {t("Websites that bring in orders")}
+            </h1>
+            <p className="mt-4 max-w-[29rem] text-lg leading-relaxed text-stone lg:mt-7 lg:text-xl lg:leading-relaxed" data-reveal>
+              {t("Online stores and business websites for Nigerian customers. Prices in naira, orders on WhatsApp.")}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:gap-3 lg:mt-8" data-reveal>
+              <a
+                href={waLink()}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center rounded-full bg-ink px-4 py-3.5 text-[0.95rem] font-medium sm:px-6 sm:text-base text-cream transition-transform duration-300 ease-gallery hover:-translate-y-0.5"
+              >
+                {t("Get a website like these")}
+              </a>
+              <Link
+                to="/studio"
+                className="inline-flex items-center justify-center rounded-full border-[1.5px] border-ink px-4 py-3.5 text-[0.95rem] font-medium sm:px-6 sm:text-base transition-colors hover:bg-ink hover:text-cream"
+              >
+                {t("See prices")}
+              </Link>
+            </div>
+          </div>
+        </div>
+        <PhoneWall />
       </section>
 
-      <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6">
+      <section aria-label={t("Business websites")} className="sf-wall -mx-0 overflow-hidden pb-6 pt-10 md:pt-16">
         <Row items={storefronts} label={t("Websites on a phone")} />
         <Row reverse items={storefronts} laptop label={t("Websites on a laptop")} />
       </section>

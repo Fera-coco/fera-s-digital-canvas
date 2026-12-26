@@ -446,3 +446,10 @@ body {
 
 /* Business websites wall: two rows drifting in opposite directions, paused on hover or keyboard focus. */
 .sf-row::-webkit-scrollbar { display: none; }
+
+/* Business websites hero: columns of phones that drift up and down beside the headline. Each column holds its list twice, so -50% lands on the start. */
+.sf-col { animation: sf-drift var(--sf-time, 60s) linear infinite; will-change: transform; }
+.sf-col-down { animation-direction: reverse; }
+.sf-wall-hero:hover .sf-col { animation-play-state: paused; }
+@keyframes sf-drift { to { transform: translate3d(0, -50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .sf-col { animation: none; } }
