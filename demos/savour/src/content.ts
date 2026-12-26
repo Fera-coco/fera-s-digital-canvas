@@ -13,12 +13,12 @@ const sizes = (image: string, two: number, four: number): Option[] => [{name: ['
 
 export const PIECES: Piece[] = [
   {id: 'egusi', name: ['Egusi and assorted meat', 'Egusi et viandes assorties'], card: ['Egusi and assorted meat with poundo', 'Egusi, viandes assorties et poundo'], line: ['Choose your swallow', 'Choisissez votre pâte'], price: 9500, kind: 'swallow', ask: 'swallow', options: one('poundo')},
-  {id: 'amala', name: ['Amala, ewedu and goat meat', 'Amala, ewedu et chèvre'], line: ['Gbegiri on request', 'Gbegiri sur demande'], price: 8000, kind: 'swallow', options: one('amala')},
+  {id: 'amala', name: ['Amala, gbegiri and ewedu', 'Amala, gbegiri et ewedu'], line: ['With assorted meat', 'Avec viandes assorties'], price: 8000, kind: 'swallow', options: one('amala')},
   {id: 'vegetable', name: ['Vegetable soup', 'Soupe de légumes'], card: ['Vegetable soup with semo', 'Soupe de légumes et semo'], usual: 3, line: ['Choose your swallow', 'Choisissez votre pâte'], price: 7000, kind: 'swallow', ask: 'swallow', options: one('semo')},
-  {id: 'jollof', name: ['Party jollof, dodo and chicken', 'Riz jollof, dodo et poulet'], line: ['With coleslaw', 'Avec salade coleslaw'], price: 8500, kind: 'rice', options: one('jollof')},
+  {id: 'jollof', name: ['Party jollof and beef', 'Riz jollof et bœuf'], line: ['A full plate', 'Une assiette bien remplie'], price: 8500, kind: 'rice', options: one('jollof')},
   {id: 'ofada', name: ['Ofada rice and ayamase', 'Riz ofada et ayamase'], line: ['With assorted meat and an egg', 'Avec viandes assorties et un œuf'], price: 8500, kind: 'rice', ask: 'pepper', options: one('ofada')},
-  {id: 'ricebeans', name: ['Rice and beans, stew and dodo', 'Riz et haricots, sauce et dodo'], line: ['With one piece of chicken', 'Avec un morceau de poulet'], price: 7000, kind: 'rice', options: one('riceandbeans')},
-  {id: 'friedrice', name: ['Fried rice and grilled chicken', 'Riz frit et poulet grillé'], line: ['One big chicken leg', 'Une grosse cuisse de poulet'], price: 8000, kind: 'rice', options: one('friedrice')},
+  {id: 'ricebeans', name: ['Rice and beans, stew and dodo', 'Riz et haricots, sauce et dodo'], line: ['With an egg in the stew', 'Avec un œuf dans la sauce'], price: 7000, kind: 'rice', options: one('riceandbeans')},
+  {id: 'friedrice', name: ['Fried rice and grilled chicken', 'Riz frit et poulet grillé'], line: ['With coleslaw and peppered gizzard', 'Avec coleslaw et gésiers pimentés'], price: 8000, kind: 'rice', options: one('friedrice')},
   {id: 'whiterice', name: ['White rice, stew and chicken', 'Riz blanc, sauce et poulet'], line: ['Two pieces of chicken', 'Deux morceaux de poulet'], price: 7500, kind: 'rice', options: one('whiterice')},
   {id: 'peppersoup', name: ['Goat meat pepper soup', 'Pepper soup de chèvre'], line: ['A full bowl', 'Un grand bol'], price: 6500, kind: 'more', ask: 'pepper', options: one('peppersoup')},
   {id: 'beans', name: ['Beans, dodo and ata dindin', 'Haricots, dodo et ata dindin'], line: ['No meat', 'Sans viande'], price: 5000, kind: 'more', options: one('beans')},
