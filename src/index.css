@@ -444,10 +444,5 @@ body {
 @keyframes slip-bump { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px) rotate(-2deg); } 60% { transform: translateY(0) rotate(1deg); } }
 .motion-ok .slip-bump { animation: slip-bump 0.6s ease 2; }
 
-
-/* Business websites hero: columns of phones that drift up and down beside the headline. Each column holds its list twice, so -50% lands on the start. */
-.sf-col { animation: sf-drift var(--sf-time, 60s) linear infinite; will-change: transform; }
-.sf-col-down { animation-direction: reverse; }
-@media (hover: hover) { .sf-wall-hero:hover .sf-col { animation-play-state: paused; } }
-@keyframes sf-drift { to { transform: translate3d(0, -50%, 0); } }
-@media (prefers-reduced-motion: reduce) { .sf-col { animation: none; } }
+/* Business websites wall: two rows drifting in opposite directions, paused on hover or keyboard focus. */
+.sf-row::-webkit-scrollbar { display: none; }
