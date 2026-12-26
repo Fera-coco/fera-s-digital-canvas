@@ -171,12 +171,8 @@ const StorefrontsPage = () => {
   usePageMeta(PAGES.websites);
   return (
     <main id="main" className="flex min-h-[100svh] flex-col pt-[var(--header-h)]">
-      <section className="gallery-x pb-8 pt-12 md:pb-10 md:pt-14">
-        <p className="label flex items-center gap-2 text-stone" data-reveal>
-          <span className="inline-block h-2 w-2 rounded-full bg-coral" aria-hidden />
-          {t("For business owners")}
-        </p>
-        <div className="mt-5 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <section className="gallery-x pb-3 pt-7 md:pb-4 md:pt-8">
+        <div className="grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-center md:gap-8">
           <h1 className="display text-[clamp(3.2rem,9vw,6.75rem)]" data-reveal>
             {t("Websites that")} <em className="text-coral-ink">{t("bring in orders.")}</em>
           </h1>
