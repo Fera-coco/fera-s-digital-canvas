@@ -86,7 +86,7 @@ const SiteFooter = () => (
       </div>
     </div>
     <div className="mt-14 flex flex-col gap-2 border-t border-[#2E2A2C] pt-6 text-sm text-[#9B9195] sm:flex-row sm:justify-between">
-      <p>© 2026 {t("Fera's Studio. Website design in Nigeria, Benin and beyond.")}</p>
+      <p>© {new Date().getFullYear()} {t("Fera's Studio. Website design in Nigeria, Benin and beyond.")}</p>
       <p>{t("Prices in naira, CFA or US dollars · English and French")}</p>
     </div>
   </footer>

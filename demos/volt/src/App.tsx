@@ -156,7 +156,7 @@ const Foot = ({onPick}: {onPick: (k: Kind) => void}) => (
       <div><h3>{tr('Delivery', 'Livraison')}</h3><p>Lagos, {tr('same day before 1pm', 'le jour même avant 13 h')}, {money(AREAS[0].fee!)}</p><p>{t2(AREAS[1].name)}, {tr('2 to 4 days', '2 à 4 jours')}, {money(AREAS[1].fee!)}</p><p>Cotonou, {tr('we tell you the fee', 'prix sur demande')}</p></div>
       <div><h3>{tr('Talk to us', 'Nous contacter')}</h3><a href={askLink()} target="_blank" rel="noreferrer">{tr('Ask about a gadget', 'Poser une question')}</a><a href={studioLink()} target="_blank" rel="noreferrer">WhatsApp +229 01 61 06 74 68</a></div>
     </div>
-    <p className="end"><span>© 2026 Volt</span><Credit /></p>
+    <p className="end"><span>© {new Date().getFullYear()} Volt</span><Credit /></p>
   </footer>
 )
 
