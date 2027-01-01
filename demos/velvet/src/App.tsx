@@ -237,7 +237,7 @@ export default function App() {
           <div><b>{tr('Delivery', 'Livraison')}</b><p>Lagos, {tr('same day, from ', 'le jour même, dès ')}{money(AREAS[0].fee!)}</p><p>{t2(AREAS[2].name)}, {tr('2 to 4 days', '2 à 4 jours')}</p><p>Cotonou, {tr('3 days', '3 jours')}</p></div>
           <div><b>{tr('Talk to us', 'Nous parler')}</b><a href={askLink()} target="_blank" rel="noreferrer">{tr('Ask about a perfume', 'Une question sur un parfum')}</a><a href={studioLink()} target="_blank" rel="noreferrer">+229 01 61 06 74 68</a><p>Surulere, Lagos</p><p>{tr('Monday to Saturday, 10am to 7pm', 'Du lundi au samedi, 10 h à 19 h')}</p></div>
         </div>
-        <p className="end"><span>© 2026 Velvet</span><Credit /></p>
+        <p className="end"><span>© {new Date().getFullYear()} Velvet</span><Credit /></p>
       </footer>
       <Layer open={!!open} onClose={() => setOpen(null)} className="wide1" label={open ? t2(piece(open).name) : ''}>{open && <Perfume key={open + getLang()} id={open} bag={bag} onClose={() => setOpen(null)} onBag={onBag} />}</Layer>
       <Layer open={layer === 'find'} onClose={shut} className="wide1 tall" label={tr('Search', 'Rechercher')}><Find onOpen={(id) => { shut(); setOpen(id) }} onClose={shut} /></Layer>

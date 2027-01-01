@@ -199,7 +199,7 @@ export default function App() {
           <div><b>{tr('Delivery', 'Livraison')}</b>{AREAS.slice(0, 3).map((a) => <p key={a.id}>{t2(a.name)}, {money(a.fee!)}</p>)}</div>
           <div><b>{tr('Come in', 'Venir')}</b><p>Lekki, Lagos</p><p>{tr('Every day, 11am to 11pm', 'Tous les jours, 11 h à 23 h')}</p><button type="button" onClick={() => setBook(true)}>{tr('Book a table', 'Réserver une table')}</button><a href={studioLink()} target="_blank" rel="noreferrer">+229 01 61 06 74 68</a></div>
         </div>
-        <p className="end"><span>© 2026 Savour</span><Credit /></p>
+        <p className="end"><span>© {new Date().getFullYear()} Savour</span><Credit /></p>
       </footer>
       {bag.count > 0 && <button type="button" className="orderbar" onClick={() => setSlip(true)}><i>{bag.count}</i>{tr('See your order', 'Voir la commande')}<b>{money(bag.goods)}</b></button>}
     </>

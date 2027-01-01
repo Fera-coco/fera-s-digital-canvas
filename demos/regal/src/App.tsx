@@ -190,7 +190,7 @@ export default function App() {
           <div><b>{tr('Visit the shop', 'Venir à la boutique')}</b><p>Victoria Island, Lagos</p><p>{tr('Monday to Saturday, 10am to 7pm', 'Du lundi au samedi, 10 h à 19 h')}</p><a href={studioLink()} target="_blank" rel="noreferrer">+229 01 61 06 74 68</a></div>
         </div>
         <p className="sign" aria-hidden="true">REGAL</p>
-        <p className="end"><span>© 2026 Regal</span><Credit /></p>
+        <p className="end"><span>© {new Date().getFullYear()} Regal</span><Credit /></p>
       </footer>
       <Layer open={!!all} onClose={() => setAll(null)} className="full" label={tr('Everything', 'Tout')}>{all && <All kind={all} setKind={setAll} onOpen={setOpen} onClose={() => setAll(null)} />}</Layer>
       <Layer open={!!open} onClose={() => setOpen(null)} className="full" label={open ? t2(piece(open).name) : ''}>{open && <Outfit key={open + getLang()} id={open} m={m} setM={setM} size={size} setSize={setSize} bag={bag} onClose={() => setOpen(null)} onBag={() => { setOpen(null); setAll(null); setSheet(true) }} />}</Layer>
